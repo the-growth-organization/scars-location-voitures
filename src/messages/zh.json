@@ -37,7 +37,9 @@
     "hello": "你好！",
     "welcome": "欢迎您成为我们的客户！",
     "mission": "我们的使命：满足您的租车需求。",
-    "remove": "移除"
+    "remove": "移除",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码"
   },
   "Nav": {
     "cars": "我们的车辆",
@@ -2194,18 +2196,14 @@
     "title": "SEO 与分享",
     "subtitle": "Google 站点地图、robots.txt，以及在 WhatsApp、Facebook 等分享时的预览。",
     "sitemapTitle": "站点地图",
-    "generatedOn": "生成于 {date} · {count, plural, other {# 个网址}}",
-    "neverGenerated": "尚未生成：每次 Google 访问时实时计算。",
-    "generate": "生成站点地图",
-    "generated": "站点地图已生成：{count, plural, other {# 个网址}}。",
-    "missingCars": "{count, plural, other {# 辆已发布车辆}}尚未在站点地图中：请重新生成。",
-    "upToDate": "站点地图已是最新。",
-    "sitemapHint": "站点地图以 9 种语言列出公开页面和每辆车。将其地址（…/sitemap.xml）在 Google Search Console 中添加一次，之后 Google 会自动重新读取。增加或下架车辆后请重新生成。",
+    "sitemapHint": "站点地图以 9 种语言列出公开页面和每辆车。只需在 Google Search Console 中添加一次其地址（…/sitemap.xml），之后 Google 会自动重新读取。",
     "searchConsole": "Google Search Console",
     "pagesList": "{count, plural, other {# 个页面}}（每种语言）",
     "shareTitle": "分享预览",
     "shareHint": "在 WhatsApp、Facebook、X 等分享网站时显示的内容。",
-    "carShareHint": "车辆链接会显示第一张照片、品牌和型号，以及“现有车辆：我们随时为您服务”。WhatsApp 会缓存预览几天，修改可能需要一段时间才会显示。"
+    "carShareHint": "车辆链接会显示第一张照片、品牌和型号，以及“现有车辆：我们随时为您服务”。WhatsApp 会缓存预览几天，修改可能需要一段时间才会显示。",
+    "autoCount": "站点地图中有 {count, plural, other {# 个网址}}",
+    "autoUpdated": "自动更新：新增或下架的车辆会自动出现（一小时内）。"
   },
   "CarStatus": {
     "available": "可用",

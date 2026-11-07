@@ -6,8 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { auditLogs, extras } from "@/db/schema";
-import { alertSettingsSchema, bookingSettingsSchema, contractSettingsSchema, saveAlertSettings, saveBookingSettings, saveContractSettings, saveSitemapSnapshot } from "@/server/app-settings";
-import { buildSitemapEntries } from "@/server/seo";
+import { alertSettingsSchema, bookingSettingsSchema, contractSettingsSchema, saveAlertSettings, saveBookingSettings, saveContractSettings } from "@/server/app-settings";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 
 /** Administration → Contrat : en-tête, corps et logo du contrat de location. */
@@ -78,17 +77,3 @@ export async function saveExtras(rows: unknown, booking: unknown): Promise<Actio
   }
 }
 
-/** Administration → SEO : génère le sitemap (toutes les pages publiques et voitures, dans chaque langue). */
-export async function generateSitemap(): Promise<ActionResult<{ count: number; generatedAt: string }>> {
-  try {
-    const admin = await assertRole(["admin"]);
-    const entries = await buildSitemapEntries();
-    const generatedAt = new Date().toISOString();
-    await saveSitemapSnapshot({ generatedAt, entries }, admin.id);
-    await db.insert(auditLogs).values({ actorId: admin.id, entity: "sitemap", entityId: "sitemap", action: "generate", changes: { count: entries.length } });
-    revalidatePath("/sitemap.xml");
-    return { ok: true, data: { count: entries.length, generatedAt } };
-  } catch (err) {
-    return toActionError(err);
-  }
-}

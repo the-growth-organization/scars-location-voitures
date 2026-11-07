@@ -23,9 +23,9 @@ export type PublicCarFilters = {
 
 const ACTIVE_RES = sql`('pending','confirmed','ongoing')`;
 
-/** Voitures proposées au public : jamais les voitures désactivées. */
+/** Voitures proposées au public : jamais les voitures désactivées ni celles d'une agence fermée. */
 export async function listPublicCars(f: PublicCarFilters) {
-  const where: SQL[] = [eq(cars.status, "active")];
+  const where: SQL[] = [eq(cars.status, "active"), eq(agencies.isActive, true)];
   if (f.city) where.push(eq(agencies.slug, f.city));
   if (f.cityName) where.push(eq(agencies.city, f.cityName));
   if (f.agencyId) where.push(eq(agencies.id, f.agencyId));
@@ -94,7 +94,8 @@ export async function getPublicCar(id: string, locale: string) {
       translations: { where: inArray(carTranslations.locale, [locale as "fr", "fr"]) },
     },
   });
-  if (!car) return null;
+  // Agence fermée : la voiture n'est plus proposée sur le site.
+  if (!car || !car.agency.isActive) return null;
   const description =
     car.translations.find((t) => t.locale === locale)?.description ?? car.translations.find((t) => t.locale === "fr")?.description ?? null;
   return { ...car, description };

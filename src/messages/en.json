@@ -37,7 +37,9 @@
     "hello": "Hello!",
     "welcome": "Welcome! We're glad to have you as a customer.",
     "mission": "Our mission: meeting your car rental needs.",
-    "remove": "Remove"
+    "remove": "Remove",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "Nav": {
     "cars": "Our cars",
@@ -2194,18 +2196,14 @@
     "title": "SEO and sharing",
     "subtitle": "Sitemap for Google, robots.txt and how the site looks when shared on WhatsApp, Facebook…",
     "sitemapTitle": "Sitemap",
-    "generatedOn": "Generated on {date} · {count, plural, one {# URL} other {# URLs}}",
-    "neverGenerated": "Not generated yet: the list is computed on each Google visit.",
-    "generate": "Generate sitemap",
-    "generated": "Sitemap generated: {count, plural, one {# URL} other {# URLs}}.",
-    "missingCars": "{count, plural, one {# published car is} other {# published cars are}} not in the sitemap yet: generate it again.",
-    "upToDate": "The sitemap is up to date.",
-    "sitemapHint": "The sitemap lists the public pages and every car, in all 9 languages. Add its address (…/sitemap.xml) once in Google Search Console; Google will then re-read it on its own. Regenerate it after adding or removing cars.",
+    "sitemapHint": "The sitemap lists the public pages and every car, in all 9 languages. Add its address (…/sitemap.xml) once in Google Search Console: Google will then re-read it on its own.",
     "searchConsole": "Google Search Console",
     "pagesList": "{count, plural, one {# page} other {# pages}} (in each language)",
     "shareTitle": "Share preview",
     "shareHint": "What appears when the site is shared on WhatsApp, Facebook, X…",
-    "carShareHint": "A car's link shows its first photo, its make and model, and “available: we are at your service”. WhatsApp caches previews for a few days, so a change can take time to appear."
+    "carShareHint": "A car's link shows its first photo, its make and model, and “available: we are at your service”. WhatsApp caches previews for a few days, so a change can take time to appear.",
+    "autoCount": "{count, plural, one {# URL} other {# URLs}} in the sitemap",
+    "autoUpdated": "Updated automatically: every car added or removed appears on its own (within the hour)."
   },
   "CarStatus": {
     "available": "Available",

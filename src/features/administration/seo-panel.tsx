@@ -1,74 +1,35 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, ExternalLink, FileCode2, Map, RefreshCw } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { useTransition } from "react";
-import { toast } from "sonner";
+import { CheckCircle2, ExternalLink, FileCode2, Map } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/misc";
-import { useRouter } from "@/i18n/navigation";
-import { formatDateTime } from "@/lib/utils";
-import { generateSitemap } from "@/server/actions/admin-settings";
 
 export function SeoPanel({
   siteUrl,
-  generatedAt,
   count,
   pages,
-  missingCars,
   share,
 }: {
   siteUrl: string;
-  generatedAt: string | null;
   count: number;
   pages: string[];
-  missingCars: number;
   share: { title: string; description: string; image: string };
 }) {
   const t = useTranslations("SeoAdmin");
-  const te = useTranslations("Errors");
-  const locale = useLocale();
-  const router = useRouter();
-  const [pending, start] = useTransition();
   const host = siteUrl.replace(/^https?:\/\//, "");
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
       <Panel className="p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-xl bg-majorelle/10 text-majorelle"><Map className="size-5" /></span>
-            <div>
-              <h2 className="font-bold text-ink">{t("sitemapTitle")}</h2>
-              <p className="text-sm text-ink-3">
-                {generatedAt ? t("generatedOn", { date: formatDateTime(generatedAt, locale), count }) : t("neverGenerated")}
-              </p>
-            </div>
+        <div className="flex items-center gap-3">
+          <span className="grid size-11 place-items-center rounded-xl bg-majorelle/10 text-majorelle"><Map className="size-5" /></span>
+          <div>
+            <h2 className="font-bold text-ink">{t("sitemapTitle")}</h2>
+            <p className="text-sm text-ink-3">{t("autoCount", { count })}</p>
           </div>
-          <Button
-            loading={pending}
-            onClick={() =>
-              start(async () => {
-                const r = await generateSitemap();
-                if (!r.ok) return void toast.error(te(r.error as "unknown"));
-                toast.success(t("generated", { count: r.data!.count }));
-                router.refresh();
-              })
-            }
-          >
-            <RefreshCw />
-            {t("generate")}
-          </Button>
         </div>
-        {missingCars > 0 && (
-          <p className="mt-5 flex items-start gap-2 rounded-xl bg-saffron/15 px-4 py-3 text-sm font-medium text-saffron-ink">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-            {t("missingCars", { count: missingCars })}
-          </p>
-        )}
-        {generatedAt && missingCars === 0 && (
-          <p className="mt-5 flex items-center gap-2 text-sm font-medium text-palm"><CheckCircle2 className="size-4" />{t("upToDate")}</p>
-        )}
+        <p className="mt-5 flex items-center gap-2 text-sm font-medium text-palm"><CheckCircle2 className="size-4" />{t("autoUpdated")}</p>
         <p className="mt-5 text-sm text-ink-2">{t("sitemapHint")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">

@@ -61,6 +61,8 @@ Un nouveau client est connecté automatiquement et arrive sur le **récapitulati
 ### Protection anti-robot
 Pour **créer un compte**, le client indique sa civilité, son nom, son prénom, sa ville, son téléphone (obligatoire, avec la case « c'est mon WhatsApp », sinon un numéro WhatsApp facultatif), son email (facultatif) et un mot de passe. Il se connecte ensuite avec son **email ou son téléphone**.
 
+Chaque champ mot de passe a un **œil** : un clic affiche ce qui a été saisi, un second le masque.
+
 La connexion, l'inscription, le mot de passe oublié, la réservation et le formulaire de contact sont protégés par reCAPTCHA v3, invisible pour le visiteur.`,
   },
   {
@@ -270,7 +272,7 @@ On y règle aussi le **prix du chauffeur par jour** (0 = sur devis) et le **dél
     title: "SEO et partage",
     adminOnly: true,
     body: `**SEO** gère la visibilité du site sur Google et son aperçu au partage.
-- **Générer le sitemap** : la liste des pages publiques et de chaque voiture, dans les 9 langues, servie sur /sitemap.xml. Ajoutez cette adresse une fois dans Google Search Console, puis régénérez le sitemap après l'ajout ou le retrait de voitures (un avertissement le rappelle).
+- **Sitemap automatique** : la liste des pages publiques et de chaque voiture, dans les 9 langues, servie sur /sitemap.xml et mise à jour toute seule (une voiture ajoutée ou retirée y apparaît dans l'heure). Ajoutez cette adresse une seule fois dans Google Search Console.
 - **robots.txt** : les moteurs indexent le site public, jamais l'administration, les espaces clients ni les pages de réservation.
 - **Partage** : sur WhatsApp, Facebook ou X, le site s'affiche avec son logo et son titre ; le lien d'une voiture affiche sa photo, sa marque et son modèle et « disponible : nous sommes à votre disposition ».`,
   },

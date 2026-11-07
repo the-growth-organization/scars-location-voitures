@@ -127,6 +127,13 @@
       "when": 1794058540893,
       "tag": "0017_booking_flow",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794082535371,
+      "tag": "0018_agencies_catalogue_agdal",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PasswordInput } from "./password-input";
 
 const control =
   "w-full rounded-[10px] border border-mist-2 bg-paper px-3 text-[15px] text-ink placeholder:text-ink-3 transition-[border-color,box-shadow] outline-none focus:border-majorelle focus:ring-4 focus:ring-majorelle/15 disabled:cursor-not-allowed disabled:bg-chalk disabled:text-ink-3 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/10";
@@ -9,6 +10,8 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
   { className, ...props },
   ref,
 ) {
+  // Mot de passe : bouton « œil » pour afficher ce qui a été saisi.
+  if (props.type === "password") return <PasswordInput ref={ref} controlClass={control} className={className} {...props} />;
   return <input ref={ref} className={cn(control, "h-11", className)} {...props} />;
 });
 

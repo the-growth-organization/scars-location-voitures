@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { agencies, cars } from "@/db/schema";
 import { routing } from "@/i18n/routing";
@@ -23,7 +23,12 @@ const hreflang = (l: string) => (l === "ary" ? "ar-MA" : l);
 /** Toutes les adresses du site, dans chaque langue, avec leurs équivalents dans les autres langues. */
 export async function buildSitemapEntries() {
   const [carRows, agencyCount] = await Promise.all([
-    db.select({ id: cars.id, updatedAt: cars.updatedAt }).from(cars).where(eq(cars.status, "active")).orderBy(asc(cars.createdAt)),
+    db
+      .select({ id: cars.id, updatedAt: cars.updatedAt })
+      .from(cars)
+      .innerJoin(agencies, eq(agencies.id, cars.agencyId))
+      .where(and(eq(cars.status, "active"), eq(agencies.isActive, true)))
+      .orderBy(asc(cars.createdAt)),
     db.$count(agencies, eq(agencies.isActive, true)),
   ]);
   const pages = [

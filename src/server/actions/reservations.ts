@@ -135,6 +135,9 @@ export async function createReservation(
 
     const [car] = await db.select().from(cars).where(and(eq(cars.id, r.carId), eq(cars.status, "active"))).limit(1);
     if (!car) return { ok: false, error: "car_unavailable" };
+    // Agence de la voiture fermée, ou agence de départ / retour fermée : réservation impossible.
+    const open = await db.select({ id: agencies.id }).from(agencies).where(and(inArray(agencies.id, [car.agencyId, r.pickupAgencyId, r.returnAgencyId]), eq(agencies.isActive, true)));
+    if (new Set(open.map((a) => a.id)).size < new Set([car.agencyId, r.pickupAgencyId, r.returnAgencyId]).size) return { ok: false, error: "car_unavailable" };
     const agencyRows = await db
       .select({ id: agencies.id })
       .from(agencies)

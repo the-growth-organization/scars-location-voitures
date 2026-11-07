@@ -64,11 +64,3 @@ export const getContractSettings = () =>
   read("contract", contractSettingsSchema, { headerHtml: DEFAULT_CONTRACT_HEADER, bodyHtml: DEFAULT_CONTRACT_BODY, logoUrl: "" });
 export const saveContractSettings = (v: ContractSettings, userId: string) => write("contract", v, userId);
 
-/** Sitemap généré depuis l'administration : liste figée des adresses, servie sur /sitemap.xml. */
-export const sitemapSnapshotSchema = z.object({
-  generatedAt: z.string().nullable(),
-  entries: z.array(z.object({ url: z.string(), lastModified: z.string().optional(), priority: z.number().optional(), languages: z.record(z.string(), z.string()).optional() })),
-});
-export type SitemapSnapshot = z.infer<typeof sitemapSnapshotSchema>;
-export const getSitemapSnapshot = () => read("sitemap", sitemapSnapshotSchema, { generatedAt: null, entries: [] });
-export const saveSitemapSnapshot = (v: SitemapSnapshot, userId: string) => write("sitemap", v, userId);

@@ -37,7 +37,9 @@
     "hello": "안녕하세요!",
     "welcome": "고객님, 환영합니다!",
     "mission": "저희의 사명은 고객님의 렌터카 요구를 만족시키는 것입니다.",
-    "remove": "제거"
+    "remove": "제거",
+    "showPassword": "비밀번호 표시",
+    "hidePassword": "비밀번호 숨기기"
   },
   "Nav": {
     "cars": "차량 보기",
@@ -2194,18 +2196,14 @@
     "title": "SEO 및 공유",
     "subtitle": "Google용 사이트맵, robots.txt, WhatsApp·Facebook 등에 공유할 때의 미리보기.",
     "sitemapTitle": "사이트맵",
-    "generatedOn": "{date} 생성 · {count, plural, other {URL #개}}",
-    "neverGenerated": "아직 생성되지 않음: Google이 방문할 때마다 목록을 계산합니다.",
-    "generate": "사이트맵 생성",
-    "generated": "사이트맵 생성됨: {count, plural, other {URL #개}}.",
-    "missingCars": "게시된 차량 {count, plural, other {#대}}가 아직 사이트맵에 없습니다. 다시 생성하세요.",
-    "upToDate": "사이트맵이 최신 상태입니다.",
-    "sitemapHint": "사이트맵에는 공개 페이지와 모든 차량이 9개 언어로 포함됩니다. 주소(…/sitemap.xml)를 Google Search Console에 한 번 등록하면 Google이 자동으로 다시 읽습니다. 차량을 추가하거나 제외한 후에는 다시 생성하세요.",
+    "sitemapHint": "사이트맵에는 공개 페이지와 모든 차량이 9개 언어로 포함됩니다. 주소(…/sitemap.xml)를 Google Search Console에 한 번만 등록하면 이후 Google이 자동으로 다시 읽습니다.",
     "searchConsole": "Google Search Console",
     "pagesList": "{count, plural, other {#개 페이지}} (각 언어)",
     "shareTitle": "공유 미리보기",
     "shareHint": "WhatsApp, Facebook, X 등에 사이트를 공유할 때 표시되는 내용입니다.",
-    "carShareHint": "차량 링크에는 첫 번째 사진, 브랜드와 모델, 「이용 가능: 언제든 도와드리겠습니다」가 표시됩니다. WhatsApp은 미리보기를 며칠간 저장하므로 변경 사항이 늦게 반영될 수 있습니다."
+    "carShareHint": "차량 링크에는 첫 번째 사진, 브랜드와 모델, 「이용 가능: 언제든 도와드리겠습니다」가 표시됩니다. WhatsApp은 미리보기를 며칠간 저장하므로 변경 사항이 늦게 반영될 수 있습니다.",
+    "autoCount": "사이트맵에 {count, plural, other {URL #개}}",
+    "autoUpdated": "자동 업데이트: 추가하거나 제외한 차량이 자동으로 반영됩니다 (1시간 이내)."
   },
   "CarStatus": {
     "available": "이용 가능",

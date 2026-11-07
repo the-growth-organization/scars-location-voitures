@@ -37,7 +37,9 @@
     "hello": "¡Hola!",
     "welcome": "¡Bienvenido! Nos alegra tenerte como cliente.",
     "mission": "Nuestra misión: satisfacer tus necesidades de alquiler de coche.",
-    "remove": "Quitar"
+    "remove": "Quitar",
+    "showPassword": "Mostrar la contraseña",
+    "hidePassword": "Ocultar la contraseña"
   },
   "Nav": {
     "cars": "Nuestros coches",
@@ -2194,18 +2196,14 @@
     "title": "SEO y compartir",
     "subtitle": "Sitemap para Google, robots.txt y vista previa del sitio al compartirlo en WhatsApp, Facebook…",
     "sitemapTitle": "Sitemap",
-    "generatedOn": "Generado el {date} · {count, plural, one {# dirección} other {# direcciones}}",
-    "neverGenerated": "Aún no generado: la lista se calcula en cada visita de Google.",
-    "generate": "Generar el sitemap",
-    "generated": "Sitemap generado: {count, plural, one {# dirección} other {# direcciones}}.",
-    "missingCars": "{count, plural, one {# coche publicado no está} other {# coches publicados no están}} aún en el sitemap: vuelva a generarlo.",
-    "upToDate": "El sitemap está al día.",
-    "sitemapHint": "El sitemap lista las páginas públicas y cada coche, en los 9 idiomas. Añada su dirección (…/sitemap.xml) una vez en Google Search Console; Google lo volverá a leer solo. Regenérelo tras añadir o retirar coches.",
+    "sitemapHint": "El sitemap lista las páginas públicas y cada coche, en los 9 idiomas. Añada su dirección (…/sitemap.xml) una sola vez en Google Search Console: Google lo volverá a leer solo.",
     "searchConsole": "Google Search Console",
     "pagesList": "{count, plural, one {# página} other {# páginas}} (en cada idioma)",
     "shareTitle": "Vista previa al compartir",
     "shareHint": "Lo que aparece al compartir el sitio en WhatsApp, Facebook, X…",
-    "carShareHint": "El enlace de un coche muestra su primera foto, su marca y modelo, y «disponible: estamos a su disposición». WhatsApp guarda la vista previa unos días: un cambio puede tardar en aparecer."
+    "carShareHint": "El enlace de un coche muestra su primera foto, su marca y modelo, y «disponible: estamos a su disposición». WhatsApp guarda la vista previa unos días: un cambio puede tardar en aparecer.",
+    "autoCount": "{count, plural, one {# dirección} other {# direcciones}} en el sitemap",
+    "autoUpdated": "Se actualiza automáticamente: cada coche añadido o retirado aparece solo (en menos de una hora)."
   },
   "CarStatus": {
     "available": "Disponible",

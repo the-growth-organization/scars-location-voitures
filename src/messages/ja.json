@@ -37,7 +37,9 @@
     "hello": "こんにちは！",
     "welcome": "お客様、ようこそ！",
     "mission": "私たちの使命は、レンタカーのご要望にお応えすることです。",
-    "remove": "削除"
+    "remove": "削除",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す"
   },
   "Nav": {
     "cars": "車両一覧",
@@ -2194,18 +2196,14 @@
     "title": "SEOと共有",
     "subtitle": "Google用サイトマップ、robots.txt、WhatsAppやFacebookで共有したときの表示。",
     "sitemapTitle": "サイトマップ",
-    "generatedOn": "{date} に生成 · {count, plural, other {#件のURL}}",
-    "neverGenerated": "未生成：Googleが訪れるたびに一覧を計算します。",
-    "generate": "サイトマップを生成",
-    "generated": "サイトマップを生成しました：{count, plural, other {#件のURL}}。",
-    "missingCars": "公開中の車 {count, plural, other {#台}} がまだサイトマップにありません。再生成してください。",
-    "upToDate": "サイトマップは最新です。",
-    "sitemapHint": "サイトマップには公開ページとすべての車が9言語で含まれます。アドレス（…/sitemap.xml）をGoogle Search Consoleに一度登録すれば、Googleが自動で読み直します。車を追加・削除したら再生成してください。",
+    "sitemapHint": "サイトマップには公開ページとすべての車が9言語で含まれます。アドレス（…/sitemap.xml）をGoogle Search Consoleに一度登録すれば、あとはGoogleが自動で読み直します。",
     "searchConsole": "Google Search Console",
     "pagesList": "{count, plural, other {#ページ}}（各言語）",
     "shareTitle": "共有プレビュー",
     "shareHint": "WhatsApp、Facebook、Xなどでサイトを共有したときの表示です。",
-    "carShareHint": "車のリンクには1枚目の写真、メーカーとモデル、「空車あり：お気軽にご相談ください」が表示されます。WhatsAppはプレビューを数日保持するため、変更の反映に時間がかかることがあります。"
+    "carShareHint": "車のリンクには1枚目の写真、メーカーとモデル、「空車あり：お気軽にご相談ください」が表示されます。WhatsAppはプレビューを数日保持するため、変更の反映に時間がかかることがあります。",
+    "autoCount": "サイトマップに{count, plural, other {#件のURL}}",
+    "autoUpdated": "自動更新：追加・削除した車は自動で反映されます（1時間以内）。"
   },
   "CarStatus": {
     "available": "空車",

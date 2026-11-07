@@ -37,7 +37,9 @@
     "hello": "Bonjour !",
     "welcome": "Bienvenue parmi nous, cher client !",
     "mission": "Notre mission : satisfaire votre besoin en location de voiture.",
-    "remove": "Retirer"
+    "remove": "Retirer",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "Nav": {
     "cars": "Nos voitures",
@@ -2194,18 +2196,14 @@
     "title": "SEO et partage",
     "subtitle": "Sitemap pour Google, robots.txt et aperçu du site quand on le partage sur WhatsApp, Facebook…",
     "sitemapTitle": "Sitemap",
-    "generatedOn": "Généré le {date} · {count, plural, one {# adresse} other {# adresses}}",
-    "neverGenerated": "Pas encore généré : la liste est calculée à chaque visite de Google.",
-    "generate": "Générer le sitemap",
-    "generated": "Sitemap généré : {count, plural, one {# adresse} other {# adresses}}.",
-    "missingCars": "{count, plural, one {# voiture publiée n'est} other {# voitures publiées ne sont}} pas encore dans le sitemap : générez-le à nouveau.",
-    "upToDate": "Le sitemap est à jour.",
-    "sitemapHint": "Le sitemap liste les pages publiques et chaque voiture, dans les 9 langues. Ajoutez son adresse (…/sitemap.xml) une fois dans Google Search Console ; Google le relira ensuite tout seul. Régénérez-le après l'ajout ou le retrait de voitures.",
+    "sitemapHint": "Le sitemap liste les pages publiques et chaque voiture, dans les 9 langues. Ajoutez son adresse (…/sitemap.xml) une seule fois dans Google Search Console : Google le relira ensuite tout seul.",
     "searchConsole": "Google Search Console",
     "pagesList": "{count, plural, one {# page} other {# pages}} (dans chaque langue)",
     "shareTitle": "Aperçu du partage",
     "shareHint": "Ce qui s'affiche quand on partage le site sur WhatsApp, Facebook, X…",
-    "carShareHint": "Le lien d'une voiture affiche sa première photo, sa marque et son modèle, et « disponible : nous sommes à votre disposition ». WhatsApp garde l'aperçu en mémoire quelques jours : un changement peut mettre du temps à apparaître."
+    "carShareHint": "Le lien d'une voiture affiche sa première photo, sa marque et son modèle, et « disponible : nous sommes à votre disposition ». WhatsApp garde l'aperçu en mémoire quelques jours : un changement peut mettre du temps à apparaître.",
+    "autoCount": "{count, plural, one {# adresse} other {# adresses}} dans le sitemap",
+    "autoUpdated": "Mis à jour automatiquement : chaque voiture ajoutée ou retirée y apparaît toute seule (dans l'heure)."
   },
   "CarStatus": {
     "available": "Disponible",
