@@ -32,7 +32,10 @@ export async function CarHeader({
   onRoad,
   locale,
   actions,
+  statusNode,
 }: {
+  /** Statut modifiable (remplace le badge simple) */
+  statusNode?: ReactNode;
   car: { brand: string; model: string; year: number; plateNumber: string; category: CarCategory; colorHex: string; dailyPrice: number; promoPercent?: number | null; promoStartsOn?: string | null; promoEndsOn?: string | null; mileage: number; status: string; cover: string | null; city: string; agency: string };
   summary: CarSummary;
   onRoad: boolean;
@@ -53,7 +56,7 @@ export async function CarHeader({
             {car.brand} {car.model} <span className="text-ink-3">{car.year}</span>
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <Badge tone={STATE_TONE[state]} dot>{t(`state.${state}`)}</Badge>
+            {statusNode ?? <Badge tone={STATE_TONE[state]} dot>{t(`state.${state}`)}</Badge>}
             <span dir="ltr" className="rounded-md border border-mist-2 bg-chalk px-2 py-0.5 font-mono text-xs text-ink">{car.plateNumber}</span>
           </div>
         </div>

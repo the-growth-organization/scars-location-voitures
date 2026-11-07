@@ -1,7 +1,10 @@
 {
   "Meta": {
     "title": "Dizy Cars — モロッコのレンタカー",
-    "description": "マラケシュ、カサブランカ、アガディール、タンジェ、フェズ、ラバトでレンタカー。明快な料金、空港での受け渡し、2分で予約完了。"
+    "description": "マラケシュ、カサブランカ、アガディール、タンジェ、フェズ、ラバトでレンタカー。明快な料金、空港での受け渡し、2分で予約完了。",
+    "carTitle": "{car} {year} のレンタル",
+    "carDescription": "{city}で{car}を1日 {price} からレンタル。空車あり：お気軽にご相談ください。",
+    "carShareTitle": "{car} — レンタル可能"
   },
   "Common": {
     "save": "保存",
@@ -364,7 +367,7 @@
     "passwordSet": "パスワードを保存しました。ログインできます。",
     "instagramNote": "Instagramはプロアカウント（ビジネス・クリエイター）のみ利用できます。",
     "errors": {
-      "invalid": "メールアドレスまたはパスワードが正しくありません。",
+      "invalid": "ID（メールまたは電話番号）またはパスワードが正しくありません。",
       "disabled": "このアカウントは無効化されています。管理者にお問い合わせください。",
       "staff": "スタッフのアカウントはメールとパスワードでログインします。",
       "OAuthAccountNotLinked": "このメールアドレスは別のログイン方法に紐づいています。",
@@ -376,14 +379,16 @@
       "server": "サーバーがログインを確認できませんでした（データベースまたは設定）。もう一度お試しいただくか、管理者にお問い合わせください。",
       "locked": "試行回数が多すぎるため、このアカウントは一時的にブロックされています。後でもう一度お試しいただくか、管理者にお問い合わせください。",
       "totp_invalid": "コードが正しくないか期限切れです。現在表示されているコードを入力してください。",
-      "captcha": "ボット対策の確認に失敗しました。ページを再読み込みしてもう一度お試しください。"
+      "captcha": "ボット対策の確認に失敗しました。ページを再読み込みしてもう一度お試しください。",
+      "phoneTaken": "この番号のアカウントはすでに存在します。ログインするか、パスワードを再設定してください。"
     },
     "totpTitle": "2段階認証",
     "totpHint": "認証アプリを開いて6桁のコードを入力してください。リカバリーコードも使用できます。",
     "totpCode": "確認コード",
     "totpSubmit": "確認してログイン",
     "totpBack": "メールとパスワードに戻る",
-    "recaptchaNotice": "このサイトはreCAPTCHAで保護されており、Googleのプライバシーポリシーと利用規約が適用されます。"
+    "recaptchaNotice": "このサイトはreCAPTCHAで保護されており、Googleのプライバシーポリシーと利用規約が適用されます。",
+    "emailOrPhone": "メールアドレスまたは電話番号"
   },
   "Back": {
     "dashboard": "ダッシュボード",
@@ -415,7 +420,8 @@
     "site": "公開サイト",
     "documentation": "ドキュメント",
     "contract": "契約書",
-    "extras": "オプション"
+    "extras": "オプション",
+    "seo": "SEO"
   },
   "Managers": {
     "title": "マネージャー",
@@ -1074,7 +1080,7 @@
     "receivedBody": "マネージャーが空き状況を確認し、2時間以内にご連絡します。",
     "confirmedSubject": "予約 {ref} が確定しました",
     "confirmedTitle": "お車の準備ができています",
-    "confirmedBody": "ご予約が確定しました。貸出時に運転免許証とクレジットカードをご提示ください。",
+    "confirmedBody": "ご予約が確定しました。概要は以下のとおりです。",
     "rejectedSubject": "予約 {ref} は確定できませんでした",
     "rejectedTitle": "このリクエストはお受けできません",
     "rejectedBody": "申し訳ありませんが、この条件では車をご用意できません。サイトで別の車をお選びください。",
@@ -1110,7 +1116,16 @@
     "extAcceptedBody": "{car} のレンタルは {to} まで延長されました。",
     "extRefusedSubject": "延長却下 · {ref}",
     "extRefusedTitle": "延長は承認されませんでした",
-    "extRefusedBody": "{car} のレンタルを {to} まで延長することはできません。"
+    "extRefusedBody": "{car} のレンタルを {to} まで延長することはできません。",
+    "labelReturn": "返却",
+    "labelDriver": "運転手",
+    "labelExtras": "オプション",
+    "labelDeposit": "保証金",
+    "confirmPlaces": "上記の受取場所と返却場所をご確認ください。誤りがあれば、このメールにご返信ください。",
+    "missingDocsTitle": "ご提出いただきたい書類：",
+    "missingDocsHow": "このメールに写真を添付して返信するか、下のボタンから予約ページに直接アップロードしてください。",
+    "docsComplete": "すべての書類を受け取りました。ありがとうございます！",
+    "viewThisReservation": "予約を見る"
   },
   "Activity": {
     "session_login": "ログイン",
@@ -2151,9 +2166,11 @@
     }
   },
   "WhatsApp": {
-    "confirm": "{name}様、ご予約 {reference} が確定しました：{car}、{start}〜{end}。受け取り：{agency}。合計：{total}。ありがとうございます！",
+    "confirm": "{name} 様、ご予約 {reference} が確定しました ✅\n🚗 {car}\n📅 {start} 〜 {end}\n📍 受取：{agency}\n📍 返却：{returnAgency}\n💰 合計：{total}\n\n{docs}\n\nご予約：{link}",
     "reminder": "{name}様、明日（{start}）から{agency}で{car}のレンタルが始まります。運転免許証と身分証をお持ちください。明日お待ちしています！",
-    "return": "{name}様、{car}のレンタルは{end}に終了します。{returnAgency}へ同じ燃料量でご返却ください。延長をご希望の場合はこのメッセージにご返信ください。"
+    "return": "{name}様、{car}のレンタルは{end}に終了します。{returnAgency}へ同じ燃料量でご返却ください。延長をご希望の場合はこのメッセージにご返信ください。",
+    "docsMissing": "こちらに送信（または予約ページにアップロード）してください：{list}。",
+    "docsOk": "書類はすべて揃っています。ありがとうございます！"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -2172,5 +2189,43 @@
     "driverPriceHint": "0 = 見積もり。お客様への表示：1日 {example}",
     "responseHours": "案内する回答時間（時間）",
     "responseHoursHint": "予約または延長のリクエスト後にお客様に表示されます。"
+  },
+  "SeoAdmin": {
+    "title": "SEOと共有",
+    "subtitle": "Google用サイトマップ、robots.txt、WhatsAppやFacebookで共有したときの表示。",
+    "sitemapTitle": "サイトマップ",
+    "generatedOn": "{date} に生成 · {count, plural, other {#件のURL}}",
+    "neverGenerated": "未生成：Googleが訪れるたびに一覧を計算します。",
+    "generate": "サイトマップを生成",
+    "generated": "サイトマップを生成しました：{count, plural, other {#件のURL}}。",
+    "missingCars": "公開中の車 {count, plural, other {#台}} がまだサイトマップにありません。再生成してください。",
+    "upToDate": "サイトマップは最新です。",
+    "sitemapHint": "サイトマップには公開ページとすべての車が9言語で含まれます。アドレス（…/sitemap.xml）をGoogle Search Consoleに一度登録すれば、Googleが自動で読み直します。車を追加・削除したら再生成してください。",
+    "searchConsole": "Google Search Console",
+    "pagesList": "{count, plural, other {#ページ}}（各言語）",
+    "shareTitle": "共有プレビュー",
+    "shareHint": "WhatsApp、Facebook、Xなどでサイトを共有したときの表示です。",
+    "carShareHint": "車のリンクには1枚目の写真、メーカーとモデル、「空車あり：お気軽にご相談ください」が表示されます。WhatsAppはプレビューを数日保持するため、変更の反映に時間がかかることがあります。"
+  },
+  "CarStatus": {
+    "available": "空車",
+    "pending": "予約済み（保留中）",
+    "rented": "貸出中",
+    "extended": "延長中",
+    "returned": "返却済み・再び空車",
+    "repair": "修理中",
+    "deactivated": "無効",
+    "rentedUntil": "{date} まで貸出中",
+    "extendedUntil": "{date} まで延長中",
+    "returnedSince": "{date} に返却・再び空車",
+    "repairSince": "{date} から修理中",
+    "deactivatedSince": "{date} から無効",
+    "change": "ステータスを変更",
+    "changed": "ステータスを更新しました。",
+    "lockedHint": "貸出中のため、ステータスは予約（鍵の受け渡し、延長、返却）に従います。",
+    "autoHint": "貸出中・延長中・返却済みは予約から自動で更新されます。",
+    "today": "今日（{date}）",
+    "range": "2か月前から3か月後まで",
+    "overdue": "貸出中・返却遅延（予定 {date}）"
   }
 }

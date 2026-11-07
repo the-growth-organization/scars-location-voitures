@@ -13,7 +13,8 @@ import { promotionLabel } from "@/lib/promotion-label";
 import { ReservationsTable } from "./reservations-table";
 import { ReservationActions } from "./reservation-actions";
 import { ExtensionRequests, StaffClientDocuments } from "./extension-requests";
-import { latestClientDocuments } from "@/server/queries/client-documents";
+import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
+import { APP_BASE_URL } from "@/server/email";
 import { extraCost, extraName } from "@/lib/pricing";
 
 export type DecideParams = { decide?: string; extension?: string };
@@ -69,16 +70,21 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     latestClientDocuments(r.clientId),
   ]);
   const at = (d: string, time: string | null) => `${formatDate(d, locale)}${time ? ` ${time.slice(0, 5)}` : ""}`;
+  const taClient = await getTranslations({ locale: r.locale, namespace: "Account" });
+  const missingDocs = CLIENT_DOC_KINDS.filter((k) => !docs[k]).map((k) => taClient(`doc.${k}`));
   const phone = waNumber(profile?.whatsapp || r.driverPhone || r.client.phone || "");
   const vars = {
     name: r.driverFirstName,
     reference: r.reference,
     car: `${r.car.brand} ${r.car.model}`,
-    start: formatDate(r.startDate, r.locale),
-    end: formatDate(r.endDate, r.locale),
-    agency: `${r.pickupAgency.name}, ${r.pickupAgency.city}`,
-    returnAgency: `${r.returnAgency.name}, ${r.returnAgency.city}`,
+    start: `${formatDate(r.startDate, r.locale)}${r.pickupTime ? ` ${r.pickupTime.slice(0, 5)}` : ""}`,
+    end: `${formatDate(r.endDate, r.locale)}${r.returnTime ? ` ${r.returnTime.slice(0, 5)}` : ""}`,
+    agency: `${r.pickupAgency.name}, ${r.pickupAgency.city} (${r.pickupAgency.address})`,
+    returnAgency: `${r.returnAgency.name}, ${r.returnAgency.city} (${r.returnAgency.address})`,
     total: formatMoney(r.totalPrice, r.locale),
+    // Documents encore à fournir : le client peut les envoyer en réponse ou les déposer sur sa réservation.
+    docs: missingDocs.length ? tw("docsMissing", { list: missingDocs.join(", ") }) : tw("docsOk"),
+    link: `${APP_BASE_URL}/${r.locale}/account/reservations/${r.id}`,
   };
   const wa = (text: string) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   const more = {

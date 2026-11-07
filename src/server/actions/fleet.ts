@@ -218,6 +218,7 @@ export async function deactivateCar(id: string, input: unknown): Promise<ActionR
       await sendReservationEmail("cancelled", {
         to: r.client.email,
         locale: r.locale,
+        id: r.id,
         reference: r.reference,
         car: `${r.car.brand} ${r.car.model}`,
         start: formatDate(r.startDate, r.locale),

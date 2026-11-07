@@ -1,7 +1,10 @@
 {
   "Meta": {
     "title": "Dizy Cars — 모로코 렌터카",
-    "description": "마라케시, 카사블랑카, 아가디르, 탕헤르, 페스, 라바트에서 렌터카를 이용하세요. 투명한 요금, 공항 인수, 2분 예약."
+    "description": "마라케시, 카사블랑카, 아가디르, 탕헤르, 페스, 라바트에서 렌터카를 이용하세요. 투명한 요금, 공항 인수, 2분 예약.",
+    "carTitle": "{car} {year} 렌트",
+    "carDescription": "{city}에서 {car}를 하루 {price}부터 렌트하세요. 이용 가능: 언제든 도와드리겠습니다.",
+    "carShareTitle": "{car} — 렌트 가능"
   },
   "Common": {
     "save": "저장",
@@ -364,7 +367,7 @@
     "passwordSet": "비밀번호가 저장되었습니다. 이제 로그인할 수 있습니다.",
     "instagramNote": "Instagram은 프로페셔널(비즈니스·크리에이터) 계정만 지원합니다.",
     "errors": {
-      "invalid": "이메일 또는 비밀번호가 올바르지 않습니다.",
+      "invalid": "아이디(이메일 또는 전화번호) 또는 비밀번호가 올바르지 않습니다.",
       "disabled": "비활성화된 계정입니다. 관리자에게 문의하세요.",
       "staff": "직원 계정은 이메일과 비밀번호로 로그인합니다.",
       "OAuthAccountNotLinked": "이 이메일은 다른 로그인 방식에 연결되어 있습니다.",
@@ -376,14 +379,16 @@
       "server": "서버가 로그인을 확인하지 못했습니다(데이터베이스 또는 설정). 다시 시도하거나 관리자에게 문의하세요.",
       "locked": "시도 횟수가 너무 많아 이 계정이 일시적으로 차단되었습니다. 나중에 다시 시도하거나 관리자에게 문의하세요.",
       "totp_invalid": "코드가 잘못되었거나 만료되었습니다. 지금 표시된 코드를 입력하세요.",
-      "captcha": "자동화 방지 확인에 실패했습니다. 페이지를 새로고침한 뒤 다시 시도하세요."
+      "captcha": "자동화 방지 확인에 실패했습니다. 페이지를 새로고침한 뒤 다시 시도하세요.",
+      "phoneTaken": "이 번호로 된 계정이 이미 있습니다. 로그인하거나 비밀번호를 재설정하세요."
     },
     "totpTitle": "2단계 인증",
     "totpHint": "인증 앱을 열고 6자리 코드를 입력하세요. 복구 코드도 사용할 수 있습니다.",
     "totpCode": "인증 코드",
     "totpSubmit": "확인 후 로그인",
     "totpBack": "이메일과 비밀번호로 돌아가기",
-    "recaptchaNotice": "이 사이트는 reCAPTCHA로 보호되며 Google 개인정보처리방침 및 서비스 약관이 적용됩니다."
+    "recaptchaNotice": "이 사이트는 reCAPTCHA로 보호되며 Google 개인정보처리방침 및 서비스 약관이 적용됩니다.",
+    "emailOrPhone": "이메일 또는 전화번호"
   },
   "Back": {
     "dashboard": "대시보드",
@@ -415,7 +420,8 @@
     "site": "공개 사이트",
     "documentation": "문서",
     "contract": "계약서",
-    "extras": "추가 옵션"
+    "extras": "추가 옵션",
+    "seo": "SEO"
   },
   "Managers": {
     "title": "매니저",
@@ -1074,7 +1080,7 @@
     "receivedBody": "매니저가 차량 상황을 확인한 뒤 2시간 안에 답해 드립니다.",
     "confirmedSubject": "예약 {ref} 확정",
     "confirmedTitle": "차량이 준비되었습니다",
-    "confirmedBody": "예약이 확정되었습니다. 인수할 때 운전면허증과 결제 카드를 지참하세요.",
+    "confirmedBody": "예약이 확정되었습니다. 요약은 다음과 같습니다.",
     "rejectedSubject": "예약 {ref} 미확정",
     "rejectedTitle": "이 요청은 확정할 수 없습니다",
     "rejectedBody": "죄송합니다. 해당 조건으로는 차량을 준비할 수 없습니다. 사이트에서 다른 차량을 선택해 주세요.",
@@ -1110,7 +1116,16 @@
     "extAcceptedBody": "{car} 대여가 {to}까지 연장되었습니다.",
     "extRefusedSubject": "연장 거절 · {ref}",
     "extRefusedTitle": "연장이 수락되지 않았습니다",
-    "extRefusedBody": "{car} 대여를 {to}까지 연장할 수 없습니다."
+    "extRefusedBody": "{car} 대여를 {to}까지 연장할 수 없습니다.",
+    "labelReturn": "반납",
+    "labelDriver": "기사",
+    "labelExtras": "추가 옵션",
+    "labelDeposit": "보증금",
+    "confirmPlaces": "위의 인수 장소와 반납 장소를 확인해 주세요. 잘못된 부분이 있으면 이 이메일에 회신해 주세요.",
+    "missingDocsTitle": "제출해야 할 서류:",
+    "missingDocsHow": "이 이메일에 사진을 첨부해 회신하거나, 아래 버튼으로 예약 페이지에 직접 업로드하세요.",
+    "docsComplete": "서류를 모두 받았습니다. 감사합니다!",
+    "viewThisReservation": "내 예약 보기"
   },
   "Activity": {
     "session_login": "로그인",
@@ -2151,9 +2166,11 @@
     }
   },
   "WhatsApp": {
-    "confirm": "{name}님, 예약 {reference}이(가) 확정되었습니다: {car}, {start}부터 {end}까지. 인수 장소: {agency}. 합계: {total}. 감사합니다!",
+    "confirm": "{name} 님, 예약 {reference}이(가) 확정되었습니다 ✅\n🚗 {car}\n📅 {start} ~ {end}\n📍 인수: {agency}\n📍 반납: {returnAgency}\n💰 합계: {total}\n\n{docs}\n\n예약: {link}",
     "reminder": "{name}님, 내일({start}) {agency}에서 {car} 렌트가 시작됩니다. 운전면허증과 신분증을 지참해 주세요. 내일 뵙겠습니다!",
-    "return": "{name}님, {car} 렌트가 {end}에 종료됩니다. {returnAgency}에 같은 연료량으로 반납해 주세요. 연장이 필요하면 이 메시지에 답장해 주세요."
+    "return": "{name}님, {car} 렌트가 {end}에 종료됩니다. {returnAgency}에 같은 연료량으로 반납해 주세요. 연장이 필요하면 이 메시지에 답장해 주세요.",
+    "docsMissing": "여기로 보내 주시거나 예약 페이지에 올려 주세요: {list}.",
+    "docsOk": "서류가 모두 준비되었습니다. 감사합니다!"
   },
   "ExtrasAdmin": {
     "title": "추가 옵션",
@@ -2172,5 +2189,43 @@
     "driverPriceHint": "0 = 견적. 고객에게 표시: 하루 {example}",
     "responseHours": "안내하는 답변 시간 (시간)",
     "responseHoursHint": "예약 또는 연장 요청 후 고객에게 표시됩니다."
+  },
+  "SeoAdmin": {
+    "title": "SEO 및 공유",
+    "subtitle": "Google용 사이트맵, robots.txt, WhatsApp·Facebook 등에 공유할 때의 미리보기.",
+    "sitemapTitle": "사이트맵",
+    "generatedOn": "{date} 생성 · {count, plural, other {URL #개}}",
+    "neverGenerated": "아직 생성되지 않음: Google이 방문할 때마다 목록을 계산합니다.",
+    "generate": "사이트맵 생성",
+    "generated": "사이트맵 생성됨: {count, plural, other {URL #개}}.",
+    "missingCars": "게시된 차량 {count, plural, other {#대}}가 아직 사이트맵에 없습니다. 다시 생성하세요.",
+    "upToDate": "사이트맵이 최신 상태입니다.",
+    "sitemapHint": "사이트맵에는 공개 페이지와 모든 차량이 9개 언어로 포함됩니다. 주소(…/sitemap.xml)를 Google Search Console에 한 번 등록하면 Google이 자동으로 다시 읽습니다. 차량을 추가하거나 제외한 후에는 다시 생성하세요.",
+    "searchConsole": "Google Search Console",
+    "pagesList": "{count, plural, other {#개 페이지}} (각 언어)",
+    "shareTitle": "공유 미리보기",
+    "shareHint": "WhatsApp, Facebook, X 등에 사이트를 공유할 때 표시되는 내용입니다.",
+    "carShareHint": "차량 링크에는 첫 번째 사진, 브랜드와 모델, 「이용 가능: 언제든 도와드리겠습니다」가 표시됩니다. WhatsApp은 미리보기를 며칠간 저장하므로 변경 사항이 늦게 반영될 수 있습니다."
+  },
+  "CarStatus": {
+    "available": "이용 가능",
+    "pending": "예약됨 (대기 중)",
+    "rented": "대여 중",
+    "extended": "대여 연장",
+    "returned": "반납됨, 다시 이용 가능",
+    "repair": "수리 중",
+    "deactivated": "비활성",
+    "rentedUntil": "{date}까지 대여 중",
+    "extendedUntil": "{date}까지 대여 연장",
+    "returnedSince": "{date} 반납, 다시 이용 가능",
+    "repairSince": "{date}부터 수리 중",
+    "deactivatedSince": "{date}부터 비활성",
+    "change": "상태 변경",
+    "changed": "상태가 변경되었습니다.",
+    "lockedHint": "대여 중인 차량입니다: 상태는 예약(키 인도, 연장, 반납)을 따릅니다.",
+    "autoHint": "대여 중, 연장, 반납 상태는 예약에서 자동으로 업데이트됩니다.",
+    "today": "오늘, {date}",
+    "range": "2개월 전부터 3개월 후까지",
+    "overdue": "대여 중, 반납 지연 ({date} 예정)"
   }
 }

@@ -3,7 +3,7 @@
 import { verifyRecaptcha } from "@/server/recaptcha";
 import { and, eq, inArray, isNull, sql, type SQL } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { agencies, auditLogs, cars, clientProfiles, clientPromotions, extras, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus } from "@/db/schema";
@@ -11,7 +11,9 @@ import { bookingProfileSchema, guestClientSchema, reservationSchema } from "@/li
 import { auth, signIn } from "@/auth";
 import { mintBookingToken } from "@/server/booking-token";
 import { getBookingSettings } from "@/server/app-settings";
-import { extrasCost } from "@/lib/pricing";
+import { extraName, extrasCost } from "@/lib/pricing";
+import { getSiteSettings } from "@/server/site-settings";
+import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 import { issuePasswordToken } from "@/server/tokens";
 import { canValidateReservation } from "@/server/queries/reservations";
 import { formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
@@ -32,23 +34,45 @@ function fieldErrors(issues: z.core.$ZodIssue[]) {
   return out;
 }
 
-/** Envoie l'email de suivi dans la langue choisie par le client lors de sa réservation. */
+/**
+ * Email de suivi au client, dans la langue de sa réservation : tous les détails, le lien vers sa réservation,
+ * et à la confirmation les lieux de départ et de retour à vérifier et les documents qu'il doit encore fournir.
+ */
 async function notify(reservationId: string, kind: "received" | "confirmed" | "rejected" | "cancelled", reason?: string | null) {
   const r = await db.query.reservations.findFirst({
     where: eq(reservations.id, reservationId),
-    with: { car: true, client: true, pickupAgency: true },
+    with: { car: true, client: true, pickupAgency: true, returnAgency: true, extras: { with: { extra: true } } },
   });
   if (!r) return;
+  const l = r.locale;
+  const [tb, tx, ta, site, docs] = await Promise.all([
+    getTranslations({ locale: l, namespace: "Booking" }),
+    getTranslations({ locale: l, namespace: "Extras" }),
+    getTranslations({ locale: l, namespace: "Account" }),
+    getSiteSettings(),
+    latestClientDocuments(r.clientId),
+  ]);
+  const at = (d: string, time: string | null) => `${formatDate(d, l)}${time ? ` ${time.slice(0, 5)}` : ""}`;
+  const missing = CLIENT_DOC_KINDS.filter((k) => !docs[k]).map((k) => ta(`doc.${k}`));
   await sendReservationEmail(kind, {
     to: r.client.email,
-    locale: r.locale,
+    locale: l,
+    id: r.id,
     reference: r.reference,
     car: `${r.car.brand} ${r.car.model}`,
-    start: formatDate(r.startDate, r.locale),
-    end: formatDate(r.endDate, r.locale),
+    start: at(r.startDate, r.pickupTime),
+    end: at(r.endDate, r.returnTime),
     pickup: `${r.pickupAgency.city}, ${r.pickupAgency.name}`,
-    total: formatMoney(r.totalPrice, r.locale),
+    pickupAddress: r.pickupAgency.address,
+    returnAgency: `${r.returnAgency.city}, ${r.returnAgency.name}`,
+    returnAddress: r.returnAgency.address,
+    driver: r.withDriver ? tb("yesDriver") : null,
+    extras: r.extras.map((x) => extraName(x.extra, tx)).join(", ") || null,
+    total: formatMoney(r.totalPrice, l),
+    deposit: formatMoney(r.deposit, l),
     reason,
+    missingDocs: missing,
+    replyTo: r.pickupAgency.managerEmail || site.contact.email || null,
   }).catch((e) => console.error("[email]", e));
 }
 

@@ -1,5 +1,7 @@
 [build]
-  command = "npm run build"
+  # Les migrations de la base sont appliquées avant chaque build : le nouveau code ne tourne jamais
+  # sur une base pas à jour. Si une migration échoue, le déploiement s'arrête et l'ancien site reste en ligne.
+  command = "npm run db:migrate && npm run build"
   publish = ".next"
 
 [build.environment]

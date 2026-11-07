@@ -1,13 +1,15 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { and, eq, gt, isNull } from "drizzle-orm";
+import { and, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { AuthError } from "next-auth";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { auth, signIn, signOut } from "@/auth";
 import { db } from "@/db";
-import { managerEvents, managers, passwordTokens, users } from "@/db/schema";
+import { auditLogs, clientProfiles, managerEvents, managers, passwordTokens, users } from "@/db/schema";
+import { guestClientSchema } from "@/lib/validation";
+import { toE164 } from "@/lib/phone";
 import { INVITATION_PENDING } from "@/lib/manager-status";
 import { sendPasswordReset } from "@/server/email";
 import { hashToken, issuePasswordToken } from "@/server/tokens";
@@ -56,35 +58,64 @@ export async function socialLoginAction(provider: string, callbackUrl?: string) 
   await signIn(provider, { redirectTo: callbackUrl?.startsWith(`/${locale}/`) ? callbackUrl : `/${locale}/after-login` });
 }
 
-const registerSchema = z.object({
-  name: z.string().trim().min(2).max(120),
-  email: z.string().trim().toLowerCase().email(),
-  password: z.string().regex(PASSWORD_RE),
+const registerSchema = guestClientSchema.extend({
+  password: z.string().regex(PASSWORD_RE, "passwordWeak"),
 });
 
-export async function registerAction(_: AuthFormState, form: FormData): Promise<AuthFormState> {
-  const locale = await getLocale();
-  if (!(await verifyRecaptcha(form.get("recaptcha"), "register"))) return { error: "captcha" };
-  const parsed = registerSchema.safeParse({ name: form.get("name"), email: form.get("email"), password: form.get("password") });
-  if (!parsed.success) {
-    const pw = parsed.error.issues.some((i) => i.path[0] === "password");
-    return { error: pw ? "passwordWeak" : "generic" };
+/**
+ * Création d'un compte client : civilité, nom, prénom, ville, téléphone (obligatoire), WhatsApp et email facultatifs.
+ * Connexion ensuite par email ou par téléphone. Les erreurs sont renvoyées, jamais levées (sinon la page plante).
+ */
+export async function registerAction(
+  input: unknown,
+  recaptcha: string,
+  callbackUrl?: string,
+): Promise<{ ok: true; redirect: string } | { ok: false; error: string; fields?: Record<string, string> }> {
+  try {
+    const locale = await getLocale();
+    if (!(await verifyRecaptcha(recaptcha, "register"))) return { ok: false, error: "captcha" };
+    const parsed = registerSchema.safeParse(input);
+    if (!parsed.success) {
+      const fields: Record<string, string> = {};
+      for (const i of parsed.error.issues) fields[String(i.path[0])] ??= i.message === "passwordWeak" ? "passwordWeak" : i.message || "invalid";
+      return { ok: false, error: fields.password ? "passwordWeak" : "generic", fields };
+    }
+    const g = parsed.data;
+    const phone = toE164(g.phone) ?? g.phone;
+    const whatsapp = g.whatsapp ? (toE164(g.whatsapp) ?? g.whatsapp) : null;
+    if (g.email) {
+      const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.email, g.email)).limit(1);
+      if (taken) return { ok: false, error: "emailTaken", fields: { email: "emailTaken" } };
+    }
+    const [phoneTaken] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(and(eq(users.phone, phone), eq(users.role, "client"), isNotNull(users.passwordHash)))
+      .limit(1);
+    if (phoneTaken) return { ok: false, error: "phoneTaken", fields: { phone: "phoneTaken" } };
+
+    const hash = await bcrypt.hash(g.password, 12);
+    await db.transaction(async (tx) => {
+      const [u] = await tx
+        .insert(users)
+        .values({ name: `${g.firstName} ${g.lastName}`, email: g.email, phone, passwordHash: hash, role: "client", preferredLocale: isLocale(locale) ? locale : "fr" })
+        .returning({ id: users.id });
+      await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp });
+      await tx.insert(auditLogs).values({ actorId: u.id, entity: "client", entityId: u.id, action: "create", changes: { source: "register", city: g.city } });
+    });
+    const target = callbackUrl?.startsWith(`/${locale}/`) ? callbackUrl : `/${locale}/account`;
+    try {
+      await signIn("credentials", { email: g.email ?? phone, password: g.password, redirect: false });
+    } catch (err) {
+      // Compte créé mais connexion impossible ici : il se connectera depuis la page de connexion.
+      console.error("[register] connexion après inscription", err);
+      return { ok: true, redirect: `/${locale}/login` };
+    }
+    return { ok: true, redirect: target };
+  } catch (err) {
+    console.error("[register] échec", err);
+    return { ok: false, error: "server" };
   }
-  const [exists] = await db.select({ id: users.id }).from(users).where(eq(users.email, parsed.data.email)).limit(1);
-  if (exists) return { error: "emailTaken" };
-  await db.insert(users).values({
-    name: parsed.data.name,
-    email: parsed.data.email,
-    passwordHash: await bcrypt.hash(parsed.data.password, 12),
-    role: "client",
-    preferredLocale: isLocale(locale) ? locale : "fr",
-  });
-  const callbackUrl = String(form.get("callbackUrl") || "");
-  await signIn("credentials", {
-    email: parsed.data.email,
-    password: parsed.data.password,
-    redirectTo: callbackUrl.startsWith(`/${locale}/`) ? callbackUrl : `/${locale}/account`,
-  });
 }
 
 export async function forgotPasswordAction(_: AuthFormState, form: FormData): Promise<AuthFormState> {

@@ -22,6 +22,9 @@ import { FinancePanel } from "./car-file/finance-panel";
 import { CarCalendar, FleetCalendar } from "./car-file/calendar";
 import { CarHeader, CarStats } from "./car-header";
 import { RentalsTab } from "@/features/managers/rentals-tab";
+import { carStatus } from "@/server/queries/car-status";
+import { CarStatusControl } from "./car-status";
+import { CarStatusTimeline } from "./car-status-timeline";
 import { ReservationsTable } from "@/features/reservations/reservations-table";
 import { listReservationsForStaff } from "@/server/queries/reservations";
 import { auth } from "@/auth";
@@ -30,8 +33,6 @@ import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
 import { FleetTable } from "./fleet-table";
 import { CarPromotion } from "./car-promotion";
 import { CarForm } from "./car-form";
-import { DeactivateCarButton } from "./deactivate-car";
-import { RepairButton } from "./repair-button";
 import { CAR_STATES, carState, STATE_TONE } from "@/lib/car-state";
 import type { CarView } from "@/lib/car-views";
 
@@ -132,8 +133,9 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
   const scope = await currentAgencyScope();
   const row = fleet.find((f) => f.id === car.id);
   const outOfScope = Boolean(row && !inScope(row, scope));
-  const header = (actions?: React.ReactNode) => (
+  const header = (actions?: React.ReactNode, statusNode?: React.ReactNode) => (
     <CarHeader
+      statusNode={statusNode}
       car={{ brand: car.brand, model: car.model, year: car.year, plateNumber: car.plateNumber, category: car.category, colorHex: car.colorHex, dailyPrice: car.dailyPrice, promoPercent: car.promoPercent, promoStartsOn: car.promoStartsOn, promoEndsOn: car.promoEndsOn, mileage: car.mileage, status: car.status, cover: car.images[0]?.url ?? null, city: car.agency.city, agency: car.agency.name }}
       summary={summary}
       onRoad={row?.onRoad ?? false}
@@ -150,7 +152,7 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
   );
 
   // Dossier de la voiture : assurance, vignette, vidange, visite technique, états des lieux, rentabilité, planning.
-  const [records, inspections, inspectable, finance, alertCfg, tf, carReservations, session] = await Promise.all([
+  const [records, inspections, inspectable, finance, alertCfg, tf, carReservations, session, status] = await Promise.all([
     carRecordsFor(car.id),
     carInspectionsFor(car.id),
     inspectableReservations(car.id),
@@ -159,6 +161,7 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
     getTranslations("CarFile"),
     listReservationsForStaff({ carId: car.id }),
     auth(),
+    carStatus(car.id),
   ]);
   const readOnly = outOfScope || car.status === "deactivated";
   const recordTab = (kind: CarRecordKind, icon: React.ReactNode, warnDays: number, warnKm?: number) => ({
@@ -195,7 +198,17 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
         </div>
       ),
     },
-    { id: "calendar", label: tf("calendarTab"), icon: <CalendarDays />, content: <CarCalendar carId={car.id} base={base} /> },
+    {
+      id: "calendar",
+      label: tf("calendarTab"),
+      icon: <CalendarDays />,
+      content: (
+        <div className="space-y-4">
+          {status && <CarStatusTimeline live={status.live} days={status.days} today={status.today} />}
+          <CarCalendar carId={car.id} base={base} />
+        </div>
+      ),
+    },
     {
       id: "reservations",
       label: tf("reservationsTab"),
@@ -220,10 +233,8 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
           </div>
         )}
         {header(
-          <div className="flex flex-wrap gap-2">
-            <RepairButton id={car.id} inRepair={car.status === "maintenance"} />
-            <DeactivateCarButton id={car.id} name={name} />
-          </div>,
+          undefined,
+          status ? <CarStatusControl carId={car.id} name={name} status={status.live} base={base} readOnly={outOfScope} /> : undefined,
         )}
         <CarForm
           extraTabs={extraTabs}
@@ -272,7 +283,7 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
   return (
     <>
       <Link href={`${base}/fleet`} className="text-sm font-medium text-ink-3 hover:text-ink">← {t("title")}</Link>
-      {header()}
+      {header(undefined, status ? <CarStatusControl carId={car.id} name={name} status={status.live} base={base} readOnly /> : undefined)}
       <div className="mb-6 flex items-start gap-4 rounded-2xl border border-mist-2 bg-mist/50 px-5 py-4">
         <Lock className="mt-0.5 size-5 shrink-0 text-ink-2" />
         <div>

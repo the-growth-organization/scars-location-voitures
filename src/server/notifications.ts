@@ -203,7 +203,7 @@ export async function notifyReservationCreated(reservationId: string) {
   const c = await varsFor(r.locale);
   // Équipe qui décide : administrateur, responsables de l'agence de la voiture et responsables de la voiture.
   const deciders = await reservationDeciders(r.id);
-  const clientLink = `${APP_BASE_URL}/${c.l}/account`;
+  const clientLink = `${APP_BASE_URL}/${c.l}/account/reservations/${r.id}`;
   recipients.push({ to: r.client.email, locale: c.l, vars: { ...c.vars, destinataire: r.driverFirstName, lien_reservation: clientLink, bouton_reservation: emailButton(c.m("tplBtnBooking"), clientLink) } });
   void staff;
   for (const s of deciders) {

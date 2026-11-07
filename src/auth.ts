@@ -8,7 +8,8 @@ import Facebook from "next-auth/providers/facebook";
 import Twitter from "next-auth/providers/twitter";
 import TikTok from "next-auth/providers/tiktok";
 import bcrypt from "bcryptjs";
-import { and, eq, isNull, lt, or } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, lt, or } from "drizzle-orm";
+import { toE164 } from "@/lib/phone";
 import { z } from "zod";
 import { db } from "@/db";
 import { accounts, auditLogs, sessions, users, verificationTokens, type Role } from "@/db/schema";
@@ -91,7 +92,8 @@ export type SocialProviderId = keyof typeof socialProviders;
 const DUMMY_HASH = "$2b$12$ATwVEfNPtTA0fO2JYUoC2OguCtBigvAa0M2Fii6QPNNkt85uBNb.2";
 
 const credentialsSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
+  // Email ou numéro de téléphone (l'email est facultatif pour un client).
+  email: z.string().trim().toLowerCase().min(3).max(255),
   password: z.string().min(1).max(200),
   code: z.string().trim().max(20).optional(),
 });
@@ -104,10 +106,14 @@ const providers: Provider[] = [
       const parsed = credentialsSchema.safeParse(raw);
       if (!parsed.success) throw new InvalidLogin();
       // Contrôles faits ici (et pas seulement dans le formulaire) : l'URL de connexion d'Auth.js peut être appelée directement.
-      const keys = loginKeys(parsed.data.email, clientIp(request.headers));
+      const id = parsed.data.email;
+      const phone = id.includes("@") ? null : toE164(id);
+      const [user] = phone
+        ? await db.select().from(users).where(and(eq(users.phone, phone), eq(users.role, "client"), isNotNull(users.passwordHash))).limit(1)
+        : await db.select().from(users).where(eq(users.email, id)).limit(1);
+      const keys = loginKeys(user?.email ?? phone ?? id, clientIp(request.headers));
       if (await isLoginLocked(keys)) throw new LoginLocked();
 
-      const [user] = await db.select().from(users).where(eq(users.email, parsed.data.email)).limit(1);
       // Même durée de calcul que l'email existe ou non : on ne révèle pas quels comptes existent.
       const ok = await bcrypt.compare(parsed.data.password, user?.passwordHash ?? DUMMY_HASH).then((v) => v && Boolean(user?.passwordHash));
       if (!user || !ok) {

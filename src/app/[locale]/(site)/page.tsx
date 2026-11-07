@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { SITE_URL } from "@/server/seo";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -63,6 +65,22 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AutoRental",
+          name: "Dizy Cars",
+          url: `${SITE_URL}/${locale}`,
+          logo: `${SITE_URL}/brand/dizy-cars-logo.png`,
+          image: `${SITE_URL}/og/dizy-cars.jpg`,
+          department: agencies.map((a) => ({
+            "@type": "AutoRental",
+            name: `Dizy Cars ${a.name}`,
+            address: { "@type": "PostalAddress", streetAddress: a.address, addressLocality: a.city, addressCountry: "MA" },
+            ...(a.phone ? { telephone: a.phone } : {}),
+          })),
+        }}
+      />
       {/* ── Hero : le titre, la voiture qui arrive, la route qui se trace ── */}
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-end gap-6 px-4 pt-12 sm:px-6 md:pt-20 lg:grid-cols-[1.05fr_1fr]">

@@ -1,5 +1,8 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_URL, shareImage } from "@/server/seo";
+import { JsonLd } from "@/components/json-ld";
 import { CalendarCheck2, CalendarX2, DoorOpen, Fuel, Gauge, Luggage, MapPin, Snowflake, Users } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -8,10 +11,31 @@ import { getBookedRanges, getPublicCar } from "@/server/queries/cars";
 import { formatDate, formatMoney, todayISO } from "@/lib/utils";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/cars/[id]">) {
+/** Partage d'une voiture : sa photo, marque et modèle, et « disponible, nous sommes à votre disposition ». */
+export async function generateMetadata({ params }: PageProps<"/[locale]/cars/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
   const car = await getPublicCar(id, locale);
-  return { title: car ? `${car.brand} ${car.model}` : undefined };
+  if (!car) return {};
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const name = `${car.brand} ${car.model}`;
+  const title = t("carTitle", { car: name, year: car.year });
+  const description = t("carDescription", { car: name, city: car.agency?.city ?? "", price: formatMoney(car.dailyPrice, locale) });
+  const photo = car.images[0]?.url;
+  const image = photo ? shareImage(photo) : "/og/dizy-cars.jpg";
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${locale}/cars/${car.id}` },
+    openGraph: {
+      type: "website",
+      siteName: "Dizy Cars",
+      title: t("carShareTitle", { car: name }),
+      description,
+      url: `/${locale}/cars/${car.id}`,
+      images: [{ url: image, width: 1200, height: 630, alt: name }],
+    },
+    twitter: { card: "summary_large_image", title: t("carShareTitle", { car: name }), description, images: [image] },
+  };
 }
 
 export default async function CarPage({ params, searchParams }: PageProps<"/[locale]/cars/[id]">) {
@@ -44,6 +68,24 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: `${car.brand} ${car.model} ${car.year}`,
+          brand: { "@type": "Brand", name: car.brand },
+          model: car.model,
+          ...(car.images[0] ? { image: car.images.map((i) => i.url) } : {}),
+          ...(car.description ? { description: car.description } : {}),
+          offers: {
+            "@type": "Offer",
+            price: String(promoPrice(car.dailyPrice, promo)),
+            priceCurrency: "MAD",
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}/${locale}/cars/${car.id}`,
+          },
+        }}
+      />
       <Link href="/cars" className="text-sm font-medium text-ink-3 hover:text-ink">← {t("title")}</Link>
       <div className="mt-4 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
         <div>

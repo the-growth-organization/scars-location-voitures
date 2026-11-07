@@ -1,7 +1,10 @@
 {
   "Meta": {
     "title": "Dizy Cars — 摩洛哥租车",
-    "description": "在马拉喀什、卡萨布兰卡、阿加迪尔、丹吉尔、非斯或拉巴特租车。价格透明，机场取车，两分钟完成预订。"
+    "description": "在马拉喀什、卡萨布兰卡、阿加迪尔、丹吉尔、非斯或拉巴特租车。价格透明，机场取车，两分钟完成预订。",
+    "carTitle": "租赁 {car} {year}",
+    "carDescription": "在{city}租用{car}，每天 {price} 起。现有车辆：我们随时为您服务。",
+    "carShareTitle": "{car} — 可租"
   },
   "Common": {
     "save": "保存",
@@ -364,7 +367,7 @@
     "passwordSet": "密码已保存，现在可以登录了。",
     "instagramNote": "Instagram 仅支持专业账户（商家或创作者）。",
     "errors": {
-      "invalid": "邮箱或密码错误。",
+      "invalid": "账号（邮箱或电话）或密码错误。",
       "disabled": "该账户已停用，请联系管理员。",
       "staff": "团队账户请使用邮箱和密码登录。",
       "OAuthAccountNotLinked": "该邮箱已绑定其他登录方式。",
@@ -376,14 +379,16 @@
       "server": "服务器无法验证登录（数据库或配置问题）。请重试或联系管理员。",
       "locked": "尝试次数过多：此账户已被暂时锁定。请稍后再试或联系管理员。",
       "totp_invalid": "验证码错误或已过期，请输入当前显示的验证码。",
-      "captcha": "人机验证失败。请刷新页面后重试。"
+      "captcha": "人机验证失败。请刷新页面后重试。",
+      "phoneTaken": "该号码已有账户。请登录或重置密码。"
     },
     "totpTitle": "两步验证",
     "totpHint": "打开验证器应用并输入 6 位验证码，也可以使用备用码。",
     "totpCode": "验证码",
     "totpSubmit": "验证并登录",
     "totpBack": "返回邮箱和密码",
-    "recaptchaNotice": "本网站受 reCAPTCHA 保护，适用 Google 隐私政策和服务条款。"
+    "recaptchaNotice": "本网站受 reCAPTCHA 保护，适用 Google 隐私政策和服务条款。",
+    "emailOrPhone": "邮箱或电话"
   },
   "Back": {
     "dashboard": "概览",
@@ -415,7 +420,8 @@
     "site": "公开网站",
     "documentation": "文档",
     "contract": "合同",
-    "extras": "附加服务"
+    "extras": "附加服务",
+    "seo": "SEO"
   },
   "Managers": {
     "title": "经理",
@@ -1074,7 +1080,7 @@
     "receivedBody": "经理正在核实车辆情况，将在 2 小时内回复您。",
     "confirmedSubject": "预订 {ref} 已确认",
     "confirmedTitle": "您的车已准备就绪",
-    "confirmedBody": "您的预订已确认。取车时请出示驾照和银行卡。",
+    "confirmedBody": "好消息：您的预订已确认。以下是摘要。",
     "rejectedSubject": "预订 {ref} 未能确认",
     "rejectedTitle": "我们无法确认此申请",
     "rejectedBody": "很抱歉，在该条件下车辆不可用。您可以在网站上选择其他车辆。",
@@ -1110,7 +1116,16 @@
     "extAcceptedBody": "好消息：{car} 的租期已延长至 {to}。",
     "extRefusedSubject": "延期被拒绝 · {ref}",
     "extRefusedTitle": "您的延期未能被接受",
-    "extRefusedBody": "{car} 的租期无法延长至 {to}。"
+    "extRefusedBody": "{car} 的租期无法延长至 {to}。",
+    "labelReturn": "还车",
+    "labelDriver": "司机",
+    "labelExtras": "附加服务",
+    "labelDeposit": "押金",
+    "confirmPlaces": "请核对上方的取车和还车地点。如有错误，直接回复此邮件即可。",
+    "missingDocsTitle": "还需提供的证件：",
+    "missingDocsHow": "回复此邮件并附上照片，或通过下方按钮直接上传到您的预订。",
+    "docsComplete": "我们已收到您的全部证件，谢谢！",
+    "viewThisReservation": "查看我的预订"
   },
   "Activity": {
     "session_login": "登录",
@@ -2151,9 +2166,11 @@
     }
   },
   "WhatsApp": {
-    "confirm": "{name} 您好，您的预订 {reference} 已确认：{car}，{start} 至 {end}。取车地点：{agency}。总计：{total}。谢谢，期待再见！",
+    "confirm": "{name} 您好，您的预订 {reference} 已确认 ✅\n🚗 {car}\n📅 {start} 至 {end}\n📍 取车：{agency}\n📍 还车：{returnAgency}\n💰 总计：{total}\n\n{docs}\n\n您的预订：{link}",
     "reminder": "{name} 您好，温馨提醒：您的 {car} 租赁将于明天（{start}）在 {agency} 开始。请携带驾照和身份证件。明天见！",
-    "return": "{name} 您好，您的 {car} 租赁将于 {end} 结束。请在 {returnAgency} 还车，并保持相同油量。需要续租？直接回复此消息。"
+    "return": "{name} 您好，您的 {car} 租赁将于 {end} 结束。请在 {returnAgency} 还车，并保持相同油量。需要续租？直接回复此消息。",
+    "docsMissing": "请在此发送（或上传到您的预订）：{list}。",
+    "docsOk": "您的证件已齐全，谢谢！"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -2172,5 +2189,43 @@
     "driverPriceHint": "0 = 另行报价。客户看到：每天 {example}。",
     "responseHours": "公布的回复时间（小时）",
     "responseHoursHint": "在预订或延期申请后显示给客户。"
+  },
+  "SeoAdmin": {
+    "title": "SEO 与分享",
+    "subtitle": "Google 站点地图、robots.txt，以及在 WhatsApp、Facebook 等分享时的预览。",
+    "sitemapTitle": "站点地图",
+    "generatedOn": "生成于 {date} · {count, plural, other {# 个网址}}",
+    "neverGenerated": "尚未生成：每次 Google 访问时实时计算。",
+    "generate": "生成站点地图",
+    "generated": "站点地图已生成：{count, plural, other {# 个网址}}。",
+    "missingCars": "{count, plural, other {# 辆已发布车辆}}尚未在站点地图中：请重新生成。",
+    "upToDate": "站点地图已是最新。",
+    "sitemapHint": "站点地图以 9 种语言列出公开页面和每辆车。将其地址（…/sitemap.xml）在 Google Search Console 中添加一次，之后 Google 会自动重新读取。增加或下架车辆后请重新生成。",
+    "searchConsole": "Google Search Console",
+    "pagesList": "{count, plural, other {# 个页面}}（每种语言）",
+    "shareTitle": "分享预览",
+    "shareHint": "在 WhatsApp、Facebook、X 等分享网站时显示的内容。",
+    "carShareHint": "车辆链接会显示第一张照片、品牌和型号，以及“现有车辆：我们随时为您服务”。WhatsApp 会缓存预览几天，修改可能需要一段时间才会显示。"
+  },
+  "CarStatus": {
+    "available": "可用",
+    "pending": "已预订（待处理）",
+    "rented": "出租中",
+    "extended": "租期已延长",
+    "returned": "已归还，重新可用",
+    "repair": "维修中",
+    "deactivated": "已停用",
+    "rentedUntil": "出租至 {date}",
+    "extendedUntil": "租期延长至 {date}",
+    "returnedSince": "{date} 已归还，重新可用",
+    "repairSince": "自 {date} 起维修中",
+    "deactivatedSince": "自 {date} 起停用",
+    "change": "更改状态",
+    "changed": "状态已更新。",
+    "lockedHint": "车辆出租中：状态随预订变化（交钥匙、延期、还车）。",
+    "autoHint": "出租中、已延长和已归还会根据预订自动更新。",
+    "today": "今天，{date}",
+    "range": "前 2 个月至后 3 个月",
+    "overdue": "出租中，逾期未还（应于 {date}）"
   }
 }

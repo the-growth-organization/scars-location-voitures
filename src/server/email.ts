@@ -86,36 +86,62 @@ export async function sendPasswordReset(opts: { to: string; token: string; local
 export type ReservationMail = {
   to: string | null | undefined;
   locale: string;
+  /** Id de la réservation : le bouton ouvre toujours sa page dans l'espace client */
+  id: string;
   reference: string;
   car: string;
   start: string;
   end: string;
   pickup: string;
+  /** Adresse de l'agence de départ */
+  pickupAddress?: string;
+  returnAgency?: string;
+  returnAddress?: string;
+  driver?: string | null;
+  extras?: string | null;
   total: string;
+  deposit?: string;
   reason?: string | null;
+  /** Documents encore à fournir (libellés déjà traduits) */
+  missingDocs?: string[];
+  /** Adresse à laquelle le client peut répondre (agence ou contact du site) */
+  replyTo?: string | null;
 };
 
 export async function sendReservationEmail(kind: "received" | "confirmed" | "rejected" | "cancelled", r: ReservationMail) {
   const { t, locale } = await translator(r.locale);
+  const link = `${APP_URL}/${locale}/account/reservations/${r.id}`;
+  const row = (k: string, v: string) =>
+    `<tr><td style="padding:6px 12px 6px 0;color:#6b7390;vertical-align:top">${escapeHtml(k)}</td><td style="padding:6px 0;font-weight:700;text-align:end">${escapeHtml(v)}</td></tr>`;
+  const place = (name: string, address?: string) => (address ? `${name} — ${address}` : name);
   const rows = [
-    [t("labelReference"), r.reference],
-    [t("labelCar"), r.car],
-    [t("labelDates"), `${r.start} → ${r.end}`],
-    [t("labelPickup"), r.pickup],
-    [t("labelTotal"), r.total],
-  ]
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:6px 0;color:#6b7390">${escapeHtml(k)}</td><td style="padding:6px 0;font-weight:700;text-align:end">${escapeHtml(v)}</td></tr>`,
-    )
-    .join("");
+    row(t("labelReference"), r.reference),
+    row(t("labelCar"), r.car),
+    row(t("labelDates"), `${r.start} → ${r.end}`),
+    row(t("labelPickup"), place(r.pickup, r.pickupAddress)),
+    ...(r.returnAgency ? [row(t("labelReturn"), place(r.returnAgency, r.returnAddress))] : []),
+    ...(r.driver ? [row(t("labelDriver"), r.driver)] : []),
+    ...(r.extras ? [row(t("labelExtras"), r.extras)] : []),
+    row(t("labelTotal"), r.total),
+    ...(r.deposit ? [row(t("labelDeposit"), r.deposit)] : []),
+  ].join("");
   const reason = r.reason ? `<p><strong>${escapeHtml(t("labelReason"))}</strong> ${escapeHtml(r.reason)}</p>` : "";
-  const body = `<p>${escapeHtml(t(`${kind}Body`))}</p>${reason}<table width="100%" style="border-top:1px solid #e3e5ef;margin-top:14px">${rows}</table>`;
-  return send(
-    r.to,
-    t(`${kind}Subject`, { ref: r.reference }),
-    layout(locale, t(`${kind}Title`), body, { label: t("viewReservation"), href: `${APP_URL}/${locale}/account` }),
-  );
+  let extra = "";
+  if (kind === "confirmed") {
+    extra += `<p style="margin:18px 0 0;padding:12px 14px;background:#f5f6fa;border-radius:10px">${escapeHtml(t("confirmPlaces"))}</p>`;
+    if (r.missingDocs?.length) {
+      extra += `<p style="margin:18px 0 6px;font-weight:700;color:#141a2e">${escapeHtml(t("missingDocsTitle"))}</p><ul style="margin:0;padding-inline-start:20px">${r.missingDocs.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul><p style="margin:10px 0 0">${escapeHtml(t("missingDocsHow"))}</p>`;
+    } else {
+      extra += `<p style="margin:18px 0 0">${escapeHtml(t("docsComplete"))}</p>`;
+    }
+  }
+  const body = `<p>${escapeHtml(t(`${kind}Body`))}</p>${reason}<table width="100%" style="border-top:1px solid #e3e5ef;margin-top:14px">${rows}</table>${extra}`;
+  if (!r.to) return { skipped: true as const };
+  const html = layout(locale, t(`${kind}Title`), body, { label: t("viewThisReservation"), href: link });
+  if (!resend) return send(r.to, t(`${kind}Subject`, { ref: r.reference }), html);
+  const { error } = await resend.emails.send({ from: FROM, to: r.to, subject: t(`${kind}Subject`, { ref: r.reference }), html, ...(r.replyTo ? { replyTo: r.replyTo } : {}) });
+  if (error) console.error("[email] échec Resend", error);
+  return { skipped: false as const, error };
 }
 
 /** Email simple : titre, texte (sauts de ligne conservés) et boutons. */

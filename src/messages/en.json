@@ -1,7 +1,10 @@
 {
   "Meta": {
     "title": "Dizy Cars — Car rental in Morocco",
-    "description": "Rent a car in Marrakech, Casablanca, Agadir, Tangier, Fez or Rabat. Clear prices, airport pickup, booking in two minutes."
+    "description": "Rent a car in Marrakech, Casablanca, Agadir, Tangier, Fez or Rabat. Clear prices, airport pickup, booking in two minutes.",
+    "carTitle": "Rent a {car} {year}",
+    "carDescription": "Rent the {car} in {city} from {price} per day. Available: we are at your service.",
+    "carShareTitle": "{car} — available for rent"
   },
   "Common": {
     "save": "Save",
@@ -364,7 +367,7 @@
     "passwordSet": "Password saved. You can now sign in.",
     "instagramNote": "Instagram only accepts professional or creator accounts.",
     "errors": {
-      "invalid": "Incorrect email or password.",
+      "invalid": "Incorrect login (email or phone) or password.",
       "disabled": "This account is deactivated. Contact the administrator.",
       "staff": "Team accounts sign in with their email and password.",
       "OAuthAccountNotLinked": "This email is already linked to another sign-in method.",
@@ -376,14 +379,16 @@
       "server": "The server couldn't verify the sign-in (database or configuration). Try again or contact the administrator.",
       "locked": "Too many attempts: this account is temporarily locked. Try again later or contact the administrator.",
       "totp_invalid": "Wrong or expired code. Enter the code shown now.",
-      "captcha": "The anti-bot check failed. Reload the page and try again."
+      "captcha": "The anti-bot check failed. Reload the page and try again.",
+      "phoneTaken": "An account already exists with this number. Log in or request a new password."
     },
     "totpTitle": "Two-step verification",
     "totpHint": "Open your authenticator app and enter the 6-digit code. You can also use a recovery code.",
     "totpCode": "Verification code",
     "totpSubmit": "Verify and sign in",
     "totpBack": "Back to email and password",
-    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply."
+    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.",
+    "emailOrPhone": "Email or phone"
   },
   "Back": {
     "dashboard": "Dashboard",
@@ -415,7 +420,8 @@
     "site": "Public website",
     "documentation": "Documentation",
     "contract": "Contract",
-    "extras": "Extras"
+    "extras": "Extras",
+    "seo": "SEO"
   },
   "Managers": {
     "title": "Managers",
@@ -1074,7 +1080,7 @@
     "receivedBody": "A manager is checking availability and will reply within 2 hours.",
     "confirmedSubject": "Booking {ref} confirmed",
     "confirmedTitle": "Your car is waiting for you",
-    "confirmedBody": "Your booking is confirmed. Bring your driving licence and a bank card at pickup.",
+    "confirmedBody": "Good news: your booking is confirmed. Here is the summary.",
     "rejectedSubject": "Booking {ref} not confirmed",
     "rejectedTitle": "We can't confirm this request",
     "rejectedBody": "We're sorry, the car isn't available under these conditions. You can choose another car on the website.",
@@ -1110,7 +1116,16 @@
     "extAcceptedBody": "Good news: the rental of the {car} is extended until {to}.",
     "extRefusedSubject": "Extension refused · {ref}",
     "extRefusedTitle": "Your extension could not be accepted",
-    "extRefusedBody": "The rental of the {car} cannot be extended until {to}."
+    "extRefusedBody": "The rental of the {car} cannot be extended until {to}.",
+    "labelReturn": "Return",
+    "labelDriver": "Driver",
+    "labelExtras": "Extras",
+    "labelDeposit": "Security deposit",
+    "confirmPlaces": "Please check the pick-up and return locations above. Something wrong? Simply reply to this email.",
+    "missingDocsTitle": "Documents we still need:",
+    "missingDocsHow": "Reply to this email with the photos attached, or upload them directly on your booking with the button below.",
+    "docsComplete": "We have received all your documents. Thank you!",
+    "viewThisReservation": "View my booking"
   },
   "Activity": {
     "session_login": "Signed in",
@@ -2151,9 +2166,11 @@
     }
   },
   "WhatsApp": {
-    "confirm": "Hello {name}, your booking {reference} is confirmed: {car}, from {start} to {end}. Pick-up at {agency}. Total: {total}. Thank you and see you soon!",
+    "confirm": "Hello {name}, your booking {reference} is confirmed ✅\n🚗 {car}\n📅 From {start} to {end}\n📍 Pick-up: {agency}\n📍 Return: {returnAgency}\n💰 Total: {total}\n\n{docs}\n\nYour booking: {link}",
     "reminder": "Hello {name}, a quick reminder: your {car} rental starts tomorrow ({start}) at {agency}. Please bring your driving licence and ID. See you tomorrow!",
-    "return": "Hello {name}, your {car} rental ends on {end}. Return at {returnAgency}, with the same fuel level. Need to extend? Just reply to this message."
+    "return": "Hello {name}, your {car} rental ends on {end}. Return at {returnAgency}, with the same fuel level. Need to extend? Just reply to this message.",
+    "docsMissing": "Please send us here (or upload on your booking): {list}.",
+    "docsOk": "Your documents are complete, thank you!"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -2172,5 +2189,43 @@
     "driverPriceHint": "0 = on quote. Shown to customers: {example} per day.",
     "responseHours": "Announced response time (hours)",
     "responseHoursHint": "Shown to the customer after a booking or extension request."
+  },
+  "SeoAdmin": {
+    "title": "SEO and sharing",
+    "subtitle": "Sitemap for Google, robots.txt and how the site looks when shared on WhatsApp, Facebook…",
+    "sitemapTitle": "Sitemap",
+    "generatedOn": "Generated on {date} · {count, plural, one {# URL} other {# URLs}}",
+    "neverGenerated": "Not generated yet: the list is computed on each Google visit.",
+    "generate": "Generate sitemap",
+    "generated": "Sitemap generated: {count, plural, one {# URL} other {# URLs}}.",
+    "missingCars": "{count, plural, one {# published car is} other {# published cars are}} not in the sitemap yet: generate it again.",
+    "upToDate": "The sitemap is up to date.",
+    "sitemapHint": "The sitemap lists the public pages and every car, in all 9 languages. Add its address (…/sitemap.xml) once in Google Search Console; Google will then re-read it on its own. Regenerate it after adding or removing cars.",
+    "searchConsole": "Google Search Console",
+    "pagesList": "{count, plural, one {# page} other {# pages}} (in each language)",
+    "shareTitle": "Share preview",
+    "shareHint": "What appears when the site is shared on WhatsApp, Facebook, X…",
+    "carShareHint": "A car's link shows its first photo, its make and model, and “available: we are at your service”. WhatsApp caches previews for a few days, so a change can take time to appear."
+  },
+  "CarStatus": {
+    "available": "Available",
+    "pending": "Booked (pending)",
+    "rented": "Rented",
+    "extended": "Rental extended",
+    "returned": "Returned, available again",
+    "repair": "In repair",
+    "deactivated": "Deactivated",
+    "rentedUntil": "Rented until {date}",
+    "extendedUntil": "Rental extended until {date}",
+    "returnedSince": "Returned on {date}, available again",
+    "repairSince": "In repair since {date}",
+    "deactivatedSince": "Deactivated since {date}",
+    "change": "Change status",
+    "changed": "Status updated.",
+    "lockedHint": "The car is rented: its status follows the booking (keys handed over, extension, return).",
+    "autoHint": "Rented, extended and returned update automatically from bookings.",
+    "today": "Today, {date}",
+    "range": "From 2 months before to 3 months after",
+    "overdue": "Rented, return overdue (due {date})"
   }
 }

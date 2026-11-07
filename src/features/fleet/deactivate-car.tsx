@@ -12,22 +12,26 @@ import { deactivateCar } from "@/server/actions/fleet";
 
 const REASONS = ["stolen", "sold", "totaled", "accident", "end_of_lease", "other"] as const;
 
-export function DeactivateCarButton({ id, name }: { id: string; name: string }) {
+export function DeactivateCarButton({ id, name, open: openProp, onOpenChange, trigger = true }: { id: string; name: string; open?: boolean; onOpenChange?: (o: boolean) => void; trigger?: boolean }) {
   const t = useTranslations("Fleet");
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
   const e = useTranslations("Enums");
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (o: boolean) => (onOpenChange ? onOpenChange(o) : setOpenState(o));
   const [reason, setReason] = useState<(typeof REASONS)[number] | "">("");
   const [note, setNote] = useState("");
   const [pending, start] = useTransition();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant="dangerOutline"><Ban />{t("deactivate")}</Button>
-      </DialogTrigger>
+      {trigger && (
+        <DialogTrigger asChild>
+          <Button variant="dangerOutline"><Ban />{t("deactivate")}</Button>
+        </DialogTrigger>
+      )}
       <DialogContent title={t("deactivateTitle", { car: name })} description={t("deactivateBody")} closeLabel={tc("close")}>
         <div className="space-y-4">
           <Field label={t("deactivationReason")} required>

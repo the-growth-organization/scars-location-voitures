@@ -531,7 +531,7 @@ function IdentifyDialog({
                 });
               }}
             >
-              <Field label={ta("email")} required>{(f) => <Input {...f} type="email" dir="ltr" autoComplete="email" value={login.email} onChange={(x) => setLogin((s) => ({ ...s, email: x.target.value }))} />}</Field>
+              <Field label={ta("emailOrPhone")} required>{(f) => <Input {...f} type="text" inputMode="email" dir="ltr" autoComplete="username" value={login.email} onChange={(x) => setLogin((s) => ({ ...s, email: x.target.value }))} />}</Field>
               <Field label={ta("password")} required>{(f) => <Input {...f} type="password" autoComplete="current-password" value={login.password} onChange={(x) => setLogin((s) => ({ ...s, password: x.target.value }))} />}</Field>
               {loginError && <p className="text-sm font-medium text-danger sm:col-span-2" role="alert">{loginError}</p>}
               <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2">

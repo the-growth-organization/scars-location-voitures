@@ -34,8 +34,8 @@ export function LoginForm({ callbackUrl, initialError }: { callbackUrl?: string;
       <RecaptchaField action="login" refreshKey={state} />
       {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">{error}</p>}
       <div className={needsCode ? "hidden" : "space-y-4"}>
-        <Field label={t("email")} required>
-          {(p) => <Input {...p} name="email" type="email" autoComplete="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} />}
+        <Field label={t("emailOrPhone")} required>
+          {(p) => <Input {...p} name="email" type="text" inputMode="email" autoComplete="username" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} />}
         </Field>
         <Field label={t("password")} required>
           {(p) => (

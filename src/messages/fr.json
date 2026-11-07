@@ -1,7 +1,10 @@
 {
   "Meta": {
     "title": "Dizy Cars — Location de voitures au Maroc",
-    "description": "Louez une voiture à Marrakech, Casablanca, Agadir, Tanger, Fès ou Rabat. Prix clairs, livraison à l'aéroport, réservation en deux minutes."
+    "description": "Louez une voiture à Marrakech, Casablanca, Agadir, Tanger, Fès ou Rabat. Prix clairs, livraison à l'aéroport, réservation en deux minutes.",
+    "carTitle": "Location {car} {year}",
+    "carDescription": "Louez la {car} à {city} dès {price} par jour. Disponible : nous sommes à votre disposition.",
+    "carShareTitle": "{car} — disponible à la location"
   },
   "Common": {
     "save": "Enregistrer",
@@ -364,7 +367,7 @@
     "passwordSet": "Mot de passe enregistré. Vous pouvez vous connecter.",
     "instagramNote": "Instagram n'accepte que les comptes professionnels ou créateurs.",
     "errors": {
-      "invalid": "Email ou mot de passe incorrect.",
+      "invalid": "Identifiant (email ou téléphone) ou mot de passe incorrect.",
       "disabled": "Ce compte est désactivé. Contactez l'administrateur.",
       "staff": "Les comptes de l'équipe se connectent avec leur email et leur mot de passe.",
       "OAuthAccountNotLinked": "Cet email est déjà associé à un autre mode de connexion.",
@@ -376,14 +379,16 @@
       "server": "Le serveur n'a pas pu vérifier la connexion (base de données ou configuration). Réessayez ou contactez l'administrateur.",
       "locked": "Trop de tentatives : ce compte est temporairement bloqué. Réessayez plus tard ou contactez l'administrateur.",
       "totp_invalid": "Code incorrect ou expiré. Saisissez le code affiché maintenant.",
-      "captcha": "La vérification anti-robot a échoué. Rechargez la page et réessayez."
+      "captcha": "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
+      "phoneTaken": "Un compte existe déjà avec ce numéro. Connectez-vous ou demandez un nouveau mot de passe."
     },
     "totpTitle": "Vérification en deux étapes",
     "totpHint": "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres. Vous pouvez aussi utiliser un code de secours.",
     "totpCode": "Code de vérification",
     "totpSubmit": "Vérifier et se connecter",
     "totpBack": "Revenir à l'email et au mot de passe",
-    "recaptchaNotice": "Ce site est protégé par reCAPTCHA : les règles de confidentialité et les conditions d'utilisation de Google s'appliquent."
+    "recaptchaNotice": "Ce site est protégé par reCAPTCHA : les règles de confidentialité et les conditions d'utilisation de Google s'appliquent.",
+    "emailOrPhone": "Email ou téléphone"
   },
   "Back": {
     "dashboard": "Tableau de bord",
@@ -415,7 +420,8 @@
     "site": "Site public",
     "documentation": "Documentation",
     "contract": "Contrat",
-    "extras": "Suppléments"
+    "extras": "Suppléments",
+    "seo": "SEO"
   },
   "Managers": {
     "title": "Gestionnaires",
@@ -1074,7 +1080,7 @@
     "receivedBody": "Un gestionnaire vérifie la disponibilité et vous répond sous 2 heures.",
     "confirmedSubject": "Réservation {ref} confirmée",
     "confirmedTitle": "Votre voiture vous attend",
-    "confirmedBody": "Votre réservation est confirmée. Présentez votre permis et une carte bancaire au départ.",
+    "confirmedBody": "Bonne nouvelle : votre réservation est validée. Voici son récapitulatif.",
     "rejectedSubject": "Réservation {ref} non confirmée",
     "rejectedTitle": "Nous ne pouvons pas confirmer cette demande",
     "rejectedBody": "Nous sommes désolés, la voiture n'est pas disponible dans ces conditions. Vous pouvez choisir une autre voiture sur le site.",
@@ -1110,7 +1116,16 @@
     "extAcceptedBody": "Bonne nouvelle : la location de la {car} est prolongée jusqu'au {to}.",
     "extRefusedSubject": "Prolongation refusée · {ref}",
     "extRefusedTitle": "Votre prolongation n'a pas pu être acceptée",
-    "extRefusedBody": "La location de la {car} ne peut pas être prolongée jusqu'au {to}."
+    "extRefusedBody": "La location de la {car} ne peut pas être prolongée jusqu'au {to}.",
+    "labelReturn": "Retour",
+    "labelDriver": "Chauffeur",
+    "labelExtras": "Suppléments",
+    "labelDeposit": "Dépôt de garantie",
+    "confirmPlaces": "Merci de vérifier le lieu de départ et le lieu de restitution ci-dessus. Une erreur ? Répondez simplement à cet email.",
+    "missingDocsTitle": "Documents à nous fournir :",
+    "missingDocsHow": "Répondez à cet email en joignant les photos, ou déposez-les directement sur votre réservation avec le bouton ci-dessous.",
+    "docsComplete": "Nous avons bien reçu tous vos documents. Merci !",
+    "viewThisReservation": "Voir ma réservation"
   },
   "Activity": {
     "session_login": "Connexion",
@@ -2151,9 +2166,11 @@
     }
   },
   "WhatsApp": {
-    "confirm": "Bonjour {name}, votre réservation {reference} est confirmée : {car}, du {start} au {end}. Retrait à {agency}. Total : {total}. Merci et à bientôt !",
+    "confirm": "Bonjour {name}, votre réservation {reference} est confirmée ✅\n🚗 {car}\n📅 Du {start} au {end}\n📍 Départ : {agency}\n📍 Retour : {returnAgency}\n💰 Total : {total}\n\n{docs}\n\nVotre réservation : {link}",
     "reminder": "Bonjour {name}, petit rappel : votre location {car} commence demain ({start}) à {agency}. Pensez à votre permis et à votre pièce d'identité. À demain !",
-    "return": "Bonjour {name}, votre location {car} se termine le {end}. Retour prévu à {returnAgency}, avec le même niveau de carburant. Besoin de prolonger ? Répondez à ce message."
+    "return": "Bonjour {name}, votre location {car} se termine le {end}. Retour prévu à {returnAgency}, avec le même niveau de carburant. Besoin de prolonger ? Répondez à ce message.",
+    "docsMissing": "Merci de nous envoyer ici (ou de déposer sur votre réservation) : {list}.",
+    "docsOk": "Vos documents sont complets, merci !"
   },
   "ExtrasAdmin": {
     "title": "Suppléments",
@@ -2172,5 +2189,43 @@
     "driverPriceHint": "0 = sur devis. Affiché au client : {example} par jour.",
     "responseHours": "Délai de réponse annoncé (heures)",
     "responseHoursHint": "Affiché au client après sa demande de réservation ou de prolongation."
+  },
+  "SeoAdmin": {
+    "title": "SEO et partage",
+    "subtitle": "Sitemap pour Google, robots.txt et aperçu du site quand on le partage sur WhatsApp, Facebook…",
+    "sitemapTitle": "Sitemap",
+    "generatedOn": "Généré le {date} · {count, plural, one {# adresse} other {# adresses}}",
+    "neverGenerated": "Pas encore généré : la liste est calculée à chaque visite de Google.",
+    "generate": "Générer le sitemap",
+    "generated": "Sitemap généré : {count, plural, one {# adresse} other {# adresses}}.",
+    "missingCars": "{count, plural, one {# voiture publiée n'est} other {# voitures publiées ne sont}} pas encore dans le sitemap : générez-le à nouveau.",
+    "upToDate": "Le sitemap est à jour.",
+    "sitemapHint": "Le sitemap liste les pages publiques et chaque voiture, dans les 9 langues. Ajoutez son adresse (…/sitemap.xml) une fois dans Google Search Console ; Google le relira ensuite tout seul. Régénérez-le après l'ajout ou le retrait de voitures.",
+    "searchConsole": "Google Search Console",
+    "pagesList": "{count, plural, one {# page} other {# pages}} (dans chaque langue)",
+    "shareTitle": "Aperçu du partage",
+    "shareHint": "Ce qui s'affiche quand on partage le site sur WhatsApp, Facebook, X…",
+    "carShareHint": "Le lien d'une voiture affiche sa première photo, sa marque et son modèle, et « disponible : nous sommes à votre disposition ». WhatsApp garde l'aperçu en mémoire quelques jours : un changement peut mettre du temps à apparaître."
+  },
+  "CarStatus": {
+    "available": "Disponible",
+    "pending": "Réservée (en attente)",
+    "rented": "Louée",
+    "extended": "Location prolongée",
+    "returned": "Remise, à nouveau disponible",
+    "repair": "En réparation",
+    "deactivated": "Désactivée",
+    "rentedUntil": "Louée jusqu'au {date}",
+    "extendedUntil": "Location prolongée jusqu'au {date}",
+    "returnedSince": "Remise le {date}, à nouveau disponible",
+    "repairSince": "En réparation depuis le {date}",
+    "deactivatedSince": "Désactivée depuis le {date}",
+    "change": "Changer le statut",
+    "changed": "Statut mis à jour.",
+    "lockedHint": "La voiture est louée : son statut suit la réservation (clés remises, prolongation, retour).",
+    "autoHint": "Louée, prolongée et remise se mettent à jour seuls depuis les réservations.",
+    "today": "Aujourd'hui, {date}",
+    "range": "De 2 mois avant à 3 mois après",
+    "overdue": "Louée, retour en retard (prévu le {date})"
   }
 }

@@ -12,3 +12,6 @@ export async function latestClientDocuments(clientId: string) {
   for (const r of rows) out[r.kind] ??= { id: r.id, createdAt: r.createdAt.toISOString() };
   return out;
 }
+
+/** Pièces demandées au client : permis et carte d'identité, recto et verso. */
+export const CLIENT_DOC_KINDS = ["license_front", "license_back", "id_front", "id_back"] as const;

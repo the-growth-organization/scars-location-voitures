@@ -59,6 +59,8 @@ Un nouveau client est connecté automatiquement et arrive sur le **récapitulati
 **À propos** (qui nous sommes, mission, vision, services), **Contact** (adresse, carte, email, téléphone, WhatsApp, réseaux sociaux et formulaire), **Conditions de location** et **Confidentialité**. Tous ces textes se modifient dans Site public, langue par langue.
 
 ### Protection anti-robot
+Pour **créer un compte**, le client indique sa civilité, son nom, son prénom, sa ville, son téléphone (obligatoire, avec la case « c'est mon WhatsApp », sinon un numéro WhatsApp facultatif), son email (facultatif) et un mot de passe. Il se connecte ensuite avec son **email ou son téléphone**.
+
 La connexion, l'inscription, le mot de passe oublié, la réservation et le formulaire de contact sont protégés par reCAPTCHA v3, invisible pour le visiteur.`,
   },
   {
@@ -173,8 +175,11 @@ Chiffre d'affaires des locations, toutes les dépenses (assurance, vignette, vid
 ### Réservations
 Tous les clients qui ont réservé la voiture : référence, client, dates, statut, total ; un clic ouvre la réservation.
 
+### Statut de la voiture
+En haut de la fiche, le statut du jour : **Disponible**, **Louée jusqu'au…**, **Location prolongée jusqu'au…**, **Remise** (rendue, à nouveau disponible), **En réparation** ou **Désactivée**. Cliquez dessus pour passer la voiture en réparation, la remettre disponible ou la désactiver (motif obligatoire). Louée, prolongée et remise suivent les réservations.
+
 ### Planning
-Le calendrier du mois de la voiture, avec ses réservations colorées selon leur état et son taux d'occupation.
+En haut de l'onglet Calendrier, le statut du jour puis une frise jour par jour, de 2 mois avant à 3 mois après (louée, prolongée, en attente, remise, réparation). En dessous, le calendrier du mois de la voiture, avec ses réservations colorées selon leur état et son taux d'occupation.
 
 ### Le parc en calendrier
 Dans **Parc automobile**, le bouton **Calendrier** affiche toutes les voitures du périmètre sur un mois : une ligne par voiture, une barre par réservation. Un clic sur une barre ouvre la réservation.`,
@@ -188,7 +193,9 @@ Dans **Parc automobile**, le bouton **Calendrier** affiche toutes les voitures d
 Confirmer ou refuser une réservation est réservé à l'**administrateur**, aux **responsables de l'agence de départ** et aux **responsables de la voiture**. La fiche de la réservation affiche qui peut la valider. Les autres gestionnaires du périmètre enregistrent le départ et le retour.
 
 ### Emails
-Le client reçoit un email à la confirmation, au refus et à l'annulation. L'administrateur et les responsables de l'agence et de la voiture reçoivent chaque nouvelle réservation avec deux boutons, **Accepter** et **Refuser**, qui ouvrent la réservation prête à être confirmée ou refusée.
+Chaque email au client contient le récapitulatif complet et un bouton vers **sa** réservation. À la validation, l'email lui demande de vérifier le lieu de départ et le lieu de retour et liste les documents qui manquent encore (permis, carte d'identité, recto et verso) : il peut répondre à l'email avec les photos ou les déposer depuis le lien. Le message WhatsApp « Confirmation » reprend les mêmes informations.
+
+Le client reçoit aussi un email au refus et à l'annulation. L'administrateur et les responsables de l'agence et de la voiture reçoivent chaque nouvelle réservation avec deux boutons, **Accepter** et **Refuser**, qui ouvrent la réservation prête à être confirmée ou refusée.
 
 ### Demandes de prolongation
 Les demandes du client apparaissent dans la réservation avec **Accepter** et **Refuser** (motif obligatoire). Acceptée, la location est prolongée et le prix recalculé ; dans les deux cas le client est prévenu par email.
@@ -257,6 +264,15 @@ Chaque texte se règle langue par langue (drapeau à côté de chaque langue). U
     body: `**Suppléments** liste les options proposées à la réservation : nom, prix, facturation **par jour** ou **une seule fois**, actif ou non, et l'ordre d'affichage (flèches). Un supplément n'est jamais supprimé : décochez « Actif » pour le masquer ; les réservations passées gardent leur prix.
 
 On y règle aussi le **prix du chauffeur par jour** (0 = sur devis) et le **délai de réponse** annoncé au client après sa demande (1 heure par défaut).`,
+  },
+  {
+    id: "seo",
+    title: "SEO et partage",
+    adminOnly: true,
+    body: `**SEO** gère la visibilité du site sur Google et son aperçu au partage.
+- **Générer le sitemap** : la liste des pages publiques et de chaque voiture, dans les 9 langues, servie sur /sitemap.xml. Ajoutez cette adresse une fois dans Google Search Console, puis régénérez le sitemap après l'ajout ou le retrait de voitures (un avertissement le rappelle).
+- **robots.txt** : les moteurs indexent le site public, jamais l'administration, les espaces clients ni les pages de réservation.
+- **Partage** : sur WhatsApp, Facebook ou X, le site s'affiche avec son logo et son titre ; le lien d'une voiture affiche sa photo, sa marque et son modèle et « disponible : nous sommes à votre disposition ».`,
   },
   {
     id: "contract",

@@ -24,6 +24,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(base),
     title: { default: t("title"), template: `%s · Dizy Cars` },
     description: t("description"),
+    applicationName: "Dizy Cars",
+    // Aperçu au partage (WhatsApp, Facebook, X…) : logo et titre du site.
+    openGraph: {
+      type: "website",
+      siteName: "Dizy Cars",
+      title: t("title"),
+      description: t("description"),
+      locale: locale === "ary" ? "ar_MA" : locale,
+      images: [{ url: "/og/dizy-cars.jpg", width: 1200, height: 630, alt: "Dizy Cars" }],
+    },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/og/dizy-cars.jpg"] },
     alternates: {
       languages: Object.fromEntries(routing.locales.map((l) => [l === "ary" ? "ar-MA" : l, `/${l}`])),
     },

@@ -1,7 +1,10 @@
 {
   "Meta": {
     "title": "Dizy Cars — Alquiler de coches en Marruecos",
-    "description": "Alquila un coche en Marrakech, Casablanca, Agadir, Tánger, Fez o Rabat. Precios claros, entrega en el aeropuerto y reserva en dos minutos."
+    "description": "Alquila un coche en Marrakech, Casablanca, Agadir, Tánger, Fez o Rabat. Precios claros, entrega en el aeropuerto y reserva en dos minutos.",
+    "carTitle": "Alquiler {car} {year}",
+    "carDescription": "Alquile el {car} en {city} desde {price} por día. Disponible: estamos a su disposición.",
+    "carShareTitle": "{car} — disponible para alquilar"
   },
   "Common": {
     "save": "Guardar",
@@ -364,7 +367,7 @@
     "passwordSet": "Contraseña guardada. Ya puedes iniciar sesión.",
     "instagramNote": "Instagram solo acepta cuentas profesionales o de creador.",
     "errors": {
-      "invalid": "Correo o contraseña incorrectos.",
+      "invalid": "Usuario (email o teléfono) o contraseña incorrectos.",
       "disabled": "Esta cuenta está desactivada. Contacta con el administrador.",
       "staff": "Las cuentas del equipo inician sesión con su correo y su contraseña.",
       "OAuthAccountNotLinked": "Este correo ya está vinculado a otro método de acceso.",
@@ -376,14 +379,16 @@
       "server": "El servidor no pudo verificar el inicio de sesión (base de datos o configuración). Inténtelo de nuevo o contacte con el administrador.",
       "locked": "Demasiados intentos: esta cuenta está bloqueada temporalmente. Vuelva a intentarlo más tarde o contacte con el administrador.",
       "totp_invalid": "Código incorrecto o caducado. Introduzca el código que aparece ahora.",
-      "captcha": "La verificación antirrobots ha fallado. Recarga la página e inténtalo de nuevo."
+      "captcha": "La verificación antirrobots ha fallado. Recarga la página e inténtalo de nuevo.",
+      "phoneTaken": "Ya existe una cuenta con este número. Inicie sesión o solicite una nueva contraseña."
     },
     "totpTitle": "Verificación en dos pasos",
     "totpHint": "Abra su aplicación de autenticación e introduzca el código de 6 cifras. También puede usar un código de recuperación.",
     "totpCode": "Código de verificación",
     "totpSubmit": "Verificar e iniciar sesión",
     "totpBack": "Volver al email y la contraseña",
-    "recaptchaNotice": "Este sitio está protegido por reCAPTCHA y se aplican la Política de privacidad y las Condiciones del servicio de Google."
+    "recaptchaNotice": "Este sitio está protegido por reCAPTCHA y se aplican la Política de privacidad y las Condiciones del servicio de Google.",
+    "emailOrPhone": "Email o teléfono"
   },
   "Back": {
     "dashboard": "Panel",
@@ -415,7 +420,8 @@
     "site": "Sitio público",
     "documentation": "Documentación",
     "contract": "Contrato",
-    "extras": "Suplementos"
+    "extras": "Suplementos",
+    "seo": "SEO"
   },
   "Managers": {
     "title": "Gestores",
@@ -1074,7 +1080,7 @@
     "receivedBody": "Un gestor comprueba la disponibilidad y te responderá en menos de 2 horas.",
     "confirmedSubject": "Reserva {ref} confirmada",
     "confirmedTitle": "Tu coche te espera",
-    "confirmedBody": "Tu reserva está confirmada. Presenta tu permiso de conducir y una tarjeta bancaria en la recogida.",
+    "confirmedBody": "Buena noticia: su reserva está confirmada. Aquí tiene el resumen.",
     "rejectedSubject": "Reserva {ref} no confirmada",
     "rejectedTitle": "No podemos confirmar esta solicitud",
     "rejectedBody": "Lo sentimos, el coche no está disponible en estas condiciones. Puedes elegir otro coche en el sitio.",
@@ -1110,7 +1116,16 @@
     "extAcceptedBody": "Buena noticia: el alquiler del {car} se prolonga hasta el {to}.",
     "extRefusedSubject": "Prolongación rechazada · {ref}",
     "extRefusedTitle": "Su prolongación no ha podido ser aceptada",
-    "extRefusedBody": "El alquiler del {car} no puede prolongarse hasta el {to}."
+    "extRefusedBody": "El alquiler del {car} no puede prolongarse hasta el {to}.",
+    "labelReturn": "Devolución",
+    "labelDriver": "Chófer",
+    "labelExtras": "Suplementos",
+    "labelDeposit": "Depósito de garantía",
+    "confirmPlaces": "Compruebe el lugar de recogida y de devolución indicados arriba. ¿Algún error? Responda a este email.",
+    "missingDocsTitle": "Documentos que debe enviarnos:",
+    "missingDocsHow": "Responda a este email adjuntando las fotos, o súbalas directamente en su reserva con el botón de abajo.",
+    "docsComplete": "Hemos recibido todos sus documentos. ¡Gracias!",
+    "viewThisReservation": "Ver mi reserva"
   },
   "Activity": {
     "session_login": "Inicio de sesión",
@@ -2151,9 +2166,11 @@
     }
   },
   "WhatsApp": {
-    "confirm": "Hola {name}, su reserva {reference} está confirmada: {car}, del {start} al {end}. Recogida en {agency}. Total: {total}. ¡Gracias y hasta pronto!",
+    "confirm": "Hola {name}, su reserva {reference} está confirmada ✅\n🚗 {car}\n📅 Del {start} al {end}\n📍 Recogida: {agency}\n📍 Devolución: {returnAgency}\n💰 Total: {total}\n\n{docs}\n\nSu reserva: {link}",
     "reminder": "Hola {name}, un recordatorio: su alquiler {car} empieza mañana ({start}) en {agency}. No olvide su permiso de conducir y su documento de identidad. ¡Hasta mañana!",
-    "return": "Hola {name}, su alquiler {car} termina el {end}. Devolución en {returnAgency}, con el mismo nivel de combustible. ¿Necesita prorrogar? Responda a este mensaje."
+    "return": "Hola {name}, su alquiler {car} termina el {end}. Devolución en {returnAgency}, con el mismo nivel de combustible. ¿Necesita prorrogar? Responda a este mensaje.",
+    "docsMissing": "Envíenos aquí (o suba en su reserva): {list}.",
+    "docsOk": "Sus documentos están completos, ¡gracias!"
   },
   "ExtrasAdmin": {
     "title": "Suplementos",
@@ -2172,5 +2189,43 @@
     "driverPriceHint": "0 = bajo presupuesto. Se muestra al cliente: {example} por día.",
     "responseHours": "Plazo de respuesta anunciado (horas)",
     "responseHoursHint": "Se muestra al cliente tras su solicitud de reserva o de prolongación."
+  },
+  "SeoAdmin": {
+    "title": "SEO y compartir",
+    "subtitle": "Sitemap para Google, robots.txt y vista previa del sitio al compartirlo en WhatsApp, Facebook…",
+    "sitemapTitle": "Sitemap",
+    "generatedOn": "Generado el {date} · {count, plural, one {# dirección} other {# direcciones}}",
+    "neverGenerated": "Aún no generado: la lista se calcula en cada visita de Google.",
+    "generate": "Generar el sitemap",
+    "generated": "Sitemap generado: {count, plural, one {# dirección} other {# direcciones}}.",
+    "missingCars": "{count, plural, one {# coche publicado no está} other {# coches publicados no están}} aún en el sitemap: vuelva a generarlo.",
+    "upToDate": "El sitemap está al día.",
+    "sitemapHint": "El sitemap lista las páginas públicas y cada coche, en los 9 idiomas. Añada su dirección (…/sitemap.xml) una vez en Google Search Console; Google lo volverá a leer solo. Regenérelo tras añadir o retirar coches.",
+    "searchConsole": "Google Search Console",
+    "pagesList": "{count, plural, one {# página} other {# páginas}} (en cada idioma)",
+    "shareTitle": "Vista previa al compartir",
+    "shareHint": "Lo que aparece al compartir el sitio en WhatsApp, Facebook, X…",
+    "carShareHint": "El enlace de un coche muestra su primera foto, su marca y modelo, y «disponible: estamos a su disposición». WhatsApp guarda la vista previa unos días: un cambio puede tardar en aparecer."
+  },
+  "CarStatus": {
+    "available": "Disponible",
+    "pending": "Reservado (pendiente)",
+    "rented": "Alquilado",
+    "extended": "Alquiler prolongado",
+    "returned": "Devuelto, disponible de nuevo",
+    "repair": "En reparación",
+    "deactivated": "Desactivado",
+    "rentedUntil": "Alquilado hasta el {date}",
+    "extendedUntil": "Alquiler prolongado hasta el {date}",
+    "returnedSince": "Devuelto el {date}, disponible de nuevo",
+    "repairSince": "En reparación desde el {date}",
+    "deactivatedSince": "Desactivado desde el {date}",
+    "change": "Cambiar el estado",
+    "changed": "Estado actualizado.",
+    "lockedHint": "El coche está alquilado: su estado sigue la reserva (entrega de llaves, prolongación, devolución).",
+    "autoHint": "Alquilado, prolongado y devuelto se actualizan solos desde las reservas.",
+    "today": "Hoy, {date}",
+    "range": "De 2 meses antes a 3 meses después",
+    "overdue": "Alquilado, devolución con retraso (prevista el {date})"
   }
 }
