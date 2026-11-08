@@ -253,7 +253,9 @@
     "receivedTitle": "الطلب ديالك وصل",
     "receivedBody": "الطلب ديالك {ref} تسجّل. الوكالة غادي تجاوبك فأقل من {hours, plural, one {ساعة} other {# سوايع}}.",
     "existingAccountLogin": "كاين حساب بهاد المعلومات: دخل باش تتبّع الحجز ديالك.",
-    "loginToFollow": "دخل باش نتبّع الحجز ديالي"
+    "loginToFollow": "دخل باش نتبّع الحجز ديالي",
+    "delivery": "توصيل",
+    "placeHint": "التوصيل فهاد المدينة، للعنوان اللي تفاهمتي عليه مع الوكالة."
   },
   "Extras": {
     "child_seat": "كرسي ديال الدراري الصغار",
@@ -336,8 +338,14 @@
       "extension_refused": "رُفض التمديد",
       "extension_pending": "التمديد قيد الانتظار",
       "document": "وثيقة مُرسلة: {detail}",
-      "profile": "تم تحديث المعلومات"
-    }
+      "profile": "تم تحديث المعلومات",
+      "registered": "التسجيل",
+      "login": "دخل",
+      "logout": "خرج",
+      "password_set": "تم تعيين كلمة المرور"
+    },
+    "tabDocuments": "وثائق السفر",
+    "travelDocsTitle": "وراق السفر ديالي"
   },
   "Auth": {
     "loginTitle": "الدخول",
@@ -423,11 +431,12 @@
     "documentation": "الدليل",
     "contract": "العقد",
     "extras": "الإضافات",
-    "seo": "تحسين محركات البحث"
+    "seo": "تحسين محركات البحث",
+    "allCars": "كاع الطوموبيلات"
   },
   "Managers": {
     "title": "المسيّرين",
-    "subtitle": "المسيّرين عمّرهم ما كيتمحاو: وقّفهم وكتب السبب.",
+    "subtitle": "وقّف مسيّر مع السبب، ولا مسحو نهائيا (تأكيد بالكتابة).",
     "new": "مسيّر جديد",
     "editTitle": "بدّل {name}",
     "createTitle": "مسيّر جديد",
@@ -1005,7 +1014,7 @@
     "email_failed": "الإيميل ما قدرش يتصيفط (شوف الدومين ف Resend).",
     "email_not_configured": "صيفيط الإيميلات ما مريڭلش (RESEND_API_KEY).",
     "no_client_email": "الكليان ما عندوش إيميل.",
-    "agency_has_cars": "هاد الوكالة باقي فيها طوموبيلات خدامين: نقلهم لوكالة أخرى ولا وقّفهم قبل.",
+    "agency_has_cars": "{count, plural, one {ما زالت سيارة واحدة} other {ما زالت # سيارات}} في هذه الوكالة: انقلها أو عطّلها قبل الحذف.",
     "validation_reserved": "غير المدير والمسؤول ديال وكالة الانطلاق اللي يقدرو يأكدو هاد الحجز.",
     "admin_protected": "الحساب ديال المدير ما يمكنش يتوقف ولا توصلو دعوة.",
     "contact_unavailable": "الميساج ما تصيفطش دابا. كتب لينا فواتساب ولا عيط لينا.",
@@ -1016,7 +1025,12 @@
     "license_expired": "البيرمي كيسالي قبل تاريخ الرجوع.",
     "extension_pending": "يوجد طلب تمديد قيد الانتظار.",
     "acceptTerms": "يجب الموافقة على الشروط العامة.",
-    "time": "ساعة غير صالحة"
+    "time": "ساعة غير صالحة",
+    "client_has_reservations": "{count, plural, one {لدى عميل واحد} other {لدى # عملاء}} كراء جارٍ أو قادم: أنهه أو ألغه قبل الحذف.",
+    "delete_phrase": "عبارة التأكيد غير مطابقة.",
+    "delete_self": "لا يمكنك حذف حسابك.",
+    "already_signed": "هذا العقد موقّع مسبقًا.",
+    "mismatch": "كلمتا المرور غير متطابقتين."
   },
   "About": {
     "title": "وكالة مغربية، وطوموبيلات مقادّين",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "الوراق اللي خاصك تصيفط لينا:",
     "missingDocsHow": "جاوب على هاد الإيميل وزيد التصاور، ولا صيفطهم نيشان فالحجز ديالك بالبوطونة اللي تحت.",
     "docsComplete": "وصلونا كاع الوراق ديالك. شكرا!",
-    "viewThisReservation": "شوف الحجز ديالي"
+    "viewThisReservation": "شوف الحجز ديالي",
+    "testSubject": "بريد تجريبي من Dizy Cars",
+    "testTitle": "يعمل!",
+    "testBody": "إذا كنت تقرأ هذه الرسالة، فإرسال البريد مُعدّ بشكل صحيح.",
+    "welcomeSubject": "مرحبا بيك ف Dizy Cars",
+    "welcomeTitle": "مرحبا {name}!",
+    "welcomeBody": "الحساب ديالك تصاوب. حجز فشي كليكات، تبّع الحجوزات ديالك وصيفط وراق السفر.",
+    "btnMyAccount": "الفضاء ديالي",
+    "newClientSubject": "عميل جديد: {name}",
+    "newClientTitle": "تسجيل عميل جديد",
+    "newClientBody": "سجّل {name} للتو ({source}).\nالاتصال: {contact}\nالمدينة: {city}",
+    "btnClient": "عرض ملف العميل",
+    "source": {
+      "register": "التسجيل في الموقع",
+      "booking": "أثناء حجز",
+      "social": "شبكة اجتماعية",
+      "staff": "أضافه الفريق"
+    },
+    "client_deactivatedSubject": "تم تعطيل حسابك في Dizy Cars",
+    "client_deactivatedTitle": "مرحبًا {name}",
+    "client_deactivatedBody": "تم تعطيل حسابك: لم يعد بإمكانك تسجيل الدخول. لأي سؤال، ردّ على هذه الرسالة.",
+    "client_reactivatedSubject": "تمت إعادة تفعيل حسابك في Dizy Cars",
+    "client_reactivatedTitle": "مرحبًا {name}",
+    "client_reactivatedBody": "خبر سار: حسابك نشط من جديد، يمكنك تسجيل الدخول.",
+    "client_deletedSubject": "تم حذف حسابك في Dizy Cars",
+    "client_deletedTitle": "مرحبًا {name}",
+    "client_deletedBody": "تم حذف حسابك وبيانات الاتصال الخاصة بك. شكرًا على ثقتك.",
+    "carUpdatedSubject": "تعديل سيارة: {car} ({plate})",
+    "carUpdatedTitle": "تم تعديل {car}",
+    "carUpdatedBody": "عدّل {actor} السيارة {plate}:",
+    "carField": {
+      "brand": "العلامة",
+      "model": "الطراز",
+      "year": "السنة",
+      "plateNumber": "رقم التسجيل",
+      "category": "الفئة",
+      "fuel": "الوقود",
+      "transmission": "ناقل الحركة",
+      "seats": "المقاعد",
+      "colorName": "اللون",
+      "dailyPrice": "السعر لليوم",
+      "deposit": "الضمان",
+      "mileage": "عدد الكيلومترات",
+      "agencyId": "الوكالة",
+      "status": "الحالة"
+    }
   },
   "Activity": {
     "session_login": "دخول",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "البوطونة باش يدخل"
     },
     "language": "اللغة",
-    "languageHint": "قالب بـ{language}: كل لغة عندها القالب ديالها. كل واحد كيوصلو القالب بلغتو."
+    "languageHint": "قالب بـ{language}: كل لغة عندها القالب ديالها. كل واحد كيوصلو القالب بلغتو.",
+    "templatesTitle": "قوالب البريد الإلكتروني"
   },
   "Phone": {
     "country": "البلاد: {country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, one {تم تفعيل عميل واحد} other {تم تفعيل # عملاء}}",
     "bulkDeactivated": "{count, plural, one {تم تعطيل عميل واحد} other {تم تعطيل # عملاء}}",
     "bulkDeactivateTitle": "{count, plural, one {تعطيل عميل واحد} other {تعطيل # عملاء}}",
-    "bulkDeactivateReason": "سبب التعطيل"
+    "bulkDeactivateReason": "سبب التعطيل",
+    "tabDocuments": "وثائق السفر"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "الوكالات ديالي",
-    "subtitle": "الوكالات عمرها ما كتمسح: وقّفها وكتب السبب.",
+    "subtitle": "وقّف وكالة مع السبب، ولا مسحها نهائيا (تأكيد بالكتابة).",
     "new": "وكالة جديدة",
     "createTitle": "وكالة جديدة",
     "agency": "الوكالة",
@@ -1961,7 +2022,14 @@
       "byType": "المصاريف حسب النوع",
       "noExpense": "لا توجد مصاريف مسجّلة."
     },
-    "reservationsTab": "الحجوزات"
+    "reservationsTab": "الحجوزات",
+    "planningTab": "الجدولة والحجوزات",
+    "planningViews": "عرض الجدولة",
+    "view": {
+      "calendar": "التقويم",
+      "timeline": "الخط الزمني",
+      "table": "الجدول"
+    }
   },
   "Inspection": {
     "intro": "حالة الطوموبيل كتحمي الكوسيون وكتحل النزاعات: الكيلومترات، الليصانص، الضرر والتصاور، بتوقيع الكليان فالتيليفون ولا التابليت.",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "توقيع الكليان",
       "today": "تاريخ اليوم",
       "company_logo_img": "الشعار"
-    }
+    },
+    "signClient": "توقيع العميل",
+    "signAgency": "توقيع الوكالة",
+    "signNow": "سيني",
+    "signed": "تم حفظ التوقيع.",
+    "readApproved": "قرأت ووافقت — في انتظار التوقيع",
+    "signHint": "سيني وسط الكادر بصبعك ولا بالفأرة.",
+    "close": "إغلاق",
+    "signerName": "اسم الموقّع",
+    "saveSignature": "حفظ التوقيع"
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2165,7 +2242,8 @@
       "inDays": "{count, plural, one {خلال يوم واحد} other {خلال # أيام}}",
       "kmLeft": "تبقّى {km} كلم",
       "kmOver": "تجاوز بـ {km} كلم"
-    }
+    },
+    "markAllRead": "كلشي مقري"
   },
   "WhatsApp": {
     "confirm": "السلام {name}، الحجز ديالك {reference} تأكّد ✅\n🚗 {car}\n📅 من {start} حتى {end}\n📍 الخروج: {agency}\n📍 الرجوع: {returnAgency}\n💰 المجموع: {total}\n\n{docs}\n\nالحجز ديالك: {link}",
@@ -2225,5 +2303,156 @@
     "today": "اليوم، {date}",
     "range": "من شهرين قبل إلى 3 أشهر بعد",
     "overdue": "مكرية، الرجوع معطّل (كان نهار {date})"
+  },
+  "Delete": {
+    "delete": "مسح",
+    "deleteN": "حذف ({count})",
+    "cancel": "إلغاء",
+    "done": "{count, plural, one {تم حذف سجل واحد} other {تم حذف # سجلات}}.",
+    "typePhrase": "باش تأكد، كتب <b>{phrase}</b>:",
+    "title": {
+      "agency": "{count, plural, one {حذف هذه الوكالة} other {حذف # وكالات}}",
+      "manager": "{count, plural, one {حذف هذا المسيّر} other {حذف # مسيّرين}}",
+      "client": "{count, plural, one {حذف هذا العميل} other {حذف # عملاء}}"
+    },
+    "body": {
+      "agency": "حذف نهائي: {count, plural, one {تختفي الوكالة} other {تختفي الوكالات}} من القوائم ومن الموقع. تبقى الحجوزات السابقة في السجل. لا يمكن حذف وكالة ما زالت بها سيارات.",
+      "manager": "حذف نهائي: {count, plural, one {لن يتمكن المسيّر من تسجيل الدخول ويختفي} other {لن يتمكن المسيّرون من تسجيل الدخول ويختفون}} من القوائم. تبقى أعمالهم السابقة في السجل.",
+      "client": "حذف نهائي: يُمحى البريد الإلكتروني والهاتف ويصبح تسجيل الدخول مستحيلًا. يبقى الاسم في الحجوزات السابقة. غير ممكن إذا كان هناك كراء جارٍ أو قادم."
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "إعداد الإرسال",
+    "noKey": "لا يوجد مفتاح Resend (RESEND_API_KEY): لا يُرسل أي بريد. أضفه إلى متغيرات البيئة في Netlify.",
+    "testSender": "المرسل هو عنوان الاختبار الخاص بـ Resend ({from}): لا تصل إلا الرسائل الموجهة إلى صاحب حساب Resend. تحقّق من نطاقك في Resend ثم حدّد EMAIL_FROM (مثل Dizy Cars <contact@dizy-cars.com>) في Netlify.",
+    "ready": "الإرسال جاهز: المرسل {from}.",
+    "testTo": "عنوان الاختبار",
+    "sendTest": "إرسال بريد تجريبي",
+    "testSent": "تم إرسال البريد التجريبي إلى {to}.",
+    "testSkipped": "لم يُرسل البريد: مفتاح Resend غير موجود.",
+    "testFailed": "فشل الإرسال: {error}",
+    "switchesTitle": "الرسائل المرسلة",
+    "switchesHint": "ألغِ تحديد رسالة لإيقاف إرسالها. رسائل الأمان والرسائل المرسلة عند الطلب تُرسل دائمًا.",
+    "save": "حفظ",
+    "saved": "تم حفظ إعدادات البريد.",
+    "logTitle": "سجل الإرسال",
+    "logHint": "آخر الرسائل: المستلم والحالة والخطأ إن وُجد.",
+    "logEmpty": "لا توجد رسائل بعد.",
+    "colDate": "التاريخ",
+    "colKind": "الرسالة",
+    "colTo": "المستلم",
+    "colStatus": "الحالة",
+    "group": {
+      "clients": "العملاء",
+      "reservations": "الحجوزات",
+      "fleet": "السيارات",
+      "team": "الفريق",
+      "site": "الموقع",
+      "always": "تُرسل دائمًا"
+    },
+    "status": {
+      "sent": "أُرسل",
+      "failed": "فشل",
+      "skipped": "لم يُرسل",
+      "disabled": "معطّل"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "تسجيل عميل جديد",
+        "to": "ترحيب بالعميل وإشعار للمسؤولين"
+      },
+      "client_invite": {
+        "label": "دعوة عميل أضافه الفريق",
+        "to": "العميل"
+      },
+      "client_deactivated": {
+        "label": "تعطيل حساب عميل",
+        "to": "العميل"
+      },
+      "client_reactivated": {
+        "label": "إعادة تفعيل حساب عميل",
+        "to": "العميل"
+      },
+      "client_deleted": {
+        "label": "حذف حساب عميل",
+        "to": "العميل"
+      },
+      "reservation_created": {
+        "label": "حجز جديد",
+        "to": "العميل والمسؤولون ومسيّرو الوكالة والسيارة"
+      },
+      "reservation_confirmed": {
+        "label": "تأكيد الحجز",
+        "to": "العميل: الملخص والأماكن والوثائق الناقصة"
+      },
+      "reservation_rejected": {
+        "label": "رفض الحجز",
+        "to": "العميل"
+      },
+      "reservation_cancelled": {
+        "label": "إلغاء الحجز",
+        "to": "العميل"
+      },
+      "extension_request": {
+        "label": "طلب تمديد",
+        "to": "المسؤولون والمكلّفون: قبول / رفض"
+      },
+      "extension_decision": {
+        "label": "الرد على التمديد",
+        "to": "العميل"
+      },
+      "car_created": {
+        "label": "سيارة جديدة",
+        "to": "المسؤولون والمسيّرون"
+      },
+      "car_updated": {
+        "label": "تعديل بيانات سيارة",
+        "to": "فريق السيارة"
+      },
+      "car_agency_assigned": {
+        "label": "ربط سيارة بوكالة",
+        "to": "مسيّرو الوكالة"
+      },
+      "manager_invite": {
+        "label": "دعوة مسيّر",
+        "to": "المسيّر"
+      },
+      "manager_password_set": {
+        "label": "كلمة مرور جديدة لمسيّر",
+        "to": "المسيّر"
+      },
+      "manager_agency_joined": {
+        "label": "مسيّر جديد في وكالة",
+        "to": "مسيّرو الوكالة"
+      },
+      "contact_message": {
+        "label": "رسالة من نموذج الاتصال",
+        "to": "عنوان الاتصال بالموقع"
+      },
+      "password_reset": {
+        "label": "نسيان كلمة المرور",
+        "to": "تُرسل دائمًا (أمان)"
+      },
+      "marketing": {
+        "label": "الحملات التسويقية",
+        "to": "تُرسل عند الطلب"
+      },
+      "prospect_followup": {
+        "label": "متابعة عميل محتمل",
+        "to": "تُرسل عند الطلب"
+      },
+      "test": {
+        "label": "بريد تجريبي",
+        "to": "يُرسل عند الطلب"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "السلام {name}، ختار كلمة السر ديالك",
+    "body": "باش تحمي الحساب والحجوزات ديالك، ختار كلمة سر (10 ديال الحروف على الأقل). غادي تخدم بيها مع الإيميل ولا التيليفون.",
+    "confirm": "عاود كتب كلمة السر",
+    "mismatch": "جوج كلمات السر ماشي بحال بحال.",
+    "save": "سجّل كلمة السر",
+    "logout": "خرج"
   }
 }

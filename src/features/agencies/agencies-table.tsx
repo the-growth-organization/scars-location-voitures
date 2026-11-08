@@ -10,6 +10,8 @@ import { Field, Textarea } from "@/components/ui/field";
 import { ManagerAvatar } from "@/features/managers/manager-avatar";
 import { bulkAgencyStatus } from "@/server/actions/agencies";
 import { DataTable, type Column } from "@/components/data-table/data-table";
+import { DeleteButton } from "@/components/delete-confirm";
+import { deleteAgencies } from "@/server/actions/deletions";
 import { useRowPatches } from "@/components/data-table/use-row-patches";
 import { Badge } from "@/components/ui/misc";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -104,7 +106,16 @@ export function AgenciesTable({ rows: serverRows, base, isAdmin, prefs }: { rows
       exportFilename="agences"
       rowClassName={(a) => (a.isActive ? undefined : "opacity-60")}
       onRowClick={(a) => router.push(`${base}/agencies/${a.agencyId}`)}
-      bulkActions={isAdmin ? (selected, clear) => <AgenciesBulkActions selected={selected} onDone={(ids, isActive) => { patch(ids, { isActive }); clear(); }} /> : undefined}
+      bulkActions={
+        isAdmin
+          ? (selected, clear) => (
+              <>
+                <AgenciesBulkActions selected={selected} onDone={(ids, isActive) => { patch(ids, { isActive }); clear(); }} />
+                <DeleteButton entity="agency" names={selected.map((a) => `${a.city} · ${a.name}`)} run={(typed) => deleteAgencies(selected.map((a) => a.agencyId), typed)} onDone={clear} />
+              </>
+            )
+          : undefined
+      }
     />
   );
 }

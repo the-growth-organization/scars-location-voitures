@@ -253,7 +253,9 @@
     "receivedTitle": "Request received",
     "receivedBody": "Your request {ref} has been received. The agency will reply within {hours, plural, one {# hour} other {# hours}} at most.",
     "existingAccountLogin": "An account already exists with these details: log in to follow your booking.",
-    "loginToFollow": "Log in to follow my booking"
+    "loginToFollow": "Log in to follow my booking",
+    "delivery": "delivery",
+    "placeHint": "Delivery in this city, at the address agreed with the agency."
   },
   "Extras": {
     "child_seat": "Child seat",
@@ -336,8 +338,14 @@
       "extension_refused": "Extension refused",
       "extension_pending": "Extension pending",
       "document": "Document uploaded: {detail}",
-      "profile": "Details updated"
-    }
+      "profile": "Details updated",
+      "registered": "Signed up",
+      "login": "Logged in",
+      "logout": "Logged out",
+      "password_set": "Password set"
+    },
+    "tabDocuments": "Travel documents",
+    "travelDocsTitle": "My travel documents"
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -423,11 +431,12 @@
     "documentation": "Documentation",
     "contract": "Contract",
     "extras": "Extras",
-    "seo": "SEO"
+    "seo": "SEO",
+    "allCars": "All cars"
   },
   "Managers": {
     "title": "Managers",
-    "subtitle": "Managers are never deleted: deactivate them and state the reason.",
+    "subtitle": "Deactivate a manager with a reason, or delete them permanently (typed confirmation).",
     "new": "New manager",
     "editTitle": "Edit {name}",
     "createTitle": "New manager",
@@ -1005,7 +1014,7 @@
     "email_failed": "The email could not be sent (check the domain in Resend).",
     "email_not_configured": "Email sending is not configured (RESEND_API_KEY).",
     "no_client_email": "The customer has no email address.",
-    "agency_has_cars": "This branch still has cars in service: move them to another branch or deactivate them first.",
+    "agency_has_cars": "{count, plural, one {# car is} other {# cars are}} still in this agency: move or deactivate them before deleting it.",
     "validation_reserved": "Only the administrator and the head of the pick-up branch can validate this booking.",
     "admin_protected": "The administrator account cannot be deactivated or receive an invitation.",
     "contact_unavailable": "Your message could not be sent right now. Write to us on WhatsApp or call us.",
@@ -1016,7 +1025,12 @@
     "license_expired": "The licence expires before the return date.",
     "extension_pending": "An extension request is already pending.",
     "acceptTerms": "You must accept the terms and conditions.",
-    "time": "Invalid time"
+    "time": "Invalid time",
+    "client_has_reservations": "{count, plural, one {# customer has} other {# customers have}} an ongoing or upcoming rental: finish or cancel it before deleting.",
+    "delete_phrase": "The confirmation phrase does not match.",
+    "delete_self": "You cannot delete your own account.",
+    "already_signed": "This contract is already signed.",
+    "mismatch": "The two passwords do not match."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "Documents we still need:",
     "missingDocsHow": "Reply to this email with the photos attached, or upload them directly on your booking with the button below.",
     "docsComplete": "We have received all your documents. Thank you!",
-    "viewThisReservation": "View my booking"
+    "viewThisReservation": "View my booking",
+    "testSubject": "Dizy Cars test email",
+    "testTitle": "It works!",
+    "testBody": "If you are reading this, email sending is set up correctly.",
+    "welcomeSubject": "Welcome to Dizy Cars",
+    "welcomeTitle": "Welcome {name}!",
+    "welcomeBody": "Your account is ready. Book in a few clicks, follow your bookings and upload your travel documents.",
+    "btnMyAccount": "My account",
+    "newClientSubject": "New customer: {name}",
+    "newClientTitle": "New customer signed up",
+    "newClientBody": "{name} has just signed up ({source}).\nContact: {contact}\nCity: {city}",
+    "btnClient": "View customer",
+    "source": {
+      "register": "signed up on the website",
+      "booking": "during a booking",
+      "social": "social network",
+      "staff": "added by the team"
+    },
+    "client_deactivatedSubject": "Your Dizy Cars account is deactivated",
+    "client_deactivatedTitle": "Hello {name}",
+    "client_deactivatedBody": "Your account has been deactivated: you can no longer log in. Any question? Reply to this email.",
+    "client_reactivatedSubject": "Your Dizy Cars account is active again",
+    "client_reactivatedTitle": "Hello {name}",
+    "client_reactivatedBody": "Good news: your account is active again, you can log in.",
+    "client_deletedSubject": "Your Dizy Cars account is deleted",
+    "client_deletedTitle": "Hello {name}",
+    "client_deletedBody": "Your account and contact details have been deleted. Thank you for your trust.",
+    "carUpdatedSubject": "Car updated: {car} ({plate})",
+    "carUpdatedTitle": "{car} updated",
+    "carUpdatedBody": "{actor} updated the car {plate}:",
+    "carField": {
+      "brand": "Make",
+      "model": "Model",
+      "year": "Year",
+      "plateNumber": "Plate",
+      "category": "Category",
+      "fuel": "Fuel",
+      "transmission": "Gearbox",
+      "seats": "Seats",
+      "colorName": "Colour",
+      "dailyPrice": "Price per day",
+      "deposit": "Deposit",
+      "mileage": "Mileage",
+      "agencyId": "Agency",
+      "status": "Status"
+    }
   },
   "Activity": {
     "session_login": "Signed in",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "Sign-in button"
     },
     "language": "Language",
-    "languageHint": "{language} template: each language has its own template. Recipients get the one in their language."
+    "languageHint": "{language} template: each language has its own template. Recipients get the one in their language.",
+    "templatesTitle": "Email templates"
   },
   "Phone": {
     "country": "Country: {country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, one {# customer activated} other {# customers activated}}",
     "bulkDeactivated": "{count, plural, one {# customer deactivated} other {# customers deactivated}}",
     "bulkDeactivateTitle": "{count, plural, one {Deactivate # customer} other {Deactivate # customers}}",
-    "bulkDeactivateReason": "Reason for deactivation"
+    "bulkDeactivateReason": "Reason for deactivation",
+    "tabDocuments": "Travel documents"
   },
   "Appointments": {
     "title": "Planned appointments",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "My branches",
-    "subtitle": "Branches are never deleted: deactivate them with a reason.",
+    "subtitle": "Deactivate an agency with a reason, or delete it permanently (typed confirmation).",
     "new": "New branch",
     "createTitle": "New branch",
     "agency": "Branch",
@@ -1961,7 +2022,14 @@
       "byType": "Expenses by type",
       "noExpense": "No expenses recorded."
     },
-    "reservationsTab": "Bookings"
+    "reservationsTab": "Bookings",
+    "planningTab": "Planning and bookings",
+    "planningViews": "Planning view",
+    "view": {
+      "calendar": "Calendar",
+      "timeline": "Timeline",
+      "table": "Table"
+    }
   },
   "Inspection": {
     "intro": "The check-in/check-out report protects the deposit and settles disputes: mileage, fuel, damage and photos, signed by the client on a phone or tablet.",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "Client signature",
       "today": "Today's date",
       "company_logo_img": "Logo"
-    }
+    },
+    "signClient": "Customer signature",
+    "signAgency": "Agency signature",
+    "signNow": "Sign",
+    "signed": "Signature saved.",
+    "readApproved": "Read and approved — awaiting signature",
+    "signHint": "Sign inside the box with your finger or the mouse.",
+    "close": "Close",
+    "signerName": "Signer's name",
+    "saveSignature": "Save signature"
   },
   "AlertSettings": {
     "title": "Alerts",
@@ -2165,7 +2242,8 @@
       "inDays": "{count, plural, one {in # day} other {in # days}}",
       "kmLeft": "{km} km left",
       "kmOver": "{km} km overdue"
-    }
+    },
+    "markAllRead": "Mark all read"
   },
   "WhatsApp": {
     "confirm": "Hello {name}, your booking {reference} is confirmed ✅\n🚗 {car}\n📅 From {start} to {end}\n📍 Pick-up: {agency}\n📍 Return: {returnAgency}\n💰 Total: {total}\n\n{docs}\n\nYour booking: {link}",
@@ -2225,5 +2303,156 @@
     "today": "Today, {date}",
     "range": "From 2 months before to 3 months after",
     "overdue": "Rented, return overdue (due {date})"
+  },
+  "Delete": {
+    "delete": "Delete",
+    "deleteN": "Delete ({count})",
+    "cancel": "Cancel",
+    "done": "{count, plural, one {# record deleted} other {# records deleted}}.",
+    "typePhrase": "To confirm, type <b>{phrase}</b>:",
+    "title": {
+      "agency": "{count, plural, one {Delete this agency} other {Delete # agencies}}",
+      "manager": "{count, plural, one {Delete this manager} other {Delete # managers}}",
+      "client": "{count, plural, one {Delete this customer} other {Delete # customers}}"
+    },
+    "body": {
+      "agency": "Permanent deletion: {count, plural, one {the agency disappears} other {the agencies disappear}} from lists and the website. Past bookings stay in the history. An agency that still has cars cannot be deleted.",
+      "manager": "Permanent deletion: {count, plural, one {the manager can no longer log in and disappears} other {the managers can no longer log in and disappear}} from lists. Their past actions stay in the history.",
+      "client": "Permanent deletion: email and phone are erased and logging in becomes impossible. The name stays on past bookings. Not possible while a rental is ongoing or upcoming."
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "Sending setup",
+    "noKey": "No Resend key (RESEND_API_KEY): no email is sent. Add it to the Netlify environment variables.",
+    "testSender": "The sender is Resend's test address ({from}): only emails to the Resend account owner are delivered. Verify your domain in Resend, then set EMAIL_FROM (e.g. Dizy Cars <contact@dizy-cars.com>) in Netlify.",
+    "ready": "Ready to send: sender {from}.",
+    "testTo": "Test address",
+    "sendTest": "Send a test email",
+    "testSent": "Test email sent to {to}.",
+    "testSkipped": "Email not sent: the Resend key is missing.",
+    "testFailed": "Sending failed: {error}",
+    "switchesTitle": "Emails sent",
+    "switchesHint": "Untick an email to stop sending it. Security emails and on-demand emails are always sent.",
+    "save": "Save",
+    "saved": "Email settings saved.",
+    "logTitle": "Sending log",
+    "logHint": "Latest emails: recipient, status and any error.",
+    "logEmpty": "No email yet.",
+    "colDate": "Date",
+    "colKind": "Email",
+    "colTo": "Recipient",
+    "colStatus": "Status",
+    "group": {
+      "clients": "Customers",
+      "reservations": "Bookings",
+      "fleet": "Cars",
+      "team": "Team",
+      "site": "Website",
+      "always": "Always sent"
+    },
+    "status": {
+      "sent": "Sent",
+      "failed": "Failed",
+      "skipped": "Not sent",
+      "disabled": "Disabled"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "New customer signed up",
+        "to": "Welcome to the customer, notice to admins"
+      },
+      "client_invite": {
+        "label": "Invitation of a customer added by the team",
+        "to": "Customer"
+      },
+      "client_deactivated": {
+        "label": "Customer account deactivated",
+        "to": "Customer"
+      },
+      "client_reactivated": {
+        "label": "Customer account reactivated",
+        "to": "Customer"
+      },
+      "client_deleted": {
+        "label": "Customer account deleted",
+        "to": "Customer"
+      },
+      "reservation_created": {
+        "label": "New booking",
+        "to": "Customer, admins, agency and car managers"
+      },
+      "reservation_confirmed": {
+        "label": "Booking confirmed",
+        "to": "Customer: summary, places, missing documents"
+      },
+      "reservation_rejected": {
+        "label": "Booking refused",
+        "to": "Customer"
+      },
+      "reservation_cancelled": {
+        "label": "Booking cancelled",
+        "to": "Customer"
+      },
+      "extension_request": {
+        "label": "Extension request",
+        "to": "Admins and responsibles: accept / refuse"
+      },
+      "extension_decision": {
+        "label": "Extension answer",
+        "to": "Customer"
+      },
+      "car_created": {
+        "label": "New car",
+        "to": "Admins and managers"
+      },
+      "car_updated": {
+        "label": "Car data changed",
+        "to": "Car team"
+      },
+      "car_agency_assigned": {
+        "label": "Car added to an agency",
+        "to": "Agency managers"
+      },
+      "manager_invite": {
+        "label": "Manager invitation",
+        "to": "Manager"
+      },
+      "manager_password_set": {
+        "label": "New manager password",
+        "to": "Manager"
+      },
+      "manager_agency_joined": {
+        "label": "New manager in an agency",
+        "to": "Agency managers"
+      },
+      "contact_message": {
+        "label": "Contact form message",
+        "to": "Website contact address"
+      },
+      "password_reset": {
+        "label": "Forgotten password",
+        "to": "Always sent (security)"
+      },
+      "marketing": {
+        "label": "Marketing campaigns",
+        "to": "Sent on demand"
+      },
+      "prospect_followup": {
+        "label": "Prospect follow-up",
+        "to": "Sent on demand"
+      },
+      "test": {
+        "label": "Test email",
+        "to": "Sent on demand"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "Hello {name}, choose your password",
+    "body": "To protect your account and bookings, choose a password (at least 10 characters). You will use it with your email or phone.",
+    "confirm": "Retype the password",
+    "mismatch": "The two passwords do not match.",
+    "save": "Save my password",
+    "logout": "Log out"
   }
 }

@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db } from "@/db";
 import { reservationExtensions, reservations } from "@/db/schema";
 import { Link } from "@/i18n/navigation";
-import { CarArt } from "@/components/car-art";
+import { CarPhoto } from "@/components/car-photo";
 import { Badge, reservationTone } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
 import { extraCost } from "@/lib/pricing";
@@ -23,7 +23,7 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const r = await db.query.reservations.findFirst({
     where: and(eq(reservations.id, id), eq(reservations.clientId, user.id)),
-    with: { car: true, pickupAgency: true, returnAgency: true, extras: { with: { extra: true } }, promotion: true },
+    with: { car: { with: { images: { orderBy: (i, { asc: a }) => [a(i.position)], limit: 1 } } }, pickupAgency: true, returnAgency: true, extras: { with: { extra: true } }, promotion: true },
   });
   if (!r) notFound();
   const [t, tb, ts, tx, e, booking, extensions, docs] = await Promise.all([
@@ -72,9 +72,7 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
 
       <article id="recap" className="mt-5 overflow-hidden rounded-[22px] border border-mist bg-paper">
         <div className="grid gap-5 p-6 sm:grid-cols-[200px_1fr]">
-          <div className="rounded-xl bg-gradient-to-b from-chalk to-mist/60 px-3 pt-2">
-            <CarArt category={r.car.category} color={r.car.colorHex} className="w-full" />
-          </div>
+          <CarPhoto url={r.car.images[0]?.url} category={r.car.category} color={r.car.colorHex} alt={`${r.car.brand} ${r.car.model}`} />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-extrabold text-ink">{r.car.brand} {r.car.model}</h1>
@@ -82,8 +80,8 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
             </div>
             <p className="mt-1 font-mono text-sm text-ink-3" dir="ltr">{r.reference}</p>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-              <div><dt className="text-xs font-semibold text-ink-3">{tb("pickupAgency")}</dt><dd className="font-semibold text-ink">{r.pickupAgency.city}, {r.pickupAgency.name}</dd><dd className="text-xs text-ink-3">{r.pickupAgency.address}</dd></div>
-              <div><dt className="text-xs font-semibold text-ink-3">{tb("returnAgency")}</dt><dd className="font-semibold text-ink">{r.returnAgency.city}, {r.returnAgency.name}</dd><dd className="text-xs text-ink-3">{r.returnAgency.address}</dd></div>
+              <div><dt className="text-xs font-semibold text-ink-3">{tb("pickupAgency")}</dt><dd className="font-semibold text-ink">{r.pickupPlace ?? `${r.pickupAgency.city}, ${r.pickupAgency.name}`}</dd><dd className="text-xs text-ink-3">{r.pickupPlace ? tb("placeHint") : r.pickupAgency.address}</dd></div>
+              <div><dt className="text-xs font-semibold text-ink-3">{tb("returnAgency")}</dt><dd className="font-semibold text-ink">{r.returnPlace ?? `${r.returnAgency.city}, ${r.returnAgency.name}`}</dd><dd className="text-xs text-ink-3">{r.returnPlace ? tb("placeHint") : r.returnAgency.address}</dd></div>
               <div><dt className="text-xs font-semibold text-ink-3">{tb("startDate")}</dt><dd className="font-semibold text-ink">{formatDate(r.startDate, locale)}{time(r.pickupTime)}</dd></div>
               <div><dt className="text-xs font-semibold text-ink-3">{tb("endDate")}</dt><dd className="font-semibold text-ink">{formatDate(r.endDate, locale)}{time(r.returnTime)}</dd></div>
               <div><dt className="text-xs font-semibold text-ink-3">{tb("needDriver")}</dt><dd className="font-semibold text-ink">{r.withDriver ? tb("yesDriver") : tb("noDriver")}</dd></div>

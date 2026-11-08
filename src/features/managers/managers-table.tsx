@@ -12,6 +12,8 @@ import { managerDisplayStatus, type ManagerDisplayStatus } from "@/lib/manager-s
 import { bulkManagerAction } from "@/server/actions/managers";
 import { logExport } from "@/server/actions/audit";
 import { DataTable, type Column } from "@/components/data-table/data-table";
+import { DeleteButton } from "@/components/delete-confirm";
+import { deleteManagers } from "@/server/actions/deletions";
 import { ManagerActions } from "./manager-actions";
 import { ExportMenu } from "@/components/data-table/export-menu";
 import { Badge } from "@/components/ui/misc";
@@ -228,7 +230,16 @@ export function ManagersTable({
       exportFilename="gestionnaires"
       rowClassName={(m) => (managerDisplayStatus(m) === "deactivated" ? "opacity-60" : undefined)}
       onRowClick={(m) => router.push(profileHref(m))}
-      bulkActions={readOnly ? undefined : (selected, clear) => <ManagersBulkActions selected={selected} onDone={(ids, next) => { if (next) patch(ids, next); clear(); }} />}
+      bulkActions={
+        readOnly
+          ? undefined
+          : (selected, clear) => (
+              <>
+                <ManagersBulkActions selected={selected} onDone={(ids, next) => { if (next) patch(ids, next); clear(); }} />
+                <DeleteButton entity="manager" names={selected.map((m) => `${m.firstName} ${m.lastName}`)} run={(typed) => deleteManagers(selected.map((m) => m.id), typed)} onDone={clear} />
+              </>
+            )
+      }
     />
   );
 }

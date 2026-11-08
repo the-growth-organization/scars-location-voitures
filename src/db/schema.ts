@@ -121,6 +121,8 @@ export const users = pgTable(
     loginLockedUntil: timestamp("login_locked_until", { withTimezone: true, mode: "date" }),
     /** Dernière ouverture du menu Notifications : les événements plus récents sont « non lus » */
     notificationsSeenAt: timestamp("notifications_seen_at", { withTimezone: true, mode: "date" }),
+    /** Compte supprimé depuis l'administration : masqué partout, connexion impossible, historique conservé */
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
     ...timestamps,
   },
   (t) => [index("users_role_idx").on(t.role)],
@@ -221,6 +223,8 @@ export const agencies = pgTable("agencies", {
   managerEmail: varchar("manager_email", { length: 255 }),
   managerPhone: varchar("manager_phone", { length: 32 }),
   deactivationReason: text("deactivation_reason"),
+  /** Agence supprimée depuis l'administration : masquée partout, historique conservé */
+  deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
   createdBy: uuid("created_by"),
   updatedBy: uuid("updated_by"),
   ...timestamps,
@@ -252,6 +256,7 @@ export const managers = pgTable(
     status: accountStatusEnum("status").notNull().default("active"),
     deactivationReason: text("deactivation_reason"),
     deactivatedAt: timestamp("deactivated_at", { withTimezone: true, mode: "date" }),
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
     createdBy: uuid("created_by").references(() => users.id),
     adminUpdatedAt: timestamp("admin_updated_at", { withTimezone: true, mode: "date" }),
     adminUpdatedBy: uuid("admin_updated_by").references(() => users.id),
@@ -490,6 +495,16 @@ export const reservations = pgTable(
     /** Location avec chauffeur */
     withDriver: boolean("with_driver").notNull().default(false),
     driverTotal: numeric("driver_total", { precision: 10, scale: 2, mode: "number" }).notNull().default(0),
+    /** Lieu de départ / de restitution choisi par le client (ville du Maroc) quand ce n'est pas l'agence */
+    pickupPlace: varchar("pickup_place", { length: 120 }),
+    returnPlace: varchar("return_place", { length: 120 }),
+    /** Signature numérique du contrat : client et agence (image privée), nom du signataire et date */
+    contractClientSignature: text("contract_client_signature"),
+    contractClientSignedName: varchar("contract_client_signed_name", { length: 160 }),
+    contractClientSignedAt: timestamp("contract_client_signed_at", { withTimezone: true, mode: "date" }),
+    contractAgencySignature: text("contract_agency_signature"),
+    contractAgencySignedName: varchar("contract_agency_signed_name", { length: 160 }),
+    contractAgencySignedAt: timestamp("contract_agency_signed_at", { withTimezone: true, mode: "date" }),
     /** Prolongation : date de fin d'origine (la première fois qu'on prolonge) */
     originalEndDate: date("original_end_date", { mode: "string" }),
     extendedAt: timestamp("extended_at", { withTimezone: true, mode: "date" }),
@@ -541,6 +556,22 @@ export const tablePreferences = pgTable(
     primaryKey({ columns: [t.userId, t.tableKey] }),
     check("table_preferences_page_size_chk", sql`${t.pageSize} IN (25, 50, 100)`),
   ],
+);
+
+/** Journal des emails envoyés (ou non) : visible dans Administration pour diagnostiquer un envoi. */
+export const emailLogs = pgTable(
+  "email_logs",
+  {
+    id: serial("id").primaryKey(),
+    kind: varchar("kind", { length: 48 }).notNull(),
+    toEmail: varchar("to_email", { length: 255 }).notNull(),
+    subject: text("subject").notNull(),
+    /** sent, failed, skipped (pas de clé d'envoi) ou disabled (désactivé dans les paramètres) */
+    status: varchar("status", { length: 16 }).notNull(),
+    error: text("error"),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("email_logs_created_idx").on(t.createdAt)],
 );
 
 export const auditLogs = pgTable(

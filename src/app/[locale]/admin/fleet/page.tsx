@@ -4,8 +4,8 @@ import { requireRole } from "@/server/guards";
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/admin/fleet">) {
   const { locale } = await params;
-  const { view } = await searchParams;
+  const { view, agency } = await searchParams;
   setRequestLocale(locale);
   const user = await requireRole(["admin"]);
-  return <FleetListPage base="/admin" userId={user.id} view={view === "calendar" ? "calendar" : "table"} />;
+  return <FleetListPage base="/admin" userId={user.id} view={view === "calendar" ? "calendar" : "table"} agencyId={Number(agency) || undefined} />;
 }

@@ -25,6 +25,7 @@ import { RentalsTab } from "@/features/managers/rentals-tab";
 import { carStatus } from "@/server/queries/car-status";
 import { CarStatusControl } from "./car-status";
 import { CarStatusTimeline } from "./car-status-timeline";
+import { CarPlanning } from "./car-planning";
 import { ReservationsTable } from "@/features/reservations/reservations-table";
 import { listReservationsForStaff } from "@/server/queries/reservations";
 import { auth } from "@/auth";
@@ -38,7 +39,7 @@ import type { CarView } from "@/lib/car-views";
 
 type Base = "/admin" | "/manager";
 
-export async function FleetListPage({ base, userId, view = "table" }: { base: Base; userId: string; view?: "table" | "calendar" }) {
+export async function FleetListPage({ base, userId, view = "table", agencyId }: { base: Base; userId: string; view?: "table" | "calendar"; agencyId?: number }) {
   const t = await getTranslations("Fleet");
   const [all, [prefs], scope] = await Promise.all([
     listFleet(),
@@ -46,12 +47,15 @@ export async function FleetListPage({ base, userId, view = "table" }: { base: Ba
     currentAgencyScope(),
   ]);
   // Gestionnaire rattaché à des agences : seulement les voitures de son périmètre.
-  const rows = all.filter((r) => inScope(r, scope));
+  // Sous-menu « par agence » : voitures de l'agence (principale ou associée).
+  const rows = all.filter((r) => inScope(r, scope) && (!agencyId || r.agencyId === agencyId || r.extraAgencyIds.includes(agencyId)));
+  const agencyRow = agencyId ? all.find((r) => r.agencyId === agencyId) : undefined;
+  const q = agencyId ? `agency=${agencyId}` : "";
   const stats = CAR_STATES.map((s) => ({ label: t(`state.${s}`), value: rows.filter((r) => carState(r) === s).length, tone: STATE_TONE[s] }));
   return (
     <>
       <PageHeader
-        title={t("title")}
+        title={agencyRow ? `${t("title")} · ${agencyRow.city}, ${agencyRow.agencyName}` : t("title")}
         subtitle={t("subtitle")}
         actions={<Button asChild><Link href={`${base}/fleet/new`}><Plus />{t("new")}</Link></Button>}
       />
@@ -70,7 +74,7 @@ export async function FleetListPage({ base, userId, view = "table" }: { base: Ba
             key={v}
             role="tab"
             aria-selected={view === v}
-            href={v === "table" ? `${base}/fleet` : `${base}/fleet?view=calendar`}
+            href={v === "table" ? `${base}/fleet${q ? `?${q}` : ""}` : `${base}/fleet?view=calendar${q ? `&${q}` : ""}`}
             className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors ${view === v ? "bg-paper text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}
           >
             {v === "table" ? <Table2 className="size-4" /> : <CalendarDays className="size-4" />}
@@ -199,21 +203,18 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
       ),
     },
     {
+      // Planning et réservations réunis : calendrier, frise (timeline) ou tableau.
       id: "calendar",
-      label: tf("calendarTab"),
+      label: tf("planningTab"),
       icon: <CalendarDays />,
       content: (
-        <div className="space-y-4">
-          {status && <CarStatusTimeline live={status.live} days={status.days} today={status.today} />}
-          <CarCalendar carId={car.id} base={base} />
-        </div>
+        <CarPlanning
+          initial={query.tab === "reservations" ? "table" : "calendar"}
+          calendar={<CarCalendar carId={car.id} base={base} />}
+          timeline={status ? <CarStatusTimeline live={status.live} days={status.days} today={status.today} /> : null}
+          table={<ReservationsTable tableKey="car-reservations" rows={carReservations} base={base} prefs={null} userId={session?.user?.id ?? ""} isAdmin={base === "/admin"} />}
+        />
       ),
-    },
-    {
-      id: "reservations",
-      label: tf("reservationsTab"),
-      icon: <ClipboardList />,
-      content: <ReservationsTable tableKey="car-reservations" rows={carReservations} base={base} prefs={null} userId={session?.user?.id ?? ""} isAdmin={base === "/admin"} />,
     },
   ];
 
@@ -238,7 +239,7 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
         )}
         <CarForm
           extraTabs={extraTabs}
-          initialTab={query.tab}
+          initialTab={query.tab === "reservations" ? "calendar" : query.tab}
           stats={statsTab}
           history={historyTab}
           promotion={<CarPromotion carId={car.id} dailyPrice={car.dailyPrice} initial={{ promoPercent: car.promoPercent, promoStartsOn: car.promoStartsOn, promoEndsOn: car.promoEndsOn }} frozen={false} />}

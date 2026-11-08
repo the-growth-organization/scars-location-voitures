@@ -5,6 +5,11 @@ import { requireRole } from "@/server/guards";
 import { assertReservationInScope } from "@/server/agency-scope";
 import { renderContract } from "@/server/contract";
 import { PrintBar } from "@/features/reservations/print-bar";
+import { ContractSignatures } from "@/features/reservations/contract-signatures";
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { reservations } from "@/db/schema";
+import { documentViewUrl } from "@/server/uploads";
 
 /** Contrat de location d'une réservation, prêt à imprimer ou à enregistrer en PDF. */
 export default async function ContractPage({ params }: PageProps<"/[locale]/contract/[id]">) {
@@ -18,6 +23,29 @@ export default async function ContractPage({ params }: PageProps<"/[locale]/cont
   }
   const [doc, t] = await Promise.all([renderContract(id, locale), getTranslations("Contract")]);
   if (!doc) notFound();
+  // Signatures numériques (images privées : liens temporaires).
+  const [r] = await db
+    .select({
+      status: reservations.status,
+      first: reservations.driverFirstName,
+      last: reservations.driverLastName,
+      contractClientSignature: reservations.contractClientSignature,
+      contractClientSignedName: reservations.contractClientSignedName,
+      contractClientSignedAt: reservations.contractClientSignedAt,
+      contractAgencySignature: reservations.contractAgencySignature,
+      contractAgencySignedName: reservations.contractAgencySignedName,
+      contractAgencySignedAt: reservations.contractAgencySignedAt,
+    })
+    .from(reservations)
+    .where(eq(reservations.id, id))
+    .limit(1);
+  const sig = {
+    r,
+    canSign: r ? !["rejected", "cancelled"].includes(r.status) : false,
+    clientName: r ? `${r.first} ${r.last}` : "",
+    clientUrl: r?.contractClientSignature ? documentViewUrl(r.contractClientSignature, "image", "png") : null,
+    agencyUrl: r?.contractAgencySignature ? documentViewUrl(r.contractAgencySignature, "image", "png") : null,
+  };
   return (
     <div className="min-h-dvh bg-mist/60 py-8 print:bg-white print:py-0">
       <style>{`${CONTRACT_CSS}
@@ -28,6 +56,13 @@ export default async function ContractPage({ params }: PageProps<"/[locale]/cont
         <div dangerouslySetInnerHTML={{ __html: doc.header }} />
         <hr style={{ margin: "16px 0", borderColor: "#ddd" }} />
         <div dangerouslySetInnerHTML={{ __html: doc.body }} />
+        <ContractSignatures
+          reservationId={id}
+          canSign={sig.canSign}
+          defaults={{ client: sig.clientName, agency: user.name ?? "" }}
+          client={{ url: sig.clientUrl, name: sig.r?.contractClientSignedName ?? null, at: sig.r?.contractClientSignedAt?.toISOString() ?? null }}
+          agency={{ url: sig.agencyUrl, name: sig.r?.contractAgencySignedName ?? null, at: sig.r?.contractAgencySignedAt?.toISOString() ?? null }}
+        />
       </article>
     </div>
   );

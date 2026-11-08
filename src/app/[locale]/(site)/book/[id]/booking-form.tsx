@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { CheckCircle2, Clock, KeyRound, ShieldCheck, TicketPercent, UserPlus, X } from "lucide-react";
+import { CheckCircle2, Clock, KeyRound, MapPin, ShieldCheck, TicketPercent, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 import { CarArt } from "@/components/car-art";
+import { SuggestCombobox } from "@/components/ui/city-combobox";
+import { MOROCCO_CITIES } from "@/lib/morocco-cities";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/field";
@@ -72,7 +74,7 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
   const router = useRouter();
   const [pending, start] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [v, setV] = useState({ ...initial, flightNumber: "", clientNote: "" });
+  const [v, setV] = useState({ ...initial, withDriver: false, flightNumber: "", clientNote: "", pickupPlace: "", returnPlace: "" });
   const [p, setP] = useState<Profile | null>(profile);
   const [identify, setIdentify] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
@@ -82,7 +84,9 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
   const days = Math.max(0, rentalDays(v.startDate, v.endDate));
   const chosen = extras.filter((x) => v.extras.includes(x.id));
   const extrasTotal = chosen.reduce((s, x) => s + extraCost(x, days), 0);
-  const driverTotal = v.withDriver ? driverPricePerDay * days : 0;
+  // Le chauffeur se demande désormais avec le supplément « Vous avez besoin d'un chauffeur ? ».
+  const driverTotal = 0;
+  void driverPricePerDay;
   const carPromo = activePromoPercent(car, v.startDate);
   const dayPrice = promoPrice(car.dailyPrice, carPromo);
   const rental = dayPrice * days;
@@ -120,13 +124,14 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
 
   /** Lien de retour après une connexion sociale : les choix de la page sont conservés. */
   const callbackUrl = () => {
-    const qs = new URLSearchParams({ agency: String(v.pickupAgencyId), start: v.startDate, end: v.endDate, terms: v.acceptTerms ? "1" : "0", driver: v.withDriver ? "1" : "0" });
+    const qs = new URLSearchParams({ agency: String(v.pickupAgencyId), start: v.startDate, end: v.endDate, terms: v.acceptTerms ? "1" : "0" });
     if (v.pickupTime) qs.set("startTime", v.pickupTime);
     if (v.returnTime) qs.set("endTime", v.returnTime);
     if (v.extras.length) qs.set("extras", v.extras.join(","));
     return `/${locale}/book/${car.id}?${qs.toString()}`;
   };
 
+  const agencyLabel = (id: number) => agencies.find((x) => x.id === id)?.label ?? "";
   const err = (k: string) => (errors[k] ? (errors[k] === "minAge21" ? t("minAge") : te(errors[k] as "required")) : undefined);
 
   /** Envoie la réservation ; guest = nouvelle fiche client (sinon la session ouverte). */
@@ -223,18 +228,33 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
           <legend className="sr-only">{t("stepDates")}</legend>
           <h2 className="mb-5 text-lg font-bold text-ink">{t("stepDates")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t("pickupAgency")} required hint={agencies.find((a) => a.id === v.pickupAgencyId)?.address}>
+            {/* Lieu : l'agence de la voiture par défaut, ou une ville du Maroc (livraison à convenir avec l'agence). */}
+            <Field label={t("pickupAgency")} required hint={v.pickupPlace ? t("placeHint") : agencies.find((x) => x.id === v.pickupAgencyId)?.address}>
               {(f) => (
-                <Select {...f} value={v.pickupAgencyId} onChange={(e) => { set("pickupAgencyId", Number(e.target.value)); if (v.returnAgencyId === v.pickupAgencyId) setV((s) => ({ ...s, pickupAgencyId: Number(e.target.value), returnAgencyId: Number(e.target.value) })); }}>
-                  {agencies.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
-                </Select>
+                <LocationCombobox
+                  {...f}
+                  agencies={agencies}
+                  value={v.pickupPlace || agencyLabel(v.pickupAgencyId)}
+                  onChange={(val) => {
+                    const ag = agencies.find((x) => x.label === val);
+                    const sameReturn = v.returnPlace === v.pickupPlace && v.returnAgencyId === v.pickupAgencyId;
+                    const next = ag ? { pickupAgencyId: ag.id, pickupPlace: "" } : { pickupAgencyId: initial.pickupAgencyId, pickupPlace: val };
+                    setV((s) => ({ ...s, ...next, ...(sameReturn ? { returnAgencyId: next.pickupAgencyId, returnPlace: next.pickupPlace } : {}) }));
+                  }}
+                />
               )}
             </Field>
-            <Field label={t("returnAgency")} required hint={agencies.find((a) => a.id === v.returnAgencyId)?.address}>
+            <Field label={t("returnAgency")} required hint={v.returnPlace ? t("placeHint") : agencies.find((x) => x.id === v.returnAgencyId)?.address}>
               {(f) => (
-                <Select {...f} value={v.returnAgencyId} onChange={(e) => set("returnAgencyId", Number(e.target.value))}>
-                  {agencies.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
-                </Select>
+                <LocationCombobox
+                  {...f}
+                  agencies={agencies}
+                  value={v.returnPlace || agencyLabel(v.returnAgencyId)}
+                  onChange={(val) => {
+                    const ag = agencies.find((x) => x.label === val);
+                    setV((s) => ({ ...s, ...(ag ? { returnAgencyId: ag.id, returnPlace: "" } : { returnAgencyId: initial.returnAgencyId, returnPlace: val }) }));
+                  }}
+                />
               )}
             </Field>
             <div className="grid grid-cols-[1fr_7rem] gap-2">
@@ -255,20 +275,6 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
             </div>
           </div>
           {conflict && <p className="mt-4 rounded-xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">{tcars("unavailable")}</p>}
-        </fieldset>
-
-        {/* Chauffeur */}
-        <fieldset className={section}>
-          <legend className="text-lg font-bold text-ink">{t("needDriver")}</legend>
-          <p className="mt-1 mb-4 text-sm text-ink-3">{driverPricePerDay > 0 ? t("driverPrice", { price: formatMoney(driverPricePerDay, locale) }) : t("driverOnQuote")}</p>
-          <div className="grid grid-cols-2 gap-2 sm:max-w-sm">
-            {[false, true].map((yes) => (
-              <label key={String(yes)} className={cn("flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold", v.withDriver === yes ? "border-majorelle bg-majorelle-soft text-majorelle" : "border-mist text-ink-2 hover:border-mist-2")}>
-                <input type="radio" name="driver" className="sr-only" checked={v.withDriver === yes} onChange={() => set("withDriver", yes)} />
-                {yes ? tc("yes") : tc("no")}
-              </label>
-            ))}
-          </div>
         </fieldset>
 
         {/* Suppléments */}
@@ -332,7 +338,6 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
               </div>
             )}
             <div className="flex justify-between"><dt className="text-ink-2">{t("rental")} ({tc("days", { count: days })})</dt><dd className="font-semibold text-ink">{formatMoney(rental, locale)}</dd></div>
-            {v.withDriver && <div className="flex justify-between"><dt className="text-ink-2">{t("driverLine")}</dt><dd className="font-semibold text-ink">{driverPricePerDay > 0 ? formatMoney(driverTotal, locale) : t("onQuote")}</dd></div>}
             {chosen.map((x) => (
               <div key={x.id} className="flex justify-between"><dt className="text-ink-2">{x.name}</dt><dd className="font-semibold text-ink">{formatMoney(extraCost(x, days), locale)}</dd></div>
             ))}
@@ -420,7 +425,7 @@ function ProfileFields({ value, onChange, errors, prefix, withIds, hideWhatsapp 
   const err = (k: string) => (errors[`${prefix}${k}`] ? te(errors[`${prefix}${k}`] as "required") : undefined);
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <Field label={t("civility")} optionalLabel={tc("optional")}>
+      <Field label={t("civility")} required error={err("civility")}>
         {(f) => (
           <Select {...f} value={value.civility} onChange={(x) => set("civility", x.target.value)}>
             <option value="">—</option>
@@ -568,4 +573,11 @@ function IdentifyDialog({
       </DialogContent>
     </Dialog>
   );
+}
+
+/** Lieu de départ ou de retour : les agences d'abord, puis toutes les villes du Maroc (avec recherche). */
+function LocationCombobox({ agencies, ...props }: { agencies: { id: number; label: string }[]; value: string; onChange: (v: string) => void; id?: string; "aria-invalid"?: boolean; "aria-describedby"?: string }) {
+  const t = useTranslations("Cities");
+  const options = useMemo(() => [...agencies.map((a) => a.label), ...MOROCCO_CITIES], [agencies]);
+  return <SuggestCombobox {...props} options={options} icon={<MapPin className="size-4 shrink-0 text-ink-3" />} labels={{ search: t("search"), choose: t("choose"), noResult: t("noResult") }} />;
 }

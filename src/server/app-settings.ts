@@ -64,3 +64,9 @@ export const getContractSettings = () =>
   read("contract", contractSettingsSchema, { headerHtml: DEFAULT_CONTRACT_HEADER, bodyHtml: DEFAULT_CONTRACT_BODY, logoUrl: "" });
 export const saveContractSettings = (v: ContractSettings, userId: string) => write("contract", v, userId);
 
+
+/** Emails automatiques : activés (par défaut) ou non, type par type. */
+export const emailSettingsSchema = z.object({ disabled: z.array(z.string().max(48)).max(60) });
+export type EmailSettings = z.infer<typeof emailSettingsSchema>;
+export const getEmailSettings = () => read("emails", emailSettingsSchema, { disabled: [] });
+export const saveEmailSettings = (v: EmailSettings, userId: string) => write("emails", v, userId);

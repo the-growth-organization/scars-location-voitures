@@ -253,7 +253,9 @@
     "receivedTitle": "已收到您的申请",
     "receivedBody": "您的申请 {ref} 已受理。门店将在最多 {hours, plural, other {# 小时}}内回复您。",
     "existingAccountLogin": "已有使用这些信息的账户：请登录以跟进您的预订。",
-    "loginToFollow": "登录以跟进我的预订"
+    "loginToFollow": "登录以跟进我的预订",
+    "delivery": "送车",
+    "placeHint": "在该城市送车，送至与门店约定的地址。"
   },
   "Extras": {
     "child_seat": "儿童座椅",
@@ -336,8 +338,14 @@
       "extension_refused": "延期被拒绝",
       "extension_pending": "延期待处理",
       "document": "已上传证件：{detail}",
-      "profile": "信息已更新"
-    }
+      "profile": "信息已更新",
+      "registered": "注册",
+      "login": "登录",
+      "logout": "退出",
+      "password_set": "已设置密码"
+    },
+    "tabDocuments": "旅行证件",
+    "travelDocsTitle": "我的旅行证件"
   },
   "Auth": {
     "loginTitle": "登录",
@@ -423,11 +431,12 @@
     "documentation": "文档",
     "contract": "合同",
     "extras": "附加服务",
-    "seo": "SEO"
+    "seo": "SEO",
+    "allCars": "全部车辆"
   },
   "Managers": {
     "title": "经理",
-    "subtitle": "经理永远不会被删除：停用时需填写原因。",
+    "subtitle": "填写原因停用管理人员，或永久删除（需输入确认）。",
     "new": "新增经理",
     "editTitle": "编辑 {name}",
     "createTitle": "新增经理",
@@ -1005,7 +1014,7 @@
     "email_failed": "邮件发送失败（请检查 Resend 中的域名）。",
     "email_not_configured": "未配置邮件发送（RESEND_API_KEY）。",
     "no_client_email": "该客户没有邮箱地址。",
-    "agency_has_cars": "该门店仍有在用车辆：请先将其转到其他门店或停用。",
+    "agency_has_cars": "该门店仍有 {count, plural, other {# 辆车}}：删除前请先转移或停用。",
     "validation_reserved": "只有管理员和取车门店负责人可以确认此预订。",
     "admin_protected": "管理员账户不能停用，也不能发送邀请。",
     "contact_unavailable": "暂时无法发送消息。请通过 WhatsApp 联系我们或致电。",
@@ -1016,7 +1025,12 @@
     "license_expired": "驾照在还车日期之前到期。",
     "extension_pending": "已有一个待处理的延期申请。",
     "acceptTerms": "您必须接受通用条款。",
-    "time": "时间无效"
+    "time": "时间无效",
+    "client_has_reservations": "有 {count, plural, other {# 位客户}}存在进行中或即将开始的租赁：删除前请先结束或取消。",
+    "delete_phrase": "确认短语不匹配。",
+    "delete_self": "不能删除自己的账户。",
+    "already_signed": "该合同已签署。",
+    "mismatch": "两次输入的密码不一致。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "还需提供的证件：",
     "missingDocsHow": "回复此邮件并附上照片，或通过下方按钮直接上传到您的预订。",
     "docsComplete": "我们已收到您的全部证件，谢谢！",
-    "viewThisReservation": "查看我的预订"
+    "viewThisReservation": "查看我的预订",
+    "testSubject": "Dizy Cars 测试邮件",
+    "testTitle": "一切正常！",
+    "testBody": "如果您看到这封邮件，说明邮件发送已正确设置。",
+    "welcomeSubject": "欢迎来到 Dizy Cars",
+    "welcomeTitle": "欢迎，{name}！",
+    "welcomeBody": "您的账户已创建。轻点几下即可预订，随时跟进预订并上传旅行证件。",
+    "btnMyAccount": "我的空间",
+    "newClientSubject": "新客户：{name}",
+    "newClientTitle": "有新客户注册",
+    "newClientBody": "{name} 刚刚注册（{source}）。\n联系方式：{contact}\n城市：{city}",
+    "btnClient": "查看客户资料",
+    "source": {
+      "register": "网站注册",
+      "booking": "预订时",
+      "social": "社交账号",
+      "staff": "团队添加"
+    },
+    "client_deactivatedSubject": "您的 Dizy Cars 账户已停用",
+    "client_deactivatedTitle": "{name}，您好",
+    "client_deactivatedBody": "您的账户已停用，无法再登录。如有疑问，请直接回复此邮件。",
+    "client_reactivatedSubject": "您的 Dizy Cars 账户已重新启用",
+    "client_reactivatedTitle": "{name}，您好",
+    "client_reactivatedBody": "好消息：您的账户已重新启用，可以登录了。",
+    "client_deletedSubject": "您的 Dizy Cars 账户已删除",
+    "client_deletedTitle": "{name}，您好",
+    "client_deletedBody": "您的账户和联系方式已删除。感谢您的信任。",
+    "carUpdatedSubject": "车辆已修改：{car}（{plate}）",
+    "carUpdatedTitle": "{car} 已修改",
+    "carUpdatedBody": "{actor} 修改了车辆 {plate}：",
+    "carField": {
+      "brand": "品牌",
+      "model": "型号",
+      "year": "年份",
+      "plateNumber": "车牌",
+      "category": "类别",
+      "fuel": "燃料",
+      "transmission": "变速箱",
+      "seats": "座位",
+      "colorName": "颜色",
+      "dailyPrice": "日租价",
+      "deposit": "押金",
+      "mileage": "里程",
+      "agencyId": "门店",
+      "status": "状态"
+    }
   },
   "Activity": {
     "session_login": "登录",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "登录按钮"
     },
     "language": "语言",
-    "languageHint": "{language}模板：每种语言都有自己的模板，收件人会收到其语言的版本。"
+    "languageHint": "{language}模板：每种语言都有自己的模板，收件人会收到其语言的版本。",
+    "templatesTitle": "邮件模板"
   },
   "Phone": {
     "country": "国家：{country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, other {已启用 # 位客户}}",
     "bulkDeactivated": "{count, plural, other {已停用 # 位客户}}",
     "bulkDeactivateTitle": "{count, plural, other {停用 # 位客户}}",
-    "bulkDeactivateReason": "停用原因"
+    "bulkDeactivateReason": "停用原因",
+    "tabDocuments": "旅行证件"
   },
   "Appointments": {
     "title": "已安排的预约",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "我的门店",
-    "subtitle": "门店不会被删除：请填写原因后停用。",
+    "subtitle": "填写原因停用门店，或永久删除（需输入确认）。",
     "new": "新建门店",
     "createTitle": "新建门店",
     "agency": "门店",
@@ -1961,7 +2022,14 @@
       "byType": "按类型的支出",
       "noExpense": "暂无支出记录。"
     },
-    "reservationsTab": "预订"
+    "reservationsTab": "预订",
+    "planningTab": "排期与预订",
+    "planningViews": "排期视图",
+    "view": {
+      "calendar": "日历",
+      "timeline": "时间轴",
+      "table": "表格"
+    }
   },
   "Inspection": {
     "intro": "验车记录保护押金并解决纠纷：里程、燃油、损伤和照片，由客户在手机或平板上签名。",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "客户签名",
       "today": "今天日期",
       "company_logo_img": "标志"
-    }
+    },
+    "signClient": "客户签名",
+    "signAgency": "门店签名",
+    "signNow": "签名",
+    "signed": "签名已保存。",
+    "readApproved": "已阅读并同意 — 待签名",
+    "signHint": "请用手指或鼠标在框内签名。",
+    "close": "关闭",
+    "signerName": "签名人姓名",
+    "saveSignature": "保存签名"
   },
   "AlertSettings": {
     "title": "提醒",
@@ -2165,7 +2242,8 @@
       "inDays": "{count} 天后",
       "kmLeft": "还剩 {km} 公里",
       "kmOver": "已超 {km} 公里"
-    }
+    },
+    "markAllRead": "全部已读"
   },
   "WhatsApp": {
     "confirm": "{name} 您好，您的预订 {reference} 已确认 ✅\n🚗 {car}\n📅 {start} 至 {end}\n📍 取车：{agency}\n📍 还车：{returnAgency}\n💰 总计：{total}\n\n{docs}\n\n您的预订：{link}",
@@ -2225,5 +2303,156 @@
     "today": "今天，{date}",
     "range": "前 2 个月至后 3 个月",
     "overdue": "出租中，逾期未还（应于 {date}）"
+  },
+  "Delete": {
+    "delete": "删除",
+    "deleteN": "删除（{count}）",
+    "cancel": "取消",
+    "done": "{count, plural, other {已删除 # 条记录}}。",
+    "typePhrase": "请输入 <b>{phrase}</b> 以确认：",
+    "title": {
+      "agency": "{count, plural, other {删除 # 个门店}}",
+      "manager": "{count, plural, other {删除 # 位管理员}}",
+      "client": "{count, plural, other {删除 # 位客户}}"
+    },
+    "body": {
+      "agency": "永久删除：{count, plural, other {门店}}将从列表和网站中消失。过往预订保留在历史中。仍有车辆的门店无法删除。",
+      "manager": "永久删除：{count, plural, other {管理员}}将无法登录并从列表中消失。其过往操作保留在历史中。",
+      "client": "永久删除：邮箱和电话将被清除，无法再登录。姓名保留在过往预订中。若有进行中或即将开始的租赁则无法删除。"
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "发送设置",
+    "noKey": "没有 Resend 密钥（RESEND_API_KEY）：不会发送任何邮件。请在 Netlify 环境变量中添加。",
+    "testSender": "发件人是 Resend 的测试地址（{from}）：只有发给 Resend 账户所有者的邮件会送达。请在 Resend 中验证您的域名，然后在 Netlify 中设置 EMAIL_FROM（例如 Dizy Cars <contact@dizy-cars.com>）。",
+    "ready": "可以发送：发件人 {from}。",
+    "testTo": "测试地址",
+    "sendTest": "发送测试邮件",
+    "testSent": "测试邮件已发送至 {to}。",
+    "testSkipped": "邮件未发送：缺少 Resend 密钥。",
+    "testFailed": "发送失败：{error}",
+    "switchesTitle": "发送的邮件",
+    "switchesHint": "取消勾选即可停止发送该邮件。安全类邮件和手动发送的邮件始终会发送。",
+    "save": "保存",
+    "saved": "邮件设置已保存。",
+    "logTitle": "发送记录",
+    "logHint": "最近的邮件：收件人、状态及错误。",
+    "logEmpty": "暂无邮件。",
+    "colDate": "日期",
+    "colKind": "邮件",
+    "colTo": "收件人",
+    "colStatus": "状态",
+    "group": {
+      "clients": "客户",
+      "reservations": "预订",
+      "fleet": "车辆",
+      "team": "团队",
+      "site": "网站",
+      "always": "始终发送"
+    },
+    "status": {
+      "sent": "已发送",
+      "failed": "失败",
+      "skipped": "未发送",
+      "disabled": "已停用"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "新客户注册",
+        "to": "欢迎客户并通知管理员"
+      },
+      "client_invite": {
+        "label": "团队添加的客户邀请",
+        "to": "客户"
+      },
+      "client_deactivated": {
+        "label": "客户账户停用",
+        "to": "客户"
+      },
+      "client_reactivated": {
+        "label": "客户账户重新启用",
+        "to": "客户"
+      },
+      "client_deleted": {
+        "label": "客户账户删除",
+        "to": "客户"
+      },
+      "reservation_created": {
+        "label": "新预订",
+        "to": "客户、管理员、门店和车辆的管理员"
+      },
+      "reservation_confirmed": {
+        "label": "预订确认",
+        "to": "客户：摘要、地点、缺少的证件"
+      },
+      "reservation_rejected": {
+        "label": "预订被拒绝",
+        "to": "客户"
+      },
+      "reservation_cancelled": {
+        "label": "预订取消",
+        "to": "客户"
+      },
+      "extension_request": {
+        "label": "延期申请",
+        "to": "管理员和负责人：接受／拒绝"
+      },
+      "extension_decision": {
+        "label": "延期答复",
+        "to": "客户"
+      },
+      "car_created": {
+        "label": "新车辆",
+        "to": "管理员和管理人员"
+      },
+      "car_updated": {
+        "label": "车辆数据修改",
+        "to": "车辆团队"
+      },
+      "car_agency_assigned": {
+        "label": "车辆关联门店",
+        "to": "门店管理人员"
+      },
+      "manager_invite": {
+        "label": "管理人员邀请",
+        "to": "管理人员"
+      },
+      "manager_password_set": {
+        "label": "管理人员新密码",
+        "to": "管理人员"
+      },
+      "manager_agency_joined": {
+        "label": "门店新管理人员",
+        "to": "门店管理人员"
+      },
+      "contact_message": {
+        "label": "联系表单留言",
+        "to": "网站联系地址"
+      },
+      "password_reset": {
+        "label": "忘记密码",
+        "to": "始终发送（安全）"
+      },
+      "marketing": {
+        "label": "营销活动",
+        "to": "手动发送"
+      },
+      "prospect_followup": {
+        "label": "潜在客户跟进",
+        "to": "手动发送"
+      },
+      "test": {
+        "label": "测试邮件",
+        "to": "手动发送"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "{name}，请设置密码",
+    "body": "为保护您的账户和预订，请设置密码（至少 10 个字符）。您将用它配合邮箱或手机号登录。",
+    "confirm": "再次输入密码",
+    "mismatch": "两次输入的密码不一致。",
+    "save": "保存密码",
+    "logout": "退出登录"
   }
 }

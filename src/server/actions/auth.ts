@@ -1,7 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { and, eq, gt, isNotNull, isNull } from "drizzle-orm";
+import { and, desc, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { AuthError } from "next-auth";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
@@ -10,6 +10,7 @@ import { db } from "@/db";
 import { auditLogs, clientProfiles, managerEvents, managers, passwordTokens, users } from "@/db/schema";
 import { guestClientSchema } from "@/lib/validation";
 import { toE164 } from "@/lib/phone";
+import { notifyClientRegistered } from "@/server/notifications";
 import { INVITATION_PENDING } from "@/lib/manager-status";
 import { sendPasswordReset } from "@/server/email";
 import { hashToken, issuePasswordToken } from "@/server/tokens";
@@ -103,6 +104,8 @@ export async function registerAction(
       await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp });
       await tx.insert(auditLogs).values({ actorId: u.id, entity: "client", entityId: u.id, action: "create", changes: { source: "register", city: g.city } });
     });
+    const [created] = await db.select({ id: users.id }).from(users).where(eq(users.phone, phone)).orderBy(desc(users.createdAt)).limit(1);
+    if (created) await notifyClientRegistered(created.id, "register").catch((e) => console.error("[email] inscription", e));
     const target = callbackUrl?.startsWith(`/${locale}/`) ? callbackUrl : `/${locale}/account`;
     try {
       await signIn("credentials", { email: g.email ?? phone, password: g.password, redirect: false });

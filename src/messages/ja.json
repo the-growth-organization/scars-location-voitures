@@ -253,7 +253,9 @@
     "receivedTitle": "リクエストを受け付けました",
     "receivedBody": "リクエスト {ref} を受け付けました。店舗から最大{hours, plural, other {#時間}}以内にご連絡します。",
     "existingAccountLogin": "この情報のアカウントがすでにあります。ログインして予約をご確認ください。",
-    "loginToFollow": "ログインして予約を確認"
+    "loginToFollow": "ログインして予約を確認",
+    "delivery": "配車",
+    "placeHint": "この都市内の、店舗と合意した住所へお届けします。"
   },
   "Extras": {
     "child_seat": "チャイルドシート",
@@ -336,8 +338,14 @@
       "extension_refused": "延長却下",
       "extension_pending": "延長保留中",
       "document": "書類を提出：{detail}",
-      "profile": "情報を更新"
-    }
+      "profile": "情報を更新",
+      "registered": "会員登録",
+      "login": "ログイン",
+      "logout": "ログアウト",
+      "password_set": "パスワード設定"
+    },
+    "tabDocuments": "旅行書類",
+    "travelDocsTitle": "旅行書類"
   },
   "Auth": {
     "loginTitle": "ログイン",
@@ -423,11 +431,12 @@
     "documentation": "ドキュメント",
     "contract": "契約書",
     "extras": "オプション",
-    "seo": "SEO"
+    "seo": "SEO",
+    "allCars": "すべての車"
   },
   "Managers": {
     "title": "マネージャー",
-    "subtitle": "マネージャーは削除せず、理由を記入して無効化します。",
+    "subtitle": "理由を入力してマネージャーを無効化するか、完全に削除します（確認入力が必要）。",
     "new": "マネージャーを追加",
     "editTitle": "{name}を編集",
     "createTitle": "新しいマネージャー",
@@ -1005,7 +1014,7 @@
     "email_failed": "メールを送信できませんでした（Resendのドメインを確認してください）。",
     "email_not_configured": "メール送信が設定されていません（RESEND_API_KEY）。",
     "no_client_email": "顧客にメールアドレスがありません。",
-    "agency_has_cars": "この店舗にはまだ稼働中の車両があります。先に別の店舗へ移すか無効化してください。",
+    "agency_has_cars": "この店舗にはまだ{count, plural, other {#台}}の車があります：削除する前に移動または無効化してください。",
     "validation_reserved": "この予約を承認できるのは、管理者と出発店舗の責任者のみです。",
     "admin_protected": "管理者アカウントは無効化や招待の送信ができません。",
     "contact_unavailable": "現在メッセージを送信できません。WhatsAppまたはお電話でご連絡ください。",
@@ -1016,7 +1025,12 @@
     "license_expired": "免許証の有効期限が返却日より前に切れます。",
     "extension_pending": "延長リクエストはすでに保留中です。",
     "acceptTerms": "約款に同意する必要があります。",
-    "time": "無効な時刻"
+    "time": "無効な時刻",
+    "client_has_reservations": "{count, plural, other {#名}}の顧客に貸出中または予定の予約があります：削除する前に終了またはキャンセルしてください。",
+    "delete_phrase": "確認フレーズが一致しません。",
+    "delete_self": "自分のアカウントは削除できません。",
+    "already_signed": "この契約はすでに署名済みです。",
+    "mismatch": "2つのパスワードが一致しません。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "ご提出いただきたい書類：",
     "missingDocsHow": "このメールに写真を添付して返信するか、下のボタンから予約ページに直接アップロードしてください。",
     "docsComplete": "すべての書類を受け取りました。ありがとうございます！",
-    "viewThisReservation": "予約を見る"
+    "viewThisReservation": "予約を見る",
+    "testSubject": "Dizy Cars テストメール",
+    "testTitle": "正常に動作しています！",
+    "testBody": "このメッセージが届いていれば、メール送信は正しく設定されています。",
+    "welcomeSubject": "Dizy Carsへようこそ",
+    "welcomeTitle": "{name} 様、ようこそ！",
+    "welcomeBody": "アカウントが作成されました。数クリックで予約し、予約の確認や旅行書類のアップロードができます。",
+    "btnMyAccount": "マイページ",
+    "newClientSubject": "新規顧客：{name}",
+    "newClientTitle": "新規顧客が登録しました",
+    "newClientBody": "{name} 様が登録しました（{source}）。\n連絡先：{contact}\n都市：{city}",
+    "btnClient": "顧客情報を見る",
+    "source": {
+      "register": "サイトで登録",
+      "booking": "予約時",
+      "social": "SNS",
+      "staff": "スタッフが追加"
+    },
+    "client_deactivatedSubject": "Dizy Carsアカウントが無効になりました",
+    "client_deactivatedTitle": "{name} 様",
+    "client_deactivatedBody": "アカウントが無効になり、ログインできなくなりました。ご質問はこのメールにご返信ください。",
+    "client_reactivatedSubject": "Dizy Carsアカウントが再び有効になりました",
+    "client_reactivatedTitle": "{name} 様",
+    "client_reactivatedBody": "アカウントが再び有効になりました。ログインできます。",
+    "client_deletedSubject": "Dizy Carsアカウントを削除しました",
+    "client_deletedTitle": "{name} 様",
+    "client_deletedBody": "アカウントと連絡先を削除しました。ご利用ありがとうございました。",
+    "carUpdatedSubject": "車両変更：{car}（{plate}）",
+    "carUpdatedTitle": "{car} が変更されました",
+    "carUpdatedBody": "{actor} が車両 {plate} を変更しました：",
+    "carField": {
+      "brand": "メーカー",
+      "model": "モデル",
+      "year": "年式",
+      "plateNumber": "ナンバー",
+      "category": "カテゴリー",
+      "fuel": "燃料",
+      "transmission": "変速機",
+      "seats": "座席数",
+      "colorName": "色",
+      "dailyPrice": "1日料金",
+      "deposit": "保証金",
+      "mileage": "走行距離",
+      "agencyId": "店舗",
+      "status": "ステータス"
+    }
   },
   "Activity": {
     "session_login": "ログイン",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "ログインボタン"
     },
     "language": "言語",
-    "languageHint": "{language} のテンプレート：言語ごとにテンプレートがあり、受信者には自分の言語のものが届きます。"
+    "languageHint": "{language} のテンプレート：言語ごとにテンプレートがあり、受信者には自分の言語のものが届きます。",
+    "templatesTitle": "メールテンプレート"
   },
   "Phone": {
     "country": "国：{country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, other {#名の顧客を有効化しました}}",
     "bulkDeactivated": "{count, plural, other {#名の顧客を無効化しました}}",
     "bulkDeactivateTitle": "{count, plural, other {#名の顧客を無効化}}",
-    "bulkDeactivateReason": "無効化の理由"
+    "bulkDeactivateReason": "無効化の理由",
+    "tabDocuments": "旅行書類"
   },
   "Appointments": {
     "title": "予定",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "店舗一覧",
-    "subtitle": "店舗は削除されません。理由を入力して無効化してください。",
+    "subtitle": "理由を入力して店舗を無効化するか、完全に削除します（確認入力が必要）。",
     "new": "新しい店舗",
     "createTitle": "新しい店舗",
     "agency": "店舗",
@@ -1961,7 +2022,14 @@
       "byType": "種類別の経費",
       "noExpense": "経費の記録はありません。"
     },
-    "reservationsTab": "予約"
+    "reservationsTab": "予約",
+    "planningTab": "スケジュールと予約",
+    "planningViews": "スケジュール表示",
+    "view": {
+      "calendar": "カレンダー",
+      "timeline": "タイムライン",
+      "table": "表"
+    }
   },
   "Inspection": {
     "intro": "車両チェックは保証金を守り、トラブルを解決します。走行距離、燃料、損傷、写真を記録し、顧客がスマホやタブレットで署名します。",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "顧客の署名",
       "today": "今日の日付",
       "company_logo_img": "ロゴ"
-    }
+    },
+    "signClient": "お客様の署名",
+    "signAgency": "店舗の署名",
+    "signNow": "署名する",
+    "signed": "署名を保存しました。",
+    "readApproved": "内容確認済み — 署名待ち",
+    "signHint": "枠内に指またはマウスで署名してください。",
+    "close": "閉じる",
+    "signerName": "署名者の氏名",
+    "saveSignature": "署名を保存"
   },
   "AlertSettings": {
     "title": "アラート",
@@ -2165,7 +2242,8 @@
       "inDays": "あと{count}日",
       "kmLeft": "残り{km} km",
       "kmOver": "{km} km超過"
-    }
+    },
+    "markAllRead": "すべて既読"
   },
   "WhatsApp": {
     "confirm": "{name} 様、ご予約 {reference} が確定しました ✅\n🚗 {car}\n📅 {start} 〜 {end}\n📍 受取：{agency}\n📍 返却：{returnAgency}\n💰 合計：{total}\n\n{docs}\n\nご予約：{link}",
@@ -2225,5 +2303,156 @@
     "today": "今日（{date}）",
     "range": "2か月前から3か月後まで",
     "overdue": "貸出中・返却遅延（予定 {date}）"
+  },
+  "Delete": {
+    "delete": "削除",
+    "deleteN": "削除（{count}）",
+    "cancel": "キャンセル",
+    "done": "{count, plural, other {#件を削除しました}}。",
+    "typePhrase": "確認のため <b>{phrase}</b> と入力してください：",
+    "title": {
+      "agency": "{count, plural, other {店舗を削除（#件）}}",
+      "manager": "{count, plural, other {マネージャーを削除（#名）}}",
+      "client": "{count, plural, other {顧客を削除（#名）}}"
+    },
+    "body": {
+      "agency": "完全に削除されます：{count, plural, other {店舗}}は一覧とサイトから消えます。過去の予約は履歴に残ります。車が残っている店舗は削除できません。",
+      "manager": "完全に削除されます：{count, plural, other {マネージャー}}はログインできなくなり、一覧から消えます。過去の操作は履歴に残ります。",
+      "client": "完全に削除されます：メールと電話番号が消去され、ログインできなくなります。氏名は過去の予約に残ります。貸出中または予定の予約がある場合は削除できません。"
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "送信設定",
+    "noKey": "Resendキー（RESEND_API_KEY）がありません：メールは送信されません。Netlifyの環境変数に追加してください。",
+    "testSender": "送信元はResendのテスト用アドレス（{from}）です：Resendアカウント所有者宛てのメールしか届きません。Resendでドメインを認証し、NetlifyでEMAIL_FROM（例：Dizy Cars <contact@dizy-cars.com>）を設定してください。",
+    "ready": "送信準備完了：送信元 {from}",
+    "testTo": "テスト送信先",
+    "sendTest": "テストメールを送信",
+    "testSent": "{to} にテストメールを送信しました。",
+    "testSkipped": "送信されませんでした：Resendキーがありません。",
+    "testFailed": "送信に失敗しました：{error}",
+    "switchesTitle": "送信するメール",
+    "switchesHint": "チェックを外すとそのメールは送信されません。セキュリティ関連と手動送信のメールは常に送信されます。",
+    "save": "保存",
+    "saved": "メール設定を保存しました。",
+    "logTitle": "送信履歴",
+    "logHint": "最新のメール：宛先、状態、エラー。",
+    "logEmpty": "まだメールはありません。",
+    "colDate": "日時",
+    "colKind": "メール",
+    "colTo": "宛先",
+    "colStatus": "状態",
+    "group": {
+      "clients": "顧客",
+      "reservations": "予約",
+      "fleet": "車両",
+      "team": "チーム",
+      "site": "サイト",
+      "always": "常に送信"
+    },
+    "status": {
+      "sent": "送信済み",
+      "failed": "失敗",
+      "skipped": "未送信",
+      "disabled": "無効"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "新規顧客の登録",
+        "to": "顧客へのウェルカム、管理者への通知"
+      },
+      "client_invite": {
+        "label": "スタッフが追加した顧客への招待",
+        "to": "顧客"
+      },
+      "client_deactivated": {
+        "label": "顧客アカウントの無効化",
+        "to": "顧客"
+      },
+      "client_reactivated": {
+        "label": "顧客アカウントの再有効化",
+        "to": "顧客"
+      },
+      "client_deleted": {
+        "label": "顧客アカウントの削除",
+        "to": "顧客"
+      },
+      "reservation_created": {
+        "label": "新規予約",
+        "to": "顧客、管理者、店舗と車両のマネージャー"
+      },
+      "reservation_confirmed": {
+        "label": "予約確定",
+        "to": "顧客：概要、場所、不足書類"
+      },
+      "reservation_rejected": {
+        "label": "予約却下",
+        "to": "顧客"
+      },
+      "reservation_cancelled": {
+        "label": "予約キャンセル",
+        "to": "顧客"
+      },
+      "extension_request": {
+        "label": "延長リクエスト",
+        "to": "管理者と責任者：承認／却下"
+      },
+      "extension_decision": {
+        "label": "延長への回答",
+        "to": "顧客"
+      },
+      "car_created": {
+        "label": "新しい車",
+        "to": "管理者とマネージャー"
+      },
+      "car_updated": {
+        "label": "車両データの変更",
+        "to": "車両チーム"
+      },
+      "car_agency_assigned": {
+        "label": "車両の店舗割り当て",
+        "to": "店舗のマネージャー"
+      },
+      "manager_invite": {
+        "label": "マネージャーの招待",
+        "to": "マネージャー"
+      },
+      "manager_password_set": {
+        "label": "マネージャーの新パスワード",
+        "to": "マネージャー"
+      },
+      "manager_agency_joined": {
+        "label": "店舗の新マネージャー",
+        "to": "店舗のマネージャー"
+      },
+      "contact_message": {
+        "label": "お問い合わせフォームのメッセージ",
+        "to": "サイトの連絡先"
+      },
+      "password_reset": {
+        "label": "パスワードを忘れた場合",
+        "to": "常に送信（セキュリティ）"
+      },
+      "marketing": {
+        "label": "マーケティングキャンペーン",
+        "to": "手動送信"
+      },
+      "prospect_followup": {
+        "label": "見込み客へのフォローアップ",
+        "to": "手動送信"
+      },
+      "test": {
+        "label": "テストメール",
+        "to": "手動送信"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "{name} 様、パスワードを設定してください",
+    "body": "アカウントと予約を守るため、パスワード（10文字以上）を設定してください。メールアドレスまたは電話番号と一緒に使います。",
+    "confirm": "パスワードを再入力",
+    "mismatch": "2つのパスワードが一致しません。",
+    "save": "パスワードを保存",
+    "logout": "ログアウト"
   }
 }

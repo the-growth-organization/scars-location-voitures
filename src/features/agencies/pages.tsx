@@ -17,6 +17,7 @@ import { ManagerAvatar } from "@/features/managers/manager-avatar";
 import { AgenciesTable } from "./agencies-table";
 import { AgencyForm } from "./agency-form";
 import { AgencyStatusButton } from "./agency-status";
+import { DeleteOneButton } from "@/components/delete-confirm";
 import { ManagerPicker, type PickerPerson } from "./manager-picker";
 
 type Base = "/admin" | "/manager";
@@ -119,7 +120,14 @@ export async function AgencyPage({ base, id, me, tab, locale }: { base: Base; id
         base={base}
         agencyId={a.agencyId}
         readOnly={!isAdmin || !a.isActive}
-        actions={isAdmin ? <AgencyStatusButton id={a.agencyId} name={a.name} active={a.isActive} /> : undefined}
+        actions={
+          isAdmin ? (
+            <div className="flex flex-wrap gap-2">
+              <AgencyStatusButton id={a.agencyId} name={a.name} active={a.isActive} />
+              <DeleteOneButton entity="agency" id={String(a.agencyId)} name={`${a.city} · ${a.name}`} listHref={`${base}/agencies`} />
+            </div>
+          ) : undefined
+        }
         initial={initial}
       />
     );

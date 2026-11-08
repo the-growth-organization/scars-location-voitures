@@ -20,7 +20,7 @@ import { formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { assertReservationInScope } from "@/server/agency-scope";
 import { sendReservationEmail } from "@/server/email";
-import { notifyClientInvite, notifyExtensionDecision, notifyExtensionRequest, notifyReservationCreated } from "@/server/notifications";
+import { notifyClientInvite, notifyClientRegistered, notifyExtensionDecision, notifyExtensionRequest, notifyReservationCreated } from "@/server/notifications";
 import { isLocale } from "@/i18n/config";
 import { computeDiscount, findApplicablePromotion, promotionLabel } from "@/server/promotions";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
@@ -62,10 +62,10 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
     car: `${r.car.brand} ${r.car.model}`,
     start: at(r.startDate, r.pickupTime),
     end: at(r.endDate, r.returnTime),
-    pickup: `${r.pickupAgency.city}, ${r.pickupAgency.name}`,
-    pickupAddress: r.pickupAgency.address,
-    returnAgency: `${r.returnAgency.city}, ${r.returnAgency.name}`,
-    returnAddress: r.returnAgency.address,
+    pickup: r.pickupPlace ?? `${r.pickupAgency.city}, ${r.pickupAgency.name}`,
+    pickupAddress: r.pickupPlace ? tb("placeHint") : r.pickupAgency.address,
+    returnAgency: r.returnPlace ?? `${r.returnAgency.city}, ${r.returnAgency.name}`,
+    returnAddress: r.returnPlace ? tb("placeHint") : r.returnAgency.address,
     driver: r.withDriver ? tb("yesDriver") : null,
     extras: r.extras.map((x) => extraName(x.extra, tx)).join(", ") || null,
     total: formatMoney(r.totalPrice, l),
@@ -217,6 +217,8 @@ export async function createReservation(
           returnTime: r.returnTime,
           withDriver: r.withDriver,
           driverTotal,
+          pickupPlace: r.pickupPlace,
+          returnPlace: r.returnPlace,
           locale: isLocale(locale) ? locale : "fr",
         })
         .returning({ id: reservations.id, reference: reservations.reference });
@@ -243,6 +245,7 @@ export async function createReservation(
 
     // Modèle "Réservation" (Administration) : client, administrateur et gestionnaires de la voiture.
     await notifyReservationCreated(createdRow.id).catch((e) => console.error("[email] réservation", e));
+    if (created) await notifyClientRegistered(clientId, "booking").catch((e) => console.error("[email] inscription", e));
     // Nouveau client avec un email : lien pour choisir son mot de passe et suivre sa réservation.
     let invited = false;
     if (created && guestEmail) {

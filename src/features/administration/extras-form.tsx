@@ -8,13 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { Panel } from "@/components/ui/misc";
 import { useRouter } from "@/i18n/navigation";
-import { cn, formatMoney } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { saveExtras } from "@/server/actions/admin-settings";
 
 type Row = { id?: number; name: string; price: number | string; pricing: "per_day" | "once"; isActive: boolean };
 
 /** Suppléments proposés à la réservation, et prix du chauffeur. */
-export function ExtrasForm({ initial, booking, locale }: { initial: Row[]; booking: { driverPricePerDay: number; responseHours: number }; locale: string }) {
+export function ExtrasForm({ initial, booking }: { initial: Row[]; booking: { driverPricePerDay: number; responseHours: number }; locale?: string }) {
   const t = useTranslations("ExtrasAdmin");
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
@@ -83,9 +83,7 @@ export function ExtrasForm({ initial, booking, locale }: { initial: Row[]; booki
       </Panel>
       <div className="space-y-4">
         <Panel className="space-y-4 p-5">
-          <Field label={t("driverPrice")} hint={t("driverPriceHint", { example: formatMoney(Number(b.driverPricePerDay) || 0, locale) })}>
-            {(p) => <Input {...p} type="number" min={0} step="1" value={b.driverPricePerDay} onChange={(e) => setB((s) => ({ ...s, driverPricePerDay: e.target.value }))} />}
-          </Field>
+          {/* Le chauffeur se règle comme un supplément (« Vous avez besoin d'un chauffeur ? ») dans la liste. */}
           <Field label={t("responseHours")} hint={t("responseHoursHint")}>
             {(p) => <Input {...p} type="number" min={1} max={72} value={b.responseHours} onChange={(e) => setB((s) => ({ ...s, responseHours: e.target.value }))} />}
           </Field>

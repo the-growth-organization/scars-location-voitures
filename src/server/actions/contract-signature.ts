@@ -1,0 +1,53 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { db } from "@/db";
+import { auditLogs, reservations } from "@/db/schema";
+import { assertReservationInScope } from "@/server/agency-scope";
+import { assertRole, toActionError, type ActionResult } from "@/server/guards";
+import { verifyUpload } from "@/server/uploads";
+
+const inputSchema = z.object({
+  reservationId: z.string().uuid(),
+  who: z.enum(["client", "agency"]),
+  name: z.string().trim().min(2, "required").max(160),
+  publicId: z.string().min(1).max(300),
+});
+
+/**
+ * Signature numérique du contrat, à l'agence (tablette, téléphone ou souris), comme pour l'état des lieux :
+ * le client signe, puis l'agent signe au nom de l'agence. Une signature enregistrée ne se modifie plus.
+ */
+export async function signContract(input: unknown): Promise<ActionResult> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    const p = inputSchema.safeParse(input);
+    if (!p.success) return { ok: false, error: "validation", fieldErrors: { name: "required" } };
+    await assertReservationInScope(staff, p.data.reservationId);
+    const [r] = await db
+      .select({ client: reservations.contractClientSignature, agency: reservations.contractAgencySignature, status: reservations.status })
+      .from(reservations)
+      .where(eq(reservations.id, p.data.reservationId))
+      .limit(1);
+    if (!r) return { ok: false, error: "not_found" };
+    if (r.status === "rejected" || r.status === "cancelled") return { ok: false, error: "invalid_status" };
+    if ((p.data.who === "client" ? r.client : r.agency) !== null) return { ok: false, error: "already_signed" };
+    const file = await verifyUpload(p.data.publicId, "document", "image");
+    const now = new Date();
+    await db
+      .update(reservations)
+      .set(
+        p.data.who === "client"
+          ? { contractClientSignature: file.publicId, contractClientSignedName: p.data.name, contractClientSignedAt: now }
+          : { contractAgencySignature: file.publicId, contractAgencySignedName: p.data.name, contractAgencySignedAt: now },
+      )
+      .where(eq(reservations.id, p.data.reservationId));
+    await db.insert(auditLogs).values({ actorId: staff.id, entity: "reservation", entityId: p.data.reservationId, action: "contract_signed", changes: { who: p.data.who, name: p.data.name } });
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}

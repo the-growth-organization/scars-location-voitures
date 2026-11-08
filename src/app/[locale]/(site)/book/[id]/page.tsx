@@ -82,7 +82,8 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
   const cookieCode = (await cookies()).get(PROMO_COOKIE)?.value;
   const suggestedPromo = one(sp.promo) ?? promos[0]?.code ?? cookieCode;
   const agencyParam = Number(one(sp.agency));
-  const pickup = agencyRows.find((a) => a.id === agencyParam)?.id ?? car.agencyId;
+  // Lieu de départ par défaut : l'agence de la voiture.
+  const pickup = agencyRows.some((a) => a.id === car.agencyId) ? car.agencyId : (agencyRows.find((a) => a.id === agencyParam)?.id ?? car.agencyId);
   const chosenExtras = (one(sp.extras) ?? "").split(",").map(Number).filter((n) => extraRows.some((x) => x.id === n));
   const terms = pageText(site, "terms", locale) ?? defaultPageText("terms", locale);
 

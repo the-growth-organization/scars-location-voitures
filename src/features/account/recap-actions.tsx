@@ -96,7 +96,7 @@ const KINDS = ["license_front", "license_back", "id_front", "id_back"] as const;
 type Kind = (typeof KINDS)[number];
 
 /** Pièces du client : permis et carte d'identité, recto et verso. */
-export function ClientDocuments({ reservationId, docs }: { reservationId: string; docs: Partial<Record<Kind, { id: number; createdAt: string }>> }) {
+export function ClientDocuments({ reservationId = null, docs, title }: { reservationId?: string | null; docs: Partial<Record<Kind, { id: number; createdAt: string }>>; title?: string }) {
   const t = useTranslations("Account");
   const te = useTranslations("Errors");
   const locale = useLocale();
@@ -129,7 +129,7 @@ export function ClientDocuments({ reservationId, docs }: { reservationId: string
 
   return (
     <section className="mt-8">
-      <h2 className="text-lg font-bold text-ink">{t("docsTitle")}</h2>
+      <h2 className="text-lg font-bold text-ink">{title ?? t("docsTitle")}</h2>
       <p className="mt-1 mb-4 text-sm text-ink-3">{t("docsHint")}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {KINDS.map((k) => {

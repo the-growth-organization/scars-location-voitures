@@ -102,6 +102,9 @@ export const reservationSchema = z
     pickupTime: z.preprocess(emptyToNullR, z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "time").nullable()).default(null),
     returnTime: z.preprocess(emptyToNullR, z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "time").nullable()).default(null),
     withDriver: z.boolean().default(false),
+    /** Lieu de départ / de restitution choisi parmi les villes du Maroc (vide = l'agence) */
+    pickupPlace: z.preprocess(emptyToNullR, z.string().trim().max(120).nullable()).default(null),
+    returnPlace: z.preprocess(emptyToNullR, z.string().trim().max(120).nullable()).default(null),
     /** Conditions de location acceptées (obligatoire) */
     acceptTerms: z.literal(true, { error: "acceptTerms" }),
   })
@@ -109,7 +112,7 @@ export const reservationSchema = z
 
 /** Informations complétées par un client connecté au moment de réserver (après une connexion sociale). */
 export const bookingProfileSchema = z.object({
-  civility: z.preprocess(emptyToNullR, z.enum(["male", "female"]).nullable()).default(null),
+  civility: z.enum(["male", "female"], { error: "required" }),
   firstName: z.string().trim().min(2, "required").max(120),
   lastName: z.string().trim().min(2, "required").max(120),
   city: z.string().trim().min(2, "required").max(120),
@@ -125,7 +128,8 @@ export type ReservationInput = z.infer<typeof reservationSchema>;
  * Nom, prénom, ville et téléphone obligatoires ; email et WhatsApp facultatifs.
  */
 export const guestClientSchema = z.object({
-  civility: z.preprocess(emptyToNullR, z.enum(["male", "female"]).nullable()).default(null),
+  // Civilité obligatoire à l'inscription d'un client.
+  civility: z.preprocess(emptyToNullR, z.enum(["male", "female"], { error: "required" })),
   lastName: z.string().trim().min(2, "required").max(120),
   firstName: z.string().trim().min(2, "required").max(120),
   city: z.string().trim().min(2, "required").max(120),

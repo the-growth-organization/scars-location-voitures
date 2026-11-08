@@ -9,7 +9,7 @@ import { auditLogs, clientProfiles, users } from "@/db/schema";
 import { clientSchema } from "@/lib/validation";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { searchClientsQuery, staffName, type ClientOption } from "@/server/queries/clients";
-import { notifyClientInvite } from "@/server/notifications";
+import { notifyClientInvite, notifyClientStatus } from "@/server/notifications";
 import { issuePasswordToken } from "@/server/tokens";
 
 /** Envoie au client l'email d'invitation (choisir son mot de passe puis compléter sa fiche). */
@@ -153,6 +153,7 @@ export async function setClientStatus(id: string, status: "active" | "deactivate
         .onConflictDoUpdate({ target: clientProfiles.userId, set: { deactivationReason: status === "deactivated" ? r.data : null, updatedBy: staff.id, updatedAt: new Date() } });
       await tx.insert(auditLogs).values({ actorId: staff.id, entity: "client", entityId: id, action: status === "deactivated" ? "deactivate" : "reactivate", changes: status === "deactivated" ? { reason: r.data } : null });
     });
+    await notifyClientStatus(id, status === "deactivated" ? "deactivated" : "reactivated", status === "deactivated" ? r.data : null).catch((e) => console.error("[email] statut client", e));
     revalidatePath(`/${await getLocale()}`, "layout");
     return { ok: true };
   } catch (err) {

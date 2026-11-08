@@ -159,14 +159,8 @@ export const DEFAULT_CONTRACT_BODY = `<h2>1. Le locataire</h2>
   <li>En cas d'accident ou de panne, le locataire prévient immédiatement l'agence.</li>
   <li>Tout retard non signalé peut être facturé comme une journée supplémentaire.</li>
   <li>La caution est restituée au retour du véhicule, après vérification de son état.</li>
-</ol>
-
-<table style="width:100%;margin-top:32px">
-  <tr>
-    <td style="width:50%;vertical-align:top">Signature du loueur<br><br><br></td>
-    <td style="width:50%;vertical-align:top">Signature du locataire (lu et approuvé)<br>{client_signature_img}</td>
-  </tr>
-</table>`;
+</ol>`;
+// Les signatures (client et agence) sont ajoutées sous le contrat, avec leur cadre de signature numérique.
 
 /** Styles appliqués au contrat (écran et impression). */
 export const CONTRACT_CSS = `

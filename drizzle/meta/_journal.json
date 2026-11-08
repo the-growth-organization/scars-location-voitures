@@ -134,6 +134,13 @@
       "when": 1794082535371,
       "tag": "0018_agencies_catalogue_agdal",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1794138260734,
+      "tag": "0019_deletions_places_contract_emails",
+      "breakpoints": true
     }
   ]
 }

@@ -19,7 +19,7 @@ export async function teamPresence(): Promise<ActionResult<TeamMember[]>> {
     const res = await db.execute<{ id: string; name: string; photo_url: string | null; role: "admin" | "manager"; last_seen_at: string | null }>(sql`
       SELECT m.id, m.first_name || ' ' || m.last_name AS name, m.photo_url, u.role, u.last_seen_at
       FROM managers m JOIN users u ON u.id = m.user_id
-      WHERE m.status = 'active' AND u.role IN ('admin', 'manager')
+      WHERE m.status = 'active' AND m.deleted_at IS NULL AND u.deleted_at IS NULL AND u.role IN ('admin', 'manager')
       ORDER BY u.last_seen_at DESC NULLS LAST, m.last_name`);
     const now = Date.now();
     return {

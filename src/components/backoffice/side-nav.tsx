@@ -2,14 +2,24 @@
 
 import { BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
+import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const ICONS = { dashboard: LayoutGrid, managers: UsersRound, fleet: CarFront, reservations: CalendarRange, profile: CircleUserRound, security: ShieldCheck, administration: Mails, clients: Contact, agencies: Building2, marketing: Megaphone, site: Globe, documentation: BookOpen, contract: FileSignature, extras: PackagePlus, seo: SearchCheck };
-export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean };
+export type NavChild = { href: string; label: string; exactQuery?: boolean };
+export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean; children?: NavChild[] };
 
 export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean }) {
   const pathname = usePathname();
+  const search = useSearchParams();
+  // Sous-menu : actif si l'adresse et le paramètre « agency » correspondent.
+  const childActive = (c: NavChild) => {
+    const [path, qs] = c.href.split("?");
+    if (pathname !== path) return false;
+    const want = new URLSearchParams(qs ?? "").get("agency");
+    return (search.get("agency") ?? null) === want;
+  };
   const isActive = (i: NavItem) => (i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(`${i.href}/`));
 
   if (mobile) {
@@ -23,12 +33,21 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
             {items.map((i) => {
               const Icon = ICONS[i.icon];
               return (
-                <DropdownMenu.Item key={i.href} asChild>
-                  <Link href={i.href} className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm outline-none data-[highlighted]:bg-chalk", isActive(i) ? "font-semibold text-majorelle" : "text-ink-2")}>
-                    <Icon className="size-4" />
-                    {i.label}
-                  </Link>
-                </DropdownMenu.Item>
+                <div key={i.href}>
+                  <DropdownMenu.Item asChild>
+                    <Link href={i.href} className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm outline-none data-[highlighted]:bg-chalk", isActive(i) ? "font-semibold text-majorelle" : "text-ink-2")}>
+                      <Icon className="size-4" />
+                      {i.label}
+                    </Link>
+                  </DropdownMenu.Item>
+                  {i.children?.map((c) => (
+                    <DropdownMenu.Item key={c.href} asChild>
+                      <Link href={c.href} className={cn("ms-7 flex items-center rounded-lg px-3 py-2 text-sm outline-none data-[highlighted]:bg-chalk", childActive(c) ? "font-semibold text-majorelle" : "text-ink-3")}>
+                        {c.label}
+                      </Link>
+                    </DropdownMenu.Item>
+                  ))}
+                </div>
               );
             })}
           </DropdownMenu.Content>
@@ -43,8 +62,8 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
         const Icon = ICONS[i.icon];
         const active = isActive(i);
         return (
+          <div key={i.href}>
           <Link
-            key={i.href}
             href={i.href}
             aria-current={active ? "page" : undefined}
             className={cn(
@@ -56,6 +75,25 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
             <Icon className="size-[18px]" />
             {i.label}
           </Link>
+          {i.children && (
+            <ul className="mt-0.5 mb-1 ms-[1.35rem] space-y-0.5 border-s border-mist ps-2">
+              {i.children.map((c) => {
+                const on = childActive(c);
+                return (
+                  <li key={c.href}>
+                    <Link
+                      href={c.href}
+                      aria-current={on ? "page" : undefined}
+                      className={cn("block truncate rounded-lg px-2.5 py-1.5 text-[13px] transition-colors", on ? "bg-majorelle-soft font-semibold text-majorelle" : "text-ink-3 hover:bg-chalk hover:text-ink")}
+                    >
+                      {c.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          </div>
         );
       })}
     </nav>

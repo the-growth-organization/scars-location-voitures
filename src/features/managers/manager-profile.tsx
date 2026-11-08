@@ -12,6 +12,7 @@ import { StaffHeader } from "./staff-header";
 import { ManagerForm } from "./manager-form";
 import { AdminSetPasswordForm, PasswordForm } from "@/features/profile/profile-form";
 import { ManagerActions } from "./manager-actions";
+import { DeleteOneButton } from "@/components/delete-confirm";
 import { ManagerCardExport } from "./managers-table";
 import { RentalsTab } from "./rentals-tab";
 import { DealsTab } from "./deals-tab";
@@ -177,7 +178,12 @@ export async function ManagerProfile({
         canEdit={isAdmin && display !== "deactivated"}
         canOpenDocs={isAdmin}
         statusActions={
-          isAdmin ? <ManagerActions id={m.id} name={name} status={display} canResendInvite={!m.user.hasPassword && display === "active"} /> : undefined
+          isAdmin ? (
+            <>
+              <ManagerActions id={m.id} name={name} status={display} canResendInvite={!m.user.hasPassword && display === "active"} />
+              {m.user.role !== "admin" && <DeleteOneButton entity="manager" id={m.id} name={name} listHref="/admin/managers" />}
+            </>
+          ) : undefined
         }
         initial={formInitial}
         existingDocs={m.documents.map((d) => d.kind)}

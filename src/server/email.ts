@@ -4,6 +4,10 @@ import { createTranslator } from "next-intl";
 import { isLocale, localeMeta, type Locale } from "@/i18n/config";
 import { emailButton, fillTemplate, type TemplateKey } from "@/lib/email-template-defs";
 import { getTemplate } from "@/server/email-templates";
+import { db } from "@/db";
+import { emailLogs } from "@/db/schema";
+import { getEmailSettings } from "@/server/app-settings";
+import { SWITCHABLE_KINDS, type EmailKind } from "@/lib/email-kinds";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const FROM = process.env.EMAIL_FROM ?? "Dizy Cars <onboarding@resend.dev>";
@@ -34,40 +38,70 @@ function layout(locale: Locale, title: string, body: string, cta?: { label: stri
   </table></td></tr></table></body></html>`;
 }
 
-async function send(to: string | null | undefined, subject: string, html: string) {
+/** L'adresse d'expédition est celle de test de Resend : seuls les emails vers le titulaire du compte Resend partent. */
+export const EMAIL_SETUP = { hasKey: Boolean(resend), from: FROM, testSender: FROM.includes("resend.dev") };
+
+/** Ce type d'email est-il activé (Administration → Emails) ? */
+export async function emailEnabled(kind: EmailKind) {
+  if (!(SWITCHABLE_KINDS as readonly string[]).includes(kind)) return true;
+  const s = await getEmailSettings().catch(() => ({ disabled: [] as string[] }));
+  return !s.disabled.includes(kind);
+}
+
+async function logEmail(kind: string, to: string, subject: string, status: "sent" | "failed" | "skipped" | "disabled", error?: string | null) {
+  await db
+    .insert(emailLogs)
+    .values({ kind, toEmail: to.slice(0, 255), subject: subject.slice(0, 500), status, error: error?.slice(0, 1000) ?? null })
+    .catch((e) => console.error("[email] journal", e));
+}
+
+/**
+ * Envoi d'un email, avec contrôle du réglage et trace dans le journal (Administration → Emails).
+ * Ne lève jamais : un email qui échoue ne doit pas faire échouer l'action de l'utilisateur.
+ */
+async function deliver(kind: EmailKind, to: string | null | undefined, subject: string, html: string, replyTo?: string | null) {
   if (!to) return { skipped: true as const };
-  if (!resend) {
-    console.info(`[email] RESEND_API_KEY absent — email non envoyé à ${to} : ${subject}`);
+  if (!(await emailEnabled(kind))) {
+    await logEmail(kind, to, subject, "disabled");
     return { skipped: true as const };
   }
-  const { error } = await resend.emails.send({ from: FROM, to, subject, html });
-  if (error) console.error("[email] échec Resend", error);
-  return { skipped: false as const, error };
+  if (!resend) {
+    console.info(`[email] RESEND_API_KEY absent — email non envoyé à ${to} : ${subject}`);
+    await logEmail(kind, to, subject, "skipped", "RESEND_API_KEY absent");
+    return { skipped: true as const };
+  }
+  try {
+    const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...(replyTo ? { replyTo } : {}) });
+    if (error) console.error("[email] échec Resend", error);
+    await logEmail(kind, to, subject, error ? "failed" : "sent", error ? `${error.name}: ${error.message}` : null);
+    return { skipped: false as const, error };
+  } catch (err) {
+    console.error("[email] échec Resend", err);
+    await logEmail(kind, to, subject, "failed", (err as Error).message);
+    return { skipped: false as const, error: err };
+  }
+}
+
+/** Email de test : vérifie la configuration d'envoi depuis Administration → Emails. */
+export async function sendTestEmail(to: string, locale: string) {
+  const { t, locale: l } = await translator(locale);
+  return deliver("test", to, t("testSubject"), layout(l, t("testTitle"), `<p>${escapeHtml(t("testBody"))}</p>`));
 }
 
 /** Message envoyé depuis le formulaire de la page Contact du site public. */
 export async function sendContactMessage(opts: { to: string; name: string; email: string; phone?: string | null; message: string; locale: string }) {
-  if (!resend) {
-    console.info(`[email] RESEND_API_KEY absent — message de contact de ${opts.email} non transmis`);
-    return { skipped: true as const };
-  }
   const body = `<p><strong>${escapeHtml(opts.name)}</strong> &lt;${escapeHtml(opts.email)}&gt;${opts.phone ? ` · ${escapeHtml(opts.phone)}` : ""} · ${escapeHtml(opts.locale)}</p>
 <p style="white-space:pre-wrap">${escapeHtml(opts.message)}</p>`;
-  const { error } = await resend.emails.send({
-    from: FROM,
-    to: opts.to,
-    replyTo: opts.email,
-    subject: `Contact — ${opts.name}`,
-    html: layout("fr", `Message de ${opts.name}`, body),
-  });
-  if (error) throw new Error(error.message);
-  return { sent: true as const };
+  const r = await deliver("contact_message", opts.to, `Contact — ${opts.name}`, layout("fr", `Message de ${opts.name}`, body), opts.email);
+  if (!r.skipped && r.error) throw new Error("send_failed");
+  return r.skipped ? { skipped: true as const } : { sent: true as const };
 }
 
 export async function sendManagerInvite(opts: { to: string; firstName: string; token: string; locale?: string }) {
   const { t, locale } = await translator(opts.locale ?? "fr");
   const href = `${APP_URL}/${locale}/set-password?token=${opts.token}`;
-  return send(
+  return deliver(
+    "manager_invite",
     opts.to,
     t("inviteSubject"),
     layout(locale, t("inviteTitle", { name: opts.firstName }), `<p>${escapeHtml(t("inviteBody"))}</p>`, {
@@ -80,7 +114,7 @@ export async function sendManagerInvite(opts: { to: string; firstName: string; t
 export async function sendPasswordReset(opts: { to: string; token: string; locale?: string }) {
   const { t, locale } = await translator(opts.locale ?? "fr");
   const href = `${APP_URL}/${locale}/set-password?token=${opts.token}`;
-  return send(opts.to, t("resetSubject"), layout(locale, t("resetTitle"), `<p>${escapeHtml(t("resetBody"))}</p>`, { label: t("resetCta"), href }));
+  return deliver("password_reset", opts.to, t("resetSubject"), layout(locale, t("resetTitle"), `<p>${escapeHtml(t("resetBody"))}</p>`, { label: t("resetCta"), href }));
 }
 
 export type ReservationMail = {
@@ -138,21 +172,18 @@ export async function sendReservationEmail(kind: "received" | "confirmed" | "rej
   const body = `<p>${escapeHtml(t(`${kind}Body`))}</p>${reason}<table width="100%" style="border-top:1px solid #e3e5ef;margin-top:14px">${rows}</table>${extra}`;
   if (!r.to) return { skipped: true as const };
   const html = layout(locale, t(`${kind}Title`), body, { label: t("viewThisReservation"), href: link });
-  if (!resend) return send(r.to, t(`${kind}Subject`, { ref: r.reference }), html);
-  const { error } = await resend.emails.send({ from: FROM, to: r.to, subject: t(`${kind}Subject`, { ref: r.reference }), html, ...(r.replyTo ? { replyTo: r.replyTo } : {}) });
-  if (error) console.error("[email] échec Resend", error);
-  return { skipped: false as const, error };
+  return deliver(kind === "received" ? "reservation_created" : (`reservation_${kind}` as EmailKind), r.to, t(`${kind}Subject`, { ref: r.reference }), html, r.replyTo);
 }
 
 /** Email simple : titre, texte (sauts de ligne conservés) et boutons. */
-export async function sendSimpleEmail(to: string, locale: string, subject: string, title: string, text: string, buttons: { label: string; href: string }[] = []) {
+export async function sendSimpleEmail(kind: EmailKind, to: string, locale: string, subject: string, title: string, text: string, buttons: { label: string; href: string }[] = []) {
   const l: Locale = isLocale(locale) ? locale : "fr";
   const body =
     escapeHtml(text).replace(/\n/g, "<br>") +
     (buttons.length
       ? `<p style="margin:24px 0 0">${buttons.map((b, i) => `<a href="${b.href}" style="display:inline-block;margin:0 8px 8px 0;background:${i ? "#ffffff" : "#4b3fd8"};color:${i ? "#4b3fd8" : "#ffffff"};border:1px solid #4b3fd8;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:700">${escapeHtml(b.label)}</a>`).join("")}</p>`
       : "");
-  return send(to, subject, layout(l, title, body));
+  return deliver(kind, to, subject, layout(l, title, body));
 }
 
 /** Habillage Dizy Cars autour du contenu d'un modèle (en-tête, liseré, carte blanche). */
@@ -184,7 +215,8 @@ export async function sendTemplate(key: TemplateKey, recipients: { to: string | 
     const locale: Locale = isLocale(r.locale ?? "") ? (r.locale as Locale) : "fr";
     const tpl = await getTemplate(key, locale);
     const vars = { site: "Dizy Cars", ...r.vars };
-    const res = await send(r.to, fillTemplate(tpl.subject, vars, { html: false }), brandedEmail(fillTemplate(tpl.html, vars, { html: true }), locale)).catch((e) => {
+    const kind: EmailKind = key === "marketing_promotion" ? "marketing" : key;
+    const res = await deliver(kind, r.to, fillTemplate(tpl.subject, vars, { html: false }), brandedEmail(fillTemplate(tpl.html, vars, { html: true }), locale)).catch((e) => {
       console.error(`[email] modèle ${key} vers ${r.to}`, e);
       return { skipped: false as const, error: e };
     });

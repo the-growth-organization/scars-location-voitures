@@ -32,10 +32,11 @@ export async function listAgencies() {
                                      'phone', m.phone, 'email', u.email, 'photoUrl', m.photo_url, 'active', m.status = 'active')
                     ORDER BY m.last_name, m.first_name)
               FROM manager_agencies ma JOIN managers m ON m.id = ma.manager_id JOIN users u ON u.id = m.user_id
-             WHERE ma.agency_id = a.id AND ma.is_responsible) AS responsibles,
+             WHERE ma.agency_id = a.id AND ma.is_responsible AND m.deleted_at IS NULL) AS responsibles,
            a.deactivation_reason, a.updated_at, a.website_url, a.facebook_url, a.instagram_url, a.linkedin_url, a.x_url, a.tiktok_url,
            (SELECT count(*)::int FROM cars c WHERE c.agency_id = a.id AND c.status <> 'deactivated') AS cars
     FROM agencies a
+    WHERE a.deleted_at IS NULL
     ORDER BY a.is_active DESC, a.city, a.name
   `);
   return res.rows.map((r) => ({

@@ -166,7 +166,6 @@ export async function notifyReservationCreated(reservationId: string) {
     with: { car: true, client: true, pickupAgency: true, returnAgency: true, promotion: true, extras: { with: { extra: true } } },
   });
   if (!r) return;
-  const { staff } = await staffFor(r.carId);
   const varsFor = async (locale: string | null) => {
     const { e, x, m, date, money, locale: l } = await tr(locale);
     return {
@@ -193,24 +192,25 @@ export async function notifyReservationCreated(reservationId: string) {
         remise: money(r.discountAmount ?? 0),
         total: money(r.totalPrice),
         caution: money(r.deposit),
-        agence_depart: `${r.pickupAgency.city}, ${r.pickupAgency.name}`,
-        agence_retour: `${r.returnAgency.city}, ${r.returnAgency.name}`,
+        agence_depart: r.pickupPlace ?? `${r.pickupAgency.city}, ${r.pickupAgency.name}`,
+        agence_retour: r.returnPlace ?? `${r.returnAgency.city}, ${r.returnAgency.name}`,
         numero_vol: r.flightNumber ?? "",
       },
     };
   };
   const recipients = [];
   const c = await varsFor(r.locale);
-  // Équipe qui décide : administrateur, responsables de l'agence de la voiture et responsables de la voiture.
-  const deciders = await reservationDeciders(r.id);
+  // Équipe : administrateur, responsables et gestionnaires de l'agence, gestionnaires et responsables de la voiture.
+  const team = await reservationTeam(r.id);
   const clientLink = `${APP_BASE_URL}/${c.l}/account/reservations/${r.id}`;
   recipients.push({ to: r.client.email, locale: c.l, vars: { ...c.vars, destinataire: r.driverFirstName, lien_reservation: clientLink, bouton_reservation: emailButton(c.m("tplBtnBooking"), clientLink) } });
-  void staff;
-  for (const s of deciders) {
+  for (const s of team) {
     const v = await varsFor(s.locale);
     const link = `${APP_BASE_URL}/${v.l}/${s.role === "admin" ? "admin" : "manager"}/reservations/${r.id}`;
-    // Deux boutons : accepter ou refuser (la fiche s'ouvre sur la décision).
-    const buttons = `${emailButton(v.m("tplBtnAccept"), `${link}?decide=confirm`)} ${emailButton(v.m("tplBtnRefuse"), `${link}?decide=reject`)}`;
+    // Ceux qui décident : deux boutons, accepter ou refuser (la fiche s'ouvre sur la décision). Les autres : voir la réservation.
+    const buttons = s.can_decide
+      ? `${emailButton(v.m("tplBtnAccept"), `${link}?decide=confirm`)} ${emailButton(v.m("tplBtnRefuse"), `${link}?decide=reject`)}`
+      : emailButton(v.m("tplBtnBooking"), link);
     recipients.push({ to: s.email, locale: v.l, vars: { ...v.vars, destinataire: s.name, lien_reservation: link, bouton_reservation: buttons } });
   }
   await sendTemplate("reservation_created", recipients);
@@ -383,18 +383,32 @@ export async function sendMarketingCampaign(campaignId: number) {
 
 /** Qui accepte ou refuse une réservation : l'administrateur, les responsables de l'agence de la voiture et ceux de la voiture. */
 export async function reservationDeciders(reservationId: string) {
-  const res = await db.execute<{ email: string; name: string; role: "admin" | "manager"; locale: string | null }>(sql`
-    SELECT DISTINCT u.email, COALESCE(m.first_name, u.name, 'Admin') AS name, u.role, u.preferred_locale AS locale
+  return (await reservationTeam(reservationId)).filter((u) => u.can_decide);
+}
+
+/**
+ * Équipe concernée par une réservation : administrateurs, responsables de l'agence de la voiture,
+ * tous les gestionnaires de cette agence, gestionnaires affectés à la voiture et responsables de la voiture.
+ * can_decide : peut accepter ou refuser (administrateur, responsable d'agence, responsable de la voiture).
+ */
+export async function reservationTeam(reservationId: string) {
+  const res = await db.execute<{ email: string; name: string; role: "admin" | "manager"; locale: string | null; can_decide: boolean }>(sql`
+    WITH r AS (SELECT r.car_id, c.agency_id FROM reservations r JOIN cars c ON c.id = r.car_id WHERE r.id = ${reservationId}),
+    deciders AS (
+      SELECT ma.manager_id FROM manager_agencies ma, r WHERE ma.agency_id = r.agency_id AND ma.is_responsible
+      UNION SELECT cr.manager_id FROM car_responsibles cr, r WHERE cr.car_id = r.car_id
+    ),
+    watchers AS (
+      SELECT ma.manager_id FROM manager_agencies ma, r WHERE ma.agency_id = r.agency_id
+      UNION SELECT cm.manager_id FROM car_managers cm, r WHERE cm.car_id = r.car_id
+    )
+    SELECT DISTINCT ON (lower(u.email)) u.email, COALESCE(m.first_name, u.name, 'Admin') AS name, u.role, u.preferred_locale AS locale,
+      (u.role = 'admin' OR m.id IN (SELECT manager_id FROM deciders)) AS can_decide
     FROM users u LEFT JOIN managers m ON m.user_id = u.id
-    WHERE u.status = 'active' AND u.email IS NOT NULL AND (
-      u.role = 'admin'
-      OR m.id IN (
-        SELECT ma.manager_id FROM manager_agencies ma JOIN cars c ON c.agency_id = ma.agency_id JOIN reservations r ON r.car_id = c.id
-        WHERE r.id = ${reservationId} AND ma.is_responsible
-        UNION
-        SELECT cr.manager_id FROM car_responsibles cr JOIN reservations r ON r.car_id = cr.car_id WHERE r.id = ${reservationId}
-      )
-    )`);
+    WHERE u.status = 'active' AND u.deleted_at IS NULL AND u.email IS NOT NULL
+      AND (m.id IS NULL OR m.status = 'active')
+      AND (u.role = 'admin' OR m.id IN (SELECT manager_id FROM deciders) OR m.id IN (SELECT manager_id FROM watchers))
+    ORDER BY lower(u.email), (u.role = 'admin' OR m.id IN (SELECT manager_id FROM deciders)) DESC`);
   return res.rows;
 }
 
@@ -405,7 +419,7 @@ export async function notifyExtensionRequest(reservationId: string, extensionId:
   for (const s of await reservationDeciders(reservationId)) {
     const { m, date, locale: l } = await tr(s.locale);
     const link = `${APP_BASE_URL}/${l}/${s.role === "admin" ? "admin" : "manager"}/reservations/${r.id}`;
-    await sendSimpleEmail(s.email, l, m("extSubject", { ref: r.reference }), m("extTitle"), m("extBody", { client: `${r.driverFirstName} ${r.driverLastName}`, car: `${r.car.brand} ${r.car.model}`, from: date(r.endDate), to: date(requestedEnd) }), [
+    await sendSimpleEmail("extension_request", s.email, l, m("extSubject", { ref: r.reference }), m("extTitle"), m("extBody", { client: `${r.driverFirstName} ${r.driverLastName}`, car: `${r.car.brand} ${r.car.model}`, from: date(r.endDate), to: date(requestedEnd) }), [
       { label: m("tplBtnAccept"), href: `${link}?extension=${extensionId}&decide=accept` },
       { label: m("tplBtnRefuse"), href: `${link}?extension=${extensionId}&decide=refuse` },
     ]).catch((e) => console.error("[email] prolongation", e));
@@ -418,6 +432,7 @@ export async function notifyExtensionDecision(reservationId: string, accepted: b
   if (!r?.client.email) return;
   const { m, date, locale: l } = await tr(r.locale);
   await sendSimpleEmail(
+    "extension_decision",
     r.client.email,
     l,
     m(accepted ? "extAcceptedSubject" : "extRefusedSubject", { ref: r.reference }),
@@ -425,4 +440,105 @@ export async function notifyExtensionDecision(reservationId: string, accepted: b
     m(accepted ? "extAcceptedBody" : "extRefusedBody", { car: `${r.car.brand} ${r.car.model}`, to: date(requestedEnd) }) + (reason ? `\n${reason}` : ""),
     [{ label: m("tplBtnBooking"), href: `${APP_BASE_URL}/${l}/account/reservations/${r.id}` }],
   ).catch((e) => console.error("[email] décision prolongation", e));
+}
+
+/* ───────────── Comptes clients : inscription, désactivation, réactivation, suppression ───────────── */
+
+/** Nouveau client : email de bienvenue au client, et avis aux administrateurs. */
+export async function notifyClientRegistered(userId: string, source: "register" | "booking" | "social" | "staff") {
+  const [c] = await db
+    .select({ email: users.email, phone: users.phone, name: users.name, locale: users.preferredLocale, first: clientProfiles.firstName, city: clientProfiles.city })
+    .from(users)
+    .leftJoin(clientProfiles, eq(clientProfiles.userId, users.id))
+    .where(eq(users.id, userId))
+    .limit(1);
+  if (!c) return;
+  const name = c.first ?? c.name?.split(" ")[0] ?? "";
+  if (c.email && source !== "staff") {
+    const { m, locale } = await tr(c.locale);
+    await sendSimpleEmail("client_registered", c.email, locale, m("welcomeSubject"), m("welcomeTitle", { name }), m("welcomeBody"), [
+      { label: m("btnMyAccount"), href: `${APP_BASE_URL}/${locale}/account` },
+    ]);
+  }
+  const admins = await db
+    .select({ email: users.email, locale: users.preferredLocale })
+    .from(users)
+    .where(and(eq(users.role, "admin"), eq(users.status, "active"), sql`${users.deletedAt} IS NULL`));
+  for (const a of admins) {
+    if (!a.email) continue;
+    const { m, locale } = await tr(a.locale);
+    await sendSimpleEmail(
+      "client_registered",
+      a.email,
+      locale,
+      m("newClientSubject", { name: c.name ?? "" }),
+      m("newClientTitle"),
+      m("newClientBody", { name: c.name ?? "", contact: [c.phone, c.email].filter(Boolean).join(" · "), city: c.city ?? "—", source: m(`source.${source}`) }),
+      [{ label: m("btnClient"), href: `${APP_BASE_URL}/${locale}/admin/clients/${userId}` }],
+    );
+  }
+}
+
+/** Compte client désactivé, réactivé ou supprimé : le client est prévenu (s'il a un email). */
+export async function notifyClientStatus(userId: string, kind: "deactivated" | "reactivated" | "deleted", reason?: string | null) {
+  const [c] = await db
+    .select({ email: users.email, name: users.name, locale: users.preferredLocale, first: clientProfiles.firstName })
+    .from(users)
+    .leftJoin(clientProfiles, eq(clientProfiles.userId, users.id))
+    .where(eq(users.id, userId))
+    .limit(1);
+  if (!c?.email) return;
+  const { m, locale } = await tr(c.locale);
+  const name = c.first ?? c.name?.split(" ")[0] ?? "";
+  const body = m(`client_${kind}Body`) + (reason && kind === "deactivated" ? `\n\n${m("labelReason")} ${reason}` : "");
+  await sendSimpleEmail(
+    `client_${kind}`,
+    c.email,
+    locale,
+    m(`client_${kind}Subject`),
+    m(`client_${kind}Title`, { name }),
+    body,
+    kind === "reactivated" ? [{ label: m("btnMyAccount"), href: `${APP_BASE_URL}/${locale}/account` }] : [],
+  );
+}
+
+/* ───────────── Voitures : modification des données ───────────── */
+
+/** Équipe d'une voiture : administrateurs, gestionnaires et responsables de son agence, gestionnaires et responsables de la voiture. */
+export async function carTeam(carId: string) {
+  const res = await db.execute<{ email: string; role: "admin" | "manager"; locale: string | null }>(sql`
+    WITH c AS (SELECT id, agency_id FROM cars WHERE id = ${carId}),
+    ids AS (
+      SELECT ma.manager_id FROM manager_agencies ma, c WHERE ma.agency_id = c.agency_id
+      UNION SELECT cm.manager_id FROM car_managers cm, c WHERE cm.car_id = c.id
+      UNION SELECT cr.manager_id FROM car_responsibles cr, c WHERE cr.car_id = c.id
+    )
+    SELECT DISTINCT ON (lower(u.email)) u.email, u.role, u.preferred_locale AS locale
+    FROM users u LEFT JOIN managers m ON m.user_id = u.id
+    WHERE u.status = 'active' AND u.deleted_at IS NULL AND u.email IS NOT NULL AND (m.id IS NULL OR m.status = 'active')
+      AND (u.role = 'admin' OR m.id IN (SELECT manager_id FROM ids))
+    ORDER BY lower(u.email)`);
+  return res.rows;
+}
+
+/** Données d'une voiture modifiées : liste des champs changés (ancienne → nouvelle valeur), à l'équipe de la voiture. */
+export async function notifyCarUpdated(carId: string, changes: { field: string; from: string; to: string }[], actorLabel: string, exceptEmail?: string | null) {
+  if (!changes.length) return;
+  const car = await db.query.cars.findFirst({ where: (c, { eq: q }) => q(c.id, carId) });
+  if (!car) return;
+  for (const s of await carTeam(carId)) {
+    if (exceptEmail && s.email.toLowerCase() === exceptEmail.toLowerCase()) continue;
+    const { m, locale } = await tr(s.locale);
+    const lines = changes.map((c) => `• ${m(`carField.${c.field}`)} : ${c.from || "—"} → ${c.to || "—"}`).join("\n");
+    const link = `${APP_BASE_URL}/${locale}/${s.role === "admin" ? "admin" : "manager"}/fleet/${car.id}`;
+    await sendSimpleEmail(
+      "car_updated",
+      s.email,
+      locale,
+      m("carUpdatedSubject", { car: `${car.brand} ${car.model}`, plate: car.plateNumber }),
+      m("carUpdatedTitle", { car: `${car.brand} ${car.model}` }),
+      `${m("carUpdatedBody", { actor: actorLabel, plate: car.plateNumber })}\n\n${lines}`,
+      [{ label: m("tplBtnCar"), href: link }],
+    );
+  }
 }

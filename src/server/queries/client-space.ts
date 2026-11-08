@@ -6,7 +6,7 @@ export type ClientEvent = { at: string; kind: string; reference: string | null; 
 
 /**
  * Historique d'un client : réservations (envoyée, confirmée, refusée, clés remises, restituée, annulée, prolongée),
- * demandes de prolongation, pièces déposées et mises à jour de sa fiche.
+ * demandes de prolongation, pièces déposées, mises à jour de sa fiche, inscription, connexions et déconnexions.
  */
 export async function clientHistory(clientId: string): Promise<ClientEvent[]> {
   const res = await db.execute<{ at: string; kind: string; reference: string | null; reservation_id: string | null; detail: string | null }>(sql`
@@ -20,6 +20,10 @@ export async function clientHistory(clientId: string): Promise<ClientEvent[]> {
       UNION ALL SELECT e.decided_at, 'extension_' || e.status, r.reference, r.id, e.requested_end_date::text FROM reservation_extensions e JOIN reservations r ON r.id = e.reservation_id WHERE r.client_id = ${clientId} AND e.decided_at IS NOT NULL
       UNION ALL SELECT d.created_at, 'document', NULL, d.reservation_id, d.kind::text FROM client_documents d WHERE d.client_id = ${clientId}
       UNION ALL SELECT l.created_at, 'profile', NULL, NULL, NULL FROM audit_logs l WHERE l.actor_id = ${clientId} AND l.action = 'profile_update'
+      UNION ALL SELECT u.created_at, 'registered', NULL, NULL, NULL FROM users u WHERE u.id = ${clientId}
+      UNION ALL SELECT l.created_at, CASE WHEN l.action = 'login' THEN 'login' ELSE 'logout' END, NULL, NULL, l.changes->>'provider'
+        FROM audit_logs l WHERE l.actor_id = ${clientId} AND l.entity = 'session' AND l.action IN ('login', 'logout')
+      UNION ALL SELECT l.created_at, 'password_set', NULL, NULL, NULL FROM audit_logs l WHERE l.actor_id = ${clientId} AND l.action = 'password_set'
     ) e ORDER BY at DESC LIMIT 200`);
   return res.rows.map((r) => ({ at: new Date(r.at).toISOString(), kind: r.kind, reference: r.reference, reservationId: r.reservation_id, detail: r.detail }));
 }

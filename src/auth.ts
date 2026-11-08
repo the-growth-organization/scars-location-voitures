@@ -227,6 +227,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   events: {
+    // Inscription par réseau social : bienvenue au client et avis à l'administrateur.
+    async createUser({ user }) {
+      if (!user.id) return;
+      const { notifyClientRegistered } = await import("@/server/notifications");
+      await notifyClientRegistered(user.id, "social").catch((e) => console.error("[email] inscription sociale", e));
+    },
     // Connexions et déconnexions alimentent l'onglet "Historique" de la fiche gestionnaire.
     async signIn({ user, account }) {
       if (!user.id) return;

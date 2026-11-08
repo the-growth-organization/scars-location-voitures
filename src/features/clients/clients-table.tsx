@@ -12,6 +12,8 @@ import type { ClientRow, ClientSegment } from "@/server/queries/clients";
 import { ClientStatusButton } from "./client-status";
 import { BlacklistActions } from "./blacklist";
 import { BulkStatusActions } from "./bulk-status";
+import { DeleteButton } from "@/components/delete-confirm";
+import { deleteClients } from "@/server/actions/deletions";
 
 const SEGMENTS: { id: ClientSegment; Icon: typeof CarFront; tone: Tone }[] = [
   { id: "renting", Icon: CarFront, tone: "dark" },
@@ -23,6 +25,7 @@ export const segmentTone = Object.fromEntries(SEGMENTS.map((s) => [s.id, s.tone]
 
 /** Liste des clients : compteurs par segment (cliquables pour filtrer) puis tableau. */
 export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; base: string }) {
+  const isAdmin = base === "/admin";
   // Nouvel état affiché tout de suite après activer / désactiver.
   const [rows, patch] = useRowPatches(serverRows);
   const t = useTranslations("Clients");
@@ -133,6 +136,7 @@ export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; ba
               clear();
             }}
           />
+          {isAdmin && <DeleteButton entity="client" names={selected.map((c) => `${c.firstName} ${c.lastName}`)} run={(typed) => deleteClients(selected.map((c) => c.id), typed)} onDone={clear} />}
           <BlacklistActions
             selected={selected}
             onDone={(ids, on, reason) => {

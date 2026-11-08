@@ -9,16 +9,24 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UserMenu } from "@/components/layout/user-menu";
 import type { SessionUser } from "@/server/guards";
 import { SideNav, type NavItem } from "./side-nav";
+import { allAgencies } from "@/server/queries/fleet";
 
 export async function BackofficeShell({ user, base, children }: { user: SessionUser; base: "/admin" | "/manager"; children: ReactNode }) {
   const t = await getTranslations("Back");
   const n = await getTranslations("Nav");
+  const fleetAgencies = await allAgencies().catch(() => []);
   const items: NavItem[] = [
     { href: base, label: t("dashboard"), icon: "dashboard", exact: true },
     { href: `${base}/agencies`, label: t("agencies"), icon: "agencies" },
     // Gestionnaires : gestion par l'administrateur, consultation par les gestionnaires.
     { href: `${base}/managers`, label: t("managers"), icon: "managers" },
-    { href: `${base}/fleet`, label: t("fleet"), icon: "fleet" },
+    {
+      href: `${base}/fleet`,
+      label: t("fleet"),
+      icon: "fleet",
+      // Sous-menu : toutes les voitures, puis une entrée par agence (celles du périmètre pour un gestionnaire).
+      children: [{ href: `${base}/fleet`, label: t("allCars"), exactQuery: true }, ...fleetAgencies.map((a) => ({ href: `${base}/fleet?agency=${a.id}`, label: `${a.city} · ${a.name}` }))],
+    },
     { href: `${base}/clients`, label: t("clients"), icon: "clients" },
     { href: `${base}/reservations`, label: t("reservations"), icon: "reservations" },
     { href: `${base}/marketing`, label: t("marketing"), icon: "marketing" },

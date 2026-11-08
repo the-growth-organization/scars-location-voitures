@@ -253,7 +253,9 @@
     "receivedTitle": "Anfrage erhalten",
     "receivedBody": "Ihre Anfrage {ref} wurde aufgenommen. Die Filiale antwortet Ihnen innerhalb von höchstens {hours, plural, one {# Stunde} other {# Stunden}}.",
     "existingAccountLogin": "Mit diesen Angaben existiert bereits ein Konto: Melden Sie sich an, um Ihre Buchung zu verfolgen.",
-    "loginToFollow": "Anmelden, um meine Buchung zu verfolgen"
+    "loginToFollow": "Anmelden, um meine Buchung zu verfolgen",
+    "delivery": "Lieferung",
+    "placeHint": "Lieferung in dieser Stadt, an die mit der Filiale vereinbarte Adresse."
   },
   "Extras": {
     "child_seat": "Kindersitz",
@@ -336,8 +338,14 @@
       "extension_refused": "Verlängerung abgelehnt",
       "extension_pending": "Verlängerung offen",
       "document": "Dokument hochgeladen: {detail}",
-      "profile": "Angaben aktualisiert"
-    }
+      "profile": "Angaben aktualisiert",
+      "registered": "Registrierung",
+      "login": "Anmeldung",
+      "logout": "Abmeldung",
+      "password_set": "Passwort festgelegt"
+    },
+    "tabDocuments": "Reisedokumente",
+    "travelDocsTitle": "Meine Reisedokumente"
   },
   "Auth": {
     "loginTitle": "Anmelden",
@@ -423,11 +431,12 @@
     "documentation": "Dokumentation",
     "contract": "Vertrag",
     "extras": "Zusatzleistungen",
-    "seo": "SEO"
+    "seo": "SEO",
+    "allCars": "Alle Autos"
   },
   "Managers": {
     "title": "Disponenten",
-    "subtitle": "Disponenten werden nie gelöscht: Deaktivieren Sie sie mit Angabe des Grundes.",
+    "subtitle": "Deaktivieren Sie einen Manager mit Begründung oder löschen Sie ihn endgültig (getippte Bestätigung).",
     "new": "Neuer Disponent",
     "editTitle": "{name} bearbeiten",
     "createTitle": "Neuer Disponent",
@@ -1005,7 +1014,7 @@
     "email_failed": "Die E-Mail konnte nicht gesendet werden (Domain in Resend prüfen).",
     "email_not_configured": "Der E-Mail-Versand ist nicht eingerichtet (RESEND_API_KEY).",
     "no_client_email": "Der Kunde hat keine E-Mail-Adresse.",
-    "agency_has_cars": "Diese Filiale hat noch Autos im Einsatz: verlegen oder deaktivieren Sie diese zuerst.",
+    "agency_has_cars": "{count, plural, one {# Auto ist} other {# Autos sind}} noch in dieser Filiale: Verschieben oder deaktivieren Sie sie vor dem Löschen.",
     "validation_reserved": "Nur der Administrator und die Leitung der Abholfiliale können diese Buchung bestätigen.",
     "admin_protected": "Das Administratorkonto kann nicht deaktiviert werden und erhält keine Einladung.",
     "contact_unavailable": "Die Nachricht konnte gerade nicht gesendet werden. Schreiben Sie uns per WhatsApp oder rufen Sie uns an.",
@@ -1016,7 +1025,12 @@
     "license_expired": "Der Führerschein läuft vor dem Rückgabedatum ab.",
     "extension_pending": "Es liegt bereits eine Verlängerungsanfrage vor.",
     "acceptTerms": "Sie müssen die allgemeinen Bedingungen akzeptieren.",
-    "time": "Ungültige Uhrzeit"
+    "time": "Ungültige Uhrzeit",
+    "client_has_reservations": "{count, plural, one {# Kunde hat} other {# Kunden haben}} eine laufende oder bevorstehende Miete: Beenden oder stornieren Sie sie vor dem Löschen.",
+    "delete_phrase": "Der Bestätigungssatz stimmt nicht.",
+    "delete_self": "Sie können Ihr eigenes Konto nicht löschen.",
+    "already_signed": "Dieser Vertrag ist bereits unterschrieben.",
+    "mismatch": "Die beiden Passwörter stimmen nicht überein."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "Diese Dokumente fehlen uns noch:",
     "missingDocsHow": "Antworten Sie auf diese E-Mail mit den Fotos im Anhang oder laden Sie sie über die Schaltfläche unten direkt in Ihrer Buchung hoch.",
     "docsComplete": "Wir haben alle Ihre Dokumente erhalten. Danke!",
-    "viewThisReservation": "Meine Buchung ansehen"
+    "viewThisReservation": "Meine Buchung ansehen",
+    "testSubject": "Test-E-Mail von Dizy Cars",
+    "testTitle": "Es funktioniert!",
+    "testBody": "Wenn Sie diese Nachricht lesen, ist der E-Mail-Versand richtig eingerichtet.",
+    "welcomeSubject": "Willkommen bei Dizy Cars",
+    "welcomeTitle": "Willkommen, {name}!",
+    "welcomeBody": "Ihr Konto ist eingerichtet. Buchen Sie mit wenigen Klicks, verfolgen Sie Ihre Buchungen und laden Sie Ihre Reisedokumente hoch.",
+    "btnMyAccount": "Mein Bereich",
+    "newClientSubject": "Neuer Kunde: {name}",
+    "newClientTitle": "Neuer Kunde registriert",
+    "newClientBody": "{name} hat sich gerade registriert ({source}).\nKontakt: {contact}\nStadt: {city}",
+    "btnClient": "Kundenakte ansehen",
+    "source": {
+      "register": "Registrierung auf der Website",
+      "booking": "bei einer Buchung",
+      "social": "soziales Netzwerk",
+      "staff": "vom Team hinzugefügt"
+    },
+    "client_deactivatedSubject": "Ihr Dizy-Cars-Konto ist deaktiviert",
+    "client_deactivatedTitle": "Hallo {name}",
+    "client_deactivatedBody": "Ihr Konto wurde deaktiviert: Sie können sich nicht mehr anmelden. Bei Fragen antworten Sie auf diese E-Mail.",
+    "client_reactivatedSubject": "Ihr Dizy-Cars-Konto ist wieder aktiv",
+    "client_reactivatedTitle": "Hallo {name}",
+    "client_reactivatedBody": "Gute Nachricht: Ihr Konto ist wieder aktiv, Sie können sich anmelden.",
+    "client_deletedSubject": "Ihr Dizy-Cars-Konto wurde gelöscht",
+    "client_deletedTitle": "Hallo {name}",
+    "client_deletedBody": "Ihr Konto und Ihre Kontaktdaten wurden gelöscht. Danke für Ihr Vertrauen.",
+    "carUpdatedSubject": "Auto geändert: {car} ({plate})",
+    "carUpdatedTitle": "{car} geändert",
+    "carUpdatedBody": "{actor} hat das Auto {plate} geändert:",
+    "carField": {
+      "brand": "Marke",
+      "model": "Modell",
+      "year": "Baujahr",
+      "plateNumber": "Kennzeichen",
+      "category": "Kategorie",
+      "fuel": "Kraftstoff",
+      "transmission": "Getriebe",
+      "seats": "Sitze",
+      "colorName": "Farbe",
+      "dailyPrice": "Preis pro Tag",
+      "deposit": "Kaution",
+      "mileage": "Kilometerstand",
+      "agencyId": "Filiale",
+      "status": "Status"
+    }
   },
   "Activity": {
     "session_login": "Anmeldung",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "Anmelde-Schaltfläche"
     },
     "language": "Sprache",
-    "languageHint": "Vorlage auf {language}: Jede Sprache hat ihre eigene Vorlage. Empfänger erhalten die Vorlage ihrer Sprache."
+    "languageHint": "Vorlage auf {language}: Jede Sprache hat ihre eigene Vorlage. Empfänger erhalten die Vorlage ihrer Sprache.",
+    "templatesTitle": "E-Mail-Vorlagen"
   },
   "Phone": {
     "country": "Land: {country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, one {# Kunde aktiviert} other {# Kunden aktiviert}}",
     "bulkDeactivated": "{count, plural, one {# Kunde deaktiviert} other {# Kunden deaktiviert}}",
     "bulkDeactivateTitle": "{count, plural, one {# Kunden deaktivieren} other {# Kunden deaktivieren}}",
-    "bulkDeactivateReason": "Grund der Deaktivierung"
+    "bulkDeactivateReason": "Grund der Deaktivierung",
+    "tabDocuments": "Reisedokumente"
   },
   "Appointments": {
     "title": "Geplante Termine",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "Meine Filialen",
-    "subtitle": "Filialen werden nie gelöscht: deaktivieren Sie sie mit Begründung.",
+    "subtitle": "Deaktivieren Sie eine Filiale mit Begründung oder löschen Sie sie endgültig (getippte Bestätigung).",
     "new": "Neue Filiale",
     "createTitle": "Neue Filiale",
     "agency": "Filiale",
@@ -1961,7 +2022,14 @@
       "byType": "Ausgaben nach Art",
       "noExpense": "Keine Ausgaben erfasst."
     },
-    "reservationsTab": "Buchungen"
+    "reservationsTab": "Buchungen",
+    "planningTab": "Planung und Buchungen",
+    "planningViews": "Planungsansicht",
+    "view": {
+      "calendar": "Kalender",
+      "timeline": "Zeitleiste",
+      "table": "Tabelle"
+    }
   },
   "Inspection": {
     "intro": "Das Übergabeprotokoll schützt die Kaution und klärt Streitfälle: Kilometerstand, Kraftstoff, Schäden und Fotos, vom Kunden auf Handy oder Tablet unterschrieben.",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "Unterschrift des Kunden",
       "today": "Heutiges Datum",
       "company_logo_img": "Logo"
-    }
+    },
+    "signClient": "Unterschrift des Kunden",
+    "signAgency": "Unterschrift der Filiale",
+    "signNow": "Unterschreiben",
+    "signed": "Unterschrift gespeichert.",
+    "readApproved": "Gelesen und genehmigt — Unterschrift ausstehend",
+    "signHint": "Unterschreiben Sie im Feld mit dem Finger oder der Maus.",
+    "close": "Schließen",
+    "signerName": "Name des Unterzeichners",
+    "saveSignature": "Unterschrift speichern"
   },
   "AlertSettings": {
     "title": "Warnungen",
@@ -2165,7 +2242,8 @@
       "inDays": "{count, plural, one {in # Tag} other {in # Tagen}}",
       "kmLeft": "noch {km} km",
       "kmOver": "{km} km überschritten"
-    }
+    },
+    "markAllRead": "Alle gelesen"
   },
   "WhatsApp": {
     "confirm": "Hallo {name}, Ihre Buchung {reference} ist bestätigt ✅\n🚗 {car}\n📅 Vom {start} bis {end}\n📍 Abholung: {agency}\n📍 Rückgabe: {returnAgency}\n💰 Gesamt: {total}\n\n{docs}\n\nIhre Buchung: {link}",
@@ -2225,5 +2303,156 @@
     "today": "Heute, {date}",
     "range": "Von 2 Monaten davor bis 3 Monate danach",
     "overdue": "Vermietet, Rückgabe überfällig (fällig am {date})"
+  },
+  "Delete": {
+    "delete": "Löschen",
+    "deleteN": "Löschen ({count})",
+    "cancel": "Abbrechen",
+    "done": "{count, plural, one {# Eintrag gelöscht} other {# Einträge gelöscht}}.",
+    "typePhrase": "Zur Bestätigung tippen Sie <b>{phrase}</b>:",
+    "title": {
+      "agency": "{count, plural, one {Diese Filiale löschen} other {# Filialen löschen}}",
+      "manager": "{count, plural, one {Diesen Manager löschen} other {# Manager löschen}}",
+      "client": "{count, plural, one {Diesen Kunden löschen} other {# Kunden löschen}}"
+    },
+    "body": {
+      "agency": "Endgültige Löschung: {count, plural, one {Die Filiale verschwindet} other {Die Filialen verschwinden}} aus den Listen und von der Website. Frühere Buchungen bleiben im Verlauf. Eine Filiale mit Autos kann nicht gelöscht werden.",
+      "manager": "Endgültige Löschung: {count, plural, one {Der Manager kann sich nicht mehr anmelden und verschwindet} other {Die Manager können sich nicht mehr anmelden und verschwinden}} aus den Listen. Ihre früheren Aktionen bleiben im Verlauf.",
+      "client": "Endgültige Löschung: E-Mail und Telefon werden gelöscht, eine Anmeldung ist nicht mehr möglich. Der Name bleibt auf früheren Buchungen. Nicht möglich bei laufender oder bevorstehender Miete."
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "Versandeinrichtung",
+    "noKey": "Kein Resend-Schlüssel (RESEND_API_KEY): Es wird keine E-Mail versendet. Fügen Sie ihn in den Netlify-Umgebungsvariablen hinzu.",
+    "testSender": "Der Absender ist die Testadresse von Resend ({from}): Nur E-Mails an den Inhaber des Resend-Kontos werden zugestellt. Verifizieren Sie Ihre Domain in Resend und setzen Sie dann EMAIL_FROM (z. B. Dizy Cars <contact@dizy-cars.com>) in Netlify.",
+    "ready": "Versandbereit: Absender {from}.",
+    "testTo": "Testadresse",
+    "sendTest": "Test-E-Mail senden",
+    "testSent": "Test-E-Mail an {to} gesendet.",
+    "testSkipped": "E-Mail nicht gesendet: Der Resend-Schlüssel fehlt.",
+    "testFailed": "Versand fehlgeschlagen: {error}",
+    "switchesTitle": "Gesendete E-Mails",
+    "switchesHint": "Deaktivieren Sie eine E-Mail, um sie nicht mehr zu senden. Sicherheits-E-Mails und E-Mails auf Anfrage werden immer gesendet.",
+    "save": "Speichern",
+    "saved": "E-Mail-Einstellungen gespeichert.",
+    "logTitle": "Versandprotokoll",
+    "logHint": "Letzte E-Mails: Empfänger, Status und eventueller Fehler.",
+    "logEmpty": "Noch keine E-Mail.",
+    "colDate": "Datum",
+    "colKind": "E-Mail",
+    "colTo": "Empfänger",
+    "colStatus": "Status",
+    "group": {
+      "clients": "Kunden",
+      "reservations": "Buchungen",
+      "fleet": "Autos",
+      "team": "Team",
+      "site": "Website",
+      "always": "Immer gesendet"
+    },
+    "status": {
+      "sent": "Gesendet",
+      "failed": "Fehlgeschlagen",
+      "skipped": "Nicht gesendet",
+      "disabled": "Deaktiviert"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "Neuer Kunde registriert",
+        "to": "Willkommen an den Kunden, Hinweis an die Admins"
+      },
+      "client_invite": {
+        "label": "Einladung eines vom Team hinzugefügten Kunden",
+        "to": "Kunde"
+      },
+      "client_deactivated": {
+        "label": "Kundenkonto deaktiviert",
+        "to": "Kunde"
+      },
+      "client_reactivated": {
+        "label": "Kundenkonto reaktiviert",
+        "to": "Kunde"
+      },
+      "client_deleted": {
+        "label": "Kundenkonto gelöscht",
+        "to": "Kunde"
+      },
+      "reservation_created": {
+        "label": "Neue Buchung",
+        "to": "Kunde, Admins, Manager der Filiale und des Autos"
+      },
+      "reservation_confirmed": {
+        "label": "Buchung bestätigt",
+        "to": "Kunde: Übersicht, Orte, fehlende Dokumente"
+      },
+      "reservation_rejected": {
+        "label": "Buchung abgelehnt",
+        "to": "Kunde"
+      },
+      "reservation_cancelled": {
+        "label": "Buchung storniert",
+        "to": "Kunde"
+      },
+      "extension_request": {
+        "label": "Verlängerungsanfrage",
+        "to": "Admins und Verantwortliche: annehmen / ablehnen"
+      },
+      "extension_decision": {
+        "label": "Antwort auf eine Verlängerung",
+        "to": "Kunde"
+      },
+      "car_created": {
+        "label": "Neues Auto",
+        "to": "Admins und Manager"
+      },
+      "car_updated": {
+        "label": "Änderung der Autodaten",
+        "to": "Team des Autos"
+      },
+      "car_agency_assigned": {
+        "label": "Auto einer Filiale zugeordnet",
+        "to": "Manager der Filiale"
+      },
+      "manager_invite": {
+        "label": "Einladung eines Managers",
+        "to": "Manager"
+      },
+      "manager_password_set": {
+        "label": "Neues Passwort eines Managers",
+        "to": "Manager"
+      },
+      "manager_agency_joined": {
+        "label": "Neuer Manager in einer Filiale",
+        "to": "Manager der Filiale"
+      },
+      "contact_message": {
+        "label": "Nachricht aus dem Kontaktformular",
+        "to": "Kontaktadresse der Website"
+      },
+      "password_reset": {
+        "label": "Passwort vergessen",
+        "to": "Immer gesendet (Sicherheit)"
+      },
+      "marketing": {
+        "label": "Marketingkampagnen",
+        "to": "Auf Anfrage gesendet"
+      },
+      "prospect_followup": {
+        "label": "Nachfass-E-Mail an Interessenten",
+        "to": "Auf Anfrage gesendet"
+      },
+      "test": {
+        "label": "Test-E-Mail",
+        "to": "Auf Anfrage gesendet"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "Hallo {name}, wählen Sie Ihr Passwort",
+    "body": "Zum Schutz Ihres Kontos und Ihrer Buchungen wählen Sie ein Passwort (mindestens 10 Zeichen). Sie verwenden es mit Ihrer E-Mail oder Telefonnummer.",
+    "confirm": "Passwort wiederholen",
+    "mismatch": "Die beiden Passwörter stimmen nicht überein.",
+    "save": "Mein Passwort speichern",
+    "logout": "Abmelden"
   }
 }

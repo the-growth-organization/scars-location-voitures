@@ -253,7 +253,9 @@
     "receivedTitle": "Solicitud recibida",
     "receivedBody": "Su solicitud {ref} ha sido registrada. La agencia le responderá en un plazo máximo de {hours, plural, one {# hora} other {# horas}}.",
     "existingAccountLogin": "Ya existe una cuenta con estos datos: inicie sesión para seguir su reserva.",
-    "loginToFollow": "Iniciar sesión para seguir mi reserva"
+    "loginToFollow": "Iniciar sesión para seguir mi reserva",
+    "delivery": "entrega",
+    "placeHint": "Entrega en esta ciudad, en la dirección acordada con la agencia."
   },
   "Extras": {
     "child_seat": "Silla infantil",
@@ -336,8 +338,14 @@
       "extension_refused": "Prolongación rechazada",
       "extension_pending": "Prolongación pendiente",
       "document": "Documento subido: {detail}",
-      "profile": "Datos actualizados"
-    }
+      "profile": "Datos actualizados",
+      "registered": "Registro",
+      "login": "Inicio de sesión",
+      "logout": "Cierre de sesión",
+      "password_set": "Contraseña definida"
+    },
+    "tabDocuments": "Documentos de viaje",
+    "travelDocsTitle": "Mis documentos de viaje"
   },
   "Auth": {
     "loginTitle": "Iniciar sesión",
@@ -423,11 +431,12 @@
     "documentation": "Documentación",
     "contract": "Contrato",
     "extras": "Suplementos",
-    "seo": "SEO"
+    "seo": "SEO",
+    "allCars": "Todos los coches"
   },
   "Managers": {
     "title": "Gestores",
-    "subtitle": "Los gestores nunca se eliminan: desactívalos indicando el motivo.",
+    "subtitle": "Desactive un gestor indicando el motivo o elimínelo definitivamente (confirmación escrita).",
     "new": "Nuevo gestor",
     "editTitle": "Editar a {name}",
     "createTitle": "Nuevo gestor",
@@ -1005,7 +1014,7 @@
     "email_failed": "No se pudo enviar el correo (revisa el dominio en Resend).",
     "email_not_configured": "El envío de correos no está configurado (RESEND_API_KEY).",
     "no_client_email": "El cliente no tiene dirección de correo.",
-    "agency_has_cars": "Esta agencia aún tiene coches en servicio: pásalos a otra agencia o desactívalos primero.",
+    "agency_has_cars": "{count, plural, one {Queda # coche} other {Quedan # coches}} en esta agencia: muévalos o desactívelos antes de eliminarla.",
     "validation_reserved": "Solo el administrador y el responsable de la agencia de recogida pueden validar esta reserva.",
     "admin_protected": "La cuenta de administrador no se puede desactivar ni recibir invitaciones.",
     "contact_unavailable": "No se ha podido enviar el mensaje por ahora. Escríbanos por WhatsApp o llámenos.",
@@ -1016,7 +1025,12 @@
     "license_expired": "El permiso caduca antes de la fecha de devolución.",
     "extension_pending": "Ya hay una solicitud de prolongación pendiente.",
     "acceptTerms": "Debe aceptar las condiciones generales.",
-    "time": "Hora no válida"
+    "time": "Hora no válida",
+    "client_has_reservations": "{count, plural, one {# cliente tiene} other {# clientes tienen}} un alquiler en curso o próximo: termínelo o anúlelo antes de eliminar.",
+    "delete_phrase": "La frase de confirmación no coincide.",
+    "delete_self": "No puede eliminar su propia cuenta.",
+    "already_signed": "Este contrato ya está firmado.",
+    "mismatch": "Las dos contraseñas no coinciden."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "Documentos que debe enviarnos:",
     "missingDocsHow": "Responda a este email adjuntando las fotos, o súbalas directamente en su reserva con el botón de abajo.",
     "docsComplete": "Hemos recibido todos sus documentos. ¡Gracias!",
-    "viewThisReservation": "Ver mi reserva"
+    "viewThisReservation": "Ver mi reserva",
+    "testSubject": "Email de prueba de Dizy Cars",
+    "testTitle": "¡Funciona!",
+    "testBody": "Si lee este mensaje, el envío de emails está bien configurado.",
+    "welcomeSubject": "Bienvenido a Dizy Cars",
+    "welcomeTitle": "¡Bienvenido, {name}!",
+    "welcomeBody": "Su cuenta está creada. Reserve en pocos clics, siga sus reservas y suba sus documentos de viaje.",
+    "btnMyAccount": "Mi espacio",
+    "newClientSubject": "Nuevo cliente: {name}",
+    "newClientTitle": "Nuevo cliente registrado",
+    "newClientBody": "{name} acaba de registrarse ({source}).\nContacto: {contact}\nCiudad: {city}",
+    "btnClient": "Ver la ficha del cliente",
+    "source": {
+      "register": "registro en el sitio",
+      "booking": "durante una reserva",
+      "social": "red social",
+      "staff": "añadido por el equipo"
+    },
+    "client_deactivatedSubject": "Su cuenta Dizy Cars está desactivada",
+    "client_deactivatedTitle": "Hola {name}",
+    "client_deactivatedBody": "Su cuenta ha sido desactivada: ya no puede iniciar sesión. Para cualquier pregunta, responda a este email.",
+    "client_reactivatedSubject": "Su cuenta Dizy Cars está reactivada",
+    "client_reactivatedTitle": "Hola {name}",
+    "client_reactivatedBody": "Buena noticia: su cuenta vuelve a estar activa, puede iniciar sesión.",
+    "client_deletedSubject": "Su cuenta Dizy Cars ha sido eliminada",
+    "client_deletedTitle": "Hola {name}",
+    "client_deletedBody": "Su cuenta y sus datos de contacto han sido eliminados. Gracias por su confianza.",
+    "carUpdatedSubject": "Coche modificado: {car} ({plate})",
+    "carUpdatedTitle": "{car} modificado",
+    "carUpdatedBody": "{actor} ha modificado el coche {plate}:",
+    "carField": {
+      "brand": "Marca",
+      "model": "Modelo",
+      "year": "Año",
+      "plateNumber": "Matrícula",
+      "category": "Categoría",
+      "fuel": "Combustible",
+      "transmission": "Caja",
+      "seats": "Plazas",
+      "colorName": "Color",
+      "dailyPrice": "Precio por día",
+      "deposit": "Fianza",
+      "mileage": "Kilometraje",
+      "agencyId": "Agencia",
+      "status": "Estado"
+    }
   },
   "Activity": {
     "session_login": "Inicio de sesión",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "Botón de acceso"
     },
     "language": "Idioma",
-    "languageHint": "Plantilla en {language}: cada idioma tiene su propia plantilla. El destinatario recibe la de su idioma."
+    "languageHint": "Plantilla en {language}: cada idioma tiene su propia plantilla. El destinatario recibe la de su idioma.",
+    "templatesTitle": "Plantillas de email"
   },
   "Phone": {
     "country": "País: {country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, one {# cliente activado} other {# clientes activados}}",
     "bulkDeactivated": "{count, plural, one {# cliente desactivado} other {# clientes desactivados}}",
     "bulkDeactivateTitle": "{count, plural, one {Desactivar # cliente} other {Desactivar # clientes}}",
-    "bulkDeactivateReason": "Motivo de la desactivación"
+    "bulkDeactivateReason": "Motivo de la desactivación",
+    "tabDocuments": "Documentos de viaje"
   },
   "Appointments": {
     "title": "Citas planificadas",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "Mis agencias",
-    "subtitle": "Las agencias nunca se eliminan: desactívalas indicando el motivo.",
+    "subtitle": "Desactive una agencia indicando el motivo o elimínela definitivamente (confirmación escrita).",
     "new": "Nueva agencia",
     "createTitle": "Nueva agencia",
     "agency": "Agencia",
@@ -1961,7 +2022,14 @@
       "byType": "Gastos por tipo",
       "noExpense": "Ningún gasto registrado."
     },
-    "reservationsTab": "Reservas"
+    "reservationsTab": "Reservas",
+    "planningTab": "Planning y reservas",
+    "planningViews": "Vista del planning",
+    "view": {
+      "calendar": "Calendario",
+      "timeline": "Línea de tiempo",
+      "table": "Tabla"
+    }
   },
   "Inspection": {
     "intro": "La inspección protege la fianza y resuelve los litigios: kilometraje, combustible, daños y fotos, firmada por el cliente en el teléfono o la tableta.",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "Firma del cliente",
       "today": "Fecha de hoy",
       "company_logo_img": "Logotipo"
-    }
+    },
+    "signClient": "Firma del cliente",
+    "signAgency": "Firma de la agencia",
+    "signNow": "Firmar",
+    "signed": "Firma guardada.",
+    "readApproved": "Leído y aprobado — pendiente de firma",
+    "signHint": "Firme dentro del recuadro con el dedo o el ratón.",
+    "close": "Cerrar",
+    "signerName": "Nombre del firmante",
+    "saveSignature": "Guardar la firma"
   },
   "AlertSettings": {
     "title": "Alertas",
@@ -2165,7 +2242,8 @@
       "inDays": "{count, plural, one {en # día} other {en # días}}",
       "kmLeft": "quedan {km} km",
       "kmOver": "superado en {km} km"
-    }
+    },
+    "markAllRead": "Marcar todo como leído"
   },
   "WhatsApp": {
     "confirm": "Hola {name}, su reserva {reference} está confirmada ✅\n🚗 {car}\n📅 Del {start} al {end}\n📍 Recogida: {agency}\n📍 Devolución: {returnAgency}\n💰 Total: {total}\n\n{docs}\n\nSu reserva: {link}",
@@ -2225,5 +2303,156 @@
     "today": "Hoy, {date}",
     "range": "De 2 meses antes a 3 meses después",
     "overdue": "Alquilado, devolución con retraso (prevista el {date})"
+  },
+  "Delete": {
+    "delete": "Eliminar",
+    "deleteN": "Eliminar ({count})",
+    "cancel": "Cancelar",
+    "done": "{count, plural, one {# ficha eliminada} other {# fichas eliminadas}}.",
+    "typePhrase": "Para confirmar, escriba <b>{phrase}</b>:",
+    "title": {
+      "agency": "{count, plural, one {Eliminar esta agencia} other {Eliminar # agencias}}",
+      "manager": "{count, plural, one {Eliminar este gestor} other {Eliminar # gestores}}",
+      "client": "{count, plural, one {Eliminar este cliente} other {Eliminar # clientes}}"
+    },
+    "body": {
+      "agency": "Eliminación definitiva: {count, plural, one {la agencia desaparece} other {las agencias desaparecen}} de las listas y del sitio. Las reservas pasadas quedan en el historial. Una agencia que aún tiene coches no se puede eliminar.",
+      "manager": "Eliminación definitiva: {count, plural, one {el gestor ya no podrá iniciar sesión y desaparece} other {los gestores ya no podrán iniciar sesión y desaparecen}} de las listas. Sus acciones pasadas quedan en el historial.",
+      "client": "Eliminación definitiva: se borran el email y el teléfono y ya no es posible iniciar sesión. El nombre permanece en las reservas pasadas. Imposible si hay un alquiler en curso o próximo."
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "Configuración del envío",
+    "noKey": "No hay clave de Resend (RESEND_API_KEY): no se envía ningún email. Añádala a las variables de entorno de Netlify.",
+    "testSender": "El remitente es la dirección de prueba de Resend ({from}): solo se entregan los emails al titular de la cuenta de Resend. Verifique su dominio en Resend y luego indique EMAIL_FROM (p. ej. Dizy Cars <contact@dizy-cars.com>) en Netlify.",
+    "ready": "Listo para enviar: remitente {from}.",
+    "testTo": "Dirección de prueba",
+    "sendTest": "Enviar un email de prueba",
+    "testSent": "Email de prueba enviado a {to}.",
+    "testSkipped": "Email no enviado: falta la clave de Resend.",
+    "testFailed": "Error de envío: {error}",
+    "switchesTitle": "Emails enviados",
+    "switchesHint": "Desmarque un email para dejar de enviarlo. Los emails de seguridad y los enviados a petición se envían siempre.",
+    "save": "Guardar",
+    "saved": "Ajustes de email guardados.",
+    "logTitle": "Registro de envíos",
+    "logHint": "Últimos emails: destinatario, estado y posible error.",
+    "logEmpty": "Ningún email por ahora.",
+    "colDate": "Fecha",
+    "colKind": "Email",
+    "colTo": "Destinatario",
+    "colStatus": "Estado",
+    "group": {
+      "clients": "Clientes",
+      "reservations": "Reservas",
+      "fleet": "Coches",
+      "team": "Equipo",
+      "site": "Sitio",
+      "always": "Siempre enviados"
+    },
+    "status": {
+      "sent": "Enviado",
+      "failed": "Error",
+      "skipped": "No enviado",
+      "disabled": "Desactivado"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "Nuevo cliente registrado",
+        "to": "Bienvenida al cliente, aviso a los administradores"
+      },
+      "client_invite": {
+        "label": "Invitación de un cliente añadido por el equipo",
+        "to": "Cliente"
+      },
+      "client_deactivated": {
+        "label": "Cuenta de cliente desactivada",
+        "to": "Cliente"
+      },
+      "client_reactivated": {
+        "label": "Cuenta de cliente reactivada",
+        "to": "Cliente"
+      },
+      "client_deleted": {
+        "label": "Cuenta de cliente eliminada",
+        "to": "Cliente"
+      },
+      "reservation_created": {
+        "label": "Nueva reserva",
+        "to": "Cliente, administradores y gestores de la agencia y del coche"
+      },
+      "reservation_confirmed": {
+        "label": "Reserva confirmada",
+        "to": "Cliente: resumen, lugares, documentos que faltan"
+      },
+      "reservation_rejected": {
+        "label": "Reserva rechazada",
+        "to": "Cliente"
+      },
+      "reservation_cancelled": {
+        "label": "Reserva cancelada",
+        "to": "Cliente"
+      },
+      "extension_request": {
+        "label": "Solicitud de prolongación",
+        "to": "Administradores y responsables: aceptar / rechazar"
+      },
+      "extension_decision": {
+        "label": "Respuesta a una prolongación",
+        "to": "Cliente"
+      },
+      "car_created": {
+        "label": "Nuevo coche",
+        "to": "Administradores y gestores"
+      },
+      "car_updated": {
+        "label": "Modificación de los datos de un coche",
+        "to": "Equipo del coche"
+      },
+      "car_agency_assigned": {
+        "label": "Coche asociado a una agencia",
+        "to": "Gestores de la agencia"
+      },
+      "manager_invite": {
+        "label": "Invitación de un gestor",
+        "to": "Gestor"
+      },
+      "manager_password_set": {
+        "label": "Nueva contraseña de un gestor",
+        "to": "Gestor"
+      },
+      "manager_agency_joined": {
+        "label": "Nuevo gestor en una agencia",
+        "to": "Gestores de la agencia"
+      },
+      "contact_message": {
+        "label": "Mensaje del formulario de contacto",
+        "to": "Dirección de contacto del sitio"
+      },
+      "password_reset": {
+        "label": "Contraseña olvidada",
+        "to": "Siempre enviado (seguridad)"
+      },
+      "marketing": {
+        "label": "Campañas de marketing",
+        "to": "Enviadas a petición"
+      },
+      "prospect_followup": {
+        "label": "Seguimiento de un cliente potencial",
+        "to": "Enviado a petición"
+      },
+      "test": {
+        "label": "Email de prueba",
+        "to": "Enviado a petición"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "Hola {name}, elija su contraseña",
+    "body": "Para proteger su cuenta y sus reservas, elija una contraseña (10 caracteres mínimo). La usará con su email o su teléfono.",
+    "confirm": "Repita la contraseña",
+    "mismatch": "Las dos contraseñas no coinciden.",
+    "save": "Guardar mi contraseña",
+    "logout": "Cerrar sesión"
   }
 }

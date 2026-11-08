@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { managerDocuments, managerEvents, managers } from "@/db/schema";
 
@@ -64,6 +64,7 @@ export async function listManagersWithStats() {
     CROSS JOIN bounds b
     LEFT JOIN reservations r
       ON r.handled_by = m.user_id AND r.status IN ${RENTED} AND r.confirmed_at >= LEAST(b.y, b.w) AND r.confirmed_at <= now()
+    WHERE m.deleted_at IS NULL
     GROUP BY m.id, u.id
     ORDER BY (u.role = 'admin') DESC, m.status, m.last_name, m.first_name
   `);
@@ -120,7 +121,7 @@ export async function managersDailyTrend(days = 30) {
 export async function getManager(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const m = await db.query.managers.findFirst({
-    where: eq(managers.id, id),
+    where: and(eq(managers.id, id), isNull(managers.deletedAt)),
     with: {
       user: { columns: { email: true, role: true, lastLoginAt: true, passwordHash: true, status: true, loginLockedUntil: true } },
       documents: { orderBy: [asc(managerDocuments.kind)] },

@@ -224,45 +224,44 @@ export function CarForm({
 
   const extra = extraTabs.find((x) => x.id === tab);
   const formTab = tab !== "stats" && tab !== "history" && tab !== "promotion" && !extra;
+  // Fiche d'une voiture (beaucoup d'onglets) : onglets verticaux à gauche sur grand écran, horizontaux sur mobile.
+  const vertical = extraTabs.length > 0;
+  const tabClass = (active: boolean) =>
+    cn(
+      "-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors [&_svg]:size-4",
+      vertical && "lg:mb-0 lg:w-full lg:rounded-lg lg:border-b-0 lg:px-3 lg:py-2.5 lg:text-start",
+      active
+        ? cn("border-majorelle text-majorelle", vertical && "lg:bg-majorelle-soft")
+        : cn("border-transparent text-ink-3 hover:text-ink", vertical && "lg:hover:bg-chalk"),
+    );
   return (
-    <>
-    <nav aria-label={t("title")} className="scroll-thin mb-6 flex gap-1 overflow-x-auto border-b border-mist">
+    <div className={cn(vertical && "lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-6")}>
+    <nav
+      aria-label={t("title")}
+      className={cn(
+        "scroll-thin mb-6 flex gap-1 overflow-x-auto border-b border-mist",
+        vertical && "lg:sticky lg:top-20 lg:mb-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:rounded-2xl lg:border lg:border-mist lg:bg-paper lg:p-2",
+      )}
+    >
       {tabs.map(({ id, label, Icon }) => {
         const bad = Object.keys(errors).some((k) => (FIELD_TAB[k] ?? "infos") === id);
         return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            aria-current={tab === id ? "page" : undefined}
-            className={cn(
-              "-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors",
-              tab === id ? "border-majorelle text-majorelle" : "border-transparent text-ink-3 hover:text-ink",
-            )}
-          >
+          <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? "page" : undefined} className={tabClass(tab === id)}>
             <Icon className="size-4" />
             {label}
             {bad && <span className="size-2 rounded-full bg-danger" aria-hidden />}
           </button>
         );
       })}
-      {extraTabs.length > 0 && <span aria-hidden className="mx-1 my-3 w-px shrink-0 bg-mist-2" />}
+      {extraTabs.length > 0 && <span aria-hidden className="mx-1 my-3 w-px shrink-0 bg-mist-2 lg:mx-2 lg:my-1.5 lg:h-px lg:w-auto" />}
       {extraTabs.map(({ id, label, icon }) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => setTab(id)}
-          aria-current={tab === id ? "page" : undefined}
-          className={cn(
-            "-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors [&_svg]:size-4",
-            tab === id ? "border-majorelle text-majorelle" : "border-transparent text-ink-3 hover:text-ink",
-          )}
-        >
+        <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? "page" : undefined} className={tabClass(tab === id)}>
           {icon}
           {label}
         </button>
       ))}
     </nav>
+    <div className="min-w-0">
     {tab === "stats" && stats}
     {tab === "history" && history}
     {tab === "promotion" && promotion}
@@ -551,7 +550,8 @@ export function CarForm({
         <Button type="submit" loading={pending} disabled={uploading > 0}>{pending ? tc("saving") : tc("save")}</Button>
       </div>
     </form>
-    </>
+    </div>
+    </div>
   );
 }
 

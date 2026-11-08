@@ -6,8 +6,11 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { auditLogs, extras } from "@/db/schema";
-import { alertSettingsSchema, bookingSettingsSchema, contractSettingsSchema, saveAlertSettings, saveBookingSettings, saveContractSettings } from "@/server/app-settings";
+import { alertSettingsSchema, bookingSettingsSchema, contractSettingsSchema, saveAlertSettings, saveBookingSettings, saveContractSettings, saveEmailSettings } from "@/server/app-settings";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
+import { getLocale } from "next-intl/server";
+import { SWITCHABLE_KINDS } from "@/lib/email-kinds";
+import { sendTestEmail } from "@/server/email";
 
 /** Administration → Contrat : en-tête, corps et logo du contrat de location. */
 export async function updateContractSettings(input: unknown): Promise<ActionResult> {
@@ -77,3 +80,32 @@ export async function saveExtras(rows: unknown, booking: unknown): Promise<Actio
   }
 }
 
+
+/** Administration → Emails : types d'emails automatiques activés ou non. */
+export async function saveEmailSwitches(disabled: string[]): Promise<ActionResult> {
+  try {
+    const admin = await assertRole(["admin"]);
+    const list = disabled.filter((k) => (SWITCHABLE_KINDS as readonly string[]).includes(k));
+    await saveEmailSettings({ disabled: list }, admin.id);
+    await db.insert(auditLogs).values({ actorId: admin.id, entity: "settings", entityId: "emails", action: "update", changes: { disabled: list } });
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/** Email de test vers l'adresse de l'administrateur connecté (ou une autre) : vérifie la configuration d'envoi. */
+export async function sendEmailTest(to?: string): Promise<ActionResult<{ status: string; error?: string | null }>> {
+  try {
+    const admin = await assertRole(["admin"]);
+    const target = (to ?? "").trim() || admin.email;
+    if (!target || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) return { ok: false, error: "validation" };
+    const r = await sendTestEmail(target, await getLocale());
+    const status = r.skipped ? "skipped" : r.error ? "failed" : "sent";
+    const err = r.skipped ? null : r.error ? String((r.error as { message?: string }).message ?? r.error) : null;
+    return { ok: true, data: { status, error: err } };
+  } catch (err) {
+    return toActionError(err);
+  }
+}

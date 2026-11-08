@@ -1,24 +1,26 @@
 import { desc, eq } from "drizzle-orm";
-import { CalendarDays, ChevronRight, History, IdCard, MapPin } from "lucide-react";
+import { CalendarDays, ChevronRight, FileBadge, History, IdCard, MapPin } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db } from "@/db";
 import { reservations, users } from "@/db/schema";
 import { Link } from "@/i18n/navigation";
-import { CarArt } from "@/components/car-art";
+import { CarPhoto } from "@/components/car-photo";
 import { Badge, EmptyState, reservationTone } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
 import { cn, formatDate, formatDateTime, formatMoney, initials, todayISO } from "@/lib/utils";
 import { clientHistory } from "@/server/queries/client-space";
 import { SelfProfilePage } from "@/features/profile/self-profile-page";
+import { ClientDocuments } from "@/features/account/recap-actions";
+import { latestClientDocuments } from "@/server/queries/client-documents";
 
-type Tab = "infos" | "reservations" | "history";
+type Tab = "infos" | "reservations" | "documents" | "history";
 
 /** Espace client, comme la fiche d'un gestionnaire : Informations, Réservations (toutes ses locations) et Historique. */
 export default async function AccountPage({ params, searchParams }: PageProps<"/[locale]/account">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
-  const tab: Tab = sp.tab === "infos" || sp.tab === "history" ? sp.tab : "reservations";
+  const tab: Tab = sp.tab === "infos" || sp.tab === "history" || sp.tab === "documents" ? sp.tab : "reservations";
   const user = await requireRole(["client"], "/account");
   const [t, ts, [me]] = await Promise.all([
     getTranslations("Account"),
@@ -28,12 +30,17 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
   const tabs: { id: Tab; label: string; Icon: typeof IdCard }[] = [
     { id: "infos", label: t("tabInfos"), Icon: IdCard },
     { id: "reservations", label: t("tabReservations"), Icon: CalendarDays },
+    { id: "documents", label: t("tabDocuments"), Icon: FileBadge },
     { id: "history", label: t("tabHistory"), Icon: History },
   ];
 
   let body: React.ReactNode;
   if (tab === "infos") {
     body = <SelfProfilePage me={user} welcome={sp.welcome === "1"} header={false} />;
+  } else if (tab === "documents") {
+    // Documents de voyage : permis et carte d'identité, recto et verso (valables pour toutes ses réservations).
+    const docs = await latestClientDocuments(user.id);
+    body = <ClientDocuments docs={Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, { id: d.id, createdAt: d.createdAt }]))} title={t("travelDocsTitle")} />;
   } else if (tab === "history") {
     const events = await clientHistory(user.id);
     body = events.length ? (
@@ -58,7 +65,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
     const rows = await db.query.reservations.findMany({
       where: eq(reservations.clientId, user.id),
       orderBy: [desc(reservations.startDate)],
-      with: { car: true, pickupAgency: true },
+      with: { car: { with: { images: { orderBy: (i, { asc: a }) => [a(i.position)], limit: 1 } } }, pickupAgency: true },
     });
     const today = todayISO();
     body = rows.length ? (
@@ -66,9 +73,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
         {rows.map((r) => (
           <li key={r.id}>
             <Link href={`/account/reservations/${r.id}`} className="grid gap-5 rounded-[22px] border border-mist bg-paper p-5 transition-colors hover:border-mist-2 sm:grid-cols-[150px_1fr_auto] sm:items-center">
-              <div className="rounded-xl bg-gradient-to-b from-chalk to-mist/60 px-3 pt-2">
-                <CarArt category={r.car.category} color={r.car.colorHex} className="w-full" />
-              </div>
+              <CarPhoto url={r.car.images[0]?.url} category={r.car.category} color={r.car.colorHex} alt={`${r.car.brand} ${r.car.model}`} sizes="150px" />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-lg font-bold text-ink">{r.car.brand} {r.car.model}</p>

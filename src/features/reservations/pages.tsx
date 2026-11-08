@@ -5,7 +5,7 @@ import { db } from "@/db";
 import { carResponsibles, clientProfiles, managerAgencies, managers, reservationExtensions, tablePreferences } from "@/db/schema";
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
-import { CarArt } from "@/components/car-art";
+import { CarPhoto } from "@/components/car-photo";
 import { Badge, DefinitionList, PageHeader, Panel, reservationTone } from "@/components/ui/misc";
 import { canValidateReservation, getReservationForStaff, listReservationsForStaff } from "@/server/queries/reservations";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
@@ -79,8 +79,8 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     car: `${r.car.brand} ${r.car.model}`,
     start: `${formatDate(r.startDate, r.locale)}${r.pickupTime ? ` ${r.pickupTime.slice(0, 5)}` : ""}`,
     end: `${formatDate(r.endDate, r.locale)}${r.returnTime ? ` ${r.returnTime.slice(0, 5)}` : ""}`,
-    agency: `${r.pickupAgency.name}, ${r.pickupAgency.city} (${r.pickupAgency.address})`,
-    returnAgency: `${r.returnAgency.name}, ${r.returnAgency.city} (${r.returnAgency.address})`,
+    agency: r.pickupPlace ?? `${r.pickupAgency.name}, ${r.pickupAgency.city} (${r.pickupAgency.address})`,
+    returnAgency: r.returnPlace ?? `${r.returnAgency.name}, ${r.returnAgency.city} (${r.returnAgency.address})`,
     total: formatMoney(r.totalPrice, r.locale),
     // Documents encore à fournir : le client peut les envoyer en réponse ou les déposer sur sa réservation.
     docs: missingDocs.length ? tw("docsMissing", { list: missingDocs.join(", ") }) : tw("docsOk"),
@@ -115,9 +115,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-4">
           <Panel className="grid gap-6 p-6 sm:grid-cols-[200px_1fr]">
-            <div className="rounded-xl bg-gradient-to-b from-chalk to-mist/60 px-3 pt-2">
-              <CarArt category={r.car.category} color={r.car.colorHex} className="w-full" />
-            </div>
+            <CarPhoto url={r.car.images[0]?.url} category={r.car.category} color={r.car.colorHex} alt={`${r.car.brand} ${r.car.model}`} />
             <DefinitionList
               items={[
                 { label: t("car"), value: <Link href={`${base}/fleet/${r.car.id}`} className="hover:text-majorelle">{r.car.brand} {r.car.model}</Link> },
@@ -125,8 +123,8 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
                 { label: t("period"), value: `${at(r.startDate, r.pickupTime)} – ${at(r.endDate, r.returnTime)}` },
                 { label: tb("needDriver"), value: r.withDriver ? tb("yesDriver") : tb("noDriver") },
                 { label: tb("rental"), value: `${r.days} × ${formatMoney(r.dailyPrice, locale)}` },
-                { label: tb("pickupAgency"), value: `${r.pickupAgency.city}, ${r.pickupAgency.name}` },
-                { label: tb("returnAgency"), value: `${r.returnAgency.city}, ${r.returnAgency.name}` },
+                { label: tb("pickupAgency"), value: r.pickupPlace ? `${r.pickupPlace} (${tb("delivery")})` : `${r.pickupAgency.city}, ${r.pickupAgency.name}` },
+                { label: tb("returnAgency"), value: r.returnPlace ? `${r.returnPlace} (${tb("delivery")})` : `${r.returnAgency.city}, ${r.returnAgency.name}` },
               ]}
             />
           </Panel>

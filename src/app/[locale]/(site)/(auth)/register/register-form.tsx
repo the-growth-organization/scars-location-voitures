@@ -57,7 +57,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
       <RecaptchaScript />
       {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">{t(`errors.${error}` as "errors.generic")}</p>}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={tb("civility")} optionalLabel={tc("optional")}>
+        <Field label={tb("civility")} required error={fe("civility")}>
           {(f) => (
             <Select {...f} value={v.civility} onChange={(x) => set("civility", x.target.value)}>
               <option value="">—</option>

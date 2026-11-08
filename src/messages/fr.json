@@ -253,7 +253,9 @@
     "receivedTitle": "Demande bien reçue",
     "receivedBody": "Votre demande {ref} est prise en compte. L'agence vous répondra dans un délai maximum de {hours, plural, one {# heure} other {# heures}}.",
     "existingAccountLogin": "Un compte existe déjà avec ces coordonnées : connectez-vous pour suivre votre réservation.",
-    "loginToFollow": "Me connecter pour suivre ma réservation"
+    "loginToFollow": "Me connecter pour suivre ma réservation",
+    "delivery": "livraison",
+    "placeHint": "Livraison dans cette ville, à l'adresse convenue avec l'agence."
   },
   "Extras": {
     "child_seat": "Siège enfant",
@@ -336,8 +338,14 @@
       "extension_refused": "Prolongation refusée",
       "extension_pending": "Prolongation en attente",
       "document": "Document déposé : {detail}",
-      "profile": "Informations mises à jour"
-    }
+      "profile": "Informations mises à jour",
+      "registered": "Inscription",
+      "login": "Connexion",
+      "logout": "Déconnexion",
+      "password_set": "Mot de passe défini"
+    },
+    "tabDocuments": "Documents de voyage",
+    "travelDocsTitle": "Mes documents de voyage"
   },
   "Auth": {
     "loginTitle": "Connexion",
@@ -423,11 +431,12 @@
     "documentation": "Documentation",
     "contract": "Contrat",
     "extras": "Suppléments",
-    "seo": "SEO"
+    "seo": "SEO",
+    "allCars": "Toutes les voitures"
   },
   "Managers": {
     "title": "Gestionnaires",
-    "subtitle": "Les gestionnaires ne sont jamais supprimés : désactivez-les en indiquant le motif.",
+    "subtitle": "Désactivez un gestionnaire en indiquant le motif, ou supprimez-le définitivement (confirmation à taper).",
     "new": "Nouveau gestionnaire",
     "editTitle": "Modifier {name}",
     "createTitle": "Nouveau gestionnaire",
@@ -1005,7 +1014,7 @@
     "email_failed": "L'email n'a pas pu être envoyé (vérifiez le domaine dans Resend).",
     "email_not_configured": "L'envoi d'emails n'est pas configuré (RESEND_API_KEY).",
     "no_client_email": "Le client n'a pas d'adresse email.",
-    "agency_has_cars": "Cette agence a encore des voitures en service : rattachez-les à une autre agence ou désactivez-les d'abord.",
+    "agency_has_cars": "{count, plural, one {Il reste # voiture} other {Il reste # voitures}} dans cette agence : déplacez-les ou désactivez-les avant de la supprimer.",
     "validation_reserved": "Seuls l'administrateur et le responsable de l'agence de départ peuvent valider cette réservation.",
     "admin_protected": "Le compte administrateur ne peut pas être désactivé ni recevoir d'invitation.",
     "contact_unavailable": "Le message n'a pas pu être envoyé pour le moment. Écrivez-nous sur WhatsApp ou appelez-nous.",
@@ -1016,7 +1025,12 @@
     "license_expired": "Le permis expire avant la date de retour.",
     "extension_pending": "Une demande de prolongation est déjà en attente.",
     "acceptTerms": "Vous devez accepter les conditions générales.",
-    "time": "Heure invalide"
+    "time": "Heure invalide",
+    "client_has_reservations": "{count, plural, one {# client a} other {# clients ont}} une location en cours ou à venir : terminez-la ou annulez-la avant de supprimer.",
+    "delete_phrase": "La phrase de confirmation ne correspond pas.",
+    "delete_self": "Vous ne pouvez pas supprimer votre propre compte.",
+    "already_signed": "Ce contrat est déjà signé.",
+    "mismatch": "Les deux mots de passe ne sont pas identiques."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -1127,7 +1141,52 @@
     "missingDocsTitle": "Documents à nous fournir :",
     "missingDocsHow": "Répondez à cet email en joignant les photos, ou déposez-les directement sur votre réservation avec le bouton ci-dessous.",
     "docsComplete": "Nous avons bien reçu tous vos documents. Merci !",
-    "viewThisReservation": "Voir ma réservation"
+    "viewThisReservation": "Voir ma réservation",
+    "testSubject": "Email de test Dizy Cars",
+    "testTitle": "Ça fonctionne !",
+    "testBody": "Si vous lisez ce message, l'envoi des emails est bien configuré.",
+    "welcomeSubject": "Bienvenue chez Dizy Cars",
+    "welcomeTitle": "Bienvenue {name} !",
+    "welcomeBody": "Votre compte est créé. Vous pouvez réserver en quelques clics, suivre vos réservations et déposer vos documents de voyage.",
+    "btnMyAccount": "Mon espace",
+    "newClientSubject": "Nouveau client : {name}",
+    "newClientTitle": "Nouveau client inscrit",
+    "newClientBody": "{name} vient de s'inscrire ({source}).\nContact : {contact}\nVille : {city}",
+    "btnClient": "Voir la fiche client",
+    "source": {
+      "register": "inscription sur le site",
+      "booking": "lors d'une réservation",
+      "social": "réseau social",
+      "staff": "ajouté par l'équipe"
+    },
+    "client_deactivatedSubject": "Votre compte Dizy Cars est désactivé",
+    "client_deactivatedTitle": "Bonjour {name}",
+    "client_deactivatedBody": "Votre compte a été désactivé : vous ne pouvez plus vous connecter. Pour toute question, répondez à cet email.",
+    "client_reactivatedSubject": "Votre compte Dizy Cars est réactivé",
+    "client_reactivatedTitle": "Bonjour {name}",
+    "client_reactivatedBody": "Bonne nouvelle : votre compte est de nouveau actif, vous pouvez vous connecter.",
+    "client_deletedSubject": "Votre compte Dizy Cars est supprimé",
+    "client_deletedTitle": "Bonjour {name}",
+    "client_deletedBody": "Votre compte et vos coordonnées ont été supprimés. Merci de votre confiance.",
+    "carUpdatedSubject": "Voiture modifiée : {car} ({plate})",
+    "carUpdatedTitle": "{car} modifiée",
+    "carUpdatedBody": "{actor} a modifié la voiture {plate} :",
+    "carField": {
+      "brand": "Marque",
+      "model": "Modèle",
+      "year": "Année",
+      "plateNumber": "Immatriculation",
+      "category": "Catégorie",
+      "fuel": "Carburant",
+      "transmission": "Boîte",
+      "seats": "Places",
+      "colorName": "Couleur",
+      "dailyPrice": "Prix par jour",
+      "deposit": "Caution",
+      "mileage": "Kilométrage",
+      "agencyId": "Agence",
+      "status": "Statut"
+    }
   },
   "Activity": {
     "session_login": "Connexion",
@@ -1535,7 +1594,8 @@
       "bouton_connexion": "Bouton de connexion"
     },
     "language": "Langue",
-    "languageHint": "Modèle en {language} : chaque langue a son propre modèle. Le destinataire reçoit celui de sa langue."
+    "languageHint": "Modèle en {language} : chaque langue a son propre modèle. Le destinataire reçoit celui de sa langue.",
+    "templatesTitle": "Modèles d'emails"
   },
   "Phone": {
     "country": "Pays : {country}",
@@ -1620,7 +1680,8 @@
     "bulkActivated": "{count, plural, one {# client activé} other {# clients activés}}",
     "bulkDeactivated": "{count, plural, one {# client désactivé} other {# clients désactivés}}",
     "bulkDeactivateTitle": "{count, plural, one {Désactiver # client} other {Désactiver # clients}}",
-    "bulkDeactivateReason": "Motif de la désactivation"
+    "bulkDeactivateReason": "Motif de la désactivation",
+    "tabDocuments": "Documents de voyage"
   },
   "Appointments": {
     "title": "Rendez-vous planifiés",
@@ -1665,7 +1726,7 @@
   },
   "Agencies": {
     "title": "Mes agences",
-    "subtitle": "Les agences ne sont jamais supprimées : désactivez-les en indiquant le motif.",
+    "subtitle": "Désactivez une agence en indiquant le motif, ou supprimez-la définitivement (confirmation à taper).",
     "new": "Nouvelle agence",
     "createTitle": "Nouvelle agence",
     "agency": "Agence",
@@ -1961,7 +2022,14 @@
       "byType": "Dépenses par type",
       "noExpense": "Aucune dépense enregistrée."
     },
-    "reservationsTab": "Réservations"
+    "reservationsTab": "Réservations",
+    "planningTab": "Planning et réservations",
+    "planningViews": "Vue du planning",
+    "view": {
+      "calendar": "Calendrier",
+      "timeline": "Timeline",
+      "table": "Tableau"
+    }
   },
   "Inspection": {
     "intro": "L'état des lieux protège la caution et règle les litiges : kilométrage, carburant, dégâts et photos, signé par le client sur le téléphone ou la tablette.",
@@ -2103,7 +2171,16 @@
       "client_signature_img": "Signature du client",
       "today": "Date du jour",
       "company_logo_img": "Logo"
-    }
+    },
+    "signClient": "Signature du client",
+    "signAgency": "Signature de l'agence",
+    "signNow": "Signer",
+    "signed": "Signature enregistrée.",
+    "readApproved": "Lu et approuvé — en attente de signature",
+    "signHint": "Signez dans le cadre avec le doigt ou la souris.",
+    "close": "Fermer",
+    "signerName": "Nom du signataire",
+    "saveSignature": "Enregistrer la signature"
   },
   "AlertSettings": {
     "title": "Alertes",
@@ -2165,7 +2242,8 @@
       "inDays": "{count, plural, one {dans # jour} other {dans # jours}}",
       "kmLeft": "encore {km} km",
       "kmOver": "dépassée de {km} km"
-    }
+    },
+    "markAllRead": "Tout lu"
   },
   "WhatsApp": {
     "confirm": "Bonjour {name}, votre réservation {reference} est confirmée ✅\n🚗 {car}\n📅 Du {start} au {end}\n📍 Départ : {agency}\n📍 Retour : {returnAgency}\n💰 Total : {total}\n\n{docs}\n\nVotre réservation : {link}",
@@ -2225,5 +2303,156 @@
     "today": "Aujourd'hui, {date}",
     "range": "De 2 mois avant à 3 mois après",
     "overdue": "Louée, retour en retard (prévu le {date})"
+  },
+  "Delete": {
+    "delete": "Supprimer",
+    "deleteN": "Supprimer ({count})",
+    "cancel": "Annuler",
+    "done": "{count, plural, one {# fiche supprimée} other {# fiches supprimées}}.",
+    "typePhrase": "Pour confirmer, tapez <b>{phrase}</b> :",
+    "title": {
+      "agency": "{count, plural, one {Supprimer cette agence} other {Supprimer # agences}}",
+      "manager": "{count, plural, one {Supprimer ce gestionnaire} other {Supprimer # gestionnaires}}",
+      "client": "{count, plural, one {Supprimer ce client} other {Supprimer # clients}}"
+    },
+    "body": {
+      "agency": "Suppression définitive : {count, plural, one {l'agence disparaît} other {les agences disparaissent}} des listes et du site. Les réservations passées restent dans l'historique. Une agence qui a encore des voitures ne peut pas être supprimée.",
+      "manager": "Suppression définitive : {count, plural, one {le gestionnaire ne pourra plus se connecter et disparaît} other {les gestionnaires ne pourront plus se connecter et disparaissent}} des listes. Leurs actions passées restent dans l'historique.",
+      "client": "Suppression définitive : l'email et le téléphone sont effacés et la connexion devient impossible. Le nom reste sur les anciennes réservations. Impossible si une location est en cours ou à venir."
+    }
+  },
+  "EmailSettings": {
+    "setupTitle": "Configuration de l'envoi",
+    "noKey": "Aucune clé Resend (RESEND_API_KEY) : aucun email ne part. Ajoutez-la dans les variables d'environnement de Netlify.",
+    "testSender": "L'expéditeur est l'adresse de test de Resend ({from}) : seuls les emails vers le titulaire du compte Resend partent. Vérifiez votre domaine dans Resend, puis indiquez EMAIL_FROM (par exemple Dizy Cars <contact@dizy-cars.com>) dans Netlify.",
+    "ready": "Envoi prêt : expéditeur {from}.",
+    "testTo": "Adresse de test",
+    "sendTest": "Envoyer un email de test",
+    "testSent": "Email de test envoyé à {to}.",
+    "testSkipped": "Email non envoyé : la clé Resend manque.",
+    "testFailed": "Échec de l'envoi : {error}",
+    "switchesTitle": "Emails envoyés",
+    "switchesHint": "Décochez un email pour ne plus l'envoyer. Les emails de sécurité et ceux envoyés à la demande partent toujours.",
+    "save": "Enregistrer",
+    "saved": "Réglages des emails enregistrés.",
+    "logTitle": "Journal des envois",
+    "logHint": "Les derniers emails : destinataire, statut et erreur éventuelle.",
+    "logEmpty": "Aucun email pour l'instant.",
+    "colDate": "Date",
+    "colKind": "Email",
+    "colTo": "Destinataire",
+    "colStatus": "Statut",
+    "group": {
+      "clients": "Clients",
+      "reservations": "Réservations",
+      "fleet": "Voitures",
+      "team": "Équipe",
+      "site": "Site",
+      "always": "Toujours envoyés"
+    },
+    "status": {
+      "sent": "Envoyé",
+      "failed": "Échec",
+      "skipped": "Non envoyé",
+      "disabled": "Désactivé"
+    },
+    "kind": {
+      "client_registered": {
+        "label": "Nouveau client inscrit",
+        "to": "Bienvenue au client, avis aux administrateurs"
+      },
+      "client_invite": {
+        "label": "Invitation d'un client ajouté par l'équipe",
+        "to": "Client"
+      },
+      "client_deactivated": {
+        "label": "Compte client désactivé",
+        "to": "Client"
+      },
+      "client_reactivated": {
+        "label": "Compte client réactivé",
+        "to": "Client"
+      },
+      "client_deleted": {
+        "label": "Compte client supprimé",
+        "to": "Client"
+      },
+      "reservation_created": {
+        "label": "Nouvelle réservation",
+        "to": "Client, administrateurs, responsables et gestionnaires de l'agence et de la voiture"
+      },
+      "reservation_confirmed": {
+        "label": "Réservation confirmée",
+        "to": "Client : récapitulatif, lieux, documents manquants"
+      },
+      "reservation_rejected": {
+        "label": "Réservation refusée",
+        "to": "Client"
+      },
+      "reservation_cancelled": {
+        "label": "Réservation annulée",
+        "to": "Client"
+      },
+      "extension_request": {
+        "label": "Demande de prolongation",
+        "to": "Administrateurs et responsables : accepter / refuser"
+      },
+      "extension_decision": {
+        "label": "Réponse à une prolongation",
+        "to": "Client"
+      },
+      "car_created": {
+        "label": "Nouvelle voiture",
+        "to": "Administrateurs et gestionnaires"
+      },
+      "car_updated": {
+        "label": "Modification des données d'une voiture",
+        "to": "Équipe de la voiture"
+      },
+      "car_agency_assigned": {
+        "label": "Voiture associée à une agence",
+        "to": "Gestionnaires de l'agence"
+      },
+      "manager_invite": {
+        "label": "Invitation d'un gestionnaire",
+        "to": "Gestionnaire"
+      },
+      "manager_password_set": {
+        "label": "Nouveau mot de passe d'un gestionnaire",
+        "to": "Gestionnaire"
+      },
+      "manager_agency_joined": {
+        "label": "Nouveau gestionnaire dans une agence",
+        "to": "Gestionnaires de l'agence"
+      },
+      "contact_message": {
+        "label": "Message du formulaire Contact",
+        "to": "Adresse de contact du site"
+      },
+      "password_reset": {
+        "label": "Mot de passe oublié",
+        "to": "Toujours envoyé (sécurité)"
+      },
+      "marketing": {
+        "label": "Campagnes marketing",
+        "to": "Envoyées à la demande"
+      },
+      "prospect_followup": {
+        "label": "Relance d'un prospect",
+        "to": "Envoyée à la demande"
+      },
+      "test": {
+        "label": "Email de test",
+        "to": "Envoyé à la demande"
+      }
+    }
+  },
+  "PasswordGate": {
+    "title": "Bonjour {name}, choisissez votre mot de passe",
+    "body": "Pour protéger votre compte et vos réservations, choisissez un mot de passe (10 caractères minimum). Vous l'utiliserez avec votre email ou votre téléphone.",
+    "confirm": "Retapez le mot de passe",
+    "mismatch": "Les deux mots de passe ne sont pas identiques.",
+    "save": "Enregistrer mon mot de passe",
+    "logout": "Me déconnecter"
   }
 }

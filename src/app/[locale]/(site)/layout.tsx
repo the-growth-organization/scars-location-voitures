@@ -2,16 +2,23 @@ import { setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { TopBar } from "@/components/layout/top-bar";
+import { PasswordGate } from "@/components/password-gate";
+import { auth } from "@/auth";
+import { needsPassword } from "@/server/queries/password-gate";
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Client connecté sans mot de passe (compte créé en réservant) : écran obligatoire pour en choisir un.
+  const session = await auth();
+  const gate = session?.user?.role === "client" ? await needsPassword(session.user.id).catch(() => null) : null;
   return (
     <>
       <TopBar />
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
+      {gate?.need && <PasswordGate name={gate.name ?? ""} />}
     </>
   );
 }

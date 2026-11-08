@@ -1,4 +1,7 @@
-import { CalendarClock, Handshake, IdCard, Plus, ShieldBan } from "lucide-react";
+import { CalendarClock, Handshake, IdCard, Plus, ShieldBan, FileBadge } from "lucide-react";
+import { DeleteOneButton } from "@/components/delete-confirm";
+import { StaffClientDocuments } from "@/features/reservations/extension-requests";
+import { latestClientDocuments } from "@/server/queries/client-documents";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
@@ -15,7 +18,7 @@ import { BlacklistActions } from "./blacklist";
 import { ClientsTable, segmentTone } from "./clients-table";
 
 type Base = "/admin" | "/manager";
-const TABS = ["infos", "rentals", "deals"] as const;
+const TABS = ["infos", "rentals", "deals", "documents"] as const;
 type Tab = (typeof TABS)[number];
 export const parseClientTab = (v: unknown): Tab => (TABS.includes(v as Tab) ? (v as Tab) : "infos");
 
@@ -56,7 +59,9 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
   const path = `${base}/clients/${id}`;
 
   let body: React.ReactNode;
-  if (tab === "rentals") {
+  if (tab === "documents") {
+    body = <StaffClientDocuments docs={await latestClientDocuments(id)} />;
+  } else if (tab === "rentals") {
     body = <RentalsTab rows={rows} reservationsBase={`${base}/reservations`} showHandler />;
   } else if (tab === "deals") {
     const [deals, options] = await Promise.all([listDeals({ clientId: id }), dealFormOptions()]);
@@ -79,6 +84,7 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
             {client.status === "active" && client.email && !client.hasAccount && <ClientInviteButton id={id} />}
             <BlacklistActions size="md" selected={[{ id, blacklisted: Boolean(client.blacklistedAt), firstName: client.firstName, lastName: client.lastName }]} />
             <ClientStatusButton id={id} name={name} status={client.status} />
+            {base === "/admin" && <DeleteOneButton entity="client" id={id} name={name} listHref={`${base}/clients`} />}
           </>
         }
         initial={{
@@ -102,6 +108,7 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
     { id: "infos" as const, label: t("tabInfo"), Icon: IdCard },
     { id: "rentals" as const, label: t("tabRentals", { count: rows.length }), Icon: CalendarClock },
     { id: "deals" as const, label: t("tabDeals"), Icon: Handshake },
+    { id: "documents" as const, label: t("tabDocuments"), Icon: FileBadge },
   ];
 
   return (

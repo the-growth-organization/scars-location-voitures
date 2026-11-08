@@ -5,8 +5,8 @@ import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
-import { auditLogs, carAgencies, carImages, carManagers, carResponsibles, carTranslations, cars, reservations } from "@/db/schema";
-import { notifyCarCreated, notifyCarsJoinedAgency } from "@/server/notifications";
+import { agencies, auditLogs, carAgencies, carImages, carManagers, carResponsibles, carTranslations, cars, reservations } from "@/db/schema";
+import { notifyCarCreated, notifyCarsJoinedAgency, notifyCarUpdated } from "@/server/notifications";
 import { carDeactivationSchema, carSchema, LOCALE_CODES } from "@/lib/validation";
 import { actorLabel, assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { verifyUpload } from "@/server/uploads";
@@ -152,7 +152,7 @@ export async function updateCar(id: string, input: CarInput): Promise<ActionResu
     const responsibleIds = managerIdsSchema.parse(input.responsibleIds ?? []);
     const extraAgencyIds = agencyIdsSchema.parse(input.extraAgencyIds ?? []);
     const { descriptions, ...data } = parsed.data;
-    const [current] = await db.select({ status: cars.status, agencyId: cars.agencyId }).from(cars).where(eq(cars.id, id)).limit(1);
+    const [current] = await db.select().from(cars).where(eq(cars.id, id)).limit(1);
     if (!current) return { ok: false, error: "not_found" };
     // Contrôle applicatif ; la base le garantit aussi par un trigger.
     if (current.status === "deactivated") return { ok: false, error: "car_frozen" };
@@ -177,6 +177,17 @@ export async function updateCar(id: string, input: CarInput): Promise<ActionResu
     const joined = [...(current.agencyId !== data.agencyId ? [data.agencyId] : []), ...addedAgencies];
     for (const agencyId of joined)
       await notifyCarsJoinedAgency([id], agencyId, await actorLabel(staff), staff.email).catch((e) => console.error("[email] voiture associée à une agence", e));
+    // Modification des données : l'équipe de la voiture reçoit la liste des champs changés.
+    const watched = ["brand", "model", "year", "plateNumber", "category", "fuel", "transmission", "seats", "colorName", "dailyPrice", "deposit", "mileage", "agencyId", "status"] as const;
+    const before = current as Record<string, unknown>;
+    const after = { ...before, ...data } as Record<string, unknown>;
+    const agencyName = async (aid: unknown) => (await db.select({ c: agencies.city, n: agencies.name }).from(agencies).where(eq(agencies.id, Number(aid))).limit(1)).map((a) => `${a.c}, ${a.n}`)[0] ?? String(aid);
+    const changes: { field: string; from: string; to: string }[] = [];
+    for (const f of watched) {
+      if (!(f in data) || String(before[f] ?? "") === String(after[f] ?? "")) continue;
+      changes.push(f === "agencyId" ? { field: f, from: await agencyName(before[f]), to: await agencyName(after[f]) } : { field: f, from: String(before[f] ?? ""), to: String(after[f] ?? "") });
+    }
+    await notifyCarUpdated(id, changes, await actorLabel(staff), staff.email).catch((e) => console.error("[email] voiture modifiée", e));
     revalidatePath("/", "layout");
     return { ok: true };
   } catch (err) {

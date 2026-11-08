@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, ilike, or, sql } from "drizzle-orm";
+import { and, eq, ilike, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { accounts, clientProfiles, managers, users } from "@/db/schema";
 
@@ -49,7 +49,7 @@ export async function listClients() {
            (SELECT max(r.start_date)::text FROM reservations r WHERE r.client_id = u.id AND r.status IN ('confirmed', 'ongoing', 'completed')) AS last_rental
     FROM users u
     LEFT JOIN client_profiles p ON p.user_id = u.id
-    WHERE u.role = 'client'
+    WHERE u.role = 'client' AND u.deleted_at IS NULL
     ORDER BY u.status, coalesce(p.last_name, u.name), p.first_name
   `);
   return res.rows.map((r) => {
@@ -86,7 +86,7 @@ export type ClientRow = Awaited<ReturnType<typeof listClients>>[number];
 export async function getClient(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const u = await db.query.users.findFirst({
-    where: and(eq(users.id, id), eq(users.role, "client")),
+    where: and(eq(users.id, id), eq(users.role, "client"), isNull(users.deletedAt)),
     columns: { id: true, name: true, email: true, phone: true, status: true, image: true, preferredLocale: true, createdAt: true, lastLoginAt: true, passwordHash: true },
     with: { clientProfile: true },
   });

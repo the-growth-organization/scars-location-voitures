@@ -1,7 +1,7 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList } from "lucide-react";
+import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -131,15 +131,7 @@ function NotificationsMenu() {
   const [data, , setData] = usePolling(load);
   const unread = data?.unread ?? 0;
   return (
-    <DropdownMenu.Root
-      onOpenChange={(open) => {
-        // À la fermeture, tout ce qui a été affiché devient lu.
-        if (!open && unread > 0) {
-          void markNotificationsSeen();
-          setData((d) => (d ? { unread: 0, items: d.items.map((i) => ({ ...i, unread: false })) } : d));
-        }
-      }}
-    >
+    <DropdownMenu.Root>
       <DropdownMenu.Trigger className={trigger} aria-label={t("notificationsCount", { count: unread })} title={t("notifications")}>
         <Bell />
         <Count n={unread} />
@@ -148,7 +140,24 @@ function NotificationsMenu() {
         <DropdownMenu.Content align="end" sideOffset={8} className={panel}>
           <div className="flex items-center justify-between border-b border-mist px-4 py-3">
             <p className="text-sm font-bold text-ink">{t("notifications")}</p>
-            {unread > 0 && <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">{t("unread", { count: unread })}</span>}
+            <span className="flex items-center gap-2">
+              {unread > 0 && <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">{t("unread", { count: unread })}</span>}
+              {/* Tout lu : les notifications restent non lues tant qu'on ne le demande pas. */}
+              {unread > 0 && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void markNotificationsSeen();
+                    setData((d) => (d ? { unread: 0, items: d.items.map((i) => ({ ...i, unread: false })) } : d));
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-majorelle hover:bg-majorelle-soft"
+                >
+                  <CheckCheck className="size-3.5" />
+                  {t("markAllRead")}
+                </button>
+              )}
+            </span>
           </div>
           <div className="scroll-thin max-h-[65vh] overflow-y-auto p-1.5">
             {(data?.items ?? []).map((n) => (

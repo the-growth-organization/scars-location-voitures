@@ -47,7 +47,7 @@ export async function getReservationForStaff(id: string) {
   return db.query.reservations.findFirst({
     where: eq(reservations.id, id),
     with: {
-      car: true,
+      car: { with: { images: { orderBy: (i, { asc: a }) => [a(i.position)], limit: 1 } } },
       client: { columns: { name: true, email: true, phone: true } },
       handler: { columns: { name: true, email: true } },
       pickupAgency: true,
