@@ -129,9 +129,12 @@ export function ReservationActions({
       )}
       {/* Contrat, états des lieux, prolongation */}
       <div className="flex flex-wrap gap-2">
-        <Button asChild size="sm" variant="outline">
-          <Link href={`/contract/${id}`} target="_blank" rel="noopener"><FileSignature />{t("contractView")}</Link>
-        </Button>
+        {/* Contrat : à signer par l'agence, puis à consulter ; une fois co-signé, seul le PDF co-signé reste. */}
+        {!more.contractFinal && (
+          <Button asChild size="sm" variant={more.agencySigned ? "outline" : "primary"}>
+            <Link href={`/contract/${id}`} target="_blank" rel="noopener"><FileSignature />{t(more.agencySigned ? "contractView" : "contractSign")}</Link>
+          </Button>
+        )}
         {more.contractFinal ? (
           <Button asChild size="sm" className="bg-palm text-white hover:bg-palm/90">
             <Link href={`/contract/${id}?download=1`} target="_blank" rel="noopener"><FileSignature />{t("contractFinal")}</Link>

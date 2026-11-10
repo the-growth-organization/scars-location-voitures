@@ -70,7 +70,8 @@ export async function notifications(): Promise<ActionResult<{ items: Notificatio
     const user = await assertRole(["admin", "manager"]);
     const base = user.role === "admin" ? "/admin" : "/manager";
     const scope = await agencyScope(user);
-    const [me] = await db.select({ seen: users.notificationsSeenAt }).from(users).where(eq(users.id, user.id)).limit(1);
+    const [me] = await db.select({ seen: users.notificationsSeenAt, read: users.notificationsRead }).from(users).where(eq(users.id, user.id)).limit(1);
+    const readKeys = new Set(me?.read ?? []);
     const res = await db.execute<{ key: string; kind: NotificationKind; at: string; who: string; what: string; target: string; actor: string | null }>(sql`
       SELECT * FROM (
         SELECT 'b' || r.id AS key, 'booking' AS kind, r.created_at AS at, r.driver_first_name || ' ' || r.driver_last_name AS who,
@@ -113,7 +114,7 @@ export async function notifications(): Promise<ActionResult<{ items: Notificatio
         what: r.what,
         // Les gestionnaires n'ont pas de liste des gestionnaires : on les envoie vers leur tableau de bord.
         href: base === "/manager" && r.target.startsWith("managers/") ? base : `${base}/${r.target}`,
-        unread: at.getTime() > seen && r.actor !== user.id,
+        unread: at.getTime() > seen && r.actor !== user.id && !readKeys.has(r.key),
       };
     });
     return { ok: true, data: { items, unread: items.filter((i) => i.unread).length } };
@@ -122,10 +123,21 @@ export async function notifications(): Promise<ActionResult<{ items: Notificatio
   }
 }
 
-export async function markNotificationsSeen(): Promise<ActionResult> {
+/**
+ * Notifications lues : keys = celles sur lesquelles on a cliqué, ou toutes celles affichées (« Tout lu »).
+ * all = true avance aussi la date de dernière lecture : rien d'antérieur ne réapparaît comme non lu.
+ */
+export async function markNotificationsSeen(keys: string[] = [], all = true): Promise<ActionResult> {
   try {
     const user = await assertRole(["admin", "manager"]);
-    await db.update(users).set({ notificationsSeenAt: new Date() }).where(eq(users.id, user.id));
+    const clean = keys.filter((k) => typeof k === "string" && k.length < 80).slice(0, 200);
+    const [me] = await db.select({ read: users.notificationsRead }).from(users).where(eq(users.id, user.id)).limit(1);
+    // On garde les 400 dernières clés : les notifications de plus de 30 jours disparaissent d'elles-mêmes.
+    const read = [...new Set([...(me?.read ?? []), ...clean])].slice(-400);
+    await db
+      .update(users)
+      .set(all ? { notificationsSeenAt: sql`now()`, notificationsRead: read } : { notificationsRead: read })
+      .where(eq(users.id, user.id));
     return { ok: true };
   } catch (err) {
     return toActionError(err);

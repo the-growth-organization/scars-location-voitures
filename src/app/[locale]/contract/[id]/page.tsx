@@ -75,7 +75,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
         <ContractSignatures
           reservationId={id}
           canSign={sig.canSign}
-          only={isClient ? "client" : undefined}
+          signer={isClient ? "client" : "agency"}
           defaults={{ client: sig.clientName, agency: user.name ?? "" }}
           client={{ url: sig.clientUrl, name: sig.r?.contractClientSignedName ?? null, at: sig.r?.contractClientSignedAt?.toISOString() ?? null }}
           agency={{ url: sig.agencyUrl, name: sig.r?.contractAgencySignedName ?? null, at: sig.r?.contractAgencySignedAt?.toISOString() ?? null }}

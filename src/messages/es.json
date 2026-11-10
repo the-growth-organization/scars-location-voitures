@@ -352,7 +352,7 @@
     "contractPdf": "Contrato (PDF)",
     "contractToSign": "Su reserva está confirmada: firme su contrato de alquiler en línea.",
     "signContract": "Firmar el contrato",
-    "contractFinal": "Contrato final firmado por ambos"
+    "contractFinal": "Contrato firmado por ambos (PDF)"
   },
   "Auth": {
     "loginTitle": "Iniciar sesión",
@@ -948,11 +948,12 @@
     "clientAccount": "Cuenta",
     "clientDetails": "Cliente",
     "clientSince": "Cliente desde",
-    "contractFinal": "Contrato final firmado por ambos",
+    "contractFinal": "Contrato firmado por ambos (PDF)",
     "idCardNumber": "N.º de documento de identidad",
     "newReservation": "Nueva reserva",
     "openClient": "Abrir la ficha del cliente",
-    "contractView": "Ver el contrato"
+    "contractView": "Ver el contrato",
+    "contractSign": "Firmar el contrato"
   },
   "Status": {
     "pending": "Pendiente",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "La reserva ya está confirmada: los suplementos ya no se pueden modificar.",
     "inspection_departure_required": "Indique primero el estado de salida.",
     "inspection_return_required": "Indique primero el estado de devolución.",
-    "no_whatsapp": "Ningún número de WhatsApp o teléfono utilizable para este cliente."
+    "no_whatsapp": "Ningún número de WhatsApp o teléfono utilizable para este cliente.",
+    "sign_not_yours": "Cada parte firma su recuadro: el cliente el suyo, el equipo el de la agencia.",
+    "invalid_status": "Acción imposible para esta reserva en su estado actual."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -2248,7 +2251,9 @@
     "signerName": "Nombre del firmante",
     "saveSignature": "Guardar la firma",
     "printOnly": "Imprimir",
-    "downloadPdf": "Descargar PDF"
+    "downloadPdf": "Descargar PDF",
+    "waitingClient": "Pendiente de la firma del cliente",
+    "waitingAgency": "Pendiente de la firma de la agencia"
   },
   "AlertSettings": {
     "title": "Alertas",

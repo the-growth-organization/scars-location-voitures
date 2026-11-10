@@ -28,6 +28,8 @@ export async function signContract(input: unknown): Promise<ActionResult> {
     const p = inputSchema.safeParse(input);
     if (!p.success) return { ok: false, error: "validation", fieldErrors: { name: "required" } };
     if (staff.role !== "client") await assertReservationInScope(staff, p.data.reservationId);
+    // Chacun signe pour lui-même : l'équipe signe pour l'agence, le client pour lui (jamais l'un à la place de l'autre).
+    if ((staff.role === "client") !== (p.data.who === "client")) return { ok: false, error: "sign_not_yours" };
     const [r] = await db
       .select({ client: reservations.contractClientSignature, agency: reservations.contractAgencySignature, status: reservations.status, clientId: reservations.clientId })
       .from(reservations)
@@ -38,7 +40,13 @@ export async function signContract(input: unknown): Promise<ActionResult> {
     if (staff.role === "client" && (r.clientId !== staff.id || p.data.who !== "client" || !["confirmed", "ongoing", "completed"].includes(r.status))) return { ok: false, error: "forbidden" };
     if (r.status === "rejected" || r.status === "cancelled") return { ok: false, error: "invalid_status" };
     if ((p.data.who === "client" ? r.client : r.agency) !== null) return { ok: false, error: "already_signed" };
-    const file = await verifyUpload(p.data.publicId, "document", "image");
+    let file: Awaited<ReturnType<typeof verifyUpload>>;
+    try {
+      file = await verifyUpload(p.data.publicId, "document", "image");
+    } catch (e) {
+      console.error("[contrat] signature : fichier introuvable", p.data.publicId, e);
+      return { ok: false, error: "upload_failed" };
+    }
     const now = new Date();
     await db
       .update(reservations)
@@ -54,6 +62,7 @@ export async function signContract(input: unknown): Promise<ActionResult> {
     revalidatePath("/", "layout");
     return { ok: true };
   } catch (err) {
+    console.error("[contrat] signature", err);
     return toActionError(err);
   }
 }

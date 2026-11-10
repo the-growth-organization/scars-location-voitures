@@ -352,7 +352,7 @@
     "contractPdf": "合同（PDF）",
     "contractToSign": "您的预订已确认：请在线签署租赁合同。",
     "signContract": "签署合同",
-    "contractFinal": "双方签署的最终合同"
+    "contractFinal": "双方签署的合同（PDF）"
   },
   "Auth": {
     "loginTitle": "登录",
@@ -948,11 +948,12 @@
     "clientAccount": "账户",
     "clientDetails": "客户",
     "clientSince": "注册时间",
-    "contractFinal": "双方签署的最终合同",
+    "contractFinal": "双方签署的合同（PDF）",
     "idCardNumber": "身份证号码",
     "newReservation": "新建预订",
     "openClient": "打开客户档案",
-    "contractView": "查看合同"
+    "contractView": "查看合同",
+    "contractSign": "签署合同"
   },
   "Status": {
     "pending": "待确认",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "预订已确认，附加费无法再修改。",
     "inspection_departure_required": "请先填写出车验车。",
     "inspection_return_required": "请先填写还车验车。",
-    "no_whatsapp": "该客户没有可用的 WhatsApp 或电话号码。"
+    "no_whatsapp": "该客户没有可用的 WhatsApp 或电话号码。",
+    "sign_not_yours": "各方签署自己的签名栏：客户签客户栏，团队签门店栏。",
+    "invalid_status": "该预订当前状态下无法执行此操作。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -2248,7 +2251,9 @@
     "signerName": "签名人姓名",
     "saveSignature": "保存签名",
     "printOnly": "打印",
-    "downloadPdf": "下载 PDF"
+    "downloadPdf": "下载 PDF",
+    "waitingClient": "等待客户签名",
+    "waitingAgency": "等待门店签名"
   },
   "AlertSettings": {
     "title": "提醒",

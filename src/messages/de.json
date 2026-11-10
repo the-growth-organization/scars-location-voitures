@@ -352,7 +352,7 @@
     "contractPdf": "Vertrag (PDF)",
     "contractToSign": "Ihre Buchung ist bestätigt: Unterschreiben Sie Ihren Mietvertrag online.",
     "signContract": "Vertrag unterschreiben",
-    "contractFinal": "Endgültiger, beidseitig unterschriebener Vertrag"
+    "contractFinal": "Unterschriebener Vertrag (PDF)"
   },
   "Auth": {
     "loginTitle": "Anmelden",
@@ -948,11 +948,12 @@
     "clientAccount": "Konto",
     "clientDetails": "Kunde",
     "clientSince": "Kunde seit",
-    "contractFinal": "Endgültiger, beidseitig unterschriebener Vertrag",
+    "contractFinal": "Unterschriebener Vertrag (PDF)",
     "idCardNumber": "Ausweisnummer",
     "newReservation": "Neue Buchung",
     "openClient": "Kundenakte öffnen",
-    "contractView": "Vertrag ansehen"
+    "contractView": "Vertrag ansehen",
+    "contractSign": "Vertrag unterschreiben"
   },
   "Status": {
     "pending": "Offen",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "Die Buchung ist bereits bestätigt: Zuschläge können nicht mehr geändert werden.",
     "inspection_departure_required": "Bitte zuerst das Übergabeprotokoll ausfüllen.",
     "inspection_return_required": "Bitte zuerst das Rückgabeprotokoll ausfüllen.",
-    "no_whatsapp": "Keine nutzbare WhatsApp- oder Telefonnummer für diesen Kunden."
+    "no_whatsapp": "Keine nutzbare WhatsApp- oder Telefonnummer für diesen Kunden.",
+    "sign_not_yours": "Jede Seite unterschreibt ihr eigenes Feld: der Kunde für sich, das Team für die Agentur.",
+    "invalid_status": "Diese Aktion ist für die Buchung im aktuellen Status nicht möglich."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -2248,7 +2251,9 @@
     "signerName": "Name des Unterzeichners",
     "saveSignature": "Unterschrift speichern",
     "printOnly": "Drucken",
-    "downloadPdf": "Als PDF herunterladen"
+    "downloadPdf": "Als PDF herunterladen",
+    "waitingClient": "Wartet auf die Unterschrift des Kunden",
+    "waitingAgency": "Wartet auf die Unterschrift der Agentur"
   },
   "AlertSettings": {
     "title": "Warnungen",

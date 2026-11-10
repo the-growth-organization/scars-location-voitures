@@ -352,7 +352,7 @@
     "contractPdf": "계약서 (PDF)",
     "contractToSign": "예약이 확정되었습니다. 온라인으로 렌트 계약서에 서명하세요.",
     "signContract": "계약서 서명",
-    "contractFinal": "최종 공동 서명 계약서"
+    "contractFinal": "공동 서명 계약서 (PDF)"
   },
   "Auth": {
     "loginTitle": "로그인",
@@ -948,11 +948,12 @@
     "clientAccount": "계정",
     "clientDetails": "고객",
     "clientSince": "가입일",
-    "contractFinal": "최종 공동 서명 계약서",
+    "contractFinal": "공동 서명 계약서 (PDF)",
     "idCardNumber": "신분증 번호",
     "newReservation": "새 예약",
     "openClient": "고객 정보 열기",
-    "contractView": "계약서 보기"
+    "contractView": "계약서 보기",
+    "contractSign": "계약서 서명"
   },
   "Status": {
     "pending": "대기 중",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "예약이 이미 확정되어 추가 요금을 변경할 수 없습니다.",
     "inspection_departure_required": "먼저 출발 점검을 입력하세요.",
     "inspection_return_required": "먼저 반납 점검을 입력하세요.",
-    "no_whatsapp": "이 고객에게 사용할 수 있는 WhatsApp 또는 전화번호가 없습니다."
+    "no_whatsapp": "이 고객에게 사용할 수 있는 WhatsApp 또는 전화번호가 없습니다.",
+    "sign_not_yours": "각자 자신의 서명란에 서명합니다. 고객은 고객란, 직원은 지점란.",
+    "invalid_status": "현재 상태에서는 이 예약에 이 작업을 할 수 없습니다."
   },
   "About": {
     "title": "잘 관리된 차량을 갖춘 모로코 렌터카",
@@ -2248,7 +2251,9 @@
     "signerName": "서명자 이름",
     "saveSignature": "서명 저장",
     "printOnly": "인쇄",
-    "downloadPdf": "PDF 다운로드"
+    "downloadPdf": "PDF 다운로드",
+    "waitingClient": "고객 서명 대기 중",
+    "waitingAgency": "지점 서명 대기 중"
   },
   "AlertSettings": {
     "title": "알림",

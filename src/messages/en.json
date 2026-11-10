@@ -352,7 +352,7 @@
     "contractPdf": "Contract (PDF)",
     "contractToSign": "Your booking is confirmed: sign your rental contract online.",
     "signContract": "Sign the contract",
-    "contractFinal": "Final co-signed contract"
+    "contractFinal": "Co-signed contract (PDF)"
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -948,11 +948,12 @@
     "clientAccount": "Account",
     "clientDetails": "Customer",
     "clientSince": "Customer since",
-    "contractFinal": "Final co-signed contract",
+    "contractFinal": "Co-signed contract (PDF)",
     "idCardNumber": "ID card number",
     "newReservation": "New booking",
     "openClient": "Open customer file",
-    "contractView": "View contract"
+    "contractView": "View contract",
+    "contractSign": "Sign the contract"
   },
   "Status": {
     "pending": "Pending",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "The booking is already confirmed: supplements can no longer be changed.",
     "inspection_departure_required": "Fill in the departure inspection first.",
     "inspection_return_required": "Fill in the return inspection first.",
-    "no_whatsapp": "No usable WhatsApp or phone number for this customer."
+    "no_whatsapp": "No usable WhatsApp or phone number for this customer.",
+    "sign_not_yours": "Each party signs its own box: the customer for themselves, the team for the agency.",
+    "invalid_status": "This action is not possible for this booking in its current state."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -2248,7 +2251,9 @@
     "signerName": "Signer's name",
     "saveSignature": "Save signature",
     "printOnly": "Print",
-    "downloadPdf": "Download PDF"
+    "downloadPdf": "Download PDF",
+    "waitingClient": "Awaiting the customer's signature",
+    "waitingAgency": "Awaiting the agency's signature"
   },
   "AlertSettings": {
     "title": "Alerts",

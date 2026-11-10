@@ -198,7 +198,7 @@ function NotificationsMenu() {
                   type="button"
                   onClick={(e) => {
                     e.preventDefault();
-                    void markNotificationsSeen();
+                    void markNotificationsSeen((data?.items ?? []).map((i) => i.key), true);
                     setData((d) => (d ? { unread: 0, items: d.items.map((i) => ({ ...i, unread: false })) } : d));
                   }}
                   className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-majorelle hover:bg-majorelle-soft"
@@ -212,7 +212,16 @@ function NotificationsMenu() {
           <div className="scroll-thin max-h-[65vh] overflow-y-auto p-1.5">
             {(data?.items ?? []).map((n) => (
               <DropdownMenu.Item key={n.key} asChild>
-                <Link href={n.href} className={cn("flex items-start gap-3 rounded-xl px-2.5 py-2.5 outline-none data-[highlighted]:bg-chalk", n.unread && "bg-majorelle-soft/40")}>
+                <Link
+                  href={n.href}
+                  onClick={() => {
+                    // Clic sur une notification : lue, le compteur baisse.
+                    if (!n.unread) return;
+                    void markNotificationsSeen([n.key], false);
+                    setData((d) => (d ? { unread: Math.max(0, d.unread - 1), items: d.items.map((i) => (i.key === n.key ? { ...i, unread: false } : i)) } : d));
+                  }}
+                  className={cn("flex items-start gap-3 rounded-xl px-2.5 py-2.5 outline-none data-[highlighted]:bg-chalk", n.unread && "bg-majorelle-soft/40")}
+                >
                   <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-mist text-ink-2 [&_svg]:size-4">{N_ICON[n.kind]}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] leading-snug text-ink">{t(`n.${n.kind}`, { who: n.who, what: n.what })}</span>

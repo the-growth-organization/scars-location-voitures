@@ -352,7 +352,7 @@
     "contractPdf": "契約書（PDF）",
     "contractToSign": "予約が確定しました。オンラインで賃貸契約書に署名してください。",
     "signContract": "契約書に署名",
-    "contractFinal": "双方署名済みの最終契約書"
+    "contractFinal": "双方署名済み契約書（PDF）"
   },
   "Auth": {
     "loginTitle": "ログイン",
@@ -948,11 +948,12 @@
     "clientAccount": "アカウント",
     "clientDetails": "顧客",
     "clientSince": "登録日",
-    "contractFinal": "双方署名済みの最終契約書",
+    "contractFinal": "双方署名済み契約書（PDF）",
     "idCardNumber": "身分証番号",
     "newReservation": "新規予約",
     "openClient": "顧客ページを開く",
-    "contractView": "契約書を表示"
+    "contractView": "契約書を表示",
+    "contractSign": "契約書に署名"
   },
   "Status": {
     "pending": "確認待ち",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "予約は確定済みのため、追加料金は変更できません。",
     "inspection_departure_required": "先に出発時のチェックを入力してください。",
     "inspection_return_required": "先に返却時のチェックを入力してください。",
-    "no_whatsapp": "この顧客には利用可能なWhatsAppまたは電話番号がありません。"
+    "no_whatsapp": "この顧客には利用可能なWhatsAppまたは電話番号がありません。",
+    "sign_not_yours": "署名欄はそれぞれ本人が署名します（顧客は顧客欄、スタッフは店舗欄）。",
+    "invalid_status": "現在の状態ではこの予約に対して実行できません。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -2248,7 +2251,9 @@
     "signerName": "署名者の氏名",
     "saveSignature": "署名を保存",
     "printOnly": "印刷",
-    "downloadPdf": "PDFをダウンロード"
+    "downloadPdf": "PDFをダウンロード",
+    "waitingClient": "顧客の署名待ち",
+    "waitingAgency": "店舗の署名待ち"
   },
   "AlertSettings": {
     "title": "アラート",

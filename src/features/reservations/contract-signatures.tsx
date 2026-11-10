@@ -19,17 +19,18 @@ export type SignatureView = { url: string | null; name: string | null; at: strin
  * Bas du contrat : signature du client et signature de l'agence. Non signée : bouton « Faire signer »
  * (masqué à l'impression) ; signée : l'image, le nom du signataire et la date.
  */
-export function ContractSignatures({ reservationId, client, agency, defaults, canSign, only }: { reservationId: string; client: SignatureView; agency: SignatureView; defaults: { client: string; agency: string }; canSign: boolean; only?: "client" }) {
+export function ContractSignatures({ reservationId, client, agency, defaults, canSign, signer }: { reservationId: string; client: SignatureView; agency: SignatureView; defaults: { client: string; agency: string }; canSign: boolean; signer: "client" | "agency" }) {
   const t = useTranslations("Contract");
+  // Le client ne signe que son cadre, l'équipe que celui de l'agence ; l'autre cadre attend sa signature.
   return (
     <section className="mt-10 grid grid-cols-2 gap-8" style={{ breakInside: "avoid" }}>
-      <SignatureBox label={t("signClient")} who="client" view={client} reservationId={reservationId} defaultName={defaults.client} canSign={canSign} />
-      <SignatureBox label={t("signAgency")} who="agency" view={agency} reservationId={reservationId} defaultName={defaults.agency} canSign={canSign && only !== "client"} />
+      <SignatureBox label={t("signClient")} who="client" view={client} reservationId={reservationId} defaultName={defaults.client} canSign={canSign && signer === "client"} waiting={t("waitingClient")} />
+      <SignatureBox label={t("signAgency")} who="agency" view={agency} reservationId={reservationId} defaultName={defaults.agency} canSign={canSign && signer === "agency"} waiting={t("waitingAgency")} />
     </section>
   );
 }
 
-function SignatureBox({ label, who, view, reservationId, defaultName, canSign }: { label: string; who: "client" | "agency"; view: SignatureView; reservationId: string; defaultName: string; canSign: boolean }) {
+function SignatureBox({ label, who, view, reservationId, defaultName, canSign, waiting }: { label: string; who: "client" | "agency"; view: SignatureView; reservationId: string; defaultName: string; canSign: boolean; waiting: string }) {
   const t = useTranslations("Contract");
   const te = useTranslations("Errors");
   const locale = useLocale();
@@ -48,12 +49,15 @@ function SignatureBox({ label, who, view, reservationId, defaultName, canSign }:
       try {
         const up = await uploadFile(new File([blob], "signature.png", { type: "image/png" }), "document");
         const r = await signContract({ reservationId, who, name, publicId: up.publicId });
-        if (!r.ok) return void toast.error(te(r.error as "unknown"));
+        if (!r.ok) return void toast.error(te.has(r.error as "unknown") ? te(r.error as "unknown") : te("unknown"));
         toast.success(t("signed"));
         setOpen(false);
         router.refresh();
       } catch (err) {
-        toast.error(te(((err as Error).message as "unknown") || "unknown"));
+        // Envoi de l'image (Cloudinary) : message précis si on le connaît, sinon message générique.
+        const code = (err as Error).message;
+        toast.error(te.has(code as "unknown") ? te(code as "unknown") : te("upload_failed"));
+        console.error("[contrat] signature", err);
       }
     });
 
@@ -69,7 +73,9 @@ function SignatureBox({ label, who, view, reservationId, defaultName, canSign }:
             <PenLine />
             {t("signNow")}
           </Button>
-        ) : null}
+        ) : (
+          <span className="no-print" style={{ fontSize: 12, color: "#888" }}>{waiting}</span>
+        )}
       </div>
       <p style={{ fontSize: 12, color: "#555", marginTop: 6 }}>
         {view.name ? `${view.name}${view.at ? ` · ${formatDateTime(view.at, locale)}` : ""}` : t("readApproved")}

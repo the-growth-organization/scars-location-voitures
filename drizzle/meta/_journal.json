@@ -162,6 +162,13 @@
       "when": 1794317066807,
       "tag": "0022_reservation_created_by",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1794323629693,
+      "tag": "0023_notifications_read",
+      "breakpoints": true
     }
   ]
 }

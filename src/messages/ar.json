@@ -352,7 +352,7 @@
     "contractPdf": "العقد (PDF)",
     "contractToSign": "تم تأكيد حجزك: وقّع عقد الإيجار عبر الإنترنت.",
     "signContract": "توقيع العقد",
-    "contractFinal": "العقد النهائي الموقّع من الطرفين"
+    "contractFinal": "العقد الموقّع من الطرفين (PDF)"
   },
   "Auth": {
     "loginTitle": "تسجيل الدخول",
@@ -948,11 +948,12 @@
     "clientAccount": "الحساب",
     "clientDetails": "العميل",
     "clientSince": "عميل منذ",
-    "contractFinal": "العقد النهائي الموقّع من الطرفين",
+    "contractFinal": "العقد الموقّع من الطرفين (PDF)",
     "idCardNumber": "رقم البطاقة الوطنية",
     "newReservation": "حجز جديد",
     "openClient": "فتح ملف العميل",
-    "contractView": "عرض العقد"
+    "contractView": "عرض العقد",
+    "contractSign": "توقيع العقد"
   },
   "Status": {
     "pending": "قيد الانتظار",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "الحجز مؤكد بالفعل: لا يمكن تعديل الإضافات.",
     "inspection_departure_required": "أدخل أولًا حالة الانطلاق.",
     "inspection_return_required": "أدخل أولًا حالة الإرجاع.",
-    "no_whatsapp": "لا يوجد رقم واتساب أو هاتف صالح لهذا العميل."
+    "no_whatsapp": "لا يوجد رقم واتساب أو هاتف صالح لهذا العميل.",
+    "sign_not_yours": "كل طرف يوقّع خانته: العميل لنفسه والفريق باسم الوكالة.",
+    "invalid_status": "هذا الإجراء غير ممكن لهذا الحجز في حالته الحالية."
   },
   "About": {
     "title": "وكالة مغربية بسيارات في حالة جيدة",
@@ -2248,7 +2251,9 @@
     "signerName": "اسم الموقّع",
     "saveSignature": "حفظ التوقيع",
     "printOnly": "طباعة",
-    "downloadPdf": "تنزيل PDF"
+    "downloadPdf": "تنزيل PDF",
+    "waitingClient": "في انتظار توقيع العميل",
+    "waitingAgency": "في انتظار توقيع الوكالة"
   },
   "AlertSettings": {
     "title": "التنبيهات",

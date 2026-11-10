@@ -352,7 +352,7 @@
     "contractPdf": "Contrat (PDF)",
     "contractToSign": "Votre réservation est confirmée : signez votre contrat de location en ligne.",
     "signContract": "Signer le contrat",
-    "contractFinal": "Contrat co-signé final"
+    "contractFinal": "Contrat co-signé (PDF)"
   },
   "Auth": {
     "loginTitle": "Connexion",
@@ -948,11 +948,12 @@
     "clientAccount": "Compte",
     "clientDetails": "Client",
     "clientSince": "Client depuis",
-    "contractFinal": "Contrat co-signé final",
+    "contractFinal": "Contrat co-signé (PDF)",
     "idCardNumber": "N° de carte d'identité",
     "newReservation": "Nouvelle réservation",
     "openClient": "Ouvrir la fiche client",
-    "contractView": "Voir le contrat"
+    "contractView": "Voir le contrat",
+    "contractSign": "Signer le contrat"
   },
   "Status": {
     "pending": "En attente",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "La réservation est déjà confirmée : les suppléments ne peuvent plus être modifiés.",
     "inspection_departure_required": "Renseignez d'abord l'état des lieux de départ.",
     "inspection_return_required": "Renseignez d'abord l'état des lieux de retour.",
-    "no_whatsapp": "Aucun numéro WhatsApp ou téléphone utilisable pour ce client."
+    "no_whatsapp": "Aucun numéro WhatsApp ou téléphone utilisable pour ce client.",
+    "sign_not_yours": "Chacun signe son cadre : le client pour lui, l'équipe pour l'agence.",
+    "invalid_status": "Action impossible pour cette réservation dans son état actuel."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -2248,7 +2251,9 @@
     "signerName": "Nom du signataire",
     "saveSignature": "Enregistrer la signature",
     "printOnly": "Imprimer",
-    "downloadPdf": "Télécharger en PDF"
+    "downloadPdf": "Télécharger en PDF",
+    "waitingClient": "En attente de la signature du client",
+    "waitingAgency": "En attente de la signature de l'agence"
   },
   "AlertSettings": {
     "title": "Alertes",

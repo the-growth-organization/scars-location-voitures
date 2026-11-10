@@ -352,7 +352,7 @@
     "contractPdf": "الكونترا (PDF)",
     "contractToSign": "الحجز ديالك تأكد: سني الكونترا ديال الكرا أونلاين.",
     "signContract": "سني الكونترا",
-    "contractFinal": "الكونترا النهائية مسنية من الجوج"
+    "contractFinal": "الكونترا مسنية من الجوج (PDF)"
   },
   "Auth": {
     "loginTitle": "الدخول",
@@ -948,11 +948,12 @@
     "clientAccount": "الحساب",
     "clientDetails": "الكليان",
     "clientSince": "كليان من",
-    "contractFinal": "الكونترا النهائية مسنية من الجوج",
+    "contractFinal": "الكونترا مسنية من الجوج (PDF)",
     "idCardNumber": "نمرة لاكارط",
     "newReservation": "حجز جديد",
     "openClient": "حل الفيش ديال الكليان",
-    "contractView": "شوف الكونترا"
+    "contractView": "شوف الكونترا",
+    "contractSign": "سني الكونترا"
   },
   "Status": {
     "pending": "كيتسنّى",
@@ -1082,7 +1083,9 @@
     "supplement_locked": "الحجز تأكد: الزيادات ما بقاوش كيتبدلو.",
     "inspection_departure_required": "عمّر الأول حالة الخروج.",
     "inspection_return_required": "عمّر الأول حالة الرجوع.",
-    "no_whatsapp": "ما كاين حتى نمرة واتساب ولا تيليفون صالحة لهاد الكليان."
+    "no_whatsapp": "ما كاين حتى نمرة واتساب ولا تيليفون صالحة لهاد الكليان.",
+    "sign_not_yours": "كل واحد كيسني الخانة ديالو: الكليان ديالو، والفريق ديال الوكالة.",
+    "invalid_status": "ما يمكنش دير هاد العملية فهاد الحجز دابا."
   },
   "About": {
     "title": "وكالة مغربية، وطوموبيلات مقادّين",
@@ -2248,7 +2251,9 @@
     "signerName": "اسم الموقّع",
     "saveSignature": "حفظ التوقيع",
     "printOnly": "طبع",
-    "downloadPdf": "حمّل PDF"
+    "downloadPdf": "حمّل PDF",
+    "waitingClient": "كنتسناو السينياتور ديال الكليان",
+    "waitingAgency": "كنتسناو السينياتور ديال الوكالة"
   },
   "AlertSettings": {
     "title": "التنبيهات",

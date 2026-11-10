@@ -257,13 +257,13 @@ Dès la **confirmation**, le client est invité (email de confirmation, ou messa
 Une location confirmée ou en cours se **prolonge** avec une nouvelle date de retour ; le prix est recalculé avec le même prix par jour et les mêmes options. La base refuse si la voiture est déjà réservée sur les jours ajoutés.
 
 ### Télécharger en PDF
-**Réservation PDF** enregistre la fiche de la réservation ; **Contrat PDF** télécharge le contrat. Le client a les mêmes boutons dans son espace (le contrat dès que l'agence l'a signé).
+**Réservation PDF** enregistre la fiche de la réservation ; **Contrat PDF** télécharge le contrat. Sur la réservation, **Signer le contrat** ouvre le contrat pour la signature de l'agence (puis **Voir le contrat** une fois signé par l'agence). Dès que le contrat est co-signé, ces boutons laissent la place à **Contrat co-signé (PDF)**. Le client a les mêmes boutons dans son espace (le contrat dès que l'agence l'a signé).
 
 ### Contrat
 Le bouton **Contrat** ouvre le contrat de location rempli avec les données du client, de la voiture, de la location et des états des lieux, prêt à imprimer ou à enregistrer en PDF.
 
 ### Signature du contrat
-Sous le contrat, deux cadres : **Signature du client** et **Signature de l'agence**. **Signer** ouvre une fenêtre : le nom du signataire, puis la signature au doigt (tablette, téléphone) ou à la souris, comme pour l'état des lieux. Une signature enregistrée ne se modifie plus ; elle apparaît sur le contrat imprimé avec le nom, la date et l'heure.
+Sous le contrat, deux cadres : **Signature du client** et **Signature de l'agence**. Chacun ne signe que son cadre : le client signe le sien depuis son espace, l'équipe signe celui de l'agence ; l'autre cadre affiche « En attente de la signature… ». **Signer** ouvre une fenêtre : le nom du signataire, puis la signature au doigt (tablette, téléphone) ou à la souris, comme pour l'état des lieux. Une signature enregistrée ne se modifie plus ; elle apparaît sur le contrat imprimé avec le nom, la date et l'heure.
 
 ### Messages WhatsApp
 Quatre messages pré-remplis, dans la langue de la réservation : **réservation reçue**, **confirmation**, **rappel la veille** et **retour**, avec le lien de la réservation et celui de la voiture (WhatsApp affiche alors sa photo principale).
@@ -295,7 +295,7 @@ Les rendez-vous se planifient avec les clients ; les réalisations récapitulent
     id: "header",
     title: "En haut à droite : alertes, notifications, équipe",
     body: `- **Alertes** (triangle) : voitures à nouveau disponibles, voitures en réparation, et échéances proches ou dépassées pour l'assurance, la vidange (en jours ou en kilomètres), la vignette et la visite technique. Un clic sur une alerte ouvre la fiche concernée et la marque comme lue (le compteur baisse) ; **Tout lu** les marque toutes. Une nouvelle échéance redevient non lue. L'administrateur règle les délais avec **Régler**.
-- **Notifications** (cloche) : les événements récents (nouvelle réservation, location démarrée, voiture à nouveau disponible, prolongation, nouveau gestionnaire, nouveau client en négociation, nouvelle voiture). Le chiffre rouge compte les non lues ; le bouton **Tout lu** les marque toutes comme lues.
+- **Notifications** (cloche) : les événements récents (nouvelle réservation, location démarrée, voiture à nouveau disponible, prolongation, nouveau gestionnaire, nouveau client en négociation, nouvelle voiture). Le chiffre rouge compte les non lues : un clic sur une notification la marque comme lue (le chiffre baisse) et **Tout lu** les marque toutes, y compris après un retour sur la page.
 - **Gestionnaires** : toute l'équipe avec son état de connexion, point vert pour les personnes en ligne, gris pour les autres.
 - **Clients connectés** : uniquement les clients en ligne (actifs depuis moins de 5 minutes), avec un lien vers leur fiche.
 

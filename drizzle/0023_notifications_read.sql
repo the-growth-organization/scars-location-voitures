@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "notifications_read" jsonb DEFAULT '[]'::jsonb NOT NULL;
