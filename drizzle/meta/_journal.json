@@ -148,6 +148,13 @@
       "when": 1794304748219,
       "tag": "0020_extras_i18n_staff",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1794313203133,
+      "tag": "0021_alerts_seen",
+      "breakpoints": true
     }
   ]
 }

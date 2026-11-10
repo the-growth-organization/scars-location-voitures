@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { intlLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
-import { alerts, markNotificationsSeen, notifications, teamPresence, onlineClients, type AlertItem, type NotificationItem, type OnlineClient, type TeamMember } from "@/server/actions/header";
+import { alerts, markAlertsSeen, markNotificationsSeen, notifications, teamPresence, onlineClients, type AlertItem, type NotificationItem, type OnlineClient, type TeamMember } from "@/server/actions/header";
 
 /** Recharge les données toutes les minutes, et au retour sur l'onglet. */
 function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000) {
@@ -247,9 +247,16 @@ function AlertsMenu({ base }: { base: string }) {
     const r = await alerts();
     return r.ok ? r.data! : null;
   }, []);
-  const [data] = usePolling(load);
+  const [data, , setData] = usePolling(load);
   const items = data?.items ?? [];
-  const urgent = items.filter((a) => !["available", "repair"].includes(a.kind)).length;
+  const unread = items.filter((a) => a.unread);
+  const urgent = unread.filter((a) => !["available", "repair"].includes(a.kind)).length;
+  // Un clic sur une alerte la marque comme lue (le compteur baisse) ; « Tout lu » les marque toutes.
+  const markRead = (keys: string[]) => {
+    if (!keys.length) return;
+    void markAlertsSeen(keys);
+    setData((d) => (d ? { ...d, items: d.items.map((i) => (keys.includes(i.key) ? { ...i, unread: false } : i)) } : d));
+  };
   const detail = (a: AlertItem) => {
     if (a.kind === "available") return t("a.available");
     if (a.kind === "repair") return t("a.repair");
@@ -260,27 +267,42 @@ function AlertsMenu({ base }: { base: string }) {
   };
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className={trigger} aria-label={t("alertsCount", { count: items.length })} title={t("alerts")}>
+      <DropdownMenu.Trigger className={trigger} aria-label={t("alertsCount", { count: unread.length })} title={t("alerts")}>
         <TriangleAlert />
-        <Count n={items.length} tone={urgent ? "danger" : "warning"} />
+        <Count n={unread.length} tone={urgent ? "danger" : "warning"} />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={8} className={panel}>
           <div className="flex items-center justify-between border-b border-mist px-4 py-3">
             <p className="text-sm font-bold text-ink">{t("alerts")}</p>
-            {base === "/admin" && (
-              <DropdownMenu.Item asChild>
-                <Link href="/admin/alerts" className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-majorelle outline-none data-[highlighted]:bg-majorelle-soft">
-                  <Settings2 className="size-3.5" />
-                  {t("configure")}
-                </Link>
-              </DropdownMenu.Item>
-            )}
+            <span className="flex items-center gap-1">
+              {unread.length > 0 && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    markRead(unread.map((a) => a.key));
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-majorelle hover:bg-majorelle-soft"
+                >
+                  <CheckCheck className="size-3.5" />
+                  {t("markAllRead")}
+                </button>
+              )}
+              {base === "/admin" && (
+                <DropdownMenu.Item asChild>
+                  <Link href="/admin/alerts" className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-majorelle outline-none data-[highlighted]:bg-majorelle-soft">
+                    <Settings2 className="size-3.5" />
+                    {t("configure")}
+                  </Link>
+                </DropdownMenu.Item>
+              )}
+            </span>
           </div>
           <div className="scroll-thin max-h-[65vh] overflow-y-auto p-1.5">
             {items.map((a) => (
               <DropdownMenu.Item key={a.key} asChild>
-                <Link href={a.href} className="flex items-start gap-3 rounded-xl px-2.5 py-2.5 outline-none data-[highlighted]:bg-chalk">
+                <Link href={a.href} onClick={() => markRead([a.key])} className={cn("flex items-start gap-3 rounded-xl px-2.5 py-2.5 outline-none data-[highlighted]:bg-chalk", a.unread && "bg-majorelle-soft/40")}>
                   <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-mist [&_svg]:size-4">{A_ICON[a.kind]}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-semibold text-ink">{a.car} <span className="font-normal text-ink-3" dir="ltr">· {a.plate}</span></span>

@@ -132,8 +132,23 @@ export async function markNotificationsSeen(): Promise<ActionResult> {
   }
 }
 
+/** Marque des alertes comme lues (un clic sur une alerte, ou « Tout lu » avec toutes les clés affichées). */
+export async function markAlertsSeen(keys: string[]): Promise<ActionResult> {
+  try {
+    const user = await assertRole(["admin", "manager"]);
+    const clean = keys.filter((k) => typeof k === "string" && k.length < 120).slice(0, 500);
+    const [me] = await db.select({ seen: users.alertsSeen }).from(users).where(eq(users.id, user.id)).limit(1);
+    // On ne garde que les 500 dernières clés : les alertes résolues disparaissent d'elles-mêmes.
+    const next = [...new Set([...(me?.seen ?? []), ...clean])].slice(-500);
+    await db.update(users).set({ alertsSeen: next }).where(eq(users.id, user.id));
+    return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
 export type AlertKind = "available" | "repair" | "insurance" | "oil_change" | "vignette" | "technical_inspection";
-export type AlertItem = { key: string; kind: AlertKind; car: string; plate: string; href: string; date: string | null; days: number | null; km: number | null };
+export type AlertItem = { unread: boolean; key: string; kind: AlertKind; car: string; plate: string; href: string; date: string | null; days: number | null; km: number | null };
 
 /**
  * Alertes : voitures à nouveau disponibles, en réparation, et échéances proches ou dépassées
@@ -143,7 +158,8 @@ export async function alerts(): Promise<ActionResult<{ items: AlertItem[]; setti
   try {
     const user = await assertRole(["admin", "manager"]);
     const base = user.role === "admin" ? "/admin" : "/manager";
-    const [scope, cfg] = await Promise.all([agencyScope(user), getAlertSettings()]);
+    const [scope, cfg, me] = await Promise.all([agencyScope(user), getAlertSettings(), db.select({ seen: users.alertsSeen }).from(users).where(eq(users.id, user.id)).limit(1)]);
+    const seen = new Set(me[0]?.seen ?? []);
     const res = await db.execute<{ kind: AlertKind; car_id: string; car: string; plate: string; date: string | null; km: number | null }>(sql`
       WITH scoped AS (SELECT c.* FROM cars c WHERE c.status <> 'deactivated' AND ${carFilter("c", scope)}),
       last_rec AS (
@@ -173,7 +189,7 @@ export async function alerts(): Promise<ActionResult<{ items: AlertItem[]; setti
     const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
     const items = res.rows
       .map((r) => ({
-        key: `${r.kind}-${r.car_id}`,
+        key: `${r.kind}-${r.car_id}-${r.date ?? ""}-${r.km != null && r.km < 0 ? "over" : ""}`,
         kind: r.kind,
         car: r.car,
         plate: r.plate,
@@ -182,6 +198,7 @@ export async function alerts(): Promise<ActionResult<{ items: AlertItem[]; setti
         days: r.date && !["repair", "available"].includes(r.kind) ? Math.round((new Date(r.date).getTime() - today) / 86_400_000) : null,
         km: r.km == null ? null : Number(r.km),
       }))
+      .map((a) => ({ ...a, unread: !seen.has(a.key) }))
       // Les plus urgentes d'abord : échéances dépassées, puis les plus proches.
       .sort((a, b) => (a.days ?? 9999) - (b.days ?? 9999));
     return { ok: true, data: { items, settings: cfg } };

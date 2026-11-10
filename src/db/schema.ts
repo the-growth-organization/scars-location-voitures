@@ -121,6 +121,8 @@ export const users = pgTable(
     loginLockedUntil: timestamp("login_locked_until", { withTimezone: true, mode: "date" }),
     /** Dernière ouverture du menu Notifications : les événements plus récents sont « non lus » */
     notificationsSeenAt: timestamp("notifications_seen_at", { withTimezone: true, mode: "date" }),
+    /** Alertes déjà lues (clé type-voiture-échéance) : une nouvelle échéance redevient non lue. */
+    alertsSeen: jsonb("alerts_seen").$type<string[]>().notNull().default([]),
     /** Compte supprimé depuis l'administration : masqué partout, connexion impossible, historique conservé */
     deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
     ...timestamps,

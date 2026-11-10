@@ -277,7 +277,7 @@ Les rendez-vous se planifient avec les clients ; les réalisations récapitulent
   {
     id: "header",
     title: "En haut à droite : alertes, notifications, équipe",
-    body: `- **Alertes** (triangle) : voitures à nouveau disponibles, voitures en réparation, et échéances proches ou dépassées pour l'assurance, la vidange (en jours ou en kilomètres), la vignette et la visite technique. L'administrateur règle les délais avec **Régler**.
+    body: `- **Alertes** (triangle) : voitures à nouveau disponibles, voitures en réparation, et échéances proches ou dépassées pour l'assurance, la vidange (en jours ou en kilomètres), la vignette et la visite technique. Un clic sur une alerte ouvre la fiche concernée et la marque comme lue (le compteur baisse) ; **Tout lu** les marque toutes. Une nouvelle échéance redevient non lue. L'administrateur règle les délais avec **Régler**.
 - **Notifications** (cloche) : les événements récents (nouvelle réservation, location démarrée, voiture à nouveau disponible, prolongation, nouveau gestionnaire, nouveau client en négociation, nouvelle voiture). Le chiffre rouge compte les non lues ; le bouton **Tout lu** les marque toutes comme lues.
 - **Gestionnaires** : toute l'équipe avec son état de connexion, point vert pour les personnes en ligne, gris pour les autres.
 - **Clients connectés** : uniquement les clients en ligne (actifs depuis moins de 5 minutes), avec un lien vers leur fiche.
