@@ -582,7 +582,7 @@
     "searchBrand": "搜索品牌…",
     "searchCity": "搜索城市…",
     "allBrands": "全部品牌",
-    "allCities": "全部城市",
+    "allCities": "所有城市",
     "clearChoice": "清除选择",
     "noOption": "无结果",
     "saveAsRule": "将这些条件保存为规则",
@@ -596,7 +596,7 @@
     "searchAgency": "搜索门店…",
     "allAgencies": "全部门店",
     "save": "保存",
-    "agenciesTitle": "经理所属门店",
+    "agenciesTitle": "门店分配",
     "agenciesHint": "将经理分配到一个或多个门店。新增门店的经理会收到邮件通知。",
     "agenciesHintReadOnly": "该经理负责或所属的门店。",
     "noAgencyChosen": "无门店",
@@ -626,7 +626,16 @@
     "adminAllAgencies": "管理员属于所有门店：会收到各门店的邮件，并可确认其预订。",
     "agencyCars": "{count, plural, =0 {无车辆} other {# 辆}}",
     "headLabel": "负责人：{name}",
-    "tabAgenciesCars": "门店与车辆"
+    "tabAgenciesCars": "门店与车辆",
+    "filterAssigned": "分配",
+    "filterCity": "城市",
+    "showAll": "全部",
+    "showAssigned": "已分配",
+    "showUnassigned": "未分配",
+    "assigned": "已分配",
+    "unassigned": "未分配",
+    "noAgencyMatch": "没有符合筛选条件的门店。",
+    "agenciesAssignedCount": "已分配 {on}/{total} 家门店"
   },
   "Documents": {
     "cin_front": "身份证（CINE）正面",
@@ -953,7 +962,13 @@
     "newReservation": "新建预订",
     "openClient": "打开客户档案",
     "contractView": "查看合同",
-    "contractSign": "签署合同"
+    "contractSign": "签署合同",
+    "createdOn": "创建于 {date}",
+    "days": "天数",
+    "deposit": "押金",
+    "plate": "车牌号",
+    "printTitle": "预订 {reference}",
+    "printReservation": "打印预订"
   },
   "Status": {
     "pending": "待确认",
@@ -1085,7 +1100,9 @@
     "inspection_return_required": "请先填写还车验车。",
     "no_whatsapp": "该客户没有可用的 WhatsApp 或电话号码。",
     "sign_not_yours": "各方签署自己的签名栏：客户签客户栏，团队签门店栏。",
-    "invalid_status": "该预订当前状态下无法执行此操作。"
+    "invalid_status": "该预订当前状态下无法执行此操作。",
+    "car_has_bookings": "无法删除：这些车辆有 {count} 个待确认、已确认或进行中的预订。",
+    "reservation_ongoing": "无法删除：有 {count} 个进行中的租赁，请先登记还车。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -2125,7 +2142,9 @@
     "view": "查看",
     "saved": "验车记录已保存",
     "dialogHint": "如果里程增加，车辆里程会同步更新。",
-    "dateNote": "每条验车记录都有日期和作者，无法删除。"
+    "dateNote": "每条验车记录都有日期和作者，无法删除。",
+    "annexTitle": "附件 — 验车记录",
+    "annexNone": "此预订暂无验车记录。"
   },
   "Planning": {
     "prev": "上个月",
@@ -2400,12 +2419,16 @@
     "title": {
       "agency": "{count, plural, other {删除 # 个门店}}",
       "manager": "{count, plural, other {删除 # 位管理员}}",
-      "client": "{count, plural, other {删除 # 位客户}}"
+      "client": "{count, plural, other {删除 # 位客户}}",
+      "car": "{count, plural, other {删除 # 辆车}}",
+      "reservation": "{count, plural, other {删除 # 个预订}}"
     },
     "body": {
       "agency": "永久删除：{count, plural, other {门店}}将从列表和网站中消失。过往预订保留在历史中。仍有车辆的门店无法删除。",
       "manager": "永久删除：{count, plural, other {管理员}}将无法登录并从列表中消失。其过往操作保留在历史中。",
-      "client": "永久删除：邮箱和电话将被清除，无法再登录。姓名保留在过往预订中。若有进行中或即将开始的租赁则无法删除。"
+      "client": "永久删除：邮箱和电话将被清除，无法再登录。姓名保留在过往预订中。若有进行中或即将开始的租赁则无法删除。",
+      "car": "永久删除：车辆将从车队、网站和所有列表中移除。过往预订、合同和文件保留在历史记录中。存在待确认、已确认或进行中的预订时无法删除。",
+      "reservation": "预订将从列表中移除。待确认或已确认的预订会先被取消（车辆恢复可用）。合同和历史记录仍保存在数据库中。进行中的租赁须先还车。"
     }
   },
   "EmailSettings": {

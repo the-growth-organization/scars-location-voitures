@@ -100,7 +100,7 @@ export async function FleetListPage({ base, userId, view = "table", agencyId }: 
           rows={rows}
           base={base}
           prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null}
-          bulk={{ agencies: await allAgencies(), managers: await managerOptions(), canAssign: base === "/admin" }}
+          bulk={{ agencies: await allAgencies(), managers: await managerOptions(), canAssign: base === "/admin", canDelete: base === "/admin" }}
         />
       )}
     </>

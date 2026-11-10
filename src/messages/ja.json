@@ -596,7 +596,7 @@
     "searchAgency": "店舗を検索…",
     "allAgencies": "すべての店舗",
     "save": "保存",
-    "agenciesTitle": "担当店舗",
+    "agenciesTitle": "店舗の割り当て",
     "agenciesHint": "マネージャーを1つ以上の店舗に配属します。追加した店舗のマネージャーにメールで通知されます。",
     "agenciesHintReadOnly": "このマネージャーが責任者または配属されている店舗。",
     "noAgencyChosen": "店舗なし",
@@ -626,7 +626,16 @@
     "adminAllAgencies": "管理者はすべての店舗に所属し、各店舗のメールを受け取り、予約を承認できます。",
     "agencyCars": "{count, plural, =0 {車両なし} other {#台}}",
     "headLabel": "責任者：{name}",
-    "tabAgenciesCars": "店舗と車両"
+    "tabAgenciesCars": "店舗と車両",
+    "filterAssigned": "割り当て",
+    "filterCity": "都市",
+    "showAll": "すべて",
+    "showAssigned": "割り当て済み",
+    "showUnassigned": "未割り当て",
+    "assigned": "割り当て済み",
+    "unassigned": "未割り当て",
+    "noAgencyMatch": "条件に一致する店舗はありません。",
+    "agenciesAssignedCount": "{total}店舗中 {on}店舗を割り当て"
   },
   "Documents": {
     "cin_front": "身分証明書（CINE）表面",
@@ -953,7 +962,13 @@
     "newReservation": "新規予約",
     "openClient": "顧客ページを開く",
     "contractView": "契約書を表示",
-    "contractSign": "契約書に署名"
+    "contractSign": "契約書に署名",
+    "createdOn": "{date} 作成",
+    "days": "日数",
+    "deposit": "保証金",
+    "plate": "ナンバー",
+    "printTitle": "予約 {reference}",
+    "printReservation": "予約を印刷"
   },
   "Status": {
     "pending": "確認待ち",
@@ -1085,7 +1100,9 @@
     "inspection_return_required": "先に返却時のチェックを入力してください。",
     "no_whatsapp": "この顧客には利用可能なWhatsAppまたは電話番号がありません。",
     "sign_not_yours": "署名欄はそれぞれ本人が署名します（顧客は顧客欄、スタッフは店舗欄）。",
-    "invalid_status": "現在の状態ではこの予約に対して実行できません。"
+    "invalid_status": "現在の状態ではこの予約に対して実行できません。",
+    "car_has_bookings": "削除できません：これらの車両に保留・確定・進行中の予約が{count}件あります。",
+    "reservation_ongoing": "削除できません：進行中のレンタルが{count}件あります。先に返却を記録してください。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -2125,7 +2142,9 @@
     "view": "表示",
     "saved": "チェックを保存しました",
     "dialogHint": "走行距離が増えていれば車両の距離も更新されます。",
-    "dateNote": "各チェックは日時と作成者が記録され、削除できません。"
+    "dateNote": "各チェックは日時と作成者が記録され、削除できません。",
+    "annexTitle": "別紙 — 車両チェック",
+    "annexNone": "この予約の車両チェックは記録されていません。"
   },
   "Planning": {
     "prev": "前の月",
@@ -2400,12 +2419,16 @@
     "title": {
       "agency": "{count, plural, other {店舗を削除（#件）}}",
       "manager": "{count, plural, other {マネージャーを削除（#名）}}",
-      "client": "{count, plural, other {顧客を削除（#名）}}"
+      "client": "{count, plural, other {顧客を削除（#名）}}",
+      "car": "{count, plural, other {#台の車両を削除}}",
+      "reservation": "{count, plural, other {#件の予約を削除}}"
     },
     "body": {
       "agency": "完全に削除されます：{count, plural, other {店舗}}は一覧とサイトから消えます。過去の予約は履歴に残ります。車が残っている店舗は削除できません。",
       "manager": "完全に削除されます：{count, plural, other {マネージャー}}はログインできなくなり、一覧から消えます。過去の操作は履歴に残ります。",
-      "client": "完全に削除されます：メールと電話番号が消去され、ログインできなくなります。氏名は過去の予約に残ります。貸出中または予定の予約がある場合は削除できません。"
+      "client": "完全に削除されます：メールと電話番号が消去され、ログインできなくなります。氏名は過去の予約に残ります。貸出中または予定の予約がある場合は削除できません。",
+      "car": "完全削除：車両はフリート、サイト、一覧から消えます。過去の予約・契約・書類は履歴に残ります。保留・確定・進行中の予約がある間は削除できません。",
+      "reservation": "予約は一覧から消えます。保留中・確定済みの予約は先にキャンセルされます（車両は空きに戻ります）。契約書と履歴は保存されます。進行中のレンタルは先に返却が必要です。"
     }
   },
   "EmailSettings": {

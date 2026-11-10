@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/db";
 import { agencies, cars, reservations, users } from "@/db/schema";
@@ -39,7 +39,7 @@ export async function listReservationsForStaff(opts: { carId?: string } = {}) {
     .innerJoin(cars, eq(cars.id, reservations.carId))
     .innerJoin(agencies, eq(agencies.id, reservations.pickupAgencyId))
     .leftJoin(handler, eq(handler.id, reservations.handledBy))
-    .where(opts.carId ? eq(reservations.carId, opts.carId) : gte(reservations.endDate, sql`CURRENT_DATE - interval '12 months'`))
+    .where(and(isNull(reservations.deletedAt), opts.carId ? eq(reservations.carId, opts.carId) : gte(reservations.endDate, sql`CURRENT_DATE - interval '12 months'`)))
     .orderBy(sql`CASE ${reservations.status} WHEN 'pending' THEN 0 WHEN 'confirmed' THEN 1 WHEN 'ongoing' THEN 2 ELSE 3 END`, desc(reservations.startDate));
 }
 export type StaffReservationRow = Awaited<ReturnType<typeof listReservationsForStaff>>[number];
@@ -47,7 +47,7 @@ export type StaffReservationRow = Awaited<ReturnType<typeof listReservationsForS
 export async function getReservationForStaff(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   return db.query.reservations.findFirst({
-    where: eq(reservations.id, id),
+    where: and(eq(reservations.id, id), isNull(reservations.deletedAt)),
     with: {
       car: { with: { images: { orderBy: (i, { asc: a }) => [a(i.position)], limit: 1 } } },
       client: { columns: { name: true, email: true, phone: true, createdAt: true, passwordHash: true } },

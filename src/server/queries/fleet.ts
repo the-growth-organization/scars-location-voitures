@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { currentAgencyScope } from "@/server/agency-scope";
 import { agencies, carImages, carTranslations, cars, users } from "@/db/schema";
@@ -53,6 +53,8 @@ export async function listFleet() {
     })
     .from(cars)
     .innerJoin(agencies, eq(agencies.id, cars.agencyId))
+    // Voitures supprimées : retirées de toutes les listes.
+    .where(isNull(cars.deletedAt))
     .orderBy(asc(cars.status), asc(cars.brand), asc(cars.model));
 }
 export type FleetRow = Awaited<ReturnType<typeof listFleet>>[number];
@@ -62,7 +64,7 @@ export { carState, type CarState } from "@/lib/car-state";
 export async function getFleetCar(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const car = await db.query.cars.findFirst({
-    where: eq(cars.id, id),
+    where: and(eq(cars.id, id), isNull(cars.deletedAt)),
     with: {
       agency: true,
       images: { orderBy: [asc(carImages.position)] },

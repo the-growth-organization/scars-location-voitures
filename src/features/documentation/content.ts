@@ -133,7 +133,7 @@ La fiche comprend l'identité, le contact, la ville, le contrat (CDI, CDD ou Fre
 Recherche, filtres, export et actions groupées : désactiver (avec motif), réactiver, renvoyer l'invitation et **supprimer** (taper « Delete Manager » ou « Delete Managers »), aussi possible depuis la fiche. Un gestionnaire supprimé ne peut plus se connecter ; ses actions passées restent dans l'historique. On ne peut pas supprimer son propre compte.
 
 ### La fiche d'un gestionnaire
-Statistiques, informations, **Agences et voitures** (en un seul onglet : les agences dont il est membre ou responsable, la règle d'affectation automatique des voitures et les voitures affectées), deals, rendez-vous, réalisations et historique.
+Statistiques, informations, **Périmètre** (en un seul onglet : l'affectation des agences — toutes les agences existantes, filtrables par ville et par « affectées / non affectées » —, la règle d'affectation automatique des voitures et les voitures affectées), deals, rendez-vous, réalisations et historique.
 
 ### Le périmètre d'action
 Un gestionnaire rattaché à une ou plusieurs agences n'agit que sur les voitures de ces agences, qu'il s'agisse de l'agence principale de la voiture ou d'une agence supplémentaire. Cela vaut pour l'ajout et la modification d'une voiture, la réparation, la désactivation, les promotions, les actions groupées, les deals et les réservations. Son parc n'affiche que ces voitures. S'il ouvre une voiture hors de son périmètre, un bandeau indique qu'il peut la consulter mais pas la modifier.
@@ -169,6 +169,9 @@ Disponible, **réservation non confirmée** (une réservation en attente, en cou
 
 ### Publier sur les réseaux sociaux
 Le bouton **Publier**, en haut de la fiche d'une voiture, prépare une publication (texte modifiable, photo principale et lien de la voiture). Facebook, X et LinkedIn s'ouvrent avec le lien ; pour Instagram et TikTok, le texte est copié et la photo téléchargée (sur téléphone, elle est partagée directement vers l'application).
+
+### Supprimer une voiture
+L'administrateur supprime une voiture depuis la corbeille de sa ligne, ou plusieurs à la fois en les cochant, après avoir tapé **Delete Car** (ou **Delete Cars**). La voiture disparaît du parc, du site et des listes ; ses réservations passées, contrats et documents restent dans l'historique. Impossible tant qu'une réservation est en attente, confirmée ou en cours.
 
 ### Actions groupées
 Cochez des voitures pour : désactiver, remettre en service, mettre en réparation, affecter à des gestionnaires (administrateur), changer d'agence principale ou appliquer une promotion.
@@ -221,6 +224,9 @@ Cochez des réservations pour les **confirmer** (une fenêtre demande l'état de
 ### Fiche du client
 La réservation affiche toutes les informations du client : civilité, nom, prénom, email, téléphone, WhatsApp, ville, date de naissance, carte d'identité, permis, date d'inscription et s'il a déjà un mot de passe, avec un lien vers sa fiche.
 
+### Imprimer et supprimer depuis la liste
+L'imprimante de la colonne Actions ouvre la réservation complète, prête à imprimer ou à enregistrer en PDF : client, voiture, dates et lieux, conducteur, prix, puis les états des lieux avec photos et signatures. La corbeille (ou l'action groupée **Supprimer**, après avoir tapé **Delete Reservation(s)**) retire des réservations des listes : une réservation en attente ou confirmée est d'abord annulée, une location en cours doit être rendue avant.
+
 ### Qui valide
 Confirmer ou refuser une réservation est réservé à l'**administrateur**, aux **responsables de l'agence de départ** et aux **responsables de la voiture**. La fiche de la réservation affiche qui peut la valider. Les autres gestionnaires du périmètre enregistrent le départ et le retour.
 
@@ -251,7 +257,7 @@ Le client reçoit le motif par email, avec un bouton vers les autres voitures di
 Avant de remettre les clés, l'équipe **vérifie le permis** : numéro, date de validité (elle doit couvrir toute la location) et original présenté. Sans cette vérification, la location ne peut pas démarrer. La fiche de la réservation affiche « Permis vérifié ». Dans la même fenêtre, la personne qui remet les clés **signe le contrat au nom de l'agence** (si ce n'est pas déjà fait).
 
 ### Contrat co-signé
-Dès la **confirmation**, le client est invité (email de confirmation, ou message WhatsApp **Contrat à signer**) à signer son contrat en ligne depuis son espace. L'agence signe de son côté, au plus tard à la remise des clés. À la deuxième signature, le **contrat co-signé final** part par email au client et à l'équipe (administrateurs, responsables et gestionnaires de l'agence ou de la voiture), et le bouton **Contrat co-signé final** apparaît sur la réservation. Il s'exporte en PDF avec la voiture, la réservation et les états des lieux.
+Dès la **confirmation**, le client est invité (email de confirmation, ou message WhatsApp **Contrat à signer**) à signer son contrat en ligne depuis son espace. L'agence signe de son côté, au plus tard à la remise des clés. À la deuxième signature, le **contrat co-signé final** part par email au client et à l'équipe (administrateurs, responsables et gestionnaires de l'agence ou de la voiture), et le bouton **Contrat co-signé final** apparaît sur la réservation. Les **états des lieux** de départ et de retour (kilométrage, carburant, dégâts, photos, signature) y figurent en **annexe**.
 
 ### Prolonger
 Une location confirmée ou en cours se **prolonge** avec une nouvelle date de retour ; le prix est recalculé avec le même prix par jour et les mêmes options. La base refuse si la voiture est déjà réservée sur les jours ajoutés.

@@ -155,9 +155,11 @@ export async function managerAgencyLinks(managerId: string) {
            (EXISTS (SELECT 1 FROM managers m JOIN users u ON u.id = m.user_id WHERE m.id = ${managerId} AND u.role = 'admin')
              OR EXISTS (SELECT 1 FROM manager_agencies ma WHERE ma.manager_id = ${managerId} AND ma.agency_id = a.id)) AS member
     FROM agencies a
+    WHERE a.deleted_at IS NULL
     ORDER BY a.city, a.name
   `);
   return res.rows.map((r) => ({
+    city: r.city,
     id: r.id,
     label: `${r.city}, ${r.name}`,
     active: r.is_active,

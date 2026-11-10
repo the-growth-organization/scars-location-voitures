@@ -6,6 +6,7 @@ import { assertReservationInScope } from "@/server/agency-scope";
 import { renderContract } from "@/server/contract";
 import { PrintBar } from "@/features/reservations/print-bar";
 import { ContractSignatures } from "@/features/reservations/contract-signatures";
+import { InspectionsAnnex } from "@/features/reservations/inspections-annex";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { reservations } from "@/db/schema";
@@ -80,6 +81,8 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
           client={{ url: sig.clientUrl, name: sig.r?.contractClientSignedName ?? null, at: sig.r?.contractClientSignedAt?.toISOString() ?? null }}
           agency={{ url: sig.agencyUrl, name: sig.r?.contractAgencySignedName ?? null, at: sig.r?.contractAgencySignedAt?.toISOString() ?? null }}
         />
+        {/* Annexe : états des lieux de départ et de retour. */}
+        <InspectionsAnnex reservationId={id} locale={locale} />
       </article>
     </div>
   );

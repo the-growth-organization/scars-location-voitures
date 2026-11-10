@@ -25,7 +25,13 @@ export function AgenciesTab({ managerId, links, canEdit, isAdminTarget, base }: 
   const [picked, setPicked] = useState<Set<number>>(new Set(initial));
   const [linkCars, setLinkCars] = useState(true);
   const editable = canEdit && !isAdminTarget;
-  const shown = editable ? links.filter((l) => l.active || l.member || l.responsible) : links.filter((l) => l.member || l.responsible);
+  // Toutes les agences existantes (les supprimées n'apparaissent pas), filtrables par ville et par affectation.
+  const [city, setCity] = useState("");
+  const [show, setShow] = useState<"all" | "on" | "off">("all");
+  const cities = [...new Set(links.map((l) => l.city ?? ""))].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  const isOn = (l: AgencyLink) => isAdminTarget || l.responsible || picked.has(l.id);
+  const shown = links.filter((l) => (!city || l.city === city) && (show === "all" || (show === "on" ? isOn(l) : !isOn(l))));
+  const assignedCount = links.filter(isOn).length;
   const added = [...picked].filter((id) => !initial.includes(id));
   const dirty = added.length > 0 || initial.some((id) => !picked.has(id));
 
@@ -50,12 +56,28 @@ export function AgenciesTab({ managerId, links, canEdit, isAdminTarget, base }: 
 
   return (
     <Panel className="p-5 sm:p-6">
-      <div className="mb-4">
-        <h2 className="font-bold text-ink">{t("agenciesTitle")}</h2>
-        <p className="mt-0.5 text-sm text-ink-3">{isAdminTarget ? t("adminAllAgencies") : editable ? t("agenciesHint") : t("agenciesHintReadOnly")}</p>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="font-bold text-ink">{t("agenciesTitle")}</h2>
+          <p className="mt-0.5 text-sm text-ink-3">{isAdminTarget ? t("adminAllAgencies") : editable ? t("agenciesHint") : t("agenciesHintReadOnly")}</p>
+          <p className="mt-1 text-xs font-semibold text-ink-2">{t("agenciesAssignedCount", { on: assignedCount, total: links.length })}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <select aria-label={t("filterCity")} value={city} onChange={(e) => setCity(e.target.value)} className="h-9 rounded-lg border border-mist bg-paper px-2.5 text-sm text-ink">
+            <option value="">{t("allCities")}</option>
+            {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <div role="group" aria-label={t("filterAssigned")} className="inline-flex rounded-lg bg-mist/60 p-0.5 text-xs font-semibold">
+            {(["all", "on", "off"] as const).map((k) => (
+              <button key={k} type="button" aria-pressed={show === k} onClick={() => setShow(k)} className={cn("rounded-md px-2.5 py-1.5", show === k ? "bg-paper text-ink shadow-sm" : "text-ink-3 hover:text-ink")}>
+                {t(k === "all" ? "showAll" : k === "on" ? "showAssigned" : "showUnassigned")}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
       {shown.length === 0 ? (
-        <EmptyState icon={<Building2 />} title={t("noAgencyLinked")} />
+        <EmptyState icon={<Building2 />} title={t(links.length ? "noAgencyMatch" : "noAgencyLinked")} />
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((l) => {
@@ -74,6 +96,7 @@ export function AgenciesTab({ managerId, links, canEdit, isAdminTarget, base }: 
                     {l.head ? ` · ${t("headLabel", { name: l.head })}` : ""}
                   </span>
                   <span className="mt-1.5 flex flex-wrap gap-1">
+                    <Badge tone={on ? "success" : "neutral"}>{t(on ? "assigned" : "unassigned")}</Badge>
                     {l.responsible && <Badge tone="warning"><Crown className="me-1 inline size-3" />{t("agencyResponsible")}</Badge>}
                     {!l.active && <Badge tone="neutral">{t("agencyInactive")}</Badge>}
                   </span>

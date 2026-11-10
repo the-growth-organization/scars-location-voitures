@@ -13,7 +13,7 @@ import { saveManagerPerimeter } from "@/server/actions/managers";
 import type { FleetRow } from "@/server/queries/fleet";
 import type { CarRule } from "./assigned-cars-tab";
 
-export type AgencyLink = { id: number; label: string; active: boolean; airport?: boolean; responsible: boolean; member: boolean; cars?: number; head?: string | null };
+export type AgencyLink = { id: number; label: string; city?: string; active: boolean; airport?: boolean; responsible: boolean; member: boolean; cars?: number; head?: string | null };
 
 type Delta = { carsAdded: number; carsRemoved: number; agenciesAdded: number; agenciesRemoved: number };
 

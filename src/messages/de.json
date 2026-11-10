@@ -596,7 +596,7 @@
     "searchAgency": "Filiale suchen…",
     "allAgencies": "Alle Filialen",
     "save": "Speichern",
-    "agenciesTitle": "Filialen des Managers",
+    "agenciesTitle": "Zuordnung der Agenturen",
     "agenciesHint": "Ordnen Sie den Manager einer oder mehreren Filialen zu. Die Manager der hinzugefügten Filialen werden per E-Mail benachrichtigt.",
     "agenciesHintReadOnly": "Filialen, die der Manager leitet oder denen er zugeordnet ist.",
     "noAgencyChosen": "Keine Filiale",
@@ -626,7 +626,16 @@
     "adminAllAgencies": "Der Administrator gehört zu allen Filialen: Er erhält ihre E-Mails und kann ihre Buchungen bestätigen.",
     "agencyCars": "{count, plural, =0 {Kein Fahrzeug} one {# Fahrzeug} other {# Fahrzeuge}}",
     "headLabel": "Leitung: {name}",
-    "tabAgenciesCars": "Agenturen und Autos"
+    "tabAgenciesCars": "Agenturen und Autos",
+    "filterAssigned": "Zuordnung",
+    "filterCity": "Stadt",
+    "showAll": "Alle",
+    "showAssigned": "Zugeordnet",
+    "showUnassigned": "Nicht zugeordnet",
+    "assigned": "Zugeordnet",
+    "unassigned": "Nicht zugeordnet",
+    "noAgencyMatch": "Keine Agentur entspricht den Filtern.",
+    "agenciesAssignedCount": "{on} von {total} Agenturen zugeordnet"
   },
   "Documents": {
     "cin_front": "Personalausweis (CINE), Vorderseite",
@@ -953,7 +962,13 @@
     "newReservation": "Neue Buchung",
     "openClient": "Kundenakte öffnen",
     "contractView": "Vertrag ansehen",
-    "contractSign": "Vertrag unterschreiben"
+    "contractSign": "Vertrag unterschreiben",
+    "createdOn": "erstellt am {date}",
+    "days": "Anzahl Tage",
+    "deposit": "Kaution",
+    "plate": "Kennzeichen",
+    "printTitle": "Buchung {reference}",
+    "printReservation": "Buchung drucken"
   },
   "Status": {
     "pending": "Offen",
@@ -1085,7 +1100,9 @@
     "inspection_return_required": "Bitte zuerst das Rückgabeprotokoll ausfüllen.",
     "no_whatsapp": "Keine nutzbare WhatsApp- oder Telefonnummer für diesen Kunden.",
     "sign_not_yours": "Jede Seite unterschreibt ihr eigenes Feld: der Kunde für sich, das Team für die Agentur.",
-    "invalid_status": "Diese Aktion ist für die Buchung im aktuellen Status nicht möglich."
+    "invalid_status": "Diese Aktion ist für die Buchung im aktuellen Status nicht möglich.",
+    "car_has_bookings": "Nicht möglich: {count, plural, one {Eine Buchung ist} other {# Buchungen sind}} für diese Autos ausstehend, bestätigt oder laufend.",
+    "reservation_ongoing": "Nicht möglich: {count, plural, one {Eine Miete läuft} other {# Mieten laufen}}. Erfassen Sie zuerst die Rückgabe."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -2125,7 +2142,9 @@
     "view": "Ansehen",
     "saved": "Protokoll gespeichert",
     "dialogHint": "Der Kilometerstand des Autos wird aktualisiert, wenn er steigt.",
-    "dateNote": "Jedes Protokoll ist datiert und behält seinen Verfasser; es kann nicht gelöscht werden."
+    "dateNote": "Jedes Protokoll ist datiert und behält seinen Verfasser; es kann nicht gelöscht werden.",
+    "annexTitle": "Anhang — Fahrzeugprotokolle",
+    "annexNone": "Für diese Buchung wurde kein Protokoll erfasst."
   },
   "Planning": {
     "prev": "Vorheriger Monat",
@@ -2400,12 +2419,16 @@
     "title": {
       "agency": "{count, plural, one {Diese Filiale löschen} other {# Filialen löschen}}",
       "manager": "{count, plural, one {Diesen Manager löschen} other {# Manager löschen}}",
-      "client": "{count, plural, one {Diesen Kunden löschen} other {# Kunden löschen}}"
+      "client": "{count, plural, one {Diesen Kunden löschen} other {# Kunden löschen}}",
+      "car": "{count, plural, one {Dieses Auto löschen} other {# Autos löschen}}",
+      "reservation": "{count, plural, one {Diese Buchung löschen} other {# Buchungen löschen}}"
     },
     "body": {
       "agency": "Endgültige Löschung: {count, plural, one {Die Filiale verschwindet} other {Die Filialen verschwinden}} aus den Listen und von der Website. Frühere Buchungen bleiben im Verlauf. Eine Filiale mit Autos kann nicht gelöscht werden.",
       "manager": "Endgültige Löschung: {count, plural, one {Der Manager kann sich nicht mehr anmelden und verschwindet} other {Die Manager können sich nicht mehr anmelden und verschwinden}} aus den Listen. Ihre früheren Aktionen bleiben im Verlauf.",
-      "client": "Endgültige Löschung: E-Mail und Telefon werden gelöscht, eine Anmeldung ist nicht mehr möglich. Der Name bleibt auf früheren Buchungen. Nicht möglich bei laufender oder bevorstehender Miete."
+      "client": "Endgültige Löschung: E-Mail und Telefon werden gelöscht, eine Anmeldung ist nicht mehr möglich. Der Name bleibt auf früheren Buchungen. Nicht möglich bei laufender oder bevorstehender Miete.",
+      "car": "Endgültige Löschung: {count, plural, one {Das Auto verschwindet} other {Die Autos verschwinden}} aus Fuhrpark, Website und Listen. Frühere Buchungen, Verträge und Dokumente bleiben im Verlauf. Nicht möglich, solange eine Buchung ausstehend, bestätigt oder laufend ist.",
+      "reservation": "{count, plural, one {Die Buchung verschwindet} other {Die Buchungen verschwinden}} aus den Listen. Eine ausstehende oder bestätigte Buchung wird zuerst storniert (das Auto wird wieder frei). Vertrag und Verlauf bleiben gespeichert. Eine laufende Miete muss zuerst zurückgegeben werden."
     }
   },
   "EmailSettings": {

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/field";
 import { useRouter } from "@/i18n/navigation";
 import { deletePhrase, type DeleteEntity } from "@/lib/delete-phrase";
 import type { ActionResult } from "@/server/guards";
-import { deleteAgencies, deleteClients, deleteManagers } from "@/server/actions/deletions";
+import { deleteAgencies, deleteCars, deleteClients, deleteManagers, deleteReservations } from "@/server/actions/deletions";
 
 /**
  * Bouton « Supprimer » d'une ou plusieurs fiches : la fenêtre demande de taper la phrase exacte
@@ -23,7 +23,10 @@ export function DeleteButton({
   onDone,
   size = "sm",
   redirectTo,
+  iconOnly = false,
 }: {
+  /** Bouton icône (colonne Actions d'un tableau) */
+  iconOnly?: boolean;
   entity: DeleteEntity;
   /** Noms des fiches à supprimer (affichés dans la fenêtre) */
   names: string[];
@@ -44,11 +47,28 @@ export function DeleteButton({
   const ok = typed.trim() === phrase;
 
   return (
-    <>
-      <Button size={size} variant="dangerOutline" onClick={() => { setTyped(""); setOpen(true); }}>
-        <Trash2 />
-        {count > 1 ? t("deleteN", { count }) : t("delete")}
-      </Button>
+    // Les clics dans la fenêtre ne doivent pas ouvrir la ligne du tableau (les événements du portail remontent).
+    <span className="contents" onClick={(e) => e.stopPropagation()}>
+      {iconOnly ? (
+        <button
+          type="button"
+          title={t("delete")}
+          aria-label={t("delete")}
+          onClick={(e) => {
+            e.stopPropagation();
+            setTyped("");
+            setOpen(true);
+          }}
+          className="grid size-8 place-items-center rounded-lg text-danger hover:bg-danger-soft"
+        >
+          <Trash2 className="size-4" />
+        </button>
+      ) : (
+        <Button size={size} variant="dangerOutline" onClick={() => { setTyped(""); setOpen(true); }}>
+          <Trash2 />
+          {count > 1 ? t("deleteN", { count }) : t("delete")}
+        </Button>
+      )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent title={t(`title.${entity}`, { count })} closeLabel={t("cancel")}>
           <p className="text-sm text-ink-2">{t(`body.${entity}`, { count })}</p>
@@ -86,7 +106,7 @@ export function DeleteButton({
           </div>
         </DialogContent>
       </Dialog>
-    </>
+    </span>
   );
 }
 
@@ -95,6 +115,8 @@ export function DeleteOneButton({ entity, id, name, listHref }: { entity: Delete
   const run = async (typed: string) => {
     if (entity === "agency") return deleteAgencies([Number(id)], typed);
     if (entity === "manager") return deleteManagers([id], typed);
+    if (entity === "car") return deleteCars([id], typed);
+    if (entity === "reservation") return deleteReservations([id], typed);
     return deleteClients([id], typed);
   };
   return <DeleteButton entity={entity} names={[name]} run={run} size="md" redirectTo={listHref} />;

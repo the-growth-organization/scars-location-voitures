@@ -596,7 +596,7 @@
     "searchAgency": "Search a branch…",
     "allAgencies": "All branches",
     "save": "Save",
-    "agenciesTitle": "Manager's branches",
+    "agenciesTitle": "Agency assignment",
     "agenciesHint": "Assign the manager to one or more branches. The managers of the added branches are notified by email.",
     "agenciesHintReadOnly": "Branches this manager runs or is assigned to.",
     "noAgencyChosen": "No branch",
@@ -626,7 +626,16 @@
     "adminAllAgencies": "The administrator belongs to every branch: they receive their emails and can validate their bookings.",
     "agencyCars": "{count, plural, =0 {No car} one {# car} other {# cars}}",
     "headLabel": "Head: {name}",
-    "tabAgenciesCars": "Agencies and cars"
+    "tabAgenciesCars": "Agencies and cars",
+    "filterAssigned": "Assignment",
+    "filterCity": "City",
+    "showAll": "All",
+    "showAssigned": "Assigned",
+    "showUnassigned": "Not assigned",
+    "assigned": "Assigned",
+    "unassigned": "Not assigned",
+    "noAgencyMatch": "No agency matches the filters.",
+    "agenciesAssignedCount": "{on} of {total} agencies assigned"
   },
   "Documents": {
     "cin_front": "National ID card (CINE), front",
@@ -953,7 +962,13 @@
     "newReservation": "New booking",
     "openClient": "Open customer file",
     "contractView": "View contract",
-    "contractSign": "Sign the contract"
+    "contractSign": "Sign the contract",
+    "createdOn": "created on {date}",
+    "days": "Number of days",
+    "deposit": "Deposit",
+    "plate": "Plate number",
+    "printTitle": "Booking {reference}",
+    "printReservation": "Print the booking"
   },
   "Status": {
     "pending": "Pending",
@@ -1085,7 +1100,9 @@
     "inspection_return_required": "Fill in the return inspection first.",
     "no_whatsapp": "No usable WhatsApp or phone number for this customer.",
     "sign_not_yours": "Each party signs its own box: the customer for themselves, the team for the agency.",
-    "invalid_status": "This action is not possible for this booking in its current state."
+    "invalid_status": "This action is not possible for this booking in its current state.",
+    "car_has_bookings": "Not possible: {count, plural, one {a booking is} other {# bookings are}} pending, confirmed or ongoing on these cars.",
+    "reservation_ongoing": "Not possible: {count, plural, one {a rental is ongoing} other {# rentals are ongoing}}. Record the return first."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -2125,7 +2142,9 @@
     "view": "View",
     "saved": "Report saved",
     "dialogHint": "The car's mileage is updated if it goes up.",
-    "dateNote": "Each report is dated and keeps its author; it cannot be deleted."
+    "dateNote": "Each report is dated and keeps its author; it cannot be deleted.",
+    "annexTitle": "Appendix — Vehicle inspections",
+    "annexNone": "No inspection recorded for this booking."
   },
   "Planning": {
     "prev": "Previous month",
@@ -2400,12 +2419,16 @@
     "title": {
       "agency": "{count, plural, one {Delete this agency} other {Delete # agencies}}",
       "manager": "{count, plural, one {Delete this manager} other {Delete # managers}}",
-      "client": "{count, plural, one {Delete this customer} other {Delete # customers}}"
+      "client": "{count, plural, one {Delete this customer} other {Delete # customers}}",
+      "car": "{count, plural, one {Delete this car} other {Delete # cars}}",
+      "reservation": "{count, plural, one {Delete this booking} other {Delete # bookings}}"
     },
     "body": {
       "agency": "Permanent deletion: {count, plural, one {the agency disappears} other {the agencies disappear}} from lists and the website. Past bookings stay in the history. An agency that still has cars cannot be deleted.",
       "manager": "Permanent deletion: {count, plural, one {the manager can no longer log in and disappears} other {the managers can no longer log in and disappear}} from lists. Their past actions stay in the history.",
-      "client": "Permanent deletion: email and phone are erased and logging in becomes impossible. The name stays on past bookings. Not possible while a rental is ongoing or upcoming."
+      "client": "Permanent deletion: email and phone are erased and logging in becomes impossible. The name stays on past bookings. Not possible while a rental is ongoing or upcoming.",
+      "car": "Permanent deletion: {count, plural, one {the car disappears} other {the cars disappear}} from the fleet, the website and all lists. Past bookings, contracts and documents stay in the history. Not possible while a booking is pending, confirmed or ongoing.",
+      "reservation": "{count, plural, one {The booking disappears} other {The bookings disappear}} from the lists. A pending or confirmed booking is cancelled first (the car becomes free again). The contract and history stay in the database. An ongoing rental must be returned first."
     }
   },
   "EmailSettings": {

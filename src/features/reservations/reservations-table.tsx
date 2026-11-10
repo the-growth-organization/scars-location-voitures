@@ -6,6 +6,8 @@ import { DataTable, type Column } from "@/components/data-table/data-table";
 import { useRowPatches } from "@/components/data-table/use-row-patches";
 import { ReservationRowActions } from "./reservation-actions";
 import { BulkReservationActions } from "./bulk-reservation-actions";
+import { DeleteButton } from "@/components/delete-confirm";
+import { deleteReservations } from "@/server/actions/deletions";
 import { Badge, reservationTone } from "@/components/ui/misc";
 import { Link, useRouter } from "@/i18n/navigation";
 import { reservationStatusEnum } from "@/db/schema";
@@ -67,7 +69,14 @@ export function ReservationsTable({
         text: () => "",
         isAction: true,
         align: "end",
-        cell: (r) => <ReservationRowActions id={r.id} status={r.status} canValidate={isAdmin || r.responsibleUserIds.includes(userId)} onDone={(status) => patch(r.id, { status })} detailHref={`${base}/reservations/${r.id}`} endDate={r.endDate} />,
+        cell: (r) => (
+          <span className="inline-flex items-center">
+            <ReservationRowActions id={r.id} status={r.status} canValidate={isAdmin || r.responsibleUserIds.includes(userId)} onDone={(status) => patch(r.id, { status })} detailHref={`${base}/reservations/${r.id}`} endDate={r.endDate} />
+            {(isAdmin || r.responsibleUserIds.includes(userId)) && r.status !== "ongoing" && (
+              <DeleteButton iconOnly entity="reservation" names={[`${r.reference} · ${r.driver}`]} run={(typed) => deleteReservations([r.id], typed)} />
+            )}
+          </span>
+        ),
       },
     ],
     [t, ts, c, locale, base, patch, isAdmin, userId],
@@ -83,16 +92,24 @@ export function ReservationsTable({
       exportFilename="reservations"
       onRowClick={(r) => router.push(`${base}/reservations/${r.id}`)}
       rowExport={{ title: (r) => `${t("title")} ${r.reference}`, filename: (r) => `reservation-${r.reference}` }}
-      bulkActions={(selected, clear) => (
-        <BulkReservationActions
-          selected={selected}
-          canValidate={(r) => isAdmin || r.responsibleUserIds.includes(userId)}
-          onDone={(ids, status) => {
-            patch(ids, { status });
-            clear();
-          }}
-        />
-      )}
+      bulkActions={(selected, clear) => {
+        const deletable = selected.filter((r) => (isAdmin || r.responsibleUserIds.includes(userId)) && r.status !== "ongoing");
+        return (
+          <>
+            <BulkReservationActions
+              selected={selected}
+              canValidate={(r) => isAdmin || r.responsibleUserIds.includes(userId)}
+              onDone={(ids, status) => {
+                patch(ids, { status });
+                clear();
+              }}
+            />
+            {deletable.length > 0 && (
+              <DeleteButton entity="reservation" names={deletable.map((r) => `${r.reference} · ${r.driver}`)} run={(typed) => deleteReservations(deletable.map((r) => r.id), typed)} onDone={clear} />
+            )}
+          </>
+        );
+      }}
     />
   );
 }

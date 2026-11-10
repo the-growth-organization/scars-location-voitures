@@ -10,6 +10,8 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { useRowPatches } from "@/components/data-table/use-row-patches";
 import { bulkFleetAction, setCarsAgency } from "@/server/actions/fleet";
+import { deleteCars } from "@/server/actions/deletions";
+import { DeleteButton } from "@/components/delete-confirm";
 import { cn } from "@/lib/utils";
 import { CarArt } from "@/components/car-art";
 import { DataTable, type Column } from "@/components/data-table/data-table";
@@ -22,7 +24,7 @@ import { CAR_STATES, carState, STATE_TONE } from "@/lib/car-state";
 import { promoState } from "@/lib/car-promo";
 import { todayISO } from "@/lib/utils";
 
-type BulkOptions = { agencies: { id: number; city: string; name: string }[]; managers: { id: string; name: string; city: string }[]; canAssign: boolean };
+type BulkOptions = { agencies: { id: number; city: string; name: string }[]; managers: { id: string; name: string; city: string }[]; canAssign: boolean; canDelete?: boolean };
 
 export function FleetTable({
   rows: serverRows,
@@ -157,8 +159,21 @@ export function FleetTable({
         text: (r) => (r.onRoad ? ts("ongoing") : r.nextBooking ? formatDate(r.nextBooking, locale) : t("free")),
         sortValue: (r) => r.nextBooking,
       },
+      // Suppression d'une voiture (administrateur) : confirmation « Delete Car ».
+      ...(bulk?.canDelete
+        ? [
+            {
+              id: "actions",
+              header: "",
+              text: () => "",
+              isAction: true,
+              align: "end" as const,
+              cell: (r: FleetRow) => <DeleteButton iconOnly entity="car" names={[`${r.brand} ${r.model} · ${r.plateNumber}`]} run={(typed) => deleteCars([r.id], typed)} />,
+            },
+          ]
+        : []),
     ],
-    [t, e, ts, c, locale, base, agencyOptions],
+    [t, e, ts, c, locale, base, agencyOptions, bulk?.canDelete],
   );
 
   return (
@@ -203,6 +218,9 @@ export function FleetTable({
                       clear();
                     }}
                   />
+                )}
+                {bulk?.canDelete && (
+                  <DeleteButton entity="car" names={selected.map((r) => `${r.brand} ${r.model} · ${r.plateNumber}`)} run={(typed) => deleteCars(selected.map((r) => r.id), typed)} onDone={clear} />
                 )}
                 {bulk && (
                   <FleetBulkActions

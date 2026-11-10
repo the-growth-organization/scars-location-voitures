@@ -350,6 +350,8 @@ export const cars = pgTable(
     deactivationNote: text("deactivation_note"),
     deactivatedAt: timestamp("deactivated_at", { withTimezone: true, mode: "date" }),
     deactivatedBy: uuid("deactivated_by").references(() => users.id),
+    /** Voiture supprimée : retirée de toutes les listes (l'historique des réservations reste) */
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
     createdBy: uuid("created_by").references(() => users.id),
     updatedBy: uuid("updated_by").references(() => users.id),
     ...timestamps,
@@ -489,6 +491,8 @@ export const reservations = pgTable(
     locale: localeEnum("locale").notNull().default("fr"),
     /** Réservation créée par un membre de l'équipe pour le client (vide = réservée par le client sur le site) */
     createdBy: uuid("created_by").references(() => users.id),
+    /** Réservation supprimée par l'équipe : annulée et retirée des listes (conservée en base) */
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
     handledBy: uuid("handled_by").references(() => users.id),
     confirmedAt: timestamp("confirmed_at", { withTimezone: true, mode: "date" }),
     pickedUpAt: timestamp("picked_up_at", { withTimezone: true, mode: "date" }),

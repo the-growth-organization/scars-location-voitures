@@ -596,7 +596,7 @@
     "searchAgency": "Rechercher une agence…",
     "allAgencies": "Toutes les agences",
     "save": "Enregistrer",
-    "agenciesTitle": "Agences du gestionnaire",
+    "agenciesTitle": "Affectation des agences",
     "agenciesHint": "Rattachez le gestionnaire à une ou plusieurs agences. Les gestionnaires des agences ajoutées sont prévenus par email.",
     "agenciesHintReadOnly": "Agences dont le gestionnaire est responsable ou auxquelles il est rattaché.",
     "noAgencyChosen": "Aucune agence",
@@ -626,7 +626,16 @@
     "adminAllAgencies": "L'administrateur appartient à toutes les agences : il reçoit leurs emails et peut valider leurs réservations.",
     "agencyCars": "{count, plural, =0 {Aucune voiture} one {# voiture} other {# voitures}}",
     "headLabel": "Responsable : {name}",
-    "tabAgenciesCars": "Agences et voitures"
+    "tabAgenciesCars": "Agences et voitures",
+    "filterAssigned": "Affectation",
+    "filterCity": "Ville",
+    "showAll": "Toutes",
+    "showAssigned": "Affectées",
+    "showUnassigned": "Non affectées",
+    "assigned": "Affecté",
+    "unassigned": "Non affecté",
+    "noAgencyMatch": "Aucune agence ne correspond aux filtres.",
+    "agenciesAssignedCount": "{on} agence(s) affectée(s) sur {total}"
   },
   "Documents": {
     "cin_front": "Carte d'identité (CINE) — recto",
@@ -953,7 +962,13 @@
     "newReservation": "Nouvelle réservation",
     "openClient": "Ouvrir la fiche client",
     "contractView": "Voir le contrat",
-    "contractSign": "Signer le contrat"
+    "contractSign": "Signer le contrat",
+    "createdOn": "créée le {date}",
+    "days": "Nombre de jours",
+    "deposit": "Caution",
+    "plate": "Immatriculation",
+    "printTitle": "Réservation {reference}",
+    "printReservation": "Imprimer la réservation"
   },
   "Status": {
     "pending": "En attente",
@@ -1085,7 +1100,9 @@
     "inspection_return_required": "Renseignez d'abord l'état des lieux de retour.",
     "no_whatsapp": "Aucun numéro WhatsApp ou téléphone utilisable pour ce client.",
     "sign_not_yours": "Chacun signe son cadre : le client pour lui, l'équipe pour l'agence.",
-    "invalid_status": "Action impossible pour cette réservation dans son état actuel."
+    "invalid_status": "Action impossible pour cette réservation dans son état actuel.",
+    "car_has_bookings": "Impossible : {count, plural, one {une réservation est} other {# réservations sont}} en attente, confirmée(s) ou en cours sur ces voitures.",
+    "reservation_ongoing": "Impossible : {count, plural, one {une location est en cours} other {# locations sont en cours}}. Enregistrez d'abord le retour."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -2125,7 +2142,9 @@
     "view": "Voir",
     "saved": "État des lieux enregistré",
     "dialogHint": "Le kilométrage de la voiture est mis à jour s'il augmente.",
-    "dateNote": "Chaque état des lieux est daté et garde son auteur ; il ne peut pas être supprimé."
+    "dateNote": "Chaque état des lieux est daté et garde son auteur ; il ne peut pas être supprimé.",
+    "annexTitle": "Annexe — États des lieux",
+    "annexNone": "Aucun état des lieux enregistré pour cette réservation."
   },
   "Planning": {
     "prev": "Mois précédent",
@@ -2400,12 +2419,16 @@
     "title": {
       "agency": "{count, plural, one {Supprimer cette agence} other {Supprimer # agences}}",
       "manager": "{count, plural, one {Supprimer ce gestionnaire} other {Supprimer # gestionnaires}}",
-      "client": "{count, plural, one {Supprimer ce client} other {Supprimer # clients}}"
+      "client": "{count, plural, one {Supprimer ce client} other {Supprimer # clients}}",
+      "car": "{count, plural, one {Supprimer cette voiture} other {Supprimer # voitures}}",
+      "reservation": "{count, plural, one {Supprimer cette réservation} other {Supprimer # réservations}}"
     },
     "body": {
       "agency": "Suppression définitive : {count, plural, one {l'agence disparaît} other {les agences disparaissent}} des listes et du site. Les réservations passées restent dans l'historique. Une agence qui a encore des voitures ne peut pas être supprimée.",
       "manager": "Suppression définitive : {count, plural, one {le gestionnaire ne pourra plus se connecter et disparaît} other {les gestionnaires ne pourront plus se connecter et disparaissent}} des listes. Leurs actions passées restent dans l'historique.",
-      "client": "Suppression définitive : l'email et le téléphone sont effacés et la connexion devient impossible. Le nom reste sur les anciennes réservations. Impossible si une location est en cours ou à venir."
+      "client": "Suppression définitive : l'email et le téléphone sont effacés et la connexion devient impossible. Le nom reste sur les anciennes réservations. Impossible si une location est en cours ou à venir.",
+      "car": "Suppression définitive : {count, plural, one {la voiture disparaît} other {les voitures disparaissent}} du parc, du site et des listes. Les réservations passées, contrats et documents restent dans l'historique. Impossible tant qu'une réservation est en attente, confirmée ou en cours.",
+      "reservation": "{count, plural, one {La réservation disparaît} other {Les réservations disparaissent}} des listes. Une réservation en attente ou confirmée est d'abord annulée (la voiture redevient libre). Le contrat et l'historique restent en base. Une location en cours doit d'abord être rendue."
     }
   },
   "EmailSettings": {

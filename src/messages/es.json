@@ -596,7 +596,7 @@
     "searchAgency": "Buscar una agencia…",
     "allAgencies": "Todas las agencias",
     "save": "Guardar",
-    "agenciesTitle": "Agencias del gestor",
+    "agenciesTitle": "Asignación de agencias",
     "agenciesHint": "Asigne el gestor a una o varias agencias. Los gestores de las agencias añadidas reciben un aviso por email.",
     "agenciesHintReadOnly": "Agencias de las que el gestor es responsable o a las que está asignado.",
     "noAgencyChosen": "Ninguna agencia",
@@ -626,7 +626,16 @@
     "adminAllAgencies": "El administrador pertenece a todas las agencias: recibe sus emails y puede validar sus reservas.",
     "agencyCars": "{count, plural, =0 {Ningún coche} one {# coche} other {# coches}}",
     "headLabel": "Responsable: {name}",
-    "tabAgenciesCars": "Agencias y coches"
+    "tabAgenciesCars": "Agencias y coches",
+    "filterAssigned": "Asignación",
+    "filterCity": "Ciudad",
+    "showAll": "Todas",
+    "showAssigned": "Asignadas",
+    "showUnassigned": "Sin asignar",
+    "assigned": "Asignado",
+    "unassigned": "Sin asignar",
+    "noAgencyMatch": "Ninguna agencia coincide con los filtros.",
+    "agenciesAssignedCount": "{on} de {total} agencias asignadas"
   },
   "Documents": {
     "cin_front": "Documento de identidad (CINE), anverso",
@@ -953,7 +962,13 @@
     "newReservation": "Nueva reserva",
     "openClient": "Abrir la ficha del cliente",
     "contractView": "Ver el contrato",
-    "contractSign": "Firmar el contrato"
+    "contractSign": "Firmar el contrato",
+    "createdOn": "creada el {date}",
+    "days": "Número de días",
+    "deposit": "Fianza",
+    "plate": "Matrícula",
+    "printTitle": "Reserva {reference}",
+    "printReservation": "Imprimir la reserva"
   },
   "Status": {
     "pending": "Pendiente",
@@ -1085,7 +1100,9 @@
     "inspection_return_required": "Indique primero el estado de devolución.",
     "no_whatsapp": "Ningún número de WhatsApp o teléfono utilizable para este cliente.",
     "sign_not_yours": "Cada parte firma su recuadro: el cliente el suyo, el equipo el de la agencia.",
-    "invalid_status": "Acción imposible para esta reserva en su estado actual."
+    "invalid_status": "Acción imposible para esta reserva en su estado actual.",
+    "car_has_bookings": "Imposible: {count, plural, one {una reserva está} other {# reservas están}} pendientes, confirmadas o en curso en estos coches.",
+    "reservation_ongoing": "Imposible: {count, plural, one {un alquiler está en curso} other {# alquileres están en curso}}. Registre antes la devolución."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -2125,7 +2142,9 @@
     "view": "Ver",
     "saved": "Inspección guardada",
     "dialogHint": "El kilometraje del coche se actualiza si aumenta.",
-    "dateNote": "Cada inspección queda fechada con su autor; no se puede eliminar."
+    "dateNote": "Cada inspección queda fechada con su autor; no se puede eliminar.",
+    "annexTitle": "Anexo — Estado del vehículo",
+    "annexNone": "No hay ningún estado registrado para esta reserva."
   },
   "Planning": {
     "prev": "Mes anterior",
@@ -2400,12 +2419,16 @@
     "title": {
       "agency": "{count, plural, one {Eliminar esta agencia} other {Eliminar # agencias}}",
       "manager": "{count, plural, one {Eliminar este gestor} other {Eliminar # gestores}}",
-      "client": "{count, plural, one {Eliminar este cliente} other {Eliminar # clientes}}"
+      "client": "{count, plural, one {Eliminar este cliente} other {Eliminar # clientes}}",
+      "car": "{count, plural, one {Eliminar este coche} other {Eliminar # coches}}",
+      "reservation": "{count, plural, one {Eliminar esta reserva} other {Eliminar # reservas}}"
     },
     "body": {
       "agency": "Eliminación definitiva: {count, plural, one {la agencia desaparece} other {las agencias desaparecen}} de las listas y del sitio. Las reservas pasadas quedan en el historial. Una agencia que aún tiene coches no se puede eliminar.",
       "manager": "Eliminación definitiva: {count, plural, one {el gestor ya no podrá iniciar sesión y desaparece} other {los gestores ya no podrán iniciar sesión y desaparecen}} de las listas. Sus acciones pasadas quedan en el historial.",
-      "client": "Eliminación definitiva: se borran el email y el teléfono y ya no es posible iniciar sesión. El nombre permanece en las reservas pasadas. Imposible si hay un alquiler en curso o próximo."
+      "client": "Eliminación definitiva: se borran el email y el teléfono y ya no es posible iniciar sesión. El nombre permanece en las reservas pasadas. Imposible si hay un alquiler en curso o próximo.",
+      "car": "Eliminación definitiva: {count, plural, one {el coche desaparece} other {los coches desaparecen}} del parque, del sitio y de las listas. Las reservas pasadas, contratos y documentos quedan en el historial. Imposible mientras haya una reserva pendiente, confirmada o en curso.",
+      "reservation": "{count, plural, one {La reserva desaparece} other {Las reservas desaparecen}} de las listas. Una reserva pendiente o confirmada se cancela antes (el coche queda libre). El contrato y el historial se conservan. Un alquiler en curso debe devolverse antes."
     }
   },
   "EmailSettings": {

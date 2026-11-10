@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, CalendarPlus, CheckCircle2, ClipboardCheck, Download, FileSignature, KeyRound, ShieldAlert, Undo2, XCircle } from "lucide-react";
+import { Ban, CalendarPlus, CheckCircle2, ClipboardCheck, Download, FileSignature, KeyRound, Printer, ShieldAlert, Undo2, XCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { whatsappAccessLink } from "@/server/actions/client-access";
 import { useTranslations } from "next-intl";
@@ -317,7 +317,7 @@ export function ReservationRowActions({ id, status, canValidate, onDone, detailH
   }
   if (status === "ongoing") items.push({ action: "return", label: t("markReturned"), icon: Undo2, tone: "text-palm hover:bg-palm-soft" });
   const canExtend = status === "confirmed" || status === "ongoing";
-  if (!items.length && !canExtend) return null;
+
 
   return (
     <div className="flex items-center justify-end gap-1">
@@ -346,6 +346,10 @@ export function ReservationRowActions({ id, status, canValidate, onDone, detailH
           <b.icon className="size-4" />
         </button>
       ))}
+      {/* Impression complète de la réservation (détails et états des lieux). */}
+      <Link href={`/print/reservation/${id}`} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} title={t("printReservation")} aria-label={t("printReservation")} className="grid size-8 place-items-center rounded-lg text-ink-2 hover:bg-mist">
+        <Printer className="size-4" />
+      </Link>
       {canExtend && (
         <button type="button" onClick={() => setExtending(true)} title={t("extend")} aria-label={t("extend")} className="grid size-8 place-items-center rounded-lg text-majorelle hover:bg-majorelle-soft">
           <CalendarPlus className="size-4" />

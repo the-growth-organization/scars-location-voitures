@@ -52,6 +52,8 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
         <p className="mt-1 px-2 text-xs font-medium text-ink-3">{base === "/admin" ? n("adminSpace") : n("managerSpace")}</p>
         <SideNav items={items} />
         <Link href="/" className="mt-auto rounded-lg px-3 py-2 text-sm font-medium text-ink-3 hover:bg-chalk hover:text-ink">{t("viewSite")}</Link>
+        {/* Version en ligne (commit du déploiement) : permet de vérifier qu'une mise à jour est bien publiée. */}
+        <p className="px-3 text-[11px] text-ink-3" dir="ltr">v {process.env.APP_BUILD_COMMIT || "dev"}</p>
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-mist bg-chalk/85 px-4 backdrop-blur-md sm:px-6">

@@ -66,7 +66,7 @@ export async function ManagerProfile({
   const tabs: { id: ProfileTab; label: string; Icon: typeof IdCard }[] = [
     { id: "infos", label: t("tabInfo"), Icon: IdCard },
     // Agences et périmètre (voitures suivies) : un seul onglet.
-    { id: "cars", label: t("tabAgenciesCars"), Icon: Building2 },
+    { id: "cars", label: t("tabPerimeter"), Icon: Building2 },
     // Mot de passe : visible par le gestionnaire lui-même et par l'administrateur.
     ...(isAdmin || isSelf ? [{ id: "password" as const, label: t("tabPassword"), Icon: KeyRound }] : []),
     ...(peer

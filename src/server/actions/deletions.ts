@@ -4,7 +4,9 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
-import { agencies, auditLogs, managers, users } from "@/db/schema";
+import { agencies, auditLogs, cars, managers, reservations, users } from "@/db/schema";
+import { canValidateReservation } from "@/server/queries/reservations";
+import { assertReservationInScope } from "@/server/agency-scope";
 import { deletePhrase, type DeleteEntity } from "@/lib/delete-phrase";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { notifyClientStatus } from "@/server/notifications";
@@ -110,6 +112,74 @@ export async function deleteClients(ids: string[], typed: string): Promise<Actio
     });
     revalidatePath("/", "layout");
     return { ok: true, data: { done: targets.length } };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/**
+ * Voitures : retirées du parc, du site et des listes ; leurs réservations passées et documents restent.
+ * Impossible tant qu'une réservation en attente, confirmée ou en cours n'est pas terminée.
+ */
+export async function deleteCars(ids: string[], typed: string): Promise<ActionResult<{ done: number }>> {
+  try {
+    const admin = await assertRole(["admin"]);
+    const list = z.array(z.string().uuid()).min(1).max(300).safeParse(ids);
+    if (!list.success) return { ok: false, error: "validation" };
+    if (!checkPhrase("car", list.data.length, typed)) return { ok: false, error: "delete_phrase" };
+    const busy = await db.execute<{ n: number }>(
+      sql`SELECT count(*)::int AS n FROM reservations WHERE car_id IN (${sql.join(list.data.map((i) => sql`${i}`), sql`, `)}) AND status IN ('pending', 'confirmed', 'ongoing') AND deleted_at IS NULL`,
+    );
+    if ((busy.rows[0]?.n ?? 0) > 0) return { ok: false, error: "car_has_bookings", fieldErrors: { count: String(busy.rows[0].n) } };
+    const now = new Date();
+    const targets = await db.select({ id: cars.id, status: cars.status, plate: cars.plateNumber, brand: cars.brand, model: cars.model }).from(cars).where(and(inArray(cars.id, list.data), isNull(cars.deletedAt)));
+    for (const c of targets) {
+      // Une voiture déjà désactivée est figée : seule la date de suppression est posée (la base l'autorise).
+      if (c.status === "deactivated") await db.update(cars).set({ deletedAt: now }).where(eq(cars.id, c.id));
+      else
+        await db
+          .update(cars)
+          .set({ status: "deactivated", deactivationReason: "other", deactivationNote: "Voiture supprimée", deactivatedAt: now, deactivatedBy: admin.id, deletedAt: now })
+          .where(eq(cars.id, c.id));
+    }
+    if (targets.length)
+      await db.insert(auditLogs).values(targets.map((c) => ({ actorId: admin.id, entity: "car", entityId: c.id, action: "delete", changes: { plate: c.plate, car: `${c.brand} ${c.model}` } })));
+    revalidatePath("/", "layout");
+    return { ok: true, data: { done: targets.length } };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/**
+ * Réservations : retirées des listes. Une réservation en attente ou confirmée est d'abord annulée (la voiture
+ * redevient libre) ; une location en cours doit être rendue avant. Rien n'est effacé de la base (historique, contrat).
+ */
+export async function deleteReservations(ids: string[], typed: string): Promise<ActionResult<{ done: number }>> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    const list = z.array(z.string().uuid()).min(1).max(300).safeParse(ids);
+    if (!list.success) return { ok: false, error: "validation" };
+    if (!checkPhrase("reservation", list.data.length, typed)) return { ok: false, error: "delete_phrase" };
+    const rows = await db.select({ id: reservations.id, status: reservations.status, reference: reservations.reference }).from(reservations).where(and(inArray(reservations.id, list.data), isNull(reservations.deletedAt)));
+    const ongoing = rows.filter((r) => r.status === "ongoing").length;
+    if (ongoing) return { ok: false, error: "reservation_ongoing", fieldErrors: { count: String(ongoing) } };
+    for (const r of rows) {
+      await assertReservationInScope(staff, r.id);
+      if (!(await canValidateReservation(staff, r.id))) return { ok: false, error: "validation_reserved" };
+    }
+    const now = new Date();
+    for (const r of rows) {
+      const cancel = r.status === "pending" || r.status === "confirmed";
+      await db
+        .update(reservations)
+        .set(cancel ? { status: "cancelled", cancelledAt: now, cancelReason: "Réservation supprimée", deletedAt: now } : { deletedAt: now })
+        .where(eq(reservations.id, r.id));
+    }
+    if (rows.length)
+      await db.insert(auditLogs).values(rows.map((r) => ({ actorId: staff.id, entity: "reservation", entityId: r.id, action: "delete", changes: { reference: r.reference, status: r.status } })));
+    revalidatePath("/", "layout");
+    return { ok: true, data: { done: rows.length } };
   } catch (err) {
     return toActionError(err);
   }
