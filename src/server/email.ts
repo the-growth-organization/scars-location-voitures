@@ -5,6 +5,7 @@ import { isLocale, localeMeta, type Locale } from "@/i18n/config";
 import { emailButton, fillTemplate, type TemplateKey } from "@/lib/email-template-defs";
 import { getTemplate } from "@/server/email-templates";
 import { db } from "@/db";
+import { sql } from "drizzle-orm";
 import { emailLogs } from "@/db/schema";
 import { getEmailSettings } from "@/server/app-settings";
 import { SWITCHABLE_KINDS, type EmailKind } from "@/lib/email-kinds";
@@ -80,6 +81,40 @@ async function deliver(kind: EmailKind, to: string | null | undefined, subject: 
     await logEmail(kind, to, subject, "failed", (err as Error).message);
     return { skipped: false as const, error: err };
   }
+}
+
+/**
+ * Email « application démarrée » (vérifie Resend à chaque mise en ligne) : envoyé une seule fois par build,
+ * même si plusieurs serveurs démarrent (démarrages à froid sur Netlify). Destinataire : STARTUP_EMAIL_TO.
+ */
+export async function sendStartupEmail() {
+  const to = (process.env.STARTUP_EMAIL_TO ?? "satour.abdelahad@gmail.com").trim();
+  if (!to) return;
+  const stamp = process.env.APP_BUILD_STAMP || "dev";
+  // Verrou en base : seul le premier démarrage de ce build envoie l'email.
+  const claimed = await db.execute(sql`
+    INSERT INTO app_settings (key, value, updated_at) VALUES ('startup_email', ${JSON.stringify({ stamp })}::jsonb, now())
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()
+    WHERE app_settings.value->>'stamp' IS DISTINCT FROM EXCLUDED.value->>'stamp'
+    RETURNING key`);
+  if (!claimed.rows.length) return;
+  const at = new Date().toLocaleString("fr-FR", { timeZone: "Africa/Casablanca" });
+  const env = process.env.CONTEXT || process.env.NODE_ENV || "";
+  const commit = process.env.APP_BUILD_COMMIT || "";
+  const rows = [
+    ["Date", at],
+    ["Site", APP_URL],
+    ["Environnement", env],
+    ...(commit ? [["Version (commit)", commit]] : []),
+    ["Expéditeur", FROM],
+  ]
+    .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b7390">${escapeHtml(k)}</td><td style="padding:6px 0;font-weight:700">${escapeHtml(v)}</td></tr>`)
+    .join("");
+  const html = layout("fr", "L'application est démarrée", `<p>Dizy Cars vient de démarrer. Si vous lisez cet email, l'envoi par Resend fonctionne.</p><table style="margin-top:12px">${rows}</table>`);
+  const r = await deliver("test", to, `Dizy Cars démarrée — ${at}`, html);
+  if (r.skipped) console.info("[email] démarrage : email non envoyé (RESEND_API_KEY absent ?)");
+  else if (r.error) console.error("[email] démarrage : échec Resend", r.error);
+  else console.info(`[email] démarrage : email envoyé à ${to}`);
 }
 
 /** Email de test : vérifie la configuration d'envoi depuis Administration → Emails. */

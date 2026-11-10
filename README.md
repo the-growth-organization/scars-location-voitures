@@ -65,6 +65,8 @@ Les pièces d'identité sont envoyées en mode `authenticated` (dossier `dizycar
 
 ### 3. Resend
 Vérifiez votre domaine sur resend.com, puis renseignez `RESEND_API_KEY` et `EMAIL_FROM` (ex. `Dizy Cars <reservations@votre-domaine.ma>`).
+
+Au démarrage de chaque nouvelle version, un email « L'application est démarrée » part une seule fois vers `STARTUP_EMAIL_TO` (par défaut satour.abdelahad@gmail.com ; vide = désactivé) : c'est le test le plus simple de Resend.
 Emails envoyés dans la langue du destinataire : invitation des gestionnaires, réinitialisation de mot de passe, demande reçue, confirmation, refus, annulation.
 
 ### 4. Connexions sociales

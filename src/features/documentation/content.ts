@@ -399,7 +399,7 @@ Sur une base vide : npm run db:migrate, puis restaurez l'instantané JSON depuis
     adminOnly: true,
     body: `- **Hébergement** : Netlify, relié au dépôt GitHub. Chaque envoi sur la branche main redéploie le site.
 - **Base de données** : PostgreSQL (Neon). Les migrations sont appliquées automatiquement par Netlify avant chaque build ; si l'une échoue, l'ancien site reste en ligne.
-- **Emails** : Resend, avec le domaine vérifié (enregistrements DNS chez OVH).
+- **Emails** : Resend, avec le domaine vérifié (enregistrements DNS chez OVH). À chaque mise en ligne, un email « L'application est démarrée » part une seule fois vers l'adresse STARTUP_EMAIL_TO (satour.abdelahad@gmail.com par défaut) : s'il arrive, Resend fonctionne ; sinon, consultez le journal dans Templates des emails.
 - **Photos** : Cloudinary.
 - **reCAPTCHA** : variables RECAPTCHA_KEY et RECAPTCHA_SECRET, avec les domaines du site autorisés dans la console Google.
 - Les clés et mots de passe restent dans .env.local et dans les variables de Netlify, jamais dans le dépôt.`,
