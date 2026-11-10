@@ -2,6 +2,7 @@
 
 import { Ban, CalendarPlus, CheckCircle2, ClipboardCheck, Download, FileSignature, KeyRound, ShieldAlert, Undo2, XCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { whatsappAccessLink } from "@/server/actions/client-access";
 import { useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -24,7 +25,9 @@ export type ReservationExtras = {
   blacklisted: string | null;
   license: { number: string; expiresOn: string };
   /** Liens WhatsApp pré-remplis (confirmation, rappel la veille, retour) ; null sans numéro */
-  whatsapp: { received: string; confirm: string; reminder: string; return: string } | null;
+  /** Contrat signé par l'agence et par le client */
+  contractFinal: boolean;
+  whatsapp: { received: string; confirm: string; reminder: string; return: string; rejected: string } | null;
   /** Pour l'état des lieux saisi avant de confirmer ou d'enregistrer le retour */
   carMileage: number;
   reservation: InspectionReservation;
@@ -127,11 +130,17 @@ export function ReservationActions({
       {/* Contrat, états des lieux, prolongation */}
       <div className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant="outline">
-          <Link href={`/contract/${id}`} target="_blank" rel="noopener"><FileSignature />{t("contract")}</Link>
+          <Link href={`/contract/${id}`} target="_blank" rel="noopener"><FileSignature />{t("contractView")}</Link>
         </Button>
-        <Button asChild size="sm" variant="outline">
-          <Link href={`/contract/${id}?download=1`} target="_blank" rel="noopener"><Download />{t("contractPdf")}</Link>
-        </Button>
+        {more.contractFinal ? (
+          <Button asChild size="sm" className="bg-palm text-white hover:bg-palm/90">
+            <Link href={`/contract/${id}?download=1`} target="_blank" rel="noopener"><FileSignature />{t("contractFinal")}</Link>
+          </Button>
+        ) : (
+          <Button asChild size="sm" variant="outline">
+            <Link href={`/contract/${id}?download=1`} target="_blank" rel="noopener"><Download />{t("contractPdf")}</Link>
+          </Button>
+        )}
         <Button
           size="sm"
           variant="outline"
@@ -168,7 +177,7 @@ export function ReservationActions({
         <div>
           <p className="mb-2 text-xs font-semibold tracking-wide text-ink-3 uppercase">{t("whatsappTitle")}</p>
           <div className="flex flex-wrap gap-2">
-            {(["received", "confirm", "reminder", "return"] as const).map((k) => (
+            {(status === "rejected" ? (["rejected"] as const) : (["received", "confirm", "reminder", "return"] as const)).map((k) => (
               <a
                 key={k}
                 href={more.whatsapp![k]}
@@ -180,6 +189,12 @@ export function ReservationActions({
                 {t(`wa.${k}`)}
               </a>
             ))}
+            {status !== "rejected" && status !== "cancelled" && (
+              <WaAccessButton id={id} purpose="access" label={t("wa.access")} />
+            )}
+            {(status === "confirmed" || status === "ongoing" || status === "completed") && (
+              <WaAccessButton id={id} purpose="contract" label={t("wa.contract")} />
+            )}
           </div>
         </div>
       )}
@@ -462,5 +477,37 @@ function ExtendDialog({ open, onOpenChange, id, endDate }: { open: boolean; onOp
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Lien d'accès personnel (48 h, usage unique) envoyé par WhatsApp : réservation ou contrat à signer. */
+function WaAccessButton({ id, purpose, label }: { id: string; purpose: "access" | "contract"; label: string }) {
+  const te = useTranslations("Errors");
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      type="button"
+      disabled={busy}
+      onClick={async () => {
+        // Fenêtre ouverte tout de suite (sinon bloquée par le navigateur), puis dirigée vers WhatsApp.
+        const w = window.open("about:blank", "_blank");
+        setBusy(true);
+        try {
+          const r = await whatsappAccessLink(id, purpose);
+          if (!r.ok) {
+            w?.close();
+            return void toast.error(te(r.error as "unknown"));
+          }
+          if (w) w.location.href = r.data!.url;
+          else window.location.href = r.data!.url;
+        } finally {
+          setBusy(false);
+        }
+      }}
+      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#25D366]/40 bg-white px-3 text-[13px] font-semibold text-[#128C4B] hover:bg-[#25D366]/10 disabled:opacity-60 dark:bg-transparent dark:text-[#5BE38E]"
+    >
+      {purpose === "contract" ? <FileSignature className="size-4" /> : <KeyRound className="size-4" />}
+      {label}
+    </button>
   );
 }

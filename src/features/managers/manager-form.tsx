@@ -46,8 +46,8 @@ const EMPTY: ManagerFormValues = {
 };
 
 const DOCS: { kind: DocumentKind; required: boolean }[] = [
-  { kind: "cin_front", required: true },
-  { kind: "cin_back", required: true },
+  { kind: "cin_front", required: false },
+  { kind: "cin_back", required: false },
   { kind: "license_front", required: false },
   { kind: "license_back", required: false },
 ];

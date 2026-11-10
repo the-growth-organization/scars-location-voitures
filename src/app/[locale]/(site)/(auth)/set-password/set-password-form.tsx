@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { setPasswordAction } from "@/server/actions/auth";
 
 /** Utilisée pour l'invitation d'un gestionnaire et pour la réinitialisation de mot de passe. */
-export function SetPasswordForm({ token }: { token: string }) {
+export function SetPasswordForm({ token, next = "" }: { token: string; next?: string }) {
   const t = useTranslations("Auth");
   const [state, action, pending] = useActionState(setPasswordAction, undefined);
   usePendingProgress(pending);
@@ -25,6 +25,7 @@ export function SetPasswordForm({ token }: { token: string }) {
       ) : (
         <form action={action} className="mt-8 space-y-4">
           <input type="hidden" name="token" value={token} />
+          <input type="hidden" name="next" value={next} />
           {state?.error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">{t(`errors.${state.error}` as "errors.generic")}</p>}
           <Field label={t("newPassword")} required>{(p) => <Input {...p} name="password" type="password" autoComplete="new-password" required minLength={10} />}</Field>
           <Field label={t("confirmPassword")} required>{(p) => <Input {...p} name="confirm" type="password" autoComplete="new-password" required minLength={10} />}</Field>

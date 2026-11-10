@@ -13,6 +13,7 @@ export const EMAIL_KINDS = [
   { key: "reservation_confirmed", group: "reservations" },
   { key: "reservation_rejected", group: "reservations" },
   { key: "reservation_cancelled", group: "reservations" },
+  { key: "contract_signed", group: "reservations" },
   { key: "extension_request", group: "reservations" },
   { key: "extension_decision", group: "reservations" },
   { key: "car_created", group: "fleet" },

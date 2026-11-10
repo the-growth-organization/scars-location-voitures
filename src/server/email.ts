@@ -122,6 +122,8 @@ export type ReservationMail = {
   locale: string;
   /** Id de la réservation : le bouton ouvre toujours sa page dans l'espace client */
   id: string;
+  /** Refus : lien vers les autres voitures disponibles aux mêmes dates */
+  alternatives?: string;
   reference: string;
   car: string;
   start: string;
@@ -161,7 +163,12 @@ export async function sendReservationEmail(kind: "received" | "confirmed" | "rej
   ].join("");
   const reason = r.reason ? `<p><strong>${escapeHtml(t("labelReason"))}</strong> ${escapeHtml(r.reason)}</p>` : "";
   let extra = "";
+  if (kind === "rejected" && r.alternatives) {
+    extra += `<p style="margin:18px 0 0">${escapeHtml(t("rejectedAlternatives"))}</p><p style="margin:10px 0 0"><a href="${r.alternatives}" style="display:inline-block;background:#ffffff;color:#4b3fd8;border:1px solid #4b3fd8;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700">${escapeHtml(t("rejectedAlternativesCta"))}</a></p>`;
+  }
   if (kind === "confirmed") {
+    // Réservation confirmée : le client signe son contrat en ligne.
+    extra += `<p style="margin:18px 0 0">${escapeHtml(t("signContractText"))}</p><p style="margin:10px 0 0"><a href="${APP_URL}/${locale}/contract/${r.id}" style="display:inline-block;background:#ffffff;color:#4b3fd8;border:1px solid #4b3fd8;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700">${escapeHtml(t("signContractCta"))}</a></p>`;
     extra += `<p style="margin:18px 0 0;padding:12px 14px;background:#f5f6fa;border-radius:10px">${escapeHtml(t("confirmPlaces"))}</p>`;
     if (r.missingDocs?.length) {
       extra += `<p style="margin:18px 0 6px;font-weight:700;color:#141a2e">${escapeHtml(t("missingDocsTitle"))}</p><ul style="margin:0;padding-inline-start:20px">${r.missingDocs.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul><p style="margin:10px 0 0">${escapeHtml(t("missingDocsHow"))}</p>`;

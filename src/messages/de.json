@@ -200,7 +200,7 @@
     "guestFirstName": "Vorname",
     "guestCity": "Stadt",
     "guestEmail": "E-Mail",
-    "guestEmailHint": "Um die Bestätigung zu erhalten und Ihre Buchung zu verfolgen.",
+    "guestEmailHint": "Um Ihre Buchung per E-Mail zu erhalten und Ihr Konto wiederherstellen zu können.",
     "guestPhone": "Telefon",
     "guestWhatsapp": "WhatsApp",
     "driverOptionalHint": "Optional: Sie können Ihren Führerschein in der Filiale vorzeigen.",
@@ -256,7 +256,9 @@
     "loginToFollow": "Anmelden, um meine Buchung zu verfolgen",
     "delivery": "Lieferung",
     "placeHint": "Lieferung in dieser Stadt, an die mit der Filiale vereinbarte Adresse.",
-    "differentReturn": "Anderer Rückgabeort"
+    "differentReturn": "Anderer Rückgabeort",
+    "whatsappDifferent": "Meine WhatsApp-Nummer ist eine andere",
+    "emailRecommended": "Empfohlen"
   },
   "Extras": {
     "child_seat": "Kindersitz",
@@ -348,8 +350,9 @@
     "tabDocuments": "Reisedokumente",
     "travelDocsTitle": "Meine Reisedokumente",
     "contractPdf": "Vertrag (PDF)",
-    "contractToSign": "Die Agentur hat Ihren Mietvertrag unterschrieben. Bitte unterschreiben Sie ihn ebenfalls, um die Schlüsselübergabe abzuschließen.",
-    "signContract": "Vertrag unterschreiben"
+    "contractToSign": "Ihre Buchung ist bestätigt: Unterschreiben Sie Ihren Mietvertrag online.",
+    "signContract": "Vertrag unterschreiben",
+    "contractFinal": "Endgültiger, beidseitig unterschriebener Vertrag"
   },
   "Auth": {
     "loginTitle": "Anmelden",
@@ -622,7 +625,8 @@
     "tabAgencies": "Filialen",
     "adminAllAgencies": "Der Administrator gehört zu allen Filialen: Er erhält ihre E-Mails und kann ihre Buchungen bestätigen.",
     "agencyCars": "{count, plural, =0 {Kein Fahrzeug} one {# Fahrzeug} other {# Fahrzeuge}}",
-    "headLabel": "Leitung: {name}"
+    "headLabel": "Leitung: {name}",
+    "tabAgenciesCars": "Agenturen und Autos"
   },
   "Documents": {
     "cin_front": "Personalausweis (CINE), Vorderseite",
@@ -893,7 +897,10 @@
       "confirm": "Bestätigung",
       "reminder": "Erinnerung am Vortag",
       "return": "Rückgabe",
-      "received": "Anfrage erhalten"
+      "received": "Anfrage erhalten",
+      "access": "Zugangslink",
+      "contract": "Vertrag zum Unterschreiben",
+      "rejected": "Ablehnung"
     },
     "blacklistedClient": "Kunde auf der Sperrliste:",
     "licenseTitle": "Führerschein prüfen",
@@ -935,7 +942,17 @@
     "bulkRejected": "{count, plural, one {# Buchung abgelehnt} other {# Buchungen abgelehnt}}",
     "inspMileage": "Kilometerstand",
     "inspFuel": "Tankfüllung",
-    "inspDamages": "Festgestellte Schäden"
+    "inspDamages": "Festgestellte Schäden",
+    "accountNoPassword": "Noch kein Passwort",
+    "accountPassword": "Passwort festgelegt",
+    "clientAccount": "Konto",
+    "clientDetails": "Kunde",
+    "clientSince": "Kunde seit",
+    "contractFinal": "Endgültiger, beidseitig unterschriebener Vertrag",
+    "idCardNumber": "Ausweisnummer",
+    "newReservation": "Neue Buchung",
+    "openClient": "Kundenakte öffnen",
+    "contractView": "Vertrag ansehen"
   },
   "Status": {
     "pending": "Offen",
@@ -1064,7 +1081,8 @@
     "mismatch": "Die beiden Passwörter stimmen nicht überein.",
     "supplement_locked": "Die Buchung ist bereits bestätigt: Zuschläge können nicht mehr geändert werden.",
     "inspection_departure_required": "Bitte zuerst das Übergabeprotokoll ausfüllen.",
-    "inspection_return_required": "Bitte zuerst das Rückgabeprotokoll ausfüllen."
+    "inspection_return_required": "Bitte zuerst das Rückgabeprotokoll ausfüllen.",
+    "no_whatsapp": "Keine nutzbare WhatsApp- oder Telefonnummer für diesen Kunden."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -1220,7 +1238,16 @@
       "mileage": "Kilometerstand",
       "agencyId": "Filiale",
       "status": "Status"
-    }
+    },
+    "signContractText": "Ihr Mietvertrag ist bereit: Unterschreiben Sie ihn in Sekunden online, mit dem Finger oder der Maus.",
+    "signContractCta": "Vertrag unterschreiben",
+    "rejectedAlternatives": "Andere Autos sind zu denselben Daten verfügbar.",
+    "rejectedAlternativesCta": "Verfügbare Autos ansehen",
+    "contractSignedSubject": "Unterschriebener Vertrag — {ref}",
+    "contractSignedTitle": "Vertrag von beiden Seiten unterschrieben",
+    "contractSignedBody": "Ihr Mietvertrag {ref} ({car}) wurde von Ihnen und der Agentur unterschrieben. Sie können ihn jederzeit als PDF herunterladen.",
+    "contractSignedStaffBody": "Der Vertrag {ref} ({car}) von {client} ist jetzt vom Kunden und der Agentur unterschrieben.",
+    "contractSignedCta": "Vertrag herunterladen (PDF)"
   },
   "Activity": {
     "session_login": "Anmeldung",
@@ -2296,7 +2323,10 @@
     "return": "Hallo {name}, Ihre Miete {car} endet am {end}. Rückgabe bei {returnAgency}, mit gleichem Tankstand. Möchten Sie verlängern? Antworten Sie einfach auf diese Nachricht.",
     "docsMissing": "Bitte senden Sie uns hier (oder laden Sie in Ihrer Buchung hoch): {list}.",
     "docsOk": "Ihre Dokumente sind vollständig, danke!",
-    "received": "{carLink}\n\nHallo {name}, wir haben Ihre Buchungsanfrage {reference} für den {car} vom {start} bis {end} erhalten.\nAbholung: {agency}\nRückgabe: {returnAgency}\nGesamt: {total}\n\nSie wartet auf Bestätigung: Wir melden uns sehr bald.\nIhre Buchung: {link}"
+    "received": "{carLink}\n\nHallo {name}, wir haben Ihre Buchungsanfrage {reference} für den {car} vom {start} bis {end} erhalten.\nAbholung: {agency}\nRückgabe: {returnAgency}\nGesamt: {total}\n\nSie wartet auf Bestätigung: Wir melden uns sehr bald.\nIhre Buchung: {link}",
+    "accessLink": "Hallo {name}, hier ist Ihr persönlicher Link zu Ihrer Buchung {reference} ({car}, {start} bis {end}).\nWählen Sie Ihr Passwort, danach sehen Sie Ihre Buchung.\n{link}\n\nDer Link ist 48 Stunden und nur einmal gültig: bitte nicht weiterleiten.",
+    "contractLink": "Hallo {name}, Ihre Buchung {reference} ({car}, {start} bis {end}) ist bestätigt.\nBitte unterschreiben Sie Ihren Mietvertrag online (danach als PDF herunterladbar):\n{link}\n\nDer Link ist 48 Stunden und nur einmal gültig: bitte nicht weiterleiten.",
+    "rejected": "Hallo {name}, es tut uns leid: Ihre Buchungsanfrage {reference} ({car}, {start} bis {end}) konnte nicht angenommen werden.\nGrund: {reason}\n\nAndere Autos sind zu denselben Daten verfügbar:\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "Zusatzleistungen",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "Test-E-Mail",
         "to": "Auf Anfrage gesendet"
+      },
+      "contract_signed": {
+        "label": "Unterschriebener Vertrag",
+        "to": "Kunde, Admins und Agenturteam"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "Entfernen",
     "saved": "Zuschlag gespeichert, Gesamtbetrag aktualisiert.",
     "removed": "Zuschlag entfernt."
+  },
+  "StaffBooking": {
+    "back": "Buchungen",
+    "title": "Neue Buchung",
+    "subtitle": "Buchen Sie ein Auto für einen Kunden. Sie beginnt als ausstehend: Bestätigen Sie sie dann mit dem Übergabeprotokoll.",
+    "client": "Kunde",
+    "existingClient": "Bestehender Kunde",
+    "newClient": "Neuer Kunde",
+    "searchClient": "Kunden suchen (Name, Telefon, E-Mail)",
+    "emailHint": "Mit E-Mail erhält der Kunde die Buchung und einen Link zur Passwortwahl. Ohne E-Mail nutzen Sie die WhatsApp-Nachrichten der Buchung.",
+    "rental": "Miete",
+    "car": "Auto",
+    "deliveryCity": "Lieferung in eine Stadt",
+    "deliveryHint": "Leer: Abholung in der gewählten Agentur.",
+    "returnCity": "Abholung in einer Stadt",
+    "driver": "Fahrer und Angaben",
+    "driverDifferent": "Der Fahrer ist nicht der Kunde",
+    "note": "Notiz zur Buchung",
+    "perDay": "Tag",
+    "days": "Tage",
+    "estimate": "Geschätzter Gesamtbetrag",
+    "estimateHint": "Der genaue Preis (inkl. Aktion des Autos) wird beim Speichern berechnet. Lieferung und Abholung werden danach in der Buchung ergänzt.",
+    "create": "Buchung anlegen",
+    "createdEmailed": "Buchung {reference} angelegt: Der Kunde erhält sie per E-Mail.",
+    "createdNoEmail": "Buchung {reference} angelegt. Der Kunde hat keine E-Mail: Senden Sie den Zugangslink per WhatsApp.",
+    "pickupTime": "Abholzeit",
+    "returnTime": "Rückgabezeit"
   }
 }

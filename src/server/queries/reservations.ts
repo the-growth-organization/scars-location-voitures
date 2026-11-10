@@ -50,7 +50,7 @@ export async function getReservationForStaff(id: string) {
     where: eq(reservations.id, id),
     with: {
       car: { with: { images: { orderBy: (i, { asc: a }) => [a(i.position)], limit: 1 } } },
-      client: { columns: { name: true, email: true, phone: true } },
+      client: { columns: { name: true, email: true, phone: true, createdAt: true, passwordHash: true } },
       handler: { columns: { name: true, email: true } },
       pickupAgency: true,
       returnAgency: true,

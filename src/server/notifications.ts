@@ -74,7 +74,7 @@ export async function notifyManagerInvite(managerId: string, token: string, loca
 }
 
 /** Invitation d'un client ajouté par l'équipe (modèle "Invitation client", dans la langue du client). */
-export async function notifyClientInvite(clientId: string, token: string, actorName: string) {
+export async function notifyClientInvite(clientId: string, token: string, actorName: string, next?: string) {
   const [c] = await db
     .select({ email: users.email, locale: users.preferredLocale, civility: clientProfiles.civility, first: clientProfiles.firstName, last: clientProfiles.lastName })
     .from(users)
@@ -83,7 +83,8 @@ export async function notifyClientInvite(clientId: string, token: string, actorN
     .limit(1);
   if (!c?.email) return { sent: 0, failed: 0, skipped: 1 };
   const { e, m, locale } = await tr(c.locale);
-  const link = `${APP_BASE_URL}/${locale}/set-password?token=${token}`;
+  // next : page ouverte après le choix du mot de passe (sa réservation).
+  const link = `${APP_BASE_URL}/${locale}/set-password?token=${token}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
   return sendTemplate("client_invite", [
     {
       to: c.email,
@@ -540,5 +541,28 @@ export async function notifyCarUpdated(carId: string, changes: { field: string; 
       `${m("carUpdatedBody", { actor: actorLabel, plate: car.plateNumber })}\n\n${lines}`,
       [{ label: m("tplBtnCar"), href: link }],
     );
+  }
+}
+
+/**
+ * Contrat co-signé (agence et client) : le contrat final part au client et à l'équipe de la réservation
+ * (administrateur, responsables et gestionnaires de l'agence ou de la voiture), avec le lien de téléchargement en PDF.
+ */
+export async function notifyContractSigned(reservationId: string) {
+  const r = await db.query.reservations.findFirst({ where: eq(reservations.id, reservationId), with: { car: true, client: true } });
+  if (!r) return;
+  const vars = { ref: r.reference, car: `${r.car.brand} ${r.car.model}`, client: `${r.driverFirstName} ${r.driverLastName}` };
+  if (r.client.email) {
+    const { m, locale: l } = await tr(r.locale);
+    await sendSimpleEmail("contract_signed", r.client.email, l, m("contractSignedSubject", vars), m("contractSignedTitle"), m("contractSignedBody", vars), [
+      { label: m("contractSignedCta"), href: `${APP_BASE_URL}/${l}/contract/${r.id}?download=1` },
+    ]).catch((e) => console.error("[email] contrat co-signé", e));
+  }
+  for (const s of await reservationTeam(reservationId)) {
+    const { m, locale: l } = await tr(s.locale);
+    await sendSimpleEmail("contract_signed", s.email, l, m("contractSignedSubject", vars), m("contractSignedTitle"), m("contractSignedStaffBody", vars), [
+      { label: m("contractSignedCta"), href: `${APP_BASE_URL}/${l}/contract/${r.id}?download=1` },
+      { label: m("tplBtnBooking"), href: `${APP_BASE_URL}/${l}/${s.role === "admin" ? "admin" : "manager"}/reservations/${r.id}` },
+    ]).catch((e) => console.error("[email] contrat co-signé", e));
   }
 }

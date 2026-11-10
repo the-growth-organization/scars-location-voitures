@@ -200,7 +200,7 @@
     "guestFirstName": "الاسم الشخصي",
     "guestCity": "المدينة",
     "guestEmail": "البريد الإلكتروني",
-    "guestEmailHint": "لتلقي التأكيد ومتابعة حجزك.",
+    "guestEmailHint": "لتلقي حجزك عبر البريد الإلكتروني واستعادة حسابك عند الحاجة.",
     "guestPhone": "الهاتف",
     "guestWhatsapp": "واتساب",
     "driverOptionalHint": "اختياري: يمكنك تقديم رخصتك في الوكالة.",
@@ -256,7 +256,9 @@
     "loginToFollow": "تسجيل الدخول لمتابعة حجزي",
     "delivery": "توصيل",
     "placeHint": "التوصيل في هذه المدينة، إلى العنوان المتفق عليه مع الوكالة.",
-    "differentReturn": "مكان إرجاع مختلف"
+    "differentReturn": "مكان إرجاع مختلف",
+    "whatsappDifferent": "رقم واتساب الخاص بي مختلف",
+    "emailRecommended": "موصى به"
   },
   "Extras": {
     "child_seat": "مقعد أطفال",
@@ -348,8 +350,9 @@
     "tabDocuments": "وثائق السفر",
     "travelDocsTitle": "وثائق السفر الخاصة بي",
     "contractPdf": "العقد (PDF)",
-    "contractToSign": "وقّعت الوكالة على عقد الإيجار. يرجى توقيعه أنت أيضًا لإتمام تسليم المفاتيح.",
-    "signContract": "توقيع العقد"
+    "contractToSign": "تم تأكيد حجزك: وقّع عقد الإيجار عبر الإنترنت.",
+    "signContract": "توقيع العقد",
+    "contractFinal": "العقد النهائي الموقّع من الطرفين"
   },
   "Auth": {
     "loginTitle": "تسجيل الدخول",
@@ -622,7 +625,8 @@
     "tabAgencies": "الوكالات",
     "adminAllAgencies": "ينتمي المدير إلى جميع الوكالات: يتلقى رسائلها ويمكنه المصادقة على حجوزاتها.",
     "agencyCars": "{count, plural, =0 {لا توجد سيارة} one {سيارة واحدة} other {# سيارات}}",
-    "headLabel": "المسؤول: {name}"
+    "headLabel": "المسؤول: {name}",
+    "tabAgenciesCars": "الوكالات والسيارات"
   },
   "Documents": {
     "cin_front": "البطاقة الوطنية (CINE) — الوجه",
@@ -893,7 +897,10 @@
       "confirm": "التأكيد",
       "reminder": "تذكير قبل يوم",
       "return": "الإرجاع",
-      "received": "تم استلام الطلب"
+      "received": "تم استلام الطلب",
+      "access": "رابط الدخول",
+      "contract": "عقد للتوقيع",
+      "rejected": "الرفض"
     },
     "blacklistedClient": "زبون في القائمة السوداء:",
     "licenseTitle": "التحقق من الرخصة",
@@ -935,7 +942,17 @@
     "bulkRejected": "تم رفض {count} حجز",
     "inspMileage": "العداد",
     "inspFuel": "الوقود",
-    "inspDamages": "الأضرار الملاحظة"
+    "inspDamages": "الأضرار الملاحظة",
+    "accountNoPassword": "لا توجد كلمة مرور بعد",
+    "accountPassword": "تم تعيين كلمة المرور",
+    "clientAccount": "الحساب",
+    "clientDetails": "العميل",
+    "clientSince": "عميل منذ",
+    "contractFinal": "العقد النهائي الموقّع من الطرفين",
+    "idCardNumber": "رقم البطاقة الوطنية",
+    "newReservation": "حجز جديد",
+    "openClient": "فتح ملف العميل",
+    "contractView": "عرض العقد"
   },
   "Status": {
     "pending": "قيد الانتظار",
@@ -1064,7 +1081,8 @@
     "mismatch": "كلمتا المرور غير متطابقتين.",
     "supplement_locked": "الحجز مؤكد بالفعل: لا يمكن تعديل الإضافات.",
     "inspection_departure_required": "أدخل أولًا حالة الانطلاق.",
-    "inspection_return_required": "أدخل أولًا حالة الإرجاع."
+    "inspection_return_required": "أدخل أولًا حالة الإرجاع.",
+    "no_whatsapp": "لا يوجد رقم واتساب أو هاتف صالح لهذا العميل."
   },
   "About": {
     "title": "وكالة مغربية بسيارات في حالة جيدة",
@@ -1220,7 +1238,16 @@
       "mileage": "عدد الكيلومترات",
       "agencyId": "الوكالة",
       "status": "الحالة"
-    }
+    },
+    "signContractText": "عقد الإيجار جاهز: وقّعه عبر الإنترنت في ثوانٍ، بإصبعك أو بالفأرة.",
+    "signContractCta": "توقيع عقدي",
+    "rejectedAlternatives": "تتوفر سيارات أخرى في نفس التواريخ.",
+    "rejectedAlternativesCta": "عرض السيارات المتاحة",
+    "contractSignedSubject": "عقد موقّع من الطرفين — {ref}",
+    "contractSignedTitle": "عقد موقّع من الطرفين",
+    "contractSignedBody": "عقد الإيجار {ref} ({car}) موقّع منك ومن الوكالة. يمكنك تنزيله PDF في أي وقت.",
+    "contractSignedStaffBody": "العقد {ref} ({car}) الخاص بـ {client} موقّع الآن من العميل والوكالة.",
+    "contractSignedCta": "تنزيل العقد (PDF)"
   },
   "Activity": {
     "session_login": "تسجيل الدخول",
@@ -2296,7 +2323,10 @@
     "return": "مرحبًا {name}، ينتهي كراء {car} في {end}. الإرجاع في {returnAgency} بنفس مستوى الوقود. تريد التمديد؟ أجب على هذه الرسالة.",
     "docsMissing": "المرجو إرسال ما يلي هنا (أو إيداعه في حجزك): {list}.",
     "docsOk": "وثائقك كاملة، شكرًا!",
-    "received": "{carLink}\n\nمرحبًا {name}، توصلنا بطلب حجزك {reference} لسيارة {car} من {start} إلى {end}.\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\nالطلب في انتظار التأكيد، وسنعود إليك قريبًا جدًا.\nحجزك: {link}"
+    "received": "{carLink}\n\nمرحبًا {name}، توصلنا بطلب حجزك {reference} لسيارة {car} من {start} إلى {end}.\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\nالطلب في انتظار التأكيد، وسنعود إليك قريبًا جدًا.\nحجزك: {link}",
+    "accessLink": "مرحبًا {name}، هذا رابطك الشخصي للدخول إلى حجزك {reference} ({car}، من {start} إلى {end}).\nاختر كلمة المرور ثم ستصل إلى حجزك.\n{link}\n\nالرابط صالح لمدة 48 ساعة ولمرة واحدة: لا تشاركه.",
+    "contractLink": "مرحبًا {name}، تم تأكيد حجزك {reference} ({car}، من {start} إلى {end}).\nيرجى توقيع عقد الإيجار عبر الإنترنت (يمكنك بعدها تنزيله PDF):\n{link}\n\nالرابط صالح لمدة 48 ساعة ولمرة واحدة: لا تشاركه.",
+    "rejected": "مرحبًا {name}، نأسف: لم نتمكن من قبول طلب الحجز {reference} ({car}، من {start} إلى {end}).\nالسبب: {reason}\n\nتتوفر سيارات أخرى في نفس التواريخ:\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "بريد تجريبي",
         "to": "يُرسل عند الطلب"
+      },
+      "contract_signed": {
+        "label": "عقد موقّع من الطرفين",
+        "to": "العميل والمسؤولون وفريق الوكالة"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "إزالة",
     "saved": "تم حفظ الإضافة وتحديث المجموع.",
     "removed": "تمت إزالة الإضافة."
+  },
+  "StaffBooking": {
+    "back": "الحجوزات",
+    "title": "حجز جديد",
+    "subtitle": "احجز سيارة لعميل. يبدأ الحجز قيد الانتظار، ثم تؤكده مع حالة السيارة.",
+    "client": "العميل",
+    "existingClient": "عميل موجود",
+    "newClient": "عميل جديد",
+    "searchClient": "ابحث عن عميل (الاسم، الهاتف، البريد)",
+    "emailHint": "مع البريد الإلكتروني يتلقى العميل الحجز ورابط اختيار كلمة المرور. بدونه استخدم رسائل واتساب في الحجز.",
+    "rental": "الإيجار",
+    "car": "السيارة",
+    "deliveryCity": "التوصيل إلى مدينة",
+    "deliveryHint": "فارغ: الانطلاق من الوكالة المختارة.",
+    "returnCity": "الاستلام في مدينة",
+    "driver": "السائق والمعلومات",
+    "driverDifferent": "السائق ليس هو العميل",
+    "note": "ملاحظة الحجز",
+    "perDay": "يوم",
+    "days": "الأيام",
+    "estimate": "المجموع التقديري",
+    "estimateHint": "يُعاد حساب السعر الدقيق (مع عرض السيارة) عند الحفظ. يُضاف التوصيل والاستلام بعد ذلك في الحجز.",
+    "create": "إنشاء الحجز",
+    "createdEmailed": "تم إنشاء الحجز {reference}: يتلقاه العميل عبر البريد.",
+    "createdNoEmail": "تم إنشاء الحجز {reference}. لا يملك العميل بريدًا: أرسل له رابط الدخول عبر واتساب.",
+    "pickupTime": "وقت الانطلاق",
+    "returnTime": "وقت الإرجاع"
   }
 }

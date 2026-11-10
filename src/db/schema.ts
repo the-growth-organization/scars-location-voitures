@@ -485,6 +485,8 @@ export const reservations = pgTable(
     clientNote: text("client_note"),
     internalNote: text("internal_note"),
     locale: localeEnum("locale").notNull().default("fr"),
+    /** Réservation créée par un membre de l'équipe pour le client (vide = réservée par le client sur le site) */
+    createdBy: uuid("created_by").references(() => users.id),
     handledBy: uuid("handled_by").references(() => users.id),
     confirmedAt: timestamp("confirmed_at", { withTimezone: true, mode: "date" }),
     pickedUpAt: timestamp("picked_up_at", { withTimezone: true, mode: "date" }),

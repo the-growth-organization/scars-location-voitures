@@ -23,7 +23,8 @@ const docsSchema = z.object({
   license_front: docSchema.optional(),
   license_back: docSchema.optional(),
 });
-const REQUIRED_DOCS: DocumentKind[] = ["cin_front", "cin_back"];
+/** Aucune pièce obligatoire à l'inscription d'un gestionnaire (CINE et permis facultatifs). */
+const REQUIRED_DOCS: DocumentKind[] = [];
 
 function issuesToFields(issues: z.core.$ZodIssue[]) {
   const out: Record<string, string> = {};

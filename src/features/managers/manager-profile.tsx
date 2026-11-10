@@ -1,4 +1,4 @@
-import { CalendarClock, Handshake, History, IdCard, KeyRound, MailWarning, Target, Building2 } from "lucide-react";
+import { CalendarClock, Handshake, History, IdCard, KeyRound, MailWarning, Building2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/misc";
@@ -65,8 +65,8 @@ export async function ManagerProfile({
 
   const tabs: { id: ProfileTab; label: string; Icon: typeof IdCard }[] = [
     { id: "infos", label: t("tabInfo"), Icon: IdCard },
-    { id: "agencies", label: t("tabAgencies"), Icon: Building2 },
-    { id: "cars", label: t("tabPerimeter"), Icon: Target },
+    // Agences et périmètre (voitures suivies) : un seul onglet.
+    { id: "cars", label: t("tabAgenciesCars"), Icon: Building2 },
     // Mot de passe : visible par le gestionnaire lui-même et par l'administrateur.
     ...(isAdmin || isSelf ? [{ id: "password" as const, label: t("tabPassword"), Icon: KeyRound }] : []),
     ...(peer
@@ -77,7 +77,8 @@ export async function ManagerProfile({
           { id: "history" as const, label: t("tabHistory"), Icon: History },
         ]),
   ];
-  const tab: ProfileTab = peer && !["infos", "agencies", "cars"].includes(requestedTab) ? "infos" : requestedTab;
+  const asked: ProfileTab = requestedTab === "agencies" ? "cars" : requestedTab;
+  const tab: ProfileTab = peer && !["infos", "cars"].includes(asked) ? "infos" : asked;
 
   const formInitial = {
     civility: m.civility,
@@ -100,12 +101,11 @@ export async function ManagerProfile({
   let body: React.ReactNode;
   if (tab === "password" && (isAdmin || isSelf)) {
     body = isSelf ? <PasswordForm hasPassword={m.user.hasPassword} /> : <AdminSetPasswordForm managerId={m.id} name={name} />;
-  } else if (tab === "agencies") {
-    body = <AgenciesTab managerId={m.id} links={await managerAgencyLinks(m.id)} canEdit={isAdmin} isAdminTarget={m.user.role === "admin"} base={isAdmin ? "/admin" : "/manager"} />;
   } else if (tab === "cars") {
     const [fleet, links] = await Promise.all([listFleet(), managerAgencyLinks(m.id)]);
     body = (
-      <>
+      <div className="space-y-6">
+      <AgenciesTab managerId={m.id} links={links} canEdit={isAdmin} isAdminTarget={m.user.role === "admin"} base={isAdmin ? "/admin" : "/manager"} />
       <Perimeter managerId={m.id} links={links} rule={summary.rule} candidates={fleet.filter((c) => c.status !== "deactivated")} canEdit={isAdmin} base={isAdmin ? "/admin" : "/manager"} />
       <AssignedCarsTab
         managerId={m.id}
@@ -116,7 +116,7 @@ export async function ManagerProfile({
         canEdit={isAdmin}
         fleetBase={isAdmin ? "/admin" : "/manager"}
       />
-      </>
+      </div>
     );
   } else if (tab === "rentals") {
     const rentals = await managerRentals(m.userId);

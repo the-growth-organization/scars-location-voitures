@@ -18,8 +18,8 @@ import { issuePasswordToken } from "@/server/tokens";
 import { canValidateReservation } from "@/server/queries/reservations";
 import { formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
-import { assertReservationInScope } from "@/server/agency-scope";
-import { sendReservationEmail } from "@/server/email";
+import { assertCarsInScope, assertReservationInScope } from "@/server/agency-scope";
+import { APP_BASE_URL, sendReservationEmail } from "@/server/email";
 import { notifyClientInvite, notifyClientRegistered, notifyExtensionDecision, notifyExtensionRequest, notifyReservationCreated } from "@/server/notifications";
 import { isLocale } from "@/i18n/config";
 import { computeDiscount, findApplicablePromotion, promotionLabel } from "@/server/promotions";
@@ -71,6 +71,7 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
     total: formatMoney(r.totalPrice, l),
     deposit: formatMoney(r.deposit, l),
     reason,
+    alternatives: kind === "rejected" ? `${APP_BASE_URL}/${l}/cars?start=${r.startDate}&end=${r.endDate}&dispo=1` : undefined,
     missingDocs: missing,
     replyTo: r.pickupAgency.managerEmail || site.contact.email || null,
   }).catch((e) => console.error("[email]", e));
@@ -111,6 +112,100 @@ async function guestClient(input: unknown, locale: string): Promise<{ ok: true; 
     return u.id;
   });
   return { ok: true, id, created: true, email: g.email };
+}
+
+/**
+ * Prix recalculé côté serveur (tarifs en base, promotion de la voiture, suppléments, chauffeur, code promo)
+ * puis enregistrement de la réservation. Partagé par la réservation du client et celle créée par l'équipe.
+ */
+async function persistReservation(
+  r: z.infer<typeof reservationSchema>,
+  car: typeof cars.$inferSelect,
+  clientId: string,
+  locale: string,
+  prof: z.infer<typeof bookingProfileSchema> | null,
+  staffOnlyAllowed = false,
+  createdBy: string | null = null,
+) {
+    // Le prix est toujours recalculé côté serveur à partir des tarifs en base.
+    const days = rentalDays(r.startDate, r.endDate);
+    // Promotion de la voiture (en %) en cours au premier jour de la location.
+    const carPromo = activePromoPercent(car, r.startDate);
+    const dailyPrice = promoPrice(car.dailyPrice, carPromo);
+    const chosen = r.extras.length
+      ? await db.select().from(extras).where(and(inArray(extras.id, r.extras), eq(extras.isActive, true), staffOnlyAllowed ? undefined : eq(extras.staffOnly, false)))
+      : [];
+    const extrasTotal = extrasCost(chosen.map((x) => ({ price: x.pricePerDay, pricing: x.pricing })), days);
+    const bookingCfg = await getBookingSettings();
+    const driverTotal = r.withDriver ? bookingCfg.driverPricePerDay * days : 0;
+    const subtotal = dailyPrice * days + extrasTotal + driverTotal;
+    const promo = r.promoCode ? await findApplicablePromotion(r.promoCode, r.startDate, days, clientId) : null;
+    if (r.promoCode && !promo) return { ok: false as const, error: "promo_invalid", fieldErrors: { promoCode: "promo_invalid" } };
+    const discount = promo ? computeDiscount(promo, subtotal) : 0;
+    const total = subtotal - discount;
+
+    const createdRow = await db.transaction(async (tx) => {
+      const [{ seq }] = (
+        await tx.execute<{ seq: string }>(sql`SELECT nextval('reservation_ref_seq')::text AS seq`)
+      ).rows;
+      const reference = `SCR-${r.startDate.slice(0, 4)}-${seq.padStart(6, "0")}`;
+      const [row] = await tx
+        .insert(reservations)
+        .values({
+          reference,
+          carId: car.id,
+          clientId,
+          pickupAgencyId: r.pickupAgencyId,
+          returnAgencyId: r.returnAgencyId,
+          startDate: r.startDate,
+          endDate: r.endDate,
+          days,
+          dailyPrice,
+          carPromoPercent: carPromo,
+          extrasTotal,
+          promotionId: promo?.id ?? null,
+          discountAmount: discount,
+          totalPrice: total,
+          deposit: car.deposit,
+          driverFirstName: r.driverFirstName,
+          driverLastName: r.driverLastName,
+          driverPhone: r.driverPhone,
+          driverLicenseNumber: r.driverLicenseNumber,
+          driverBirthDate: r.driverBirthDate,
+          flightNumber: r.flightNumber || null,
+          clientNote: r.clientNote || null,
+          pickupTime: r.pickupTime,
+          returnTime: r.returnTime,
+          withDriver: r.withDriver,
+          driverTotal,
+          pickupPlace: r.pickupPlace,
+          returnPlace: r.returnPlace,
+          locale: isLocale(locale) ? locale : "fr",
+          createdBy,
+        })
+        .returning({ id: reservations.id, reference: reservations.reference });
+      if (chosen.length)
+        await tx.insert(reservationExtras).values(chosen.map((x) => ({ reservationId: row.id, extraId: x.id, unitPricePerDay: x.pricePerDay, pricing: x.pricing })));
+      await tx.update(users).set({ phone: r.driverPhone }).where(and(eq(users.id, clientId), sql`${users.phone} IS NULL`));
+      // Conditions acceptées : inscription à la newsletter (mentionnée dans les conditions de location).
+      await tx.update(clientProfiles).set({ newsletterAt: new Date() }).where(and(eq(clientProfiles.userId, clientId), isNull(clientProfiles.newsletterAt)));
+      if (prof) {
+        await tx
+          .insert(clientProfiles)
+          .values({ userId: clientId, ...prof })
+          .onConflictDoUpdate({ target: clientProfiles.userId, set: { ...prof, updatedAt: new Date() } });
+        await tx.update(users).set({ phone: prof.phone, name: `${prof.firstName} ${prof.lastName}` }).where(eq(users.id, clientId));
+      }
+      // Code attribué par une campagne : il est consommé par cette réservation.
+      if (promo?.restricted)
+        await tx
+          .update(clientPromotions)
+          .set({ usedAt: new Date(), reservationId: row.id })
+          .where(and(eq(clientPromotions.clientId, clientId), eq(clientPromotions.promotionId, promo.id), isNull(clientPromotions.usedAt)));
+      return row;
+    });
+
+    return { ok: true as const, row: createdRow, bookingCfg };
 }
 
 export async function createReservation(
@@ -166,82 +261,10 @@ export async function createReservation(
     // Liste noire : le client ne peut plus réserver.
     if (await isBlacklisted(clientId)) return { ok: false, error: "client_blacklisted" };
 
-    // Le prix est toujours recalculé côté serveur à partir des tarifs en base.
-    const days = rentalDays(r.startDate, r.endDate);
-    // Promotion de la voiture (en %) en cours au premier jour de la location.
-    const carPromo = activePromoPercent(car, r.startDate);
-    const dailyPrice = promoPrice(car.dailyPrice, carPromo);
-    const chosen = r.extras.length
-      ? await db.select().from(extras).where(and(inArray(extras.id, r.extras), eq(extras.isActive, true), eq(extras.staffOnly, false)))
-      : [];
-    const extrasTotal = extrasCost(chosen.map((x) => ({ price: x.pricePerDay, pricing: x.pricing })), days);
-    const bookingCfg = await getBookingSettings();
-    const driverTotal = r.withDriver ? bookingCfg.driverPricePerDay * days : 0;
-    const subtotal = dailyPrice * days + extrasTotal + driverTotal;
-    const promo = r.promoCode ? await findApplicablePromotion(r.promoCode, r.startDate, days, clientId) : null;
-    if (r.promoCode && !promo) return { ok: false, error: "promo_invalid", fieldErrors: { promoCode: "promo_invalid" } };
-    const discount = promo ? computeDiscount(promo, subtotal) : 0;
-    const total = subtotal - discount;
-
-    const createdRow = await db.transaction(async (tx) => {
-      const [{ seq }] = (
-        await tx.execute<{ seq: string }>(sql`SELECT nextval('reservation_ref_seq')::text AS seq`)
-      ).rows;
-      const reference = `SCR-${r.startDate.slice(0, 4)}-${seq.padStart(6, "0")}`;
-      const [row] = await tx
-        .insert(reservations)
-        .values({
-          reference,
-          carId: car.id,
-          clientId,
-          pickupAgencyId: r.pickupAgencyId,
-          returnAgencyId: r.returnAgencyId,
-          startDate: r.startDate,
-          endDate: r.endDate,
-          days,
-          dailyPrice,
-          carPromoPercent: carPromo,
-          extrasTotal,
-          promotionId: promo?.id ?? null,
-          discountAmount: discount,
-          totalPrice: total,
-          deposit: car.deposit,
-          driverFirstName: r.driverFirstName,
-          driverLastName: r.driverLastName,
-          driverPhone: r.driverPhone,
-          driverLicenseNumber: r.driverLicenseNumber,
-          driverBirthDate: r.driverBirthDate,
-          flightNumber: r.flightNumber || null,
-          clientNote: r.clientNote || null,
-          pickupTime: r.pickupTime,
-          returnTime: r.returnTime,
-          withDriver: r.withDriver,
-          driverTotal,
-          pickupPlace: r.pickupPlace,
-          returnPlace: r.returnPlace,
-          locale: isLocale(locale) ? locale : "fr",
-        })
-        .returning({ id: reservations.id, reference: reservations.reference });
-      if (chosen.length)
-        await tx.insert(reservationExtras).values(chosen.map((x) => ({ reservationId: row.id, extraId: x.id, unitPricePerDay: x.pricePerDay, pricing: x.pricing })));
-      await tx.update(users).set({ phone: r.driverPhone }).where(and(eq(users.id, clientId), sql`${users.phone} IS NULL`));
-      // Conditions acceptées : inscription à la newsletter (mentionnée dans les conditions de location).
-      await tx.update(clientProfiles).set({ newsletterAt: new Date() }).where(and(eq(clientProfiles.userId, clientId), isNull(clientProfiles.newsletterAt)));
-      if (prof) {
-        await tx
-          .insert(clientProfiles)
-          .values({ userId: clientId, ...prof })
-          .onConflictDoUpdate({ target: clientProfiles.userId, set: { ...prof, updatedAt: new Date() } });
-        await tx.update(users).set({ phone: prof.phone, name: `${prof.firstName} ${prof.lastName}` }).where(eq(users.id, clientId));
-      }
-      // Code attribué par une campagne : il est consommé par cette réservation.
-      if (promo?.restricted)
-        await tx
-          .update(clientPromotions)
-          .set({ usedAt: new Date(), reservationId: row.id })
-          .where(and(eq(clientPromotions.clientId, clientId), eq(clientPromotions.promotionId, promo.id), isNull(clientPromotions.usedAt)));
-      return row;
-    });
+    const saved = await persistReservation(r, car, clientId, locale, prof);
+    if (!saved.ok) return { ok: false, error: saved.error, fieldErrors: saved.fieldErrors };
+    const createdRow = saved.row;
+    const bookingCfg = saved.bookingCfg;
 
     // Modèle "Réservation" (Administration) : client, administrateur et gestionnaires de la voiture.
     await notifyReservationCreated(createdRow.id).catch((e) => console.error("[email] réservation", e));
@@ -250,7 +273,7 @@ export async function createReservation(
     let invited = false;
     if (created && guestEmail) {
       const token = await issuePasswordToken(clientId, "invite");
-      const res = await notifyClientInvite(clientId, token, "Dizy Cars").catch((e) => {
+      const res = await notifyClientInvite(clientId, token, "Dizy Cars", `/account/reservations/${createdRow.id}`).catch((e) => {
         console.error("[email] invitation client", e);
         return null;
       });
@@ -506,6 +529,111 @@ export async function decideExtension(extensionId: string, accept: boolean, reas
     await notifyExtensionDecision(ext.reservationId, accept, ext.requestedEndDate, reason).catch((e) => console.error("[email] décision prolongation", e));
     revalidatePath("/", "layout");
     return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/* ───────────────────────── Côté équipe ───────────────────────── */
+
+const staffClientSchema = z.union([z.object({ id: z.string().uuid() }), z.object({ new: guestClientSchema })]);
+
+/**
+ * Réservation créée par l'administrateur ou un gestionnaire pour un client (existant ou nouveau).
+ * Elle commence en attente, comme une réservation du site. Le client qui a un email reçoit le récapitulatif
+ * et, s'il n'a pas encore de mot de passe, le lien pour le choisir et ouvrir sa réservation. Sans email,
+ * la fiche propose les messages WhatsApp (lien d'accès, puis contrat à signer après confirmation).
+ */
+export async function createStaffReservation(input: unknown, clientInput: unknown): Promise<ActionResult<{ id: string; reference: string; emailed: boolean }>> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    const c = staffClientSchema.safeParse(clientInput);
+    if (!c.success) {
+      const fe = fieldErrors(c.error.issues);
+      return { ok: false, error: "validation", fieldErrors: Object.fromEntries(Object.entries(fe).map(([k, v]) => [`client.${k.replace(/^new\./, "")}`, v])) };
+    }
+    // Conducteur par défaut : le client (fiche existante ou nouveau client saisi), sauf saisie différente.
+    const known =
+      "id" in c.data
+        ? (
+            await db
+              .select({ id: users.id, first: clientProfiles.firstName, last: clientProfiles.lastName, license: clientProfiles.licenseNumber, birth: clientProfiles.birthDate, phone: users.phone })
+              .from(users)
+              .leftJoin(clientProfiles, eq(clientProfiles.userId, users.id))
+              .where(and(eq(users.id, c.data.id), eq(users.role, "client"), isNull(users.deletedAt)))
+              .limit(1)
+          )[0]
+        : { id: null, first: c.data.new.firstName, last: c.data.new.lastName, license: null, birth: null, phone: c.data.new.phone };
+    if (!known) return { ok: false, error: "not_found" };
+    const raw = input as Record<string, unknown>;
+    const filled = (v: unknown, d: unknown) => (typeof v === "string" && v.trim() ? v : d);
+    const parsed = reservationSchema.safeParse({
+      ...raw,
+      driverFirstName: filled(raw.driverFirstName, known.first ?? ""),
+      driverLastName: filled(raw.driverLastName, known.last ?? ""),
+      driverPhone: filled(raw.driverPhone, known.phone ?? ""),
+      driverLicenseNumber: filled(raw.driverLicenseNumber, known.license ?? ""),
+      driverBirthDate: filled(raw.driverBirthDate, known.birth ?? ""),
+      acceptTerms: true,
+    });
+    if (!parsed.success) return { ok: false, error: "validation", fieldErrors: fieldErrors(parsed.error.issues) };
+    const r = parsed.data;
+    if (r.startDate < todayISO()) return { ok: false, error: "validation", fieldErrors: { startDate: "pastDate" } };
+    await assertCarsInScope(staff, [r.carId]);
+    const [car] = await db.select().from(cars).where(and(eq(cars.id, r.carId), eq(cars.status, "active"))).limit(1);
+    if (!car) return { ok: false, error: "car_unavailable" };
+
+    // Client : fiche existante, ou nouvelle fiche (retrouvée par email ou téléphone si elle existe déjà).
+    let clientId: string;
+    let created = false;
+    const uiLocale = await getLocale();
+    if (known.id) clientId = known.id;
+    else {
+      const g = (c.data as { new: z.infer<typeof guestClientSchema> }).new;
+      const [existing] = await db
+        .select({ id: users.id, role: users.role })
+        .from(users)
+        .where(g.email ? eq(users.email, g.email) : and(eq(users.phone, g.phone), eq(users.role, "client")))
+        .limit(1);
+      if (existing && existing.role !== "client") return { ok: false, error: "account_exists" };
+      if (existing) clientId = existing.id;
+      else {
+        clientId = await db.transaction(async (tx) => {
+          const [u] = await tx
+            .insert(users)
+            .values({ role: "client", name: `${g.firstName} ${g.lastName}`, email: g.email, phone: g.phone, preferredLocale: isLocale(uiLocale) ? uiLocale : "fr" })
+            .returning({ id: users.id });
+          await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, createdBy: staff.id });
+          await tx.insert(auditLogs).values({ actorId: staff.id, entity: "client", entityId: u.id, action: "create", changes: { source: "staff_booking", city: g.city } });
+          return u.id;
+        });
+        created = true;
+      }
+    }
+    if (await isBlacklisted(clientId)) return { ok: false, error: "client_blacklisted" };
+    const [p] = await db
+      .select({ email: users.email, locale: users.preferredLocale, hasPassword: sql<boolean>`${users.passwordHash} IS NOT NULL` })
+      .from(users)
+      .where(eq(users.id, clientId))
+      .limit(1);
+    const locale = p?.locale && isLocale(p.locale) ? p.locale : await getLocale();
+    const saved = await persistReservation(r, car, clientId, locale, null, true, staff.id);
+    if (!saved.ok) return { ok: false, error: saved.error, fieldErrors: saved.fieldErrors };
+    await db.insert(auditLogs).values({ actorId: staff.id, entity: "reservation", entityId: saved.row.id, action: "create", changes: { source: "staff", clientId } });
+
+    // Emails : équipe et client (s'il a un email) ; invitation à choisir un mot de passe si besoin.
+    await notifyReservationCreated(saved.row.id).catch((e) => console.error("[email] réservation", e));
+    if (created) await notifyClientRegistered(clientId, "booking").catch((e) => console.error("[email] inscription", e));
+    let emailed = false;
+    if (p?.email) {
+      emailed = true;
+      if (!p.hasPassword) {
+        const token = await issuePasswordToken(clientId, "invite");
+        await notifyClientInvite(clientId, token, staff.name ?? "Dizy Cars", `/account/reservations/${saved.row.id}`).catch((e) => console.error("[email] invitation", e));
+      }
+    }
+    revalidatePath("/", "layout");
+    return { ok: true, data: { id: saved.row.id, reference: saved.row.reference, emailed } };
   } catch (err) {
     return toActionError(err);
   }

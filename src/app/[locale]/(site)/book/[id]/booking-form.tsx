@@ -159,8 +159,8 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
       }
       setIdentify(false);
       if (res.data!.signedIn) {
-        router.push(`/account/reservations/${res.data!.id}?new=1`);
-        router.refresh();
+        // Navigation complète : la page se recharge avec la session, et la fenêtre « mot de passe » s'affiche aussitôt.
+        window.location.assign(`/${locale}/account/reservations/${res.data!.id}?new=1`);
       } else {
         setDone({ reference: res.data!.reference, responseHours: res.data!.responseHours });
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -564,7 +564,7 @@ function IdentifyDialog({
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                onGuest({ civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, phone: g.phone, whatsapp: g.whatsappSame ? g.phone : g.whatsapp, email: g.email });
+                onGuest({ civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, phone: g.phone, whatsapp: g.whatsappSame || !g.whatsapp ? g.phone : g.whatsapp, email: g.email });
               }}
             >
               <ProfileFields
@@ -573,10 +573,16 @@ function IdentifyDialog({
                 errors={guestErrors}
                 prefix="guest."
                 withIds={false}
-                hideWhatsapp={g.whatsappSame}
+                hideWhatsapp
               />
-              <Checkbox checked={g.whatsappSame} onChange={(x) => setG((s) => ({ ...s, whatsappSame: x.target.checked }))} label={t("phoneIsWhatsapp")} />
-              <Field label={t("guestEmail")} optionalLabel={tc("optional")} error={gerr("email")} hint={t("guestEmailHint")}>
+              {/* Case cochée seulement si le WhatsApp est un autre numéro : le champ WhatsApp apparaît alors. */}
+              <Checkbox checked={!g.whatsappSame} onChange={(x) => setG((s) => ({ ...s, whatsappSame: !x.target.checked }))} label={t("whatsappDifferent")} />
+              {!g.whatsappSame && (
+                <Field label={t("guestWhatsapp")} required error={gerr("whatsapp")}>
+                  {(f) => <PhoneInput {...f} value={g.whatsapp} onChange={(x) => setG((s) => ({ ...s, whatsapp: x }))} />}
+                </Field>
+              )}
+              <Field label={t("guestEmail")} optionalLabel={t("emailRecommended")} error={gerr("email")} hint={t("guestEmailHint")}>
                 {(f) => <Input {...f} type="email" dir="ltr" autoComplete="email" value={g.email} onChange={(x) => setG((s) => ({ ...s, email: x.target.value }))} />}
               </Field>
               <div className="flex justify-end">

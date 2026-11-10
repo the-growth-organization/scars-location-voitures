@@ -52,9 +52,9 @@ La page de réservation reprend tous les détails de la voiture, puis :
 Au clic sur **Réserver**, le visiteur non connecté choisit :
 - un **réseau social** (Google, Apple, Facebook, X, TikTok, Instagram) ; à son retour, il complète son numéro de carte d'identité et de permis ;
 - **J'ai un compte** : email et mot de passe ;
-- **Nouveau client** : civilité, nom, prénom, ville, téléphone (case « c'est mon WhatsApp », sinon un champ WhatsApp facultatif) et email facultatif.
+- **Nouveau client** : civilité, nom, prénom, ville, téléphone (la case « Mon numéro WhatsApp est différent » affiche le champ WhatsApp) et email, facultatif mais recommandé (pour recevoir la réservation et récupérer son compte).
 
-Un nouveau client est connecté automatiquement. Comme il n'a pas encore de mot de passe, un écran lui demande d'abord de **choisir son mot de passe et de le retaper** (sauf s'il s'est connecté avec un réseau social). Il arrive ensuite sur le **récapitulatif** de sa réservation, avec le message « demande prise en compte, réponse sous 1 heure maximum » (délai réglable). La réservation commence **en attente de réservation** (c'est le libellé vu par le client) : l'administrateur et les responsables de l'agence et de la voiture reçoivent un email avec les boutons **Accepter** et **Refuser**.
+Un nouveau client est connecté automatiquement. Comme il n'a pas encore de mot de passe, une fenêtre s'ouvre aussitôt la réservation envoyée et lui demande de **choisir son mot de passe et de le retaper** (sauf s'il s'est connecté avec un réseau social). Il arrive ensuite sur le **récapitulatif** de sa réservation, avec le message « demande prise en compte, réponse sous 1 heure maximum » (délai réglable). La réservation commence **en attente de réservation** (c'est le libellé vu par le client) : l'administrateur et les responsables de l'agence et de la voiture reçoivent un email avec les boutons **Accepter** et **Refuser**.
 
 ### Pages d'information
 **À propos** (qui nous sommes, mission, vision, services), **Contact** (adresse, carte, email, téléphone, WhatsApp, réseaux sociaux et formulaire), **Conditions de location** et **Confidentialité**. Tous ces textes se modifient dans Site public, langue par langue.
@@ -79,7 +79,7 @@ La connexion, l'inscription, le mot de passe oublié, la réservation et le form
 Un client connecté sans mot de passe (compte créé pendant une réservation) voit d'abord un écran qui lui demande de le choisir et de le retaper.
 
 ### Le récapitulatif d'une réservation
-Tous les détails (agences, dates et heures, chauffeur, suppléments, total, caution) avec les boutons **Imprimer**, **Télécharger en PDF**, **Contrat PDF** et **Signer le contrat** (une fois les clés remises et le contrat signé par l'agence), **Annuler** (tant que c'est possible) et **Prolonger**. Une prolongation est une **demande** : l'équipe qui valide reçoit un email avec Accepter / Refuser, puis le client reçoit la réponse par email. Le client y dépose aussi son **permis** et sa **carte d'identité**, recto et verso ; ces documents sont privés et visibles par l'équipe dans la réservation.
+Tous les détails (agences, dates et heures, chauffeur, suppléments, total, caution) avec les boutons **Imprimer**, **Télécharger en PDF**, **Contrat PDF** et **Signer le contrat** (dès que la réservation est confirmée ; le bouton devient **Contrat co-signé final** une fois les deux signatures posées), **Annuler** (tant que c'est possible) et **Prolonger**. Une prolongation est une **demande** : l'équipe qui valide reçoit un email avec Accepter / Refuser, puis le client reçoit la réponse par email. Le client y dépose aussi son **permis** et sa **carte d'identité**, recto et verso ; ces documents sont privés et visibles par l'équipe dans la réservation.
 
 Un client ajouté par l'équipe avec un email reçoit une invitation : il choisit son mot de passe puis complète son profil.`,
   },
@@ -127,13 +127,13 @@ Avec une seule agence active, le site public masque « Nos agences » et affiche
     id: "managers",
     title: "Les gestionnaires",
     body: `### Créer un gestionnaire (administrateur)
-La fiche comprend l'identité, le contact, la ville, le contrat (CDI, CDD ou Freelance), la photo et les pièces d'identité (CINE, permis), conservées de façon privée. Le gestionnaire reçoit une **invitation** par email : il reste « Invitation en attente » jusqu'à ce qu'il choisisse son mot de passe.
+La fiche comprend l'identité, le contact, la ville, le contrat (CDI, CDD ou Freelance), la photo et les pièces d'identité (CINE, permis), facultatives à l'inscription et conservées de façon privée. Le gestionnaire reçoit une **invitation** par email : il reste « Invitation en attente » jusqu'à ce qu'il choisisse son mot de passe.
 
 ### La liste
 Recherche, filtres, export et actions groupées : désactiver (avec motif), réactiver, renvoyer l'invitation et **supprimer** (taper « Delete Manager » ou « Delete Managers »), aussi possible depuis la fiche. Un gestionnaire supprimé ne peut plus se connecter ; ses actions passées restent dans l'historique. On ne peut pas supprimer son propre compte.
 
 ### La fiche d'un gestionnaire
-Statistiques, informations, **Agences** (celles dont il est membre ou responsable), **Périmètre** (règle d'affectation automatique des voitures), voitures affectées, deals, rendez-vous, réalisations et historique.
+Statistiques, informations, **Agences et voitures** (en un seul onglet : les agences dont il est membre ou responsable, la règle d'affectation automatique des voitures et les voitures affectées), deals, rendez-vous, réalisations et historique.
 
 ### Le périmètre d'action
 Un gestionnaire rattaché à une ou plusieurs agences n'agit que sur les voitures de ces agences, qu'il s'agisse de l'agence principale de la voiture ou d'une agence supplémentaire. Cela vaut pour l'ajout et la modification d'une voiture, la réparation, la désactivation, les promotions, les actions groupées, les deals et les réservations. Son parc n'affiche que ces voitures. S'il ouvre une voiture hors de son périmètre, un bandeau indique qu'il peut la consulter mais pas la modifier.
@@ -207,8 +207,19 @@ Dans **Parc automobile**, **Calendrier** montre l'état des voitures jour par jo
     title: "Les réservations",
     body: `Une réservation passe par les étapes **en attente → confirmée → en cours → terminée**. Elle peut aussi être **refusée** ou **annulée**.
 
+### Créer une réservation pour un client
+**Nouvelle réservation** (en haut de la liste) : un client existant (recherche par nom, téléphone ou email) ou un nouveau client (civilité, nom, prénom, ville, téléphone, WhatsApp s'il est différent, email facultatif), la voiture, l'agence de départ (celle de la voiture par défaut) ou une ville de livraison, le lieu de retour s'il est différent, les dates et heures, les suppléments et, si besoin, un autre conducteur. La réservation commence **en attente**, comme celles du site.
+- Client avec un **email** : il reçoit la réservation et, s'il n'a pas encore de mot de passe, le lien pour le choisir, qui ouvre ensuite sa réservation.
+- Client **sans email** : sur la fiche de la réservation, **Lien d'accès** ouvre WhatsApp avec son lien personnel ; après confirmation, **Contrat à signer** lui envoie le lien de son contrat.
+
+### Lien d'accès WhatsApp
+Pour un client sans email (ou qui a oublié son mot de passe) : **Lien d'accès** prépare un message WhatsApp avec un lien personnel, **valable 48 heures et une seule fois**. Le client choisit son mot de passe, est connecté et arrive sur sa réservation (ou sur son contrat). Il se connecte ensuite avec son téléphone et ce mot de passe.
+
 ### La liste des réservations
 Cochez des réservations pour les **confirmer** (une fenêtre demande l'état des lieux de départ de chacune : kilométrage, carburant, dégâts) ou les **refuser** (motif commun), et pour les exporter. Chaque ligne s'exporte aussi seule (PDF, Excel, Word, CSV, JSON…). La colonne Actions propose **Confirmer**, **Refuser**, **Remettre les clés**, **Retour** et **Prolonger** ; confirmer, remettre les clés et le retour ouvrent la fiche, avec la bonne fenêtre déjà ouverte.
+
+### Fiche du client
+La réservation affiche toutes les informations du client : civilité, nom, prénom, email, téléphone, WhatsApp, ville, date de naissance, carte d'identité, permis, date d'inscription et s'il a déjà un mot de passe, avec un lien vers sa fiche.
 
 ### Qui valide
 Confirmer ou refuser une réservation est réservé à l'**administrateur**, aux **responsables de l'agence de départ** et aux **responsables de la voiture**. La fiche de la réservation affiche qui peut la valider. Les autres gestionnaires du périmètre enregistrent le départ et le retour.
@@ -230,11 +241,17 @@ La réservation affiche la vraie photo de la voiture, les heures de départ et d
 ### Suppléments de l'agence
 Tant que la réservation est **en attente**, l'administrateur et les responsables peuvent ajouter **Déplacement de la voiture jusqu'au client** et **Récupération de la voiture chez le client**, au prix de leur choix. Le total est recalculé et le client voit ces lignes dans sa réservation. Ces suppléments ne sont pas proposés aux clients sur le site.
 
+### Refus
+Le client reçoit le motif par email, avec un bouton vers les autres voitures disponibles aux mêmes dates. Sans email, le message WhatsApp **Refus** reprend le motif et le lien.
+
 ### Retour : état des lieux de retour
 **Retour** ouvre l'état des lieux de retour ; la voiture n'est marquée rendue qu'après son enregistrement.
 
 ### Remise des clés
-Avant de remettre les clés, l'équipe **vérifie le permis** : numéro, date de validité (elle doit couvrir toute la location) et original présenté. Sans cette vérification, la location ne peut pas démarrer. La fiche de la réservation affiche « Permis vérifié ». Dans la même fenêtre, la personne qui remet les clés **signe le contrat au nom de l'agence** : le contrat devient disponible et le client est invité, dans son espace, à le **signer à son tour**. Une fois les deux signatures posées, le contrat s'exporte en PDF avec la voiture, la réservation et les états des lieux.
+Avant de remettre les clés, l'équipe **vérifie le permis** : numéro, date de validité (elle doit couvrir toute la location) et original présenté. Sans cette vérification, la location ne peut pas démarrer. La fiche de la réservation affiche « Permis vérifié ». Dans la même fenêtre, la personne qui remet les clés **signe le contrat au nom de l'agence** (si ce n'est pas déjà fait).
+
+### Contrat co-signé
+Dès la **confirmation**, le client est invité (email de confirmation, ou message WhatsApp **Contrat à signer**) à signer son contrat en ligne depuis son espace. L'agence signe de son côté, au plus tard à la remise des clés. À la deuxième signature, le **contrat co-signé final** part par email au client et à l'équipe (administrateurs, responsables et gestionnaires de l'agence ou de la voiture), et le bouton **Contrat co-signé final** apparaît sur la réservation. Il s'exporte en PDF avec la voiture, la réservation et les états des lieux.
 
 ### Prolonger
 Une location confirmée ou en cours se **prolonge** avec une nouvelle date de retour ; le prix est recalculé avec le même prix par jour et les mêmes options. La base refuse si la voiture est déjà réservée sur les jours ajoutés.

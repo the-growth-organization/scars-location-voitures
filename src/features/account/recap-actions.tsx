@@ -31,7 +31,7 @@ export function RecapActions({
   canExtend: boolean;
   endDate: string;
   /** Contrat disponible après la remise des clés (signé par l'agence) ; le client le signe à son tour */
-  contract?: { clientSigned: boolean } | null;
+  contract?: { clientSigned: boolean; agencySigned: boolean } | null;
 }) {
   const t = useTranslations("Account");
   const [pdf, setPdf] = useState(false);
@@ -61,7 +61,7 @@ export function RecapActions({
         <Button variant="outline" onClick={() => window.print()}><Printer />{t("print")}</Button>
         <Button variant="outline" loading={pdf} onClick={download}><Download />{t("downloadPdf")}</Button>
         {contract && (
-          <Button asChild variant="outline"><Link href={`/contract/${id}?download=1`}><FileSignature />{t("contractPdf")}</Link></Button>
+          <Button asChild variant="outline"><Link href={`/contract/${id}?download=1`}><FileSignature />{t(contract.clientSigned && contract.agencySigned ? "contractFinal" : "contractPdf")}</Link></Button>
         )}
         {canExtend && <Button variant="outline" onClick={() => setExtending(true)}><CalendarPlus />{t("extend")}</Button>}
         {canCancel && <CancelReservationButton id={id} />}

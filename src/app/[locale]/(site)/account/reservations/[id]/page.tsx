@@ -112,7 +112,7 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
           canExtend={["pending", "confirmed", "ongoing"].includes(r.status) && !pendingExt}
           endDate={r.endDate}
           contract={
-            r.contractAgencySignature && ["ongoing", "completed"].includes(r.status) ? { clientSigned: Boolean(r.contractClientSignature) } : null
+            ["confirmed", "ongoing", "completed"].includes(r.status) ? { clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature) } : null
           }
         />
         {extensions.length > 0 && (

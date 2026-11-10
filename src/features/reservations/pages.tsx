@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { CalendarPlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { and, desc, eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
@@ -16,6 +18,7 @@ import { ReservationActions } from "./reservation-actions";
 import { ExtensionRequests, StaffClientDocuments } from "./extension-requests";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 import { APP_BASE_URL } from "@/server/email";
+import { waNumber } from "@/lib/wa";
 import { extraCost, extraName } from "@/lib/pricing";
 
 export type DecideParams = { decide?: string; extension?: string; ret?: boolean };
@@ -30,7 +33,15 @@ export async function ReservationsListPage({ base, userId }: { base: Base; userI
   ]);
   return (
     <>
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <PageHeader
+        title={t("title")}
+        subtitle={t("subtitle")}
+        actions={
+          <Button asChild>
+            <Link href={`${base}/reservations/new`}><CalendarPlus />{t("newReservation")}</Link>
+          </Button>
+        }
+      />
       <ReservationsTable rows={rows} base={base} userId={userId} isAdmin={base === "/admin"} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
     </>
   );
@@ -63,6 +74,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     getTranslations("Errors"),
     getTranslations("Fleet"),
   ]);
+  const [tcl, tenum] = await Promise.all([getTranslations("Clients"), getTranslations("Enums")]);
   // Client : liste noire, permis connu, numéro WhatsApp pour les messages pré-remplis (dans la langue de la réservation).
   const profile = await db.query.clientProfiles.findFirst({ where: eq(clientProfiles.userId, r.clientId) });
   const tw = await getTranslations({ locale: r.locale, namespace: "WhatsApp" });
@@ -99,8 +111,18 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     carMileage: r.car.mileage,
     reservation: { id: r.id, reference: r.reference, status: r.status, startDate: r.startDate, endDate: r.endDate, name: `${r.driverFirstName} ${r.driverLastName}` },
     agencySigned: Boolean(r.contractAgencySignature),
+    contractFinal: Boolean(r.contractAgencySignature && r.contractClientSignature),
     agentName: session?.user?.name ?? "",
-    whatsapp: phone ? { received: wa(tw("received", vars)), confirm: wa(tw("confirm", vars)), reminder: wa(tw("reminder", vars)), return: wa(tw("return", vars)) } : null,
+    whatsapp: phone
+      ? {
+          received: wa(tw("received", vars)),
+          confirm: wa(tw("confirm", vars)),
+          reminder: wa(tw("reminder", vars)),
+          return: wa(tw("return", vars)),
+          // Refus : motif et lien vers les autres voitures disponibles aux mêmes dates.
+          rejected: wa(tw("rejected", { ...vars, reason: r.cancelReason || "—", alternatives: `${APP_BASE_URL}/${r.locale}/cars?start=${r.startDate}&end=${r.endDate}&dispo=1` })),
+        }
+      : null,
   };
   const timeline = [
     { label: t("createdAt"), at: r.createdAt },
@@ -136,6 +158,28 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
             />
           </Panel>
           <Panel className="p-6">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-bold text-ink">{t("clientDetails")}</h2>
+              <Link href={`${base}/clients/${r.clientId}`} className="text-sm font-semibold text-majorelle hover:underline">{t("openClient")}</Link>
+            </div>
+            <DefinitionList
+              items={[
+                { label: tcl("civility"), value: profile?.civility ? tenum(`civility.${profile.civility}`) : "—" },
+                { label: tcl("lastName"), value: profile?.lastName ?? "—" },
+                { label: tcl("firstName"), value: profile?.firstName ?? "—" },
+                { label: tcl("email"), value: r.client.email ? <a href={`mailto:${r.client.email}`} dir="ltr" className="hover:text-majorelle">{r.client.email}</a> : "—" },
+                { label: tcl("phone"), value: r.client.phone ? <a href={`tel:${r.client.phone}`} dir="ltr" className="hover:text-majorelle">{r.client.phone}</a> : "—" },
+                { label: tcl("whatsapp"), value: profile?.whatsapp ? <a href={`https://wa.me/${waNumber(profile.whatsapp)}`} target="_blank" rel="noopener noreferrer" dir="ltr" className="hover:text-majorelle">{profile.whatsapp}</a> : "—" },
+                { label: tcl("city"), value: profile?.city ?? "—" },
+                { label: tcl("birthDate"), value: profile?.birthDate ? formatDate(profile.birthDate, locale) : "—" },
+                { label: t("idCardNumber"), value: profile?.idCardNumber ? <span dir="ltr">{profile.idCardNumber}</span> : "—" },
+                { label: tcl("licenseNumber"), value: profile?.licenseNumber ? <span dir="ltr">{profile.licenseNumber}{profile.licenseExpiresOn ? ` · ${t("validUntil", { date: formatDate(profile.licenseExpiresOn, locale) })}` : ""}</span> : "—" },
+                { label: t("clientSince"), value: formatDate(r.client.createdAt.toISOString().slice(0, 10), locale) },
+                { label: t("clientAccount"), value: r.client.passwordHash ? t("accountPassword") : t("accountNoPassword") },
+              ]}
+            />
+          </Panel>
+          <Panel className="p-6">
             <h2 className="mb-5 font-bold text-ink">{t("driver")}</h2>
             <DefinitionList
               items={[
@@ -153,7 +197,6 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
                 },
                 { label: tb("driverBirthDate"), value: formatDate(r.driverBirthDate, locale) },
                 { label: t("flight"), value: r.flightNumber ?? "—" },
-                { label: t("client"), value: r.client.email ?? r.client.name ?? "—" },
               ]}
             />
             {r.clientNote && (
@@ -227,10 +270,3 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
   );
 }
 
-/** Numéro au format international pour wa.me (06… / 07… au Maroc → 2126…). */
-function waNumber(raw: string) {
-  let d = raw.replace(/\D/g, "");
-  if (d.startsWith("00")) d = d.slice(2);
-  if (d.length === 10 && d.startsWith("0")) d = `212${d.slice(1)}`;
-  return d.length >= 9 ? d : "";
-}

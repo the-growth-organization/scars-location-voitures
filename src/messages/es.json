@@ -200,7 +200,7 @@
     "guestFirstName": "Nombre",
     "guestCity": "Ciudad",
     "guestEmail": "Email",
-    "guestEmailHint": "Para recibir la confirmación y seguir su reserva.",
+    "guestEmailHint": "Para recibir su reserva por email y poder recuperar su cuenta.",
     "guestPhone": "Teléfono",
     "guestWhatsapp": "WhatsApp",
     "driverOptionalHint": "Opcional: podrá presentar su permiso en la agencia.",
@@ -256,7 +256,9 @@
     "loginToFollow": "Iniciar sesión para seguir mi reserva",
     "delivery": "entrega",
     "placeHint": "Entrega en esta ciudad, en la dirección acordada con la agencia.",
-    "differentReturn": "Lugar de devolución diferente"
+    "differentReturn": "Lugar de devolución diferente",
+    "whatsappDifferent": "Mi número de WhatsApp es diferente",
+    "emailRecommended": "Recomendado"
   },
   "Extras": {
     "child_seat": "Silla infantil",
@@ -348,8 +350,9 @@
     "tabDocuments": "Documentos de viaje",
     "travelDocsTitle": "Mis documentos de viaje",
     "contractPdf": "Contrato (PDF)",
-    "contractToSign": "La agencia ha firmado su contrato de alquiler. Fírmelo usted también para completar la entrega de llaves.",
-    "signContract": "Firmar el contrato"
+    "contractToSign": "Su reserva está confirmada: firme su contrato de alquiler en línea.",
+    "signContract": "Firmar el contrato",
+    "contractFinal": "Contrato final firmado por ambos"
   },
   "Auth": {
     "loginTitle": "Iniciar sesión",
@@ -622,7 +625,8 @@
     "tabAgencies": "Agencias",
     "adminAllAgencies": "El administrador pertenece a todas las agencias: recibe sus emails y puede validar sus reservas.",
     "agencyCars": "{count, plural, =0 {Ningún coche} one {# coche} other {# coches}}",
-    "headLabel": "Responsable: {name}"
+    "headLabel": "Responsable: {name}",
+    "tabAgenciesCars": "Agencias y coches"
   },
   "Documents": {
     "cin_front": "Documento de identidad (CINE), anverso",
@@ -893,7 +897,10 @@
       "confirm": "Confirmación",
       "reminder": "Recordatorio la víspera",
       "return": "Devolución",
-      "received": "Solicitud recibida"
+      "received": "Solicitud recibida",
+      "access": "Enlace de acceso",
+      "contract": "Contrato para firmar",
+      "rejected": "Rechazo"
     },
     "blacklistedClient": "Cliente en lista negra:",
     "licenseTitle": "Verificar el permiso",
@@ -935,7 +942,17 @@
     "bulkRejected": "{count, plural, one {# reserva rechazada} other {# reservas rechazadas}}",
     "inspMileage": "Kilometraje",
     "inspFuel": "Combustible",
-    "inspDamages": "Daños observados"
+    "inspDamages": "Daños observados",
+    "accountNoPassword": "Sin contraseña todavía",
+    "accountPassword": "Contraseña definida",
+    "clientAccount": "Cuenta",
+    "clientDetails": "Cliente",
+    "clientSince": "Cliente desde",
+    "contractFinal": "Contrato final firmado por ambos",
+    "idCardNumber": "N.º de documento de identidad",
+    "newReservation": "Nueva reserva",
+    "openClient": "Abrir la ficha del cliente",
+    "contractView": "Ver el contrato"
   },
   "Status": {
     "pending": "Pendiente",
@@ -1064,7 +1081,8 @@
     "mismatch": "Las dos contraseñas no coinciden.",
     "supplement_locked": "La reserva ya está confirmada: los suplementos ya no se pueden modificar.",
     "inspection_departure_required": "Indique primero el estado de salida.",
-    "inspection_return_required": "Indique primero el estado de devolución."
+    "inspection_return_required": "Indique primero el estado de devolución.",
+    "no_whatsapp": "Ningún número de WhatsApp o teléfono utilizable para este cliente."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -1220,7 +1238,16 @@
       "mileage": "Kilometraje",
       "agencyId": "Agencia",
       "status": "Estado"
-    }
+    },
+    "signContractText": "Su contrato de alquiler está listo: fírmelo en línea en segundos, con el dedo o el ratón.",
+    "signContractCta": "Firmar mi contrato",
+    "rejectedAlternatives": "Hay otros coches disponibles en las mismas fechas.",
+    "rejectedAlternativesCta": "Ver los coches disponibles",
+    "contractSignedSubject": "Contrato firmado por ambas partes — {ref}",
+    "contractSignedTitle": "Contrato firmado por ambas partes",
+    "contractSignedBody": "Su contrato de alquiler {ref} ({car}) está firmado por usted y por la agencia. Puede descargarlo en PDF en cualquier momento.",
+    "contractSignedStaffBody": "El contrato {ref} ({car}) de {client} ya está firmado por el cliente y la agencia.",
+    "contractSignedCta": "Descargar el contrato (PDF)"
   },
   "Activity": {
     "session_login": "Inicio de sesión",
@@ -2296,7 +2323,10 @@
     "return": "Hola {name}, su alquiler {car} termina el {end}. Devolución en {returnAgency}, con el mismo nivel de combustible. ¿Necesita prorrogar? Responda a este mensaje.",
     "docsMissing": "Envíenos aquí (o suba en su reserva): {list}.",
     "docsOk": "Sus documentos están completos, ¡gracias!",
-    "received": "{carLink}\n\nHola {name}, hemos recibido su solicitud de reserva {reference} para el {car}, del {start} al {end}.\nRecogida: {agency}\nDevolución: {returnAgency}\nTotal: {total}\n\nEstá pendiente de confirmación: le responderemos muy pronto.\nSu reserva: {link}"
+    "received": "{carLink}\n\nHola {name}, hemos recibido su solicitud de reserva {reference} para el {car}, del {start} al {end}.\nRecogida: {agency}\nDevolución: {returnAgency}\nTotal: {total}\n\nEstá pendiente de confirmación: le responderemos muy pronto.\nSu reserva: {link}",
+    "accessLink": "Hola {name}, este es su enlace personal para acceder a su reserva {reference} ({car}, del {start} al {end}).\nElija su contraseña y verá su reserva.\n{link}\n\nEste enlace es válido 48 horas y una sola vez: no lo reenvíe.",
+    "contractLink": "Hola {name}, su reserva {reference} ({car}, del {start} al {end}) está confirmada.\nFirme su contrato de alquiler en línea (después podrá descargarlo en PDF):\n{link}\n\nEste enlace es válido 48 horas y una sola vez: no lo reenvíe.",
+    "rejected": "Hola {name}, lo sentimos: su solicitud de reserva {reference} ({car}, del {start} al {end}) no ha podido aceptarse.\nMotivo: {reason}\n\nHay otros coches disponibles en las mismas fechas:\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "Suplementos",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "Email de prueba",
         "to": "Enviado a petición"
+      },
+      "contract_signed": {
+        "label": "Contrato firmado por ambos",
+        "to": "Cliente, administradores y equipo de la agencia"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "Quitar",
     "saved": "Suplemento guardado, total actualizado.",
     "removed": "Suplemento eliminado."
+  },
+  "StaffBooking": {
+    "back": "Reservas",
+    "title": "Nueva reserva",
+    "subtitle": "Reserve un coche para un cliente. Empieza pendiente: luego la confirma con el estado del vehículo.",
+    "client": "Cliente",
+    "existingClient": "Cliente existente",
+    "newClient": "Nuevo cliente",
+    "searchClient": "Buscar un cliente (nombre, teléfono, email)",
+    "emailHint": "Con email, el cliente recibe su reserva y el enlace para elegir su contraseña. Sin email, use los mensajes de WhatsApp de la reserva.",
+    "rental": "Alquiler",
+    "car": "Coche",
+    "deliveryCity": "Entrega en una ciudad",
+    "deliveryHint": "Vacío: salida en la agencia elegida.",
+    "returnCity": "Recogida en una ciudad",
+    "driver": "Conductor y datos",
+    "driverDifferent": "El conductor no es el cliente",
+    "note": "Nota de la reserva",
+    "perDay": "día",
+    "days": "Días",
+    "estimate": "Total estimado",
+    "estimateHint": "El precio exacto (con la promoción del coche) se recalcula al guardar. La entrega y la recogida se añaden después en la reserva.",
+    "create": "Crear la reserva",
+    "createdEmailed": "Reserva {reference} creada: el cliente la recibe por email.",
+    "createdNoEmail": "Reserva {reference} creada. El cliente no tiene email: envíele el enlace de acceso por WhatsApp.",
+    "pickupTime": "Hora de salida",
+    "returnTime": "Hora de devolución"
   }
 }

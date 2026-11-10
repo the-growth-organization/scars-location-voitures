@@ -200,7 +200,7 @@
     "guestFirstName": "名",
     "guestCity": "城市",
     "guestEmail": "邮箱",
-    "guestEmailHint": "用于接收确认并跟踪您的预订。",
+    "guestEmailHint": "用于通过邮件接收预订并在需要时找回账户。",
     "guestPhone": "电话",
     "guestWhatsapp": "WhatsApp",
     "driverOptionalHint": "选填：您可以在门店出示驾照。",
@@ -256,7 +256,9 @@
     "loginToFollow": "登录以跟进我的预订",
     "delivery": "送车",
     "placeHint": "在该城市送车，送至与门店约定的地址。",
-    "differentReturn": "异地还车"
+    "differentReturn": "异地还车",
+    "whatsappDifferent": "我的 WhatsApp 号码不同",
+    "emailRecommended": "建议填写"
   },
   "Extras": {
     "child_seat": "儿童座椅",
@@ -348,8 +350,9 @@
     "tabDocuments": "旅行证件",
     "travelDocsTitle": "我的旅行证件",
     "contractPdf": "合同（PDF）",
-    "contractToSign": "门店已签署租赁合同。请您也签署以完成钥匙交接。",
-    "signContract": "签署合同"
+    "contractToSign": "您的预订已确认：请在线签署租赁合同。",
+    "signContract": "签署合同",
+    "contractFinal": "双方签署的最终合同"
   },
   "Auth": {
     "loginTitle": "登录",
@@ -622,7 +625,8 @@
     "tabAgencies": "门店",
     "adminAllAgencies": "管理员属于所有门店：会收到各门店的邮件，并可确认其预订。",
     "agencyCars": "{count, plural, =0 {无车辆} other {# 辆}}",
-    "headLabel": "负责人：{name}"
+    "headLabel": "负责人：{name}",
+    "tabAgenciesCars": "门店与车辆"
   },
   "Documents": {
     "cin_front": "身份证（CINE）正面",
@@ -893,7 +897,10 @@
       "confirm": "确认",
       "reminder": "前一天提醒",
       "return": "还车",
-      "received": "已收到申请"
+      "received": "已收到申请",
+      "access": "访问链接",
+      "contract": "待签合同",
+      "rejected": "拒绝"
     },
     "blacklistedClient": "黑名单客户：",
     "licenseTitle": "核实驾照",
@@ -935,7 +942,17 @@
     "bulkRejected": "已拒绝 {count} 个预订",
     "inspMileage": "里程",
     "inspFuel": "油量",
-    "inspDamages": "发现的损伤"
+    "inspDamages": "发现的损伤",
+    "accountNoPassword": "尚未设置密码",
+    "accountPassword": "已设置密码",
+    "clientAccount": "账户",
+    "clientDetails": "客户",
+    "clientSince": "注册时间",
+    "contractFinal": "双方签署的最终合同",
+    "idCardNumber": "身份证号码",
+    "newReservation": "新建预订",
+    "openClient": "打开客户档案",
+    "contractView": "查看合同"
   },
   "Status": {
     "pending": "待确认",
@@ -1064,7 +1081,8 @@
     "mismatch": "两次输入的密码不一致。",
     "supplement_locked": "预订已确认，附加费无法再修改。",
     "inspection_departure_required": "请先填写出车验车。",
-    "inspection_return_required": "请先填写还车验车。"
+    "inspection_return_required": "请先填写还车验车。",
+    "no_whatsapp": "该客户没有可用的 WhatsApp 或电话号码。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -1220,7 +1238,16 @@
       "mileage": "里程",
       "agencyId": "门店",
       "status": "状态"
-    }
+    },
+    "signContractText": "您的租赁合同已准备好：用手指或鼠标在线签署，只需几秒。",
+    "signContractCta": "签署我的合同",
+    "rejectedAlternatives": "相同日期还有其他可用车辆。",
+    "rejectedAlternativesCta": "查看可用车辆",
+    "contractSignedSubject": "双方已签署合同 — {ref}",
+    "contractSignedTitle": "合同已由双方签署",
+    "contractSignedBody": "您的租赁合同 {ref}（{car}）已由您和门店签署，可随时下载 PDF。",
+    "contractSignedStaffBody": "{client} 的合同 {ref}（{car}）现已由客户和门店签署。",
+    "contractSignedCta": "下载合同（PDF）"
   },
   "Activity": {
     "session_login": "登录",
@@ -2296,7 +2323,10 @@
     "return": "{name} 您好，您的 {car} 租赁将于 {end} 结束。请在 {returnAgency} 还车，并保持相同油量。需要续租？直接回复此消息。",
     "docsMissing": "请在此发送（或上传到您的预订）：{list}。",
     "docsOk": "您的证件已齐全，谢谢！",
-    "received": "{carLink}\n\n{name} 您好，我们已收到您对 {car} 的预订申请 {reference}（{start} 至 {end}）。\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n目前等待确认，我们会尽快回复您。\n您的预订：{link}"
+    "received": "{carLink}\n\n{name} 您好，我们已收到您对 {car} 的预订申请 {reference}（{start} 至 {end}）。\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n目前等待确认，我们会尽快回复您。\n您的预订：{link}",
+    "accessLink": "{name}您好，这是您访问预订 {reference}（{car}，{start} 至 {end}）的个人链接。\n设置密码后即可查看您的预订。\n{link}\n\n此链接 48 小时内有效且仅能使用一次，请勿转发。",
+    "contractLink": "{name}您好，您的预订 {reference}（{car}，{start} 至 {end}）已确认。\n请在线签署租赁合同（签署后可下载 PDF）：\n{link}\n\n此链接 48 小时内有效且仅能使用一次，请勿转发。",
+    "rejected": "{name}您好，很抱歉：您的预订申请 {reference}（{car}，{start} 至 {end}）未能通过。\n原因：{reason}\n\n相同日期还有其他可用车辆：\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "测试邮件",
         "to": "手动发送"
+      },
+      "contract_signed": {
+        "label": "双方签署的合同",
+        "to": "客户、管理员和门店团队"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "移除",
     "saved": "附加费已保存，总价已更新。",
     "removed": "附加费已移除。"
+  },
+  "StaffBooking": {
+    "back": "预订",
+    "title": "新建预订",
+    "subtitle": "为客户预订车辆。预订先为待确认状态，之后随验车一起确认。",
+    "client": "客户",
+    "existingClient": "现有客户",
+    "newClient": "新客户",
+    "searchClient": "搜索客户（姓名、电话、邮箱）",
+    "emailHint": "有邮箱时，客户会收到预订和设置密码的链接；没有邮箱时，请使用预订中的 WhatsApp 消息。",
+    "rental": "租赁",
+    "car": "车辆",
+    "deliveryCity": "送车至城市",
+    "deliveryHint": "留空：在所选门店取车。",
+    "returnCity": "在城市还车",
+    "driver": "驾驶人与信息",
+    "driverDifferent": "驾驶人不是客户本人",
+    "note": "预订备注",
+    "perDay": "天",
+    "days": "天数",
+    "estimate": "预计总价",
+    "estimateHint": "精确价格（含车辆促销）将在保存时重新计算。送车和取车可在预订中另行添加。",
+    "create": "创建预订",
+    "createdEmailed": "预订 {reference} 已创建：客户将通过邮件收到。",
+    "createdNoEmail": "预订 {reference} 已创建。客户没有邮箱：请通过 WhatsApp 发送访问链接。",
+    "pickupTime": "取车时间",
+    "returnTime": "还车时间"
   }
 }

@@ -200,7 +200,7 @@
     "guestFirstName": "名",
     "guestCity": "都市",
     "guestEmail": "メール",
-    "guestEmailHint": "確認メールの受信と予約の確認に使います。",
+    "guestEmailHint": "予約をメールで受け取り、アカウントを復旧できるようにするため。",
     "guestPhone": "電話番号",
     "guestWhatsapp": "WhatsApp",
     "driverOptionalHint": "任意：免許証は店舗でご提示いただけます。",
@@ -256,7 +256,9 @@
     "loginToFollow": "ログインして予約を確認",
     "delivery": "配車",
     "placeHint": "この都市内の、店舗と合意した住所へお届けします。",
-    "differentReturn": "返却場所が異なる"
+    "differentReturn": "返却場所が異なる",
+    "whatsappDifferent": "WhatsApp番号が異なる",
+    "emailRecommended": "推奨"
   },
   "Extras": {
     "child_seat": "チャイルドシート",
@@ -348,8 +350,9 @@
     "tabDocuments": "旅行書類",
     "travelDocsTitle": "旅行書類",
     "contractPdf": "契約書（PDF）",
-    "contractToSign": "代理店が賃貸契約書に署名しました。鍵の受け渡しを完了するため、お客様も署名してください。",
-    "signContract": "契約書に署名"
+    "contractToSign": "予約が確定しました。オンラインで賃貸契約書に署名してください。",
+    "signContract": "契約書に署名",
+    "contractFinal": "双方署名済みの最終契約書"
   },
   "Auth": {
     "loginTitle": "ログイン",
@@ -622,7 +625,8 @@
     "tabAgencies": "店舗",
     "adminAllAgencies": "管理者はすべての店舗に所属し、各店舗のメールを受け取り、予約を承認できます。",
     "agencyCars": "{count, plural, =0 {車両なし} other {#台}}",
-    "headLabel": "責任者：{name}"
+    "headLabel": "責任者：{name}",
+    "tabAgenciesCars": "店舗と車両"
   },
   "Documents": {
     "cin_front": "身分証明書（CINE）表面",
@@ -893,7 +897,10 @@
       "confirm": "確定のお知らせ",
       "reminder": "前日のリマインダー",
       "return": "返却",
-      "received": "受付"
+      "received": "受付",
+      "access": "アクセスリンク",
+      "contract": "署名用の契約書",
+      "rejected": "お断り"
     },
     "blacklistedClient": "ブラックリストの顧客：",
     "licenseTitle": "免許証を確認",
@@ -935,7 +942,17 @@
     "bulkRejected": "{count}件の予約を却下しました",
     "inspMileage": "走行距離",
     "inspFuel": "燃料",
-    "inspDamages": "確認された損傷"
+    "inspDamages": "確認された損傷",
+    "accountNoPassword": "パスワード未設定",
+    "accountPassword": "パスワード設定済み",
+    "clientAccount": "アカウント",
+    "clientDetails": "顧客",
+    "clientSince": "登録日",
+    "contractFinal": "双方署名済みの最終契約書",
+    "idCardNumber": "身分証番号",
+    "newReservation": "新規予約",
+    "openClient": "顧客ページを開く",
+    "contractView": "契約書を表示"
   },
   "Status": {
     "pending": "確認待ち",
@@ -1064,7 +1081,8 @@
     "mismatch": "2つのパスワードが一致しません。",
     "supplement_locked": "予約は確定済みのため、追加料金は変更できません。",
     "inspection_departure_required": "先に出発時のチェックを入力してください。",
-    "inspection_return_required": "先に返却時のチェックを入力してください。"
+    "inspection_return_required": "先に返却時のチェックを入力してください。",
+    "no_whatsapp": "この顧客には利用可能なWhatsAppまたは電話番号がありません。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -1220,7 +1238,16 @@
       "mileage": "走行距離",
       "agencyId": "店舗",
       "status": "ステータス"
-    }
+    },
+    "signContractText": "賃貸契約書の準備ができました。指またはマウスで数秒でオンライン署名できます。",
+    "signContractCta": "契約書に署名する",
+    "rejectedAlternatives": "同じ日程で利用できる他の車両があります。",
+    "rejectedAlternativesCta": "利用可能な車両を見る",
+    "contractSignedSubject": "双方署名済み契約書 — {ref}",
+    "contractSignedTitle": "双方が契約書に署名しました",
+    "contractSignedBody": "賃貸契約書 {ref}（{car}）はお客様と店舗の双方が署名しました。いつでもPDFでダウンロードできます。",
+    "contractSignedStaffBody": "{client}様の契約書 {ref}（{car}）が顧客と店舗の双方により署名されました。",
+    "contractSignedCta": "契約書をダウンロード（PDF）"
   },
   "Activity": {
     "session_login": "ログイン",
@@ -2296,7 +2323,10 @@
     "return": "{name}様、{car}のレンタルは{end}に終了します。{returnAgency}へ同じ燃料量でご返却ください。延長をご希望の場合はこのメッセージにご返信ください。",
     "docsMissing": "こちらに送信（または予約ページにアップロード）してください：{list}。",
     "docsOk": "書類はすべて揃っています。ありがとうございます！",
-    "received": "{carLink}\n\n{name} 様、{car}（{start}〜{end}）のご予約リクエスト {reference} を受け付けました。\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n現在確認待ちです。まもなくご連絡します。\nご予約：{link}"
+    "received": "{carLink}\n\n{name} 様、{car}（{start}〜{end}）のご予約リクエスト {reference} を受け付けました。\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n現在確認待ちです。まもなくご連絡します。\nご予約：{link}",
+    "accessLink": "{name}様、ご予約 {reference}（{car}、{start}〜{end}）にアクセスするための個人用リンクです。\nパスワードを設定すると予約ページが開きます。\n{link}\n\nこのリンクは48時間・1回のみ有効です。転送しないでください。",
+    "contractLink": "{name}様、ご予約 {reference}（{car}、{start}〜{end}）が確定しました。\nオンラインで賃貸契約書に署名してください（署名後PDFでダウンロードできます）：\n{link}\n\nこのリンクは48時間・1回のみ有効です。転送しないでください。",
+    "rejected": "{name}様、申し訳ございません。ご予約リクエスト {reference}（{car}、{start}〜{end}）はお受けできませんでした。\n理由：{reason}\n\n同じ日程で利用できる他の車両：\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "テストメール",
         "to": "手動送信"
+      },
+      "contract_signed": {
+        "label": "双方署名済み契約書",
+        "to": "顧客・管理者・店舗チーム"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "削除",
     "saved": "追加料金を保存し、合計を更新しました。",
     "removed": "追加料金を削除しました。"
+  },
+  "StaffBooking": {
+    "back": "予約",
+    "title": "新規予約",
+    "subtitle": "顧客のために車両を予約します。予約は保留から始まり、その後車両チェックとともに確定します。",
+    "client": "顧客",
+    "existingClient": "既存の顧客",
+    "newClient": "新規顧客",
+    "searchClient": "顧客を検索（名前・電話・メール）",
+    "emailHint": "メールがあれば、顧客は予約とパスワード設定リンクを受け取ります。ない場合は予約のWhatsAppメッセージを使ってください。",
+    "rental": "レンタル",
+    "car": "車両",
+    "deliveryCity": "都市への配車",
+    "deliveryHint": "空欄：選択した店舗で受け取り。",
+    "returnCity": "都市での引き取り",
+    "driver": "運転者と詳細",
+    "driverDifferent": "運転者は顧客本人ではない",
+    "note": "予約メモ",
+    "perDay": "日",
+    "days": "日数",
+    "estimate": "見積合計",
+    "estimateHint": "正確な料金（車両のプロモーション含む）は保存時に再計算されます。配車・引き取りは予約ページで後から追加します。",
+    "create": "予約を作成",
+    "createdEmailed": "予約 {reference} を作成しました。顧客にメールで送信されます。",
+    "createdNoEmail": "予約 {reference} を作成しました。顧客にメールがないため、WhatsAppでアクセスリンクを送ってください。",
+    "pickupTime": "出発時刻",
+    "returnTime": "返却時刻"
   }
 }

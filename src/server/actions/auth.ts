@@ -14,6 +14,7 @@ import { notifyClientRegistered } from "@/server/notifications";
 import { INVITATION_PENDING } from "@/lib/manager-status";
 import { sendPasswordReset } from "@/server/email";
 import { hashToken, issuePasswordToken } from "@/server/tokens";
+import { mintBookingToken } from "@/server/booking-token";
 import { isLocale } from "@/i18n/config";
 import { verifyRecaptcha } from "@/server/recaptcha";
 
@@ -172,10 +173,21 @@ export async function setPasswordAction(_: AuthFormState, form: FormData): Promi
       await tx.insert(managerEvents).values({ managerId: activated.id, event: "activated", actorId: row.userId });
     }
   });
-  // Connexion directe, puis ouverture de « Mon profil » pour compléter ses informations.
+  // Connexion directe, puis ouverture de la page demandée (lien d'accès : sa réservation, son contrat) ou de « Mon profil ».
   const locale = await getLocale();
+  const nextRaw = String(form.get("next") || "");
+  const next = /^\/(account|contract)\/[\w/?=&.-]*$/.test(nextRaw) ? `/${locale}${nextRaw}` : null;
+  if (u?.role === "client") {
+    // Client (même sans email, connu par son seul téléphone) : connexion par jeton serveur.
+    try {
+      await signIn("booking-token", { token: mintBookingToken(row.userId), redirectTo: next ?? `/${locale}/account/profile?welcome=1` });
+    } catch (err) {
+      if (err instanceof AuthError) return { ok: true };
+      throw err;
+    }
+  }
   if (u?.email) {
-    const target = u.role === "client" ? `/${locale}/account/profile?welcome=1` : u.role === "manager" ? `/${locale}/manager/profile?edit=1` : `/${locale}/after-login`;
+    const target = u.role === "manager" ? `/${locale}/manager/profile?edit=1` : `/${locale}/after-login`;
     try {
       await signIn("credentials", { email: u.email, password, redirectTo: target });
     } catch (err) {

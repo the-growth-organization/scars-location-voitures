@@ -8,6 +8,7 @@ import { auditLogs, reservations } from "@/db/schema";
 import { assertReservationInScope } from "@/server/agency-scope";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { verifyUpload } from "@/server/uploads";
+import { notifyContractSigned } from "@/server/notifications";
 
 const inputSchema = z.object({
   reservationId: z.string().uuid(),
@@ -17,8 +18,9 @@ const inputSchema = z.object({
 });
 
 /**
- * Signature numérique du contrat, à l'agence (tablette, téléphone ou souris), comme pour l'état des lieux :
- * le client signe, puis l'agent signe au nom de l'agence. Une signature enregistrée ne se modifie plus.
+ * Signature numérique du contrat (tablette, téléphone ou souris), comme pour l'état des lieux.
+ * Le client signe depuis son espace dès la confirmation ; l'agent signe au nom de l'agence (au plus tard à la remise des clés).
+ * Une signature enregistrée ne se modifie plus ; la deuxième envoie le contrat co-signé à tous.
  */
 export async function signContract(input: unknown): Promise<ActionResult> {
   try {
@@ -32,8 +34,8 @@ export async function signContract(input: unknown): Promise<ActionResult> {
       .where(eq(reservations.id, p.data.reservationId))
       .limit(1);
     if (!r) return { ok: false, error: "not_found" };
-    // Le client signe lui-même son contrat, depuis son espace, une fois les clés remises (contrat signé par l'agence).
-    if (staff.role === "client" && (r.clientId !== staff.id || p.data.who !== "client" || !r.agency || !["ongoing", "completed"].includes(r.status))) return { ok: false, error: "forbidden" };
+    // Le client signe lui-même son contrat, depuis son espace, dès que la réservation est confirmée.
+    if (staff.role === "client" && (r.clientId !== staff.id || p.data.who !== "client" || !["confirmed", "ongoing", "completed"].includes(r.status))) return { ok: false, error: "forbidden" };
     if (r.status === "rejected" || r.status === "cancelled") return { ok: false, error: "invalid_status" };
     if ((p.data.who === "client" ? r.client : r.agency) !== null) return { ok: false, error: "already_signed" };
     const file = await verifyUpload(p.data.publicId, "document", "image");
@@ -47,6 +49,8 @@ export async function signContract(input: unknown): Promise<ActionResult> {
       )
       .where(eq(reservations.id, p.data.reservationId));
     await db.insert(auditLogs).values({ actorId: staff.id, entity: "reservation", entityId: p.data.reservationId, action: "contract_signed", changes: { who: p.data.who, name: p.data.name } });
+    // Deuxième signature : contrat co-signé final, envoyé au client et à l'équipe.
+    if ((p.data.who === "client" ? r.agency : r.client) !== null) await notifyContractSigned(p.data.reservationId).catch((e) => console.error("[email] contrat", e));
     revalidatePath("/", "layout");
     return { ok: true };
   } catch (err) {

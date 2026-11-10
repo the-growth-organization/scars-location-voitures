@@ -200,7 +200,7 @@
     "guestFirstName": "First name",
     "guestCity": "City",
     "guestEmail": "Email",
-    "guestEmailHint": "To receive the confirmation and follow your booking.",
+    "guestEmailHint": "To receive your booking by email and be able to recover your account.",
     "guestPhone": "Phone",
     "guestWhatsapp": "WhatsApp",
     "driverOptionalHint": "Optional: you can show your licence at the branch.",
@@ -256,7 +256,9 @@
     "loginToFollow": "Log in to follow my booking",
     "delivery": "delivery",
     "placeHint": "Delivery in this city, at the address agreed with the agency.",
-    "differentReturn": "Different return location"
+    "differentReturn": "Different return location",
+    "whatsappDifferent": "My WhatsApp number is different",
+    "emailRecommended": "Recommended"
   },
   "Extras": {
     "child_seat": "Child seat",
@@ -348,8 +350,9 @@
     "tabDocuments": "Travel documents",
     "travelDocsTitle": "My travel documents",
     "contractPdf": "Contract (PDF)",
-    "contractToSign": "The agency has signed your rental contract. Please sign it too to complete the key handover.",
-    "signContract": "Sign the contract"
+    "contractToSign": "Your booking is confirmed: sign your rental contract online.",
+    "signContract": "Sign the contract",
+    "contractFinal": "Final co-signed contract"
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -622,7 +625,8 @@
     "tabAgencies": "Branches",
     "adminAllAgencies": "The administrator belongs to every branch: they receive their emails and can validate their bookings.",
     "agencyCars": "{count, plural, =0 {No car} one {# car} other {# cars}}",
-    "headLabel": "Head: {name}"
+    "headLabel": "Head: {name}",
+    "tabAgenciesCars": "Agencies and cars"
   },
   "Documents": {
     "cin_front": "National ID card (CINE), front",
@@ -893,7 +897,10 @@
       "confirm": "Confirmation",
       "reminder": "Day-before reminder",
       "return": "Return",
-      "received": "Request received"
+      "received": "Request received",
+      "access": "Access link",
+      "contract": "Contract to sign",
+      "rejected": "Refusal"
     },
     "blacklistedClient": "Blacklisted client:",
     "licenseTitle": "Check the licence",
@@ -935,7 +942,17 @@
     "bulkRejected": "{count, plural, one {# booking rejected} other {# bookings rejected}}",
     "inspMileage": "Mileage",
     "inspFuel": "Fuel",
-    "inspDamages": "Damage noted"
+    "inspDamages": "Damage noted",
+    "accountNoPassword": "No password yet",
+    "accountPassword": "Password set",
+    "clientAccount": "Account",
+    "clientDetails": "Customer",
+    "clientSince": "Customer since",
+    "contractFinal": "Final co-signed contract",
+    "idCardNumber": "ID card number",
+    "newReservation": "New booking",
+    "openClient": "Open customer file",
+    "contractView": "View contract"
   },
   "Status": {
     "pending": "Pending",
@@ -1064,7 +1081,8 @@
     "mismatch": "The two passwords do not match.",
     "supplement_locked": "The booking is already confirmed: supplements can no longer be changed.",
     "inspection_departure_required": "Fill in the departure inspection first.",
-    "inspection_return_required": "Fill in the return inspection first."
+    "inspection_return_required": "Fill in the return inspection first.",
+    "no_whatsapp": "No usable WhatsApp or phone number for this customer."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -1220,7 +1238,16 @@
       "mileage": "Mileage",
       "agencyId": "Agency",
       "status": "Status"
-    }
+    },
+    "signContractText": "Your rental contract is ready: sign it online in seconds, with your finger or mouse.",
+    "signContractCta": "Sign my contract",
+    "rejectedAlternatives": "Other cars are available on the same dates.",
+    "rejectedAlternativesCta": "See available cars",
+    "contractSignedSubject": "Co-signed contract — {ref}",
+    "contractSignedTitle": "Contract signed by both parties",
+    "contractSignedBody": "Your rental contract {ref} ({car}) has been signed by you and the agency. You can download it as a PDF at any time.",
+    "contractSignedStaffBody": "Contract {ref} ({car}) for {client} is now signed by the customer and the agency.",
+    "contractSignedCta": "Download the contract (PDF)"
   },
   "Activity": {
     "session_login": "Signed in",
@@ -2296,7 +2323,10 @@
     "return": "Hello {name}, your {car} rental ends on {end}. Return at {returnAgency}, with the same fuel level. Need to extend? Just reply to this message.",
     "docsMissing": "Please send us here (or upload on your booking): {list}.",
     "docsOk": "Your documents are complete, thank you!",
-    "received": "{carLink}\n\nHello {name}, we have received your booking request {reference} for the {car}, from {start} to {end}.\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\nIt is awaiting confirmation: we will get back to you very soon.\nYour booking: {link}"
+    "received": "{carLink}\n\nHello {name}, we have received your booking request {reference} for the {car}, from {start} to {end}.\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\nIt is awaiting confirmation: we will get back to you very soon.\nYour booking: {link}",
+    "accessLink": "Hello {name}, here is your personal link to access your booking {reference} ({car}, {start} to {end}).\nChoose your password, then you will see your booking.\n{link}\n\nThis link is valid for 48 hours and can be used once: please do not forward it.",
+    "contractLink": "Hello {name}, your booking {reference} ({car}, {start} to {end}) is confirmed.\nPlease sign your rental contract online (you can then download it as a PDF):\n{link}\n\nThis link is valid for 48 hours and can be used once: please do not forward it.",
+    "rejected": "Hello {name}, we are sorry: your booking request {reference} ({car}, {start} to {end}) could not be accepted.\nReason: {reason}\n\nOther cars are available on the same dates:\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "Test email",
         "to": "Sent on demand"
+      },
+      "contract_signed": {
+        "label": "Co-signed contract",
+        "to": "Customer, admins and agency team"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "Remove",
     "saved": "Supplement saved, total updated.",
     "removed": "Supplement removed."
+  },
+  "StaffBooking": {
+    "back": "Bookings",
+    "title": "New booking",
+    "subtitle": "Book a car for a customer. It starts as pending: you then confirm it with the inspection.",
+    "client": "Customer",
+    "existingClient": "Existing customer",
+    "newClient": "New customer",
+    "searchClient": "Search a customer (name, phone, email)",
+    "emailHint": "With an email, the customer receives the booking and a link to choose a password. Without one, use the booking's WhatsApp messages.",
+    "rental": "Rental",
+    "car": "Car",
+    "deliveryCity": "Delivery to a city",
+    "deliveryHint": "Empty: pickup at the chosen agency.",
+    "returnCity": "Collection in a city",
+    "driver": "Driver and details",
+    "driverDifferent": "The driver is not the customer",
+    "note": "Booking note",
+    "perDay": "day",
+    "days": "Days",
+    "estimate": "Estimated total",
+    "estimateHint": "The exact price (including the car's promotion) is recalculated on save. Delivery and collection are added afterwards on the booking.",
+    "create": "Create the booking",
+    "createdEmailed": "Booking {reference} created: the customer receives it by email.",
+    "createdNoEmail": "Booking {reference} created. The customer has no email: send the access link via WhatsApp.",
+    "pickupTime": "Pickup time",
+    "returnTime": "Return time"
   }
 }

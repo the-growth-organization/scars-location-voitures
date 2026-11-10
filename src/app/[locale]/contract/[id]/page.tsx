@@ -15,15 +15,15 @@ import { documentViewUrl } from "@/server/uploads";
 export default async function ContractPage({ params, searchParams }: PageProps<"/[locale]/contract/[id]">) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  // Équipe : contrat de son périmètre. Client : son propre contrat, une fois les clés remises (signé par l'agence).
+  // Équipe : contrat de son périmètre. Client : son propre contrat, dès que la réservation est confirmée.
   const user = await requireRole(["admin", "manager", "client"], `/contract/${id}`);
   if (user.role === "client") {
     const [own] = await db
-      .select({ clientId: reservations.clientId, status: reservations.status, agency: reservations.contractAgencySignature })
+      .select({ clientId: reservations.clientId, status: reservations.status })
       .from(reservations)
       .where(eq(reservations.id, id))
       .limit(1);
-    if (!own || own.clientId !== user.id || !own.agency || !["ongoing", "completed"].includes(own.status)) notFound();
+    if (!own || own.clientId !== user.id || !["confirmed", "ongoing", "completed"].includes(own.status)) notFound();
   } else {
     try {
       await assertReservationInScope(user, id);

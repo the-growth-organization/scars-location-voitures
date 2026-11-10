@@ -200,7 +200,7 @@
     "guestFirstName": "السمية",
     "guestCity": "المدينة",
     "guestEmail": "الإيميل",
-    "guestEmailHint": "باش توصلك التأكيد وتتبع الحجز ديالك.",
+    "guestEmailHint": "باش توصلك الحجز فالإيميل وتقدر ترجع الحساب ديالك.",
     "guestPhone": "التيليفون",
     "guestWhatsapp": "واتساب",
     "driverOptionalHint": "ماشي ضروري: تقدر تورّي البيرمي فالوكالة.",
@@ -256,7 +256,9 @@
     "loginToFollow": "دخل باش نتبّع الحجز ديالي",
     "delivery": "توصيل",
     "placeHint": "التوصيل فهاد المدينة، للعنوان اللي تفاهمتي عليه مع الوكالة.",
-    "differentReturn": "بلاصة الرجوع مختلفة"
+    "differentReturn": "بلاصة الرجوع مختلفة",
+    "whatsappDifferent": "نمرة الواتساب ديالي مختلفة",
+    "emailRecommended": "مزيان تعمرو"
   },
   "Extras": {
     "child_seat": "كرسي ديال الدراري الصغار",
@@ -348,8 +350,9 @@
     "tabDocuments": "وثائق السفر",
     "travelDocsTitle": "وراق السفر ديالي",
     "contractPdf": "الكونترا (PDF)",
-    "contractToSign": "الوكالة سنيات الكونترا ديال الكرا. سني تا نتا باش نكملو تسليم الساروت.",
-    "signContract": "سني الكونترا"
+    "contractToSign": "الحجز ديالك تأكد: سني الكونترا ديال الكرا أونلاين.",
+    "signContract": "سني الكونترا",
+    "contractFinal": "الكونترا النهائية مسنية من الجوج"
   },
   "Auth": {
     "loginTitle": "الدخول",
@@ -622,7 +625,8 @@
     "tabAgencies": "الوكالات",
     "adminAllAgencies": "المدير كيتبع لجميع الوكالات: كتوصلو الإيميلات ديالهم ويقدر يأكد الحجوزات ديالهم.",
     "agencyCars": "{count, plural, =0 {حتى طوموبيل} one {طوموبيل وحدة} other {# طوموبيلات}}",
-    "headLabel": "المسؤول: {name}"
+    "headLabel": "المسؤول: {name}",
+    "tabAgenciesCars": "الوكالات والطوموبيلات"
   },
   "Documents": {
     "cin_front": "لاكارط ناسيونال (CINE) — القدّام",
@@ -893,7 +897,10 @@
       "confirm": "التأكيد",
       "reminder": "تذكير قبل بنهار",
       "return": "الرجوع",
-      "received": "الطلب وصل"
+      "received": "الطلب وصل",
+      "access": "رابط الدخول",
+      "contract": "الكونترا باش تسني",
+      "rejected": "الرفض"
     },
     "blacklistedClient": "كليان فاللائحة الكحلة:",
     "licenseTitle": "تأكد من البيرمي",
@@ -935,7 +942,17 @@
     "bulkRejected": "ترفضو {count} حجوزات",
     "inspMileage": "الكيلومترات",
     "inspFuel": "الليصانص",
-    "inspDamages": "الضرر اللي تلاحظ"
+    "inspDamages": "الضرر اللي تلاحظ",
+    "accountNoPassword": "مازال ما عندوش كلمة السر",
+    "accountPassword": "كلمة السر محددة",
+    "clientAccount": "الحساب",
+    "clientDetails": "الكليان",
+    "clientSince": "كليان من",
+    "contractFinal": "الكونترا النهائية مسنية من الجوج",
+    "idCardNumber": "نمرة لاكارط",
+    "newReservation": "حجز جديد",
+    "openClient": "حل الفيش ديال الكليان",
+    "contractView": "شوف الكونترا"
   },
   "Status": {
     "pending": "كيتسنّى",
@@ -1064,7 +1081,8 @@
     "mismatch": "كلمتا المرور غير متطابقتين.",
     "supplement_locked": "الحجز تأكد: الزيادات ما بقاوش كيتبدلو.",
     "inspection_departure_required": "عمّر الأول حالة الخروج.",
-    "inspection_return_required": "عمّر الأول حالة الرجوع."
+    "inspection_return_required": "عمّر الأول حالة الرجوع.",
+    "no_whatsapp": "ما كاين حتى نمرة واتساب ولا تيليفون صالحة لهاد الكليان."
   },
   "About": {
     "title": "وكالة مغربية، وطوموبيلات مقادّين",
@@ -1220,7 +1238,16 @@
       "mileage": "عدد الكيلومترات",
       "agencyId": "الوكالة",
       "status": "الحالة"
-    }
+    },
+    "signContractText": "الكونترا واجدة: سنيها أونلاين فثواني، بصبعك ولا بالسوري.",
+    "signContractCta": "سني الكونترا ديالي",
+    "rejectedAlternatives": "كاينين طوموبيلات خرين متوفرين فنفس التواريخ.",
+    "rejectedAlternativesCta": "شوف الطوموبيلات المتوفرة",
+    "contractSignedSubject": "الكونترا مسنية من الجوج — {ref}",
+    "contractSignedTitle": "الكونترا مسنية من الجوج",
+    "contractSignedBody": "الكونترا {ref} ({car}) مسنية منك ومن الوكالة. تقدر تحملها PDF وقتما بغيتي.",
+    "contractSignedStaffBody": "الكونترا {ref} ({car}) ديال {client} دابا مسنية من الكليان والوكالة.",
+    "contractSignedCta": "حمّل الكونترا (PDF)"
   },
   "Activity": {
     "session_login": "دخول",
@@ -2296,7 +2323,10 @@
     "return": "السلام {name}، الكرا ديال {car} كيسالي نهار {end}. الرجوع فـ {returnAgency} بنفس الليصانص. بغيتي تمدد؟ جاوب على هاد الميساج.",
     "docsMissing": "عافاك صيفط لينا هنا (ولا حطهم فالحجز ديالك): {list}.",
     "docsOk": "الوراق ديالك كاملين، شكرا!",
-    "received": "{carLink}\n\nالسلام {name}، وصلنا الطلب ديال الحجز {reference} ديال {car}، من {start} حتى {end}.\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\nكيتسنّى التأكيد، غادي نرجعو ليك قريب بزاف.\nالحجز ديالك: {link}"
+    "received": "{carLink}\n\nالسلام {name}، وصلنا الطلب ديال الحجز {reference} ديال {car}، من {start} حتى {end}.\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\nكيتسنّى التأكيد، غادي نرجعو ليك قريب بزاف.\nالحجز ديالك: {link}",
+    "accessLink": "السلام {name}، هادا الرابط الشخصي ديالك باش تدخل للحجز {reference} ({car}، من {start} حتى {end}).\nختار كلمة السر ومن بعد غادي تلقى الحجز ديالك.\n{link}\n\nالرابط صالح 48 ساعة ومرة وحدة: ما تبارطاجيهش.",
+    "contractLink": "السلام {name}، الحجز ديالك {reference} ({car}، من {start} حتى {end}) تأكد.\nعافاك سني الكونترا ديال الكرا أونلاين (من بعد تقدر تحملها PDF):\n{link}\n\nالرابط صالح 48 ساعة ومرة وحدة: ما تبارطاجيهش.",
+    "rejected": "السلام {name}، سمح لينا: طلب الحجز {reference} ({car}، من {start} حتى {end}) ما تقبلش.\nالسبب: {reason}\n\nكاينين طوموبيلات خرين متوفرين فنفس التواريخ:\n{alternatives}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2496,6 +2526,10 @@
       "test": {
         "label": "بريد تجريبي",
         "to": "يُرسل عند الطلب"
+      },
+      "contract_signed": {
+        "label": "الكونترا مسنية من الجوج",
+        "to": "الكليان والمسؤولين وفريق الوكالة"
       }
     }
   },
@@ -2557,5 +2591,32 @@
     "remove": "حيّد",
     "saved": "الزيادة تسجلات والمجموع تحدث.",
     "removed": "الزيادة تحيدات."
+  },
+  "StaffBooking": {
+    "back": "الحجوزات",
+    "title": "حجز جديد",
+    "subtitle": "حجز طوموبيل لكليان. كيبدا فالانتظار، ومن بعد كتأكدو مع حالة الطوموبيل.",
+    "client": "الكليان",
+    "existingClient": "كليان موجود",
+    "newClient": "كليان جديد",
+    "searchClient": "قلب على كليان (السمية، التيليفون، الإيميل)",
+    "emailHint": "بالإيميل الكليان كيوصلو الحجز والرابط باش يختار كلمة السر. بلا إيميل، خدم برسائل الواتساب ديال الحجز.",
+    "rental": "الكرا",
+    "car": "الطوموبيل",
+    "deliveryCity": "التوصيل لمدينة",
+    "deliveryHint": "خاوي: الخروج من الوكالة المختارة.",
+    "returnCity": "الجيبان من مدينة",
+    "driver": "السائق والمعلومات",
+    "driverDifferent": "السائق ماشي هو الكليان",
+    "note": "ملاحظة على الحجز",
+    "perDay": "نهار",
+    "days": "الأيام",
+    "estimate": "المجموع التقريبي",
+    "estimateHint": "الثمن الدقيق (مع البروموسيون ديال الطوموبيل) كيتحسب فالتسجيل. التوصيل والجيبان كيتزادو من بعد فالحجز.",
+    "create": "صاوب الحجز",
+    "createdEmailed": "الحجز {reference} تصاوب: الكليان غادي يوصلو فالإيميل.",
+    "createdNoEmail": "الحجز {reference} تصاوب. الكليان ما عندوش إيميل: صيفط ليه رابط الدخول فالواتساب.",
+    "pickupTime": "ساعة الخروج",
+    "returnTime": "ساعة الرجوع"
   }
 }
