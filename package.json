@@ -41,6 +41,7 @@
     "html2canvas-pro": "^2.5.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
+    "jszip": "^3.10.2",
     "libphonenumber-js": "^1.12.25",
     "lucide-react": "^1.66.0",
     "motion": "^14.9.0",

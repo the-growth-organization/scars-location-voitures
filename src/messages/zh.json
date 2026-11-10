@@ -255,7 +255,8 @@
     "existingAccountLogin": "已有使用这些信息的账户：请登录以跟进您的预订。",
     "loginToFollow": "登录以跟进我的预订",
     "delivery": "送车",
-    "placeHint": "在该城市送车，送至与门店约定的地址。"
+    "placeHint": "在该城市送车，送至与门店约定的地址。",
+    "differentReturn": "异地还车"
   },
   "Extras": {
     "child_seat": "儿童座椅",
@@ -345,7 +346,10 @@
       "password_set": "已设置密码"
     },
     "tabDocuments": "旅行证件",
-    "travelDocsTitle": "我的旅行证件"
+    "travelDocsTitle": "我的旅行证件",
+    "contractPdf": "合同（PDF）",
+    "contractToSign": "门店已签署租赁合同。请您也签署以完成钥匙交接。",
+    "signContract": "签署合同"
   },
   "Auth": {
     "loginTitle": "登录",
@@ -432,7 +436,8 @@
     "contract": "合同",
     "extras": "附加服务",
     "seo": "SEO",
-    "allCars": "全部车辆"
+    "allCars": "全部车辆",
+    "backup": "备份"
   },
   "Managers": {
     "title": "经理",
@@ -661,7 +666,9 @@
     "selectAll": "全选",
     "selectRow": "选择此行",
     "bulkHint": "批量操作：请选择行",
-    "bulkLabel": "批量操作"
+    "bulkLabel": "批量操作",
+    "exportRow": "导出此行",
+    "exportSelection": "导出所选（{count}）"
   },
   "Fleet": {
     "title": "车队管理",
@@ -736,7 +743,8 @@
       "available": "可用",
       "rented": "出租中",
       "maintenance": "维修中",
-      "deactivated": "已停用"
+      "deactivated": "已停用",
+      "pending": "未确认预订"
     },
     "managers": "经理",
     "tabStats": "统计",
@@ -839,7 +847,8 @@
     "removeFromAgency": "移出门店",
     "viewMode": "视图",
     "viewTable": "表格",
-    "viewCalendar": "日历"
+    "viewCalendar": "日历",
+    "viewTimeline": "时间轴"
   },
   "Reservations": {
     "title": "预订",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "确认",
       "reminder": "前一天提醒",
-      "return": "还车"
+      "return": "还车",
+      "received": "已收到申请"
     },
     "blacklistedClient": "黑名单客户：",
     "licenseTitle": "核实驾照",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "接受",
     "refuseExtension": "拒绝",
-    "clientDocuments": "客户证件"
+    "clientDocuments": "客户证件",
+    "agencySignTitle": "门店签名",
+    "agencySignHint": "交付钥匙即代表门店签署合同，随后将请客户签署。",
+    "agencySigner": "签署人：{name}",
+    "pickedUpSigned": "钥匙已交付：门店已签署合同，已邀请客户签署。",
+    "confirmInspectionTitle": "出车验车",
+    "confirmInspectionSubmit": "保存并确认预订",
+    "returnInspectionTitle": "还车验车",
+    "returnInspectionSubmit": "保存并标记为已归还",
+    "contractPdf": "合同 PDF",
+    "reservationPdf": "预订 PDF",
+    "bulkConfirm": "确认",
+    "bulkReject": "拒绝",
+    "bulkConfirmTitle": "确认 {count} 个预订",
+    "bulkRejectTitle": "拒绝 {count} 个预订",
+    "bulkConfirmHint": "请为每个预订填写出车验车（里程、油量、损伤）。照片和签名可在预订页面补充。",
+    "bulkConfirmed": "已确认 {count} 个预订",
+    "bulkRejected": "已拒绝 {count} 个预订",
+    "inspMileage": "里程",
+    "inspFuel": "油量",
+    "inspDamages": "发现的损伤"
   },
   "Status": {
     "pending": "待确认",
@@ -913,7 +943,8 @@
     "ongoing": "出租中",
     "completed": "已完成",
     "cancelled": "已取消",
-    "rejected": "已拒绝"
+    "rejected": "已拒绝",
+    "pendingClient": "待预订确认"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "确认短语不匹配。",
     "delete_self": "不能删除自己的账户。",
     "already_signed": "该合同已签署。",
-    "mismatch": "两次输入的密码不一致。"
+    "mismatch": "两次输入的密码不一致。",
+    "supplement_locked": "预订已确认，附加费无法再修改。",
+    "inspection_departure_required": "请先填写出车验车。",
+    "inspection_return_required": "请先填写还车验车。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -1656,7 +1690,8 @@
       "renting": "正在租车",
       "negotiating": "洽谈中",
       "rented": "曾经租过",
-      "never": "从未租过"
+      "never": "从未租过",
+      "toConfirm": "待确认预订"
     },
     "addedBy": "添加人",
     "addedOn": "添加时间",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, other {已停用 # 位客户}}",
     "bulkDeactivateTitle": "{count, plural, other {停用 # 位客户}}",
     "bulkDeactivateReason": "停用原因",
-    "tabDocuments": "旅行证件"
+    "tabDocuments": "旅行证件",
+    "tabHistory": "历史记录"
   },
   "Appointments": {
     "title": "已安排的预约",
@@ -1879,7 +1915,8 @@
     "social_x": "X（Twitter）主页",
     "social_tiktok": "TikTok 主页",
     "topBarNote": "顶部栏文字",
-    "topBarNoteLabel": "显示在顶部栏左侧，“24 小时 · 全年无休”旁边"
+    "topBarNoteLabel": "显示在顶部栏左侧，“24 小时 · 全年无休”旁边",
+    "social_linkedin": "LinkedIn 主页"
   },
   "TopBar": {
     "always": "24 小时 · 全年无休"
@@ -2072,11 +2109,13 @@
     "occupancy": "出租率：{percent}%",
     "count": "{cars} 辆车 · {bookings} 个预订",
     "status": {
-      "pending": "待处理",
+      "pending": "未确认",
       "confirmed": "已确认",
       "ongoing": "进行中",
       "completed": "已完成"
-    }
+    },
+    "deactivated": "已停用",
+    "pickDay": "点击某一天查看每辆车的状态。"
   },
   "Contract": {
     "title": "租车合同",
@@ -2180,7 +2219,9 @@
     "signHint": "请用手指或鼠标在框内签名。",
     "close": "关闭",
     "signerName": "签名人姓名",
-    "saveSignature": "保存签名"
+    "saveSignature": "保存签名",
+    "printOnly": "打印",
+    "downloadPdf": "下载 PDF"
   },
   "AlertSettings": {
     "title": "提醒",
@@ -2243,14 +2284,19 @@
       "kmLeft": "还剩 {km} 公里",
       "kmOver": "已超 {km} 公里"
     },
-    "markAllRead": "全部已读"
+    "markAllRead": "全部已读",
+    "clientsOnline": "在线客户",
+    "clientsOnlineCount": "{count, plural, other {# 人在线}}",
+    "noClientsOnline": "目前没有在线客户。",
+    "activeAgo": "{when}活跃"
   },
   "WhatsApp": {
-    "confirm": "{name} 您好，您的预订 {reference} 已确认 ✅\n🚗 {car}\n📅 {start} 至 {end}\n📍 取车：{agency}\n📍 还车：{returnAgency}\n💰 总计：{total}\n\n{docs}\n\n您的预订：{link}",
+    "confirm": "{carLink}\n\n{name} 您好，您的预订 {reference} 已确认。\n车辆：{car}\n{start} 至 {end}\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n{docs}\n\n您的预订：{link}",
     "reminder": "{name} 您好，温馨提醒：您的 {car} 租赁将于明天（{start}）在 {agency} 开始。请携带驾照和身份证件。明天见！",
     "return": "{name} 您好，您的 {car} 租赁将于 {end} 结束。请在 {returnAgency} 还车，并保持相同油量。需要续租？直接回复此消息。",
     "docsMissing": "请在此发送（或上传到您的预订）：{list}。",
-    "docsOk": "您的证件已齐全，谢谢！"
+    "docsOk": "您的证件已齐全，谢谢！",
+    "received": "{carLink}\n\n{name} 您好，我们已收到您对 {car} 的预订申请 {reference}（{start} 至 {end}）。\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n目前等待确认，我们会尽快回复您。\n您的预订：{link}"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -2268,7 +2314,12 @@
     "driverPrice": "司机每日价格（MAD）",
     "driverPriceHint": "0 = 另行报价。客户看到：每天 {example}。",
     "responseHours": "公布的回复时间（小时）",
-    "responseHoursHint": "在预订或延期申请后显示给客户。"
+    "responseHoursHint": "在预订或延期申请后显示给客户。",
+    "translations": "翻译",
+    "translationsTitle": "翻译：{name}",
+    "translationsHint": "各语言中向客户显示的附加服务名称。留空则显示法语名称。",
+    "translationsDone": "完成",
+    "staffOnly": "由团队在预订中添加"
   },
   "SeoAdmin": {
     "title": "SEO 与分享",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "可用",
-    "pending": "已预订（待处理）",
+    "pending": "未确认预订",
     "rented": "出租中",
     "extended": "租期已延长",
     "returned": "已归还，重新可用",
@@ -2302,7 +2353,8 @@
     "autoHint": "出租中、已延长和已归还会根据预订自动更新。",
     "today": "今天，{date}",
     "range": "前 2 个月至后 3 个月",
-    "overdue": "出租中，逾期未还（应于 {date}）"
+    "overdue": "出租中，逾期未还（应于 {date}）",
+    "pendingSince": "未确认预订（自 {date} 起）"
   },
   "Delete": {
     "delete": "删除",
@@ -2454,5 +2506,56 @@
     "mismatch": "两次输入的密码不一致。",
     "save": "保存密码",
     "logout": "退出登录"
+  },
+  "Backup": {
+    "title": "数据备份",
+    "subtitle": "导出网站全部数据（JSON 或 SQL 快照），在网站被黑或数据库丢失时进行恢复。",
+    "exportTitle": "导出",
+    "exportHint": "所有数据表：车辆、门店、预订、客户、合同、设置、历史记录…",
+    "exportJson": "JSON 快照",
+    "exportSql": "SQL 脚本",
+    "sensitive": "文件包含个人数据和密码哈希：请妥善保管（加密磁盘、保险库），切勿分享。照片和文件仍保存在 Cloudinary。",
+    "importTitle": "恢复",
+    "importHint": "请选择在此导出的 JSON 快照。缺失的行将被添加，现有行不会被修改。",
+    "chooseFile": "选择 JSON 文件",
+    "sqlRestore": "SQL 脚本：由技术人员在 npm run db:migrate 之后，用 psql 在空数据库上执行（psql \"$DATABASE_URL\" -f backup.sql）。",
+    "history": "最近操作",
+    "noHistory": "暂无备份。",
+    "didExport": "{format} 导出",
+    "didImport": "{format} 恢复",
+    "confirmTitle": "恢复此备份？",
+    "confirmBody": "将添加“{name}”中数据库缺少的数据。不会删除或覆盖任何内容。",
+    "confirmWord": "恢复",
+    "typeToConfirm": "输入 {word} 以确认",
+    "restore": "恢复",
+    "restored": "恢复完成：已添加 {count} 行。",
+    "invalid": "此文件不是有效的 SCar 备份。",
+    "failed": "恢复失败。",
+    "reportTitle": "恢复结果",
+    "reportLine": "{inserted} 已添加 / {received} · {failed} 失败",
+    "unknownTables": "已跳过的表（此版本中不存在）：{names}"
+  },
+  "CarShare": {
+    "publish": "发布",
+    "title": "发布到社交媒体",
+    "hint": "Facebook、X 和 LinkedIn 会带上车辆链接打开。Instagram 和 TikTok 则复制文案并下载照片（手机上可直接分享）。",
+    "caption": "帖子文案",
+    "defaultCaption": "🚗 {car} 在{city}可租，每天 {price} 起。在线预订：",
+    "copyText": "复制文案",
+    "downloadPhoto": "下载照片",
+    "readyToPost": "文案已复制，照片已下载：请粘贴到 {network}。",
+    "close": "关闭"
+  },
+  "Supplements": {
+    "title": "门店附加费",
+    "hint": "确认前：可按您设定的价格添加送车上门或上门取车，总价会自动更新。",
+    "delivery": "送车上门",
+    "collection": "上门取车",
+    "price": "价格",
+    "add": "添加",
+    "update": "修改",
+    "remove": "移除",
+    "saved": "附加费已保存，总价已更新。",
+    "removed": "附加费已移除。"
   }
 }

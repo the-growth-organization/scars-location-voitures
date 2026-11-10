@@ -25,6 +25,8 @@ export async function listReservationsForStaff(opts: { carId?: string } = {}) {
       driverPhone: reservations.driverPhone,
       car: sql<string>`${cars.brand} || ' ' || ${cars.model}`,
       plate: cars.plateNumber,
+      carId: cars.id,
+      carMileage: cars.mileage,
       pickup: agencies.city,
       handledBy: handler.name,
       /** Utilisateurs responsables de l'agence de départ : ils valident la réservation (avec l'administrateur) */

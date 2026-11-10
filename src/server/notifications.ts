@@ -187,7 +187,7 @@ export async function notifyReservationCreated(reservationId: string) {
         date_fin: date(r.endDate),
         jours: String(r.days),
         prix_jour: money(r.dailyPrice),
-        options: r.extras.length ? r.extras.map((o) => extraName(o.extra, x)).join(", ") : m("tplNone"),
+        options: r.extras.length ? r.extras.map((o) => extraName(o.extra, x, l)).join(", ") : m("tplNone"),
         code_promo: r.promotion?.code ?? "",
         remise: money(r.discountAmount ?? 0),
         total: money(r.totalPrice),

@@ -35,13 +35,11 @@ const optionalText = (max: number) =>
     .optional()
     .transform((s) => s ?? null);
 const clientSelfSchema = z.object({
-  civility: z
-    .enum(["male", "female", ""])
-    .optional()
-    .transform((s) => (s ? s : null)),
+  // Civilité et téléphone obligatoires pour le client (contrat, contact de l'agence).
+  civility: z.enum(["male", "female"], { error: "required" }),
   firstName: z.string().trim().min(1, "required").max(120),
   lastName: z.string().trim().min(1, "required").max(120),
-  phone: optionalPhone,
+  phone,
   whatsapp: optionalPhone.optional().transform((s) => s ?? null),
   city: optionalText(120),
   birthDate: z

@@ -11,13 +11,14 @@ import { canValidateReservation, getReservationForStaff, listReservationsForStaf
 import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
 import { promotionLabel } from "@/lib/promotion-label";
 import { ReservationsTable } from "./reservations-table";
+import { StaffSupplements } from "./staff-supplements";
 import { ReservationActions } from "./reservation-actions";
 import { ExtensionRequests, StaffClientDocuments } from "./extension-requests";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 import { APP_BASE_URL } from "@/server/email";
 import { extraCost, extraName } from "@/lib/pricing";
 
-export type DecideParams = { decide?: string; extension?: string };
+export type DecideParams = { decide?: string; extension?: string; ret?: boolean };
 
 type Base = "/admin" | "/manager";
 
@@ -85,6 +86,8 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     // Documents encore à fournir : le client peut les envoyer en réponse ou les déposer sur sa réservation.
     docs: missingDocs.length ? tw("docsMissing", { list: missingDocs.join(", ") }) : tw("docsOk"),
     link: `${APP_BASE_URL}/${r.locale}/account/reservations/${r.id}`,
+    // En tête du message : WhatsApp affiche l'aperçu de ce lien, donc la photo principale de la voiture.
+    carLink: `${APP_BASE_URL}/${r.locale}/cars/${r.car.id}`,
   };
   const wa = (text: string) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   const more = {
@@ -93,7 +96,11 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     endDate: r.endDate,
     blacklisted: profile?.blacklistedAt ? (profile.blacklistReason ?? "") || "—" : null,
     license: { number: r.driverLicenseNumber ?? profile?.licenseNumber ?? "", expiresOn: r.driverLicenseExpiresOn ?? profile?.licenseExpiresOn ?? "" },
-    whatsapp: phone ? { confirm: wa(tw("confirm", vars)), reminder: wa(tw("reminder", vars)), return: wa(tw("return", vars)) } : null,
+    carMileage: r.car.mileage,
+    reservation: { id: r.id, reference: r.reference, status: r.status, startDate: r.startDate, endDate: r.endDate, name: `${r.driverFirstName} ${r.driverLastName}` },
+    agencySigned: Boolean(r.contractAgencySignature),
+    agentName: session?.user?.name ?? "",
+    whatsapp: phone ? { received: wa(tw("received", vars)), confirm: wa(tw("confirm", vars)), reminder: wa(tw("reminder", vars)), return: wa(tw("return", vars)) } : null,
   };
   const timeline = [
     { label: t("createdAt"), at: r.createdAt },
@@ -113,7 +120,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
         subtitle={<Badge tone={reservationTone[r.status]} dot>{ts(r.status)}</Badge>}
       />
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-4">
+        <div id="reservation-sheet" className="space-y-4">
           <Panel className="grid gap-6 p-6 sm:grid-cols-[200px_1fr]">
             <CarPhoto url={r.car.images[0]?.url} category={r.car.category} color={r.car.colorHex} alt={`${r.car.brand} ${r.car.model}`} />
             <DefinitionList
@@ -166,7 +173,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
               )}
               {r.extras.map((x) => (
                 <div key={x.extraId} className="flex justify-between">
-                  <dt className="text-ink-2">{extraName(x.extra, tx)}{x.pricing === "once" ? <span className="text-xs text-ink-3"> · {tb("once")}</span> : null}</dt>
+                  <dt className="text-ink-2">{extraName(x.extra, tx, locale)}{x.pricing === "once" ? <span className="text-xs text-ink-3"> · {tb("once")}</span> : null}</dt>
                   <dd className="font-semibold text-ink">{formatMoney(extraCost({ price: x.unitPricePerDay, pricing: x.pricing, qty: x.quantity }, r.days), locale)}</dd>
                 </div>
               ))}
@@ -178,8 +185,14 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
                 <dd className="text-2xl font-extrabold text-ink" style={{ fontStretch: "112%" }}>{formatMoney(r.totalPrice, locale)}</dd>
               </div>
             </dl>
+            {r.status === "pending" && canValidate && (
+              <StaffSupplements
+                id={r.id}
+                current={Object.fromEntries(r.extras.filter((x) => x.extra.code === "delivery" || x.extra.code === "collection").map((x) => [x.extra.code, Number(x.unitPricePerDay) * x.quantity]))}
+              />
+            )}
             <div className="mt-6">
-              <ReservationActions id={r.id} status={r.status} internalNote={r.internalNote} canValidate={canValidate} responsible={responsible} more={more} openPickup={openPickup} decide={from.decide === "confirm" || from.decide === "reject" ? from.decide : null} />
+              <ReservationActions id={r.id} status={r.status} internalNote={r.internalNote} canValidate={canValidate} responsible={responsible} more={more} openPickup={openPickup} openReturn={Boolean(from.ret)} decide={from.decide === "confirm" || from.decide === "reject" ? from.decide : null} />
             </div>
           </Panel>
           {extensionRows.length > 0 && (

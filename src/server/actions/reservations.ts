@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db";
-import { agencies, auditLogs, cars, clientProfiles, clientPromotions, extras, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus } from "@/db/schema";
+import { agencies, auditLogs, cars, clientProfiles, clientPromotions, extras, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus, carInspections } from "@/db/schema";
 import { bookingProfileSchema, guestClientSchema, reservationSchema } from "@/lib/validation";
 import { auth, signIn } from "@/auth";
 import { mintBookingToken } from "@/server/booking-token";
@@ -67,7 +67,7 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
     returnAgency: r.returnPlace ?? `${r.returnAgency.city}, ${r.returnAgency.name}`,
     returnAddress: r.returnPlace ? tb("placeHint") : r.returnAgency.address,
     driver: r.withDriver ? tb("yesDriver") : null,
-    extras: r.extras.map((x) => extraName(x.extra, tx)).join(", ") || null,
+    extras: r.extras.map((x) => extraName(x.extra, tx, l)).join(", ") || null,
     total: formatMoney(r.totalPrice, l),
     deposit: formatMoney(r.deposit, l),
     reason,
@@ -172,7 +172,7 @@ export async function createReservation(
     const carPromo = activePromoPercent(car, r.startDate);
     const dailyPrice = promoPrice(car.dailyPrice, carPromo);
     const chosen = r.extras.length
-      ? await db.select().from(extras).where(and(inArray(extras.id, r.extras), eq(extras.isActive, true)))
+      ? await db.select().from(extras).where(and(inArray(extras.id, r.extras), eq(extras.isActive, true), eq(extras.staffOnly, false)))
       : [];
     const extrasTotal = extrasCost(chosen.map((x) => ({ price: x.pricePerDay, pricing: x.pricing })), days);
     const bookingCfg = await getBookingSettings();
@@ -341,6 +341,16 @@ export async function transitionReservation(
         .set({ licenseNumber: lic.data.number, licenseExpiresOn: lic.data.expiresOn })
         .where(eq(clientProfiles.userId, cur.clientId));
     }
+    // État des lieux obligatoire : de départ avant de confirmer, de retour avant d'enregistrer la restitution.
+    if (action === "confirm" || action === "return") {
+      const kind = action === "confirm" ? "departure" : "return";
+      const [ins] = await db
+        .select({ id: carInspections.id })
+        .from(carInspections)
+        .where(and(eq(carInspections.reservationId, id), eq(carInspections.kind, kind)))
+        .limit(1);
+      if (!ins) return { ok: false, error: action === "confirm" ? "inspection_departure_required" : "inspection_return_required" };
+    }
     if (action === "confirm") Object.assign(patch, { confirmedAt: now, handledBy: staff.id });
     if (action === "reject") Object.assign(patch, { handledBy: staff.id, cancelReason: opts.reason?.trim() || null, cancelledAt: now });
     if (action === "pickup") Object.assign(patch, { pickedUpAt: now });
@@ -394,7 +404,7 @@ export async function checkPromoCode(input: { code: string; carId: string; start
   const promo = await findApplicablePromotion(input.code, input.startDate, days, clientId, { trustRestricted: !clientId });
   if (!promo) return { ok: false as const };
   const ids = input.extras.filter((n) => Number.isInteger(n)).slice(0, 10);
-  const chosen = ids.length ? await db.select().from(extras).where(and(inArray(extras.id, ids), eq(extras.isActive, true))) : [];
+  const chosen = ids.length ? await db.select().from(extras).where(and(inArray(extras.id, ids), eq(extras.isActive, true), eq(extras.staffOnly, false))) : [];
   const driver = input.withDriver ? (await getBookingSettings()).driverPricePerDay * days : 0;
   const subtotal = promoPrice(car.dailyPrice, activePromoPercent(car, input.startDate)) * days + extrasCost(chosen.map((x) => ({ price: x.pricePerDay, pricing: x.pricing })), days) + driver;
   return { ok: true as const, code: promo.code, label: promotionLabel(promo), discount: computeDiscount(promo, subtotal) };

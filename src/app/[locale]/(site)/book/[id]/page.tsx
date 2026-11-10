@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { auth, socialProviders } from "@/auth";
 import { db } from "@/db";
 import { clientProfiles, extras, users } from "@/db/schema";
@@ -13,6 +13,7 @@ import { getBookingSettings } from "@/server/app-settings";
 import { getSiteSettings, pageText } from "@/server/site-settings";
 import { defaultPageText } from "@/lib/site-page-defaults";
 import { BookingForm } from "./booking-form";
+import { extraName } from "@/lib/pricing";
 import { todayISO } from "@/lib/utils";
 import { PROMO_COOKIE } from "@/lib/promo-cookie";
 
@@ -52,7 +53,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
   const client = session?.user?.role === "client" ? session.user : null;
   const [agencyRows, extraRows, booked, profile, promos, booking, site] = await Promise.all([
     listAgencies(),
-    db.select().from(extras).where(eq(extras.isActive, true)).orderBy(asc(extras.sortOrder), asc(extras.id)),
+    db.select().from(extras).where(and(eq(extras.isActive, true), eq(extras.staffOnly, false))).orderBy(asc(extras.sortOrder), asc(extras.id)),
     getBookedRanges(car.id),
     client
       ? db
@@ -115,7 +116,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
           description: car.description,
         }}
         agencies={agencyRows.map((a) => ({ id: a.id, label: `${a.city} · ${a.name}`, address: a.address }))}
-        extras={extraRows.map((x) => ({ id: x.id, name: x.name ?? (tx.has(x.code as "gps") ? tx(x.code as "gps") : x.code), price: x.pricePerDay, pricing: x.pricing }))}
+        extras={extraRows.map((x) => ({ id: x.id, name: extraName(x, tx, locale), price: x.pricePerDay, pricing: x.pricing }))}
         driverPricePerDay={booking.driverPricePerDay}
         booked={booked}
         initial={{

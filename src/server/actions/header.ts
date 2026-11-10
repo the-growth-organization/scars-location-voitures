@@ -34,6 +34,24 @@ export async function teamPresence(): Promise<ActionResult<TeamMember[]>> {
   }
 }
 
+export type OnlineClient = { id: string; name: string; photoUrl: string | null; city: string | null; lastSeen: string };
+
+/** Clients connectés en ce moment (actifs depuis moins de 5 min) : seuls ceux-là sont listés. */
+export async function onlineClients(): Promise<ActionResult<OnlineClient[]>> {
+  try {
+    await assertRole(["admin", "manager"]);
+    const res = await db.execute<{ id: string; name: string | null; image: string | null; city: string | null; last_seen_at: string }>(sql`
+      SELECT u.id, COALESCE(NULLIF(trim(cp.first_name || ' ' || cp.last_name), ''), u.name, u.phone) AS name, u.image, cp.city, u.last_seen_at
+      FROM users u LEFT JOIN client_profiles cp ON cp.user_id = u.id
+      WHERE u.role = 'client' AND u.status = 'active' AND u.deleted_at IS NULL
+        AND u.last_seen_at > now() - interval '5 minutes'
+      ORDER BY u.last_seen_at DESC LIMIT 100`);
+    return { ok: true, data: res.rows.map((r) => ({ id: r.id, name: r.name ?? "—", photoUrl: r.image, city: r.city, lastSeen: new Date(r.last_seen_at).toISOString() })) };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
 export type NotificationKind = "booking" | "rental" | "available" | "extension" | "manager" | "deal" | "car";
 export type NotificationItem = { key: string; kind: NotificationKind; at: string; who: string; what: string; href: string; unread: boolean };
 

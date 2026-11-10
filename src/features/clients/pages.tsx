@@ -1,4 +1,6 @@
-import { CalendarClock, Handshake, IdCard, Plus, ShieldBan, FileBadge } from "lucide-react";
+import { CalendarClock, Handshake, History, IdCard, Plus, ShieldBan, FileBadge } from "lucide-react";
+import { clientHistory } from "@/server/queries/client-space";
+import { ClientHistoryList } from "@/features/account/client-history";
 import { DeleteOneButton } from "@/components/delete-confirm";
 import { StaffClientDocuments } from "@/features/reservations/extension-requests";
 import { latestClientDocuments } from "@/server/queries/client-documents";
@@ -18,7 +20,7 @@ import { BlacklistActions } from "./blacklist";
 import { ClientsTable, segmentTone } from "./clients-table";
 
 type Base = "/admin" | "/manager";
-const TABS = ["infos", "rentals", "deals", "documents"] as const;
+const TABS = ["infos", "rentals", "deals", "documents", "history"] as const;
 type Tab = (typeof TABS)[number];
 export const parseClientTab = (v: unknown): Tab => (TABS.includes(v as Tab) ? (v as Tab) : "infos");
 
@@ -59,7 +61,9 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
   const path = `${base}/clients/${id}`;
 
   let body: React.ReactNode;
-  if (tab === "documents") {
+  if (tab === "history") {
+    body = <ClientHistoryList events={await clientHistory(id)} locale={locale} reservationsBase={`${base}/reservations`} />;
+  } else if (tab === "documents") {
     body = <StaffClientDocuments docs={await latestClientDocuments(id)} />;
   } else if (tab === "rentals") {
     body = <RentalsTab rows={rows} reservationsBase={`${base}/reservations`} showHandler />;
@@ -109,6 +113,7 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
     { id: "rentals" as const, label: t("tabRentals", { count: rows.length }), Icon: CalendarClock },
     { id: "deals" as const, label: t("tabDeals"), Icon: Handshake },
     { id: "documents" as const, label: t("tabDocuments"), Icon: FileBadge },
+    { id: "history" as const, label: t("tabHistory"), Icon: History },
   ];
 
   return (

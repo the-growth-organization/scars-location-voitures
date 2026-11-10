@@ -1,13 +1,14 @@
 "use client";
 
 /**
- * Exports côté navigateur : PDF, CSV, Word (.docx), PowerPoint (.pptx), JSON, XML, TXT.
+ * Exports côté navigateur : PDF, Excel (.xlsx), CSV, Word (.docx), PowerPoint (.pptx), JSON, XML, TXT.
  * Les bibliothèques lourdes sont chargées seulement au moment de l'export.
  */
-export const EXPORT_FORMATS = ["pdf", "csv", "docx", "pptx", "json", "xml", "txt"] as const;
+export const EXPORT_FORMATS = ["pdf", "xlsx", "csv", "docx", "pptx", "json", "xml", "txt"] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 export const FORMAT_LABEL: Record<ExportFormat, string> = {
   pdf: "PDF",
+  xlsx: "Excel (.xlsx)",
   csv: "CSV",
   docx: "DOC (Word)",
   pptx: "PPT (PowerPoint)",
@@ -43,9 +44,53 @@ const csvCell = (s: string) => `"${s.replace(/"/g, '""')}"`;
 const needsUnicodeRendering = (t: ExportTable) =>
   [t.title, t.subtitle ?? "", ...t.columns.map((c) => c.label), ...t.rows.flat()].some((s) => /[^\u0000-ɏ–-…]/.test(s));
 
+/** Classeur Excel (.xlsx) minimal : une feuille, en-têtes en gras, cellules texte (ou nombre quand c'en est un). */
+async function buildXlsx(t: ExportTable): Promise<Blob> {
+  const { default: JSZip } = await import("jszip");
+  const col = (i: number) => {
+    let s = "";
+    for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+    return s;
+  };
+  const cell = (v: string, r: number, c: number, header = false) => {
+    const ref = `${col(c)}${r}`;
+    if (!header && /^-?\d+(\.\d+)?$/.test(v.trim()) && v.trim().length < 15) return `<c r="${ref}"><v>${v.trim()}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${header ? ' s="1"' : ""}><is><t xml:space="preserve">${xmlEscape(v ?? "")}</t></is></c>`;
+  };
+  const rows = [t.columns.map((c) => c.label), ...t.rows];
+  const sheetData = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => cell(String(v ?? ""), ri + 1, ci, ri === 0)).join("")}</row>`).join("");
+  const widths = t.columns.map((c, i) => Math.min(60, Math.max(10, ...rows.map((r) => String(r[i] ?? "").length + 2))));
+  const zip = new JSZip();
+  zip.file(
+    "[Content_Types].xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+  );
+  zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+  const sheetName = xmlEscape(t.title.replace(/[\\/?*[\]:]/g, " ").slice(0, 31) || "Export");
+  zip.file(
+    "xl/workbook.xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView${t.rtl ? ' rightToLeft="1"' : ""}/></bookViews><sheets><sheet name="${sheetName}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+  );
+  zip.file(
+    "xl/_rels/workbook.xml.rels",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+  );
+  zip.file(
+    "xl/styles.xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`,
+  );
+  zip.file(
+    "xl/worksheets/sheet1.xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${t.rtl ? ' rightToLeft="1"' : ""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${sheetData}</sheetData><autoFilter ref="A1:${col(Math.max(0, t.columns.length - 1))}${rows.length}"/></worksheet>`,
+  );
+  return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
 export async function exportTable(t: ExportTable, format: ExportFormat): Promise<void> {
   const base = t.filename.replace(/[^\p{L}\p{N}_-]+/gu, "-");
   switch (format) {
+    case "xlsx":
+      return download(await buildXlsx(t), `${base}.xlsx`);
     case "csv": {
       const lines = [t.columns.map((c) => csvCell(c.label)).join(","), ...t.rows.map((r) => r.map(csvCell).join(","))];
       return download(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), `${base}.csv`);

@@ -255,7 +255,8 @@
     "existingAccountLogin": "이 정보로 된 계정이 이미 있습니다. 로그인하여 예약을 확인하세요.",
     "loginToFollow": "로그인하여 예약 확인",
     "delivery": "배송",
-    "placeHint": "이 도시 안에서 지점과 합의한 주소로 차량을 배송합니다."
+    "placeHint": "이 도시 안에서 지점과 합의한 주소로 차량을 배송합니다.",
+    "differentReturn": "다른 반납 장소"
   },
   "Extras": {
     "child_seat": "어린이 카시트",
@@ -345,7 +346,10 @@
       "password_set": "비밀번호 설정"
     },
     "tabDocuments": "여행 서류",
-    "travelDocsTitle": "내 여행 서류"
+    "travelDocsTitle": "내 여행 서류",
+    "contractPdf": "계약서 (PDF)",
+    "contractToSign": "대리점이 렌트 계약서에 서명했습니다. 키 인도를 완료하려면 고객님도 서명해 주세요.",
+    "signContract": "계약서 서명"
   },
   "Auth": {
     "loginTitle": "로그인",
@@ -432,7 +436,8 @@
     "contract": "계약서",
     "extras": "추가 옵션",
     "seo": "SEO",
-    "allCars": "전체 차량"
+    "allCars": "전체 차량",
+    "backup": "백업"
   },
   "Managers": {
     "title": "매니저",
@@ -661,7 +666,9 @@
     "selectAll": "모두 선택",
     "selectRow": "행 선택",
     "bulkHint": "일괄 작업: 행을 선택하세요",
-    "bulkLabel": "일괄 작업"
+    "bulkLabel": "일괄 작업",
+    "exportRow": "이 행 내보내기",
+    "exportSelection": "선택 항목 내보내기 ({count})"
   },
   "Fleet": {
     "title": "차량 관리",
@@ -736,7 +743,8 @@
       "available": "이용 가능",
       "rented": "렌탈 중",
       "maintenance": "수리 중",
-      "deactivated": "비활성"
+      "deactivated": "비활성",
+      "pending": "미확정 예약"
     },
     "managers": "매니저",
     "tabStats": "통계",
@@ -839,7 +847,8 @@
     "removeFromAgency": "지점에서 제외",
     "viewMode": "보기",
     "viewTable": "표",
-    "viewCalendar": "달력"
+    "viewCalendar": "달력",
+    "viewTimeline": "타임라인"
   },
   "Reservations": {
     "title": "예약",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "확정 안내",
       "reminder": "전날 알림",
-      "return": "반납"
+      "return": "반납",
+      "received": "요청 접수"
     },
     "blacklistedClient": "블랙리스트 고객:",
     "licenseTitle": "운전면허 확인",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "수락",
     "refuseExtension": "거절",
-    "clientDocuments": "고객 서류"
+    "clientDocuments": "고객 서류",
+    "agencySignTitle": "지점 서명",
+    "agencySignHint": "키를 인도하면 지점을 대표해 계약서에 서명합니다. 이후 고객에게 서명을 요청합니다.",
+    "agencySigner": "서명자: {name}",
+    "pickedUpSigned": "키 인도 완료: 지점이 서명했으며 고객에게 서명을 요청했습니다.",
+    "confirmInspectionTitle": "출발 차량 점검",
+    "confirmInspectionSubmit": "저장하고 예약 확정",
+    "returnInspectionTitle": "반납 차량 점검",
+    "returnInspectionSubmit": "저장하고 반납 처리",
+    "contractPdf": "계약서 PDF",
+    "reservationPdf": "예약 PDF",
+    "bulkConfirm": "확정",
+    "bulkReject": "거절",
+    "bulkConfirmTitle": "예약 {count}건 확정",
+    "bulkRejectTitle": "예약 {count}건 거절",
+    "bulkConfirmHint": "예약마다 출발 점검(주행거리, 연료, 손상)을 입력하세요. 사진과 서명은 예약 페이지에서 추가할 수 있습니다.",
+    "bulkConfirmed": "예약 {count}건 확정됨",
+    "bulkRejected": "예약 {count}건 거절됨",
+    "inspMileage": "주행거리",
+    "inspFuel": "연료",
+    "inspDamages": "확인된 손상"
   },
   "Status": {
     "pending": "대기 중",
@@ -913,7 +943,8 @@
     "ongoing": "대여 중",
     "completed": "완료",
     "cancelled": "취소됨",
-    "rejected": "거절됨"
+    "rejected": "거절됨",
+    "pendingClient": "예약 대기 중"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "확인 문구가 일치하지 않습니다.",
     "delete_self": "자신의 계정은 삭제할 수 없습니다.",
     "already_signed": "이 계약은 이미 서명되었습니다.",
-    "mismatch": "두 비밀번호가 일치하지 않습니다."
+    "mismatch": "두 비밀번호가 일치하지 않습니다.",
+    "supplement_locked": "예약이 이미 확정되어 추가 요금을 변경할 수 없습니다.",
+    "inspection_departure_required": "먼저 출발 점검을 입력하세요.",
+    "inspection_return_required": "먼저 반납 점검을 입력하세요."
   },
   "About": {
     "title": "잘 관리된 차량을 갖춘 모로코 렌터카",
@@ -1656,7 +1690,8 @@
       "renting": "렌탈 중",
       "negotiating": "협상 중",
       "rented": "이용 경험 있음",
-      "never": "이용 경험 없음"
+      "never": "이용 경험 없음",
+      "toConfirm": "확인 대기 예약"
     },
     "addedBy": "등록자",
     "addedOn": "등록일",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, other {고객 #명 비활성화됨}}",
     "bulkDeactivateTitle": "{count, plural, other {고객 #명 비활성화}}",
     "bulkDeactivateReason": "비활성화 사유",
-    "tabDocuments": "여행 서류"
+    "tabDocuments": "여행 서류",
+    "tabHistory": "기록"
   },
   "Appointments": {
     "title": "예정된 약속",
@@ -1879,7 +1915,8 @@
     "social_x": "X(Twitter) 페이지",
     "social_tiktok": "TikTok 페이지",
     "topBarNote": "상단 바 문구",
-    "topBarNoteLabel": "상단 바 왼쪽 ‘연중무휴 · 24시간 영업’ 옆에 표시"
+    "topBarNoteLabel": "상단 바 왼쪽 ‘연중무휴 · 24시간 영업’ 옆에 표시",
+    "social_linkedin": "LinkedIn 페이지"
   },
   "TopBar": {
     "always": "연중무휴 · 24시간 영업"
@@ -2072,11 +2109,13 @@
     "occupancy": "가동률: {percent}%",
     "count": "차량 {cars}대 · 예약 {bookings}건",
     "status": {
-      "pending": "대기",
+      "pending": "미확정",
       "confirmed": "확정",
       "ongoing": "이용 중",
       "completed": "완료"
-    }
+    },
+    "deactivated": "비활성",
+    "pickDay": "날짜를 클릭하면 각 차량의 상태가 표시됩니다."
   },
   "Contract": {
     "title": "렌트 계약서",
@@ -2180,7 +2219,9 @@
     "signHint": "손가락이나 마우스로 상자 안에 서명하세요.",
     "close": "닫기",
     "signerName": "서명자 이름",
-    "saveSignature": "서명 저장"
+    "saveSignature": "서명 저장",
+    "printOnly": "인쇄",
+    "downloadPdf": "PDF 다운로드"
   },
   "AlertSettings": {
     "title": "알림",
@@ -2243,14 +2284,19 @@
       "kmLeft": "{km}km 남음",
       "kmOver": "{km}km 초과"
     },
-    "markAllRead": "모두 읽음"
+    "markAllRead": "모두 읽음",
+    "clientsOnline": "접속 중인 고객",
+    "clientsOnlineCount": "{count, plural, other {#명 접속 중}}",
+    "noClientsOnline": "현재 접속 중인 고객이 없습니다.",
+    "activeAgo": "{when} 활동"
   },
   "WhatsApp": {
-    "confirm": "{name} 님, 예약 {reference}이(가) 확정되었습니다 ✅\n🚗 {car}\n📅 {start} ~ {end}\n📍 인수: {agency}\n📍 반납: {returnAgency}\n💰 합계: {total}\n\n{docs}\n\n예약: {link}",
+    "confirm": "{carLink}\n\n{name} 님, 예약 {reference}이(가) 확정되었습니다.\n차량: {car}\n{start} ~ {end}\n인수: {agency}\n반납: {returnAgency}\n합계: {total}\n\n{docs}\n\n예약: {link}",
     "reminder": "{name}님, 내일({start}) {agency}에서 {car} 렌트가 시작됩니다. 운전면허증과 신분증을 지참해 주세요. 내일 뵙겠습니다!",
     "return": "{name}님, {car} 렌트가 {end}에 종료됩니다. {returnAgency}에 같은 연료량으로 반납해 주세요. 연장이 필요하면 이 메시지에 답장해 주세요.",
     "docsMissing": "여기로 보내 주시거나 예약 페이지에 올려 주세요: {list}.",
-    "docsOk": "서류가 모두 준비되었습니다. 감사합니다!"
+    "docsOk": "서류가 모두 준비되었습니다. 감사합니다!",
+    "received": "{carLink}\n\n{name} 님, {car} 예약 요청 {reference}({start} ~ {end})을 접수했습니다.\n인수: {agency}\n반납: {returnAgency}\n합계: {total}\n\n확인 대기 중이며 곧 연락드리겠습니다.\n예약: {link}"
   },
   "ExtrasAdmin": {
     "title": "추가 옵션",
@@ -2268,7 +2314,12 @@
     "driverPrice": "기사 1일 요금 (MAD)",
     "driverPriceHint": "0 = 견적. 고객에게 표시: 하루 {example}",
     "responseHours": "안내하는 답변 시간 (시간)",
-    "responseHoursHint": "예약 또는 연장 요청 후 고객에게 표시됩니다."
+    "responseHoursHint": "예약 또는 연장 요청 후 고객에게 표시됩니다.",
+    "translations": "번역",
+    "translationsTitle": "번역: {name}",
+    "translationsHint": "각 언어로 고객에게 표시되는 옵션 이름입니다. 비워 두면 프랑스어 이름이 표시됩니다.",
+    "translationsDone": "완료",
+    "staffOnly": "팀이 예약에 추가"
   },
   "SeoAdmin": {
     "title": "SEO 및 공유",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "이용 가능",
-    "pending": "예약됨 (대기 중)",
+    "pending": "미확정 예약",
     "rented": "대여 중",
     "extended": "대여 연장",
     "returned": "반납됨, 다시 이용 가능",
@@ -2302,7 +2353,8 @@
     "autoHint": "대여 중, 연장, 반납 상태는 예약에서 자동으로 업데이트됩니다.",
     "today": "오늘, {date}",
     "range": "2개월 전부터 3개월 후까지",
-    "overdue": "대여 중, 반납 지연 ({date} 예정)"
+    "overdue": "대여 중, 반납 지연 ({date} 예정)",
+    "pendingSince": "미확정 예약 ({date}부터)"
   },
   "Delete": {
     "delete": "삭제",
@@ -2454,5 +2506,56 @@
     "mismatch": "두 비밀번호가 일치하지 않습니다.",
     "save": "비밀번호 저장",
     "logout": "로그아웃"
+  },
+  "Backup": {
+    "title": "데이터 백업",
+    "subtitle": "사이트의 모든 데이터를 JSON 또는 SQL 스냅샷으로 내보내고 해킹이나 데이터 손실 시 복원하세요.",
+    "exportTitle": "내보내기",
+    "exportHint": "모든 테이블: 차량, 지점, 예약, 고객, 계약, 설정, 기록…",
+    "exportJson": "JSON 스냅샷",
+    "exportSql": "SQL 스크립트",
+    "sensitive": "파일에는 개인 정보와 비밀번호 해시가 포함됩니다. 안전한 곳에 보관하고 공유하지 마세요. 사진과 문서는 Cloudinary에 남습니다.",
+    "importTitle": "복원",
+    "importHint": "여기서 내보낸 JSON 스냅샷을 선택하세요. 없는 행만 추가되며 기존 행은 변경되지 않습니다.",
+    "chooseFile": "JSON 파일 선택",
+    "sqlRestore": "SQL 스크립트: 기술자가 npm run db:migrate 후 빈 데이터베이스에서 psql로 실행합니다 (psql \"$DATABASE_URL\" -f backup.sql).",
+    "history": "최근 작업",
+    "noHistory": "아직 백업이 없습니다.",
+    "didExport": "{format} 내보내기",
+    "didImport": "{format} 복원",
+    "confirmTitle": "이 백업을 복원할까요?",
+    "confirmBody": "「{name}」에서 데이터베이스에 없는 데이터가 추가됩니다. 삭제하거나 덮어쓰지 않습니다.",
+    "confirmWord": "복원",
+    "typeToConfirm": "확인하려면 {word}을(를) 입력하세요",
+    "restore": "복원",
+    "restored": "복원 완료: {count}개 행 추가.",
+    "invalid": "올바른 SCar 백업 파일이 아닙니다.",
+    "failed": "복원에 실패했습니다.",
+    "reportTitle": "복원 결과",
+    "reportLine": "{inserted} 추가 / {received} · {failed} 실패",
+    "unknownTables": "건너뛴 테이블(이 버전에 없음): {names}"
+  },
+  "CarShare": {
+    "publish": "게시",
+    "title": "소셜 미디어에 게시",
+    "hint": "Facebook, X, LinkedIn은 차량 링크와 함께 열립니다. Instagram과 TikTok은 문구가 복사되고 사진이 다운로드됩니다(휴대폰에서는 바로 공유).",
+    "caption": "게시물 문구",
+    "defaultCaption": "🚗 {car} {city}에서 렌트 가능, 1일 {price}부터. 온라인 예약:",
+    "copyText": "문구 복사",
+    "downloadPhoto": "사진 다운로드",
+    "readyToPost": "문구가 복사되고 사진이 다운로드되었습니다. {network}에 붙여넣으세요.",
+    "close": "닫기"
+  },
+  "Supplements": {
+    "title": "지점 추가 요금",
+    "hint": "확정 전: 고객에게 차량 배달 또는 회수를 원하는 가격으로 추가합니다. 합계가 업데이트됩니다.",
+    "delivery": "고객에게 차량 배달",
+    "collection": "고객에게서 차량 회수",
+    "price": "가격",
+    "add": "추가",
+    "update": "수정",
+    "remove": "삭제",
+    "saved": "추가 요금이 저장되고 합계가 업데이트되었습니다.",
+    "removed": "추가 요금이 삭제되었습니다."
   }
 }

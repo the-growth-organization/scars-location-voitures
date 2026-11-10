@@ -17,7 +17,7 @@ export function MobileNav({ links, loggedIn, loginLabel, menuLabel }: { links: {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 data-[state=open]:animate-[fade-in_.18s_ease-out]" />
         <Dialog.Content className="fixed inset-y-0 end-0 z-50 flex w-[min(86vw,340px)] flex-col bg-paper p-5 shadow-2xl outline-none data-[state=open]:animate-[fade-in_.2s_ease-out]">
-          <div className="mb-8 flex items-center justify-between">
+          <div className="mb-5 flex items-center justify-between">
             <Logo />
             <Dialog.Close className="grid size-10 place-items-center rounded-full hover:bg-mist" aria-label="×">
               <X className="size-5" />
@@ -25,19 +25,19 @@ export function MobileNav({ links, loggedIn, loginLabel, menuLabel }: { links: {
           </div>
           <Dialog.Title className="sr-only">{menuLabel}</Dialog.Title>
           <Dialog.Description className="sr-only">{menuLabel}</Dialog.Description>
-          <nav className="flex flex-col gap-1">
+          <nav className="scroll-thin -mx-1 flex flex-col gap-0.5 overflow-y-auto px-1">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="display-md rounded-xl px-3 py-3 text-2xl text-ink hover:bg-chalk">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-base font-semibold text-ink hover:bg-chalk">
                 {l.label}
               </Link>
             ))}
             {!loggedIn && (
-              <Link href="/login" onClick={() => setOpen(false)} className="mt-4 rounded-xl bg-majorelle px-4 py-3 text-center font-semibold text-white">
+              <Link href="/login" onClick={() => setOpen(false)} className="mt-3 rounded-lg bg-majorelle px-4 py-2.5 text-center text-sm font-semibold text-white">
                 {loginLabel}
               </Link>
             )}
           </nav>
-          <div className="mt-auto">
+          <div className="mt-auto pt-4">
             <ThemeToggle />
           </div>
         </Dialog.Content>

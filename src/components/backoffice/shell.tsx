@@ -36,6 +36,7 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
     ...(base === "/admin" ? [{ href: `${base}/extras`, label: t("extras"), icon: "extras" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/seo`, label: t("seo"), icon: "seo" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/security`, label: t("security"), icon: "security" as const }] : []),
+    ...(base === "/admin" ? [{ href: `${base}/backup`, label: t("backup"), icon: "backup" as const }] : []),
     ...(base === "/manager" ? [{ href: `${base}/profile`, label: t("profile"), icon: "profile" as const }] : []),
     { href: `${base}/documentation`, label: t("documentation"), icon: "documentation" },
   ];

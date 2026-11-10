@@ -7,8 +7,9 @@ import { Link } from "@/i18n/navigation";
 import { CarPhoto } from "@/components/car-photo";
 import { Badge, EmptyState, reservationTone } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
-import { cn, formatDate, formatDateTime, formatMoney, initials, todayISO } from "@/lib/utils";
+import { cn, formatDate, formatMoney, initials, todayISO } from "@/lib/utils";
 import { clientHistory } from "@/server/queries/client-space";
+import { ClientHistoryList } from "@/features/account/client-history";
 import { SelfProfilePage } from "@/features/profile/self-profile-page";
 import { ClientDocuments } from "@/features/account/recap-actions";
 import { latestClientDocuments } from "@/server/queries/client-documents";
@@ -42,25 +43,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
     const docs = await latestClientDocuments(user.id);
     body = <ClientDocuments docs={Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, { id: d.id, createdAt: d.createdAt }]))} title={t("travelDocsTitle")} />;
   } else if (tab === "history") {
-    const events = await clientHistory(user.id);
-    body = events.length ? (
-      <ol className="space-y-3 border-s border-mist-2 ps-6">
-        {events.map((ev, i) => (
-          <li key={i} className="relative">
-            <span className="absolute -start-[29px] top-1.5 size-2.5 rounded-full bg-majorelle ring-4 ring-chalk" aria-hidden />
-            <p className="text-sm font-semibold text-ink">
-              {t(`ev.${ev.kind}` as "ev.booked", { detail: ev.kind === "document" && ev.detail ? t(`doc.${ev.detail}` as "doc.id_front") : (ev.detail ?? "") })}
-              {ev.reference && ev.reservationId && (
-                <Link href={`/account/reservations/${ev.reservationId}`} className="ms-2 font-mono text-xs text-majorelle hover:underline" dir="ltr">{ev.reference}</Link>
-              )}
-            </p>
-            <p className="text-xs text-ink-3">{formatDateTime(ev.at, locale)}</p>
-          </li>
-        ))}
-      </ol>
-    ) : (
-      <div className="rounded-[22px] border border-dashed border-mist-2"><EmptyState icon={<History />} title={t("historyEmpty")} /></div>
-    );
+    body = <ClientHistoryList events={await clientHistory(user.id)} locale={locale} reservationsBase="/account/reservations" />;
   } else {
     const rows = await db.query.reservations.findMany({
       where: eq(reservations.clientId, user.id),
@@ -77,7 +60,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-lg font-bold text-ink">{r.car.brand} {r.car.model}</p>
-                  <Badge tone={reservationTone[r.status]} dot>{ts(r.status)}</Badge>
+                  <Badge tone={reservationTone[r.status]} dot>{ts(r.status === "pending" ? "pendingClient" : r.status)}</Badge>
                   {r.endDate >= today && ["pending", "confirmed", "ongoing"].includes(r.status) && <Badge tone="info">{t("upcomingBadge")}</Badge>}
                 </div>
                 <p className="mt-1 font-mono text-xs text-ink-3" dir="ltr">{r.reference}</p>

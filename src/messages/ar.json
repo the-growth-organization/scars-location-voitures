@@ -255,7 +255,8 @@
     "existingAccountLogin": "يوجد حساب بهذه المعلومات: سجّل الدخول لمتابعة حجزك.",
     "loginToFollow": "تسجيل الدخول لمتابعة حجزي",
     "delivery": "توصيل",
-    "placeHint": "التوصيل في هذه المدينة، إلى العنوان المتفق عليه مع الوكالة."
+    "placeHint": "التوصيل في هذه المدينة، إلى العنوان المتفق عليه مع الوكالة.",
+    "differentReturn": "مكان إرجاع مختلف"
   },
   "Extras": {
     "child_seat": "مقعد أطفال",
@@ -345,7 +346,10 @@
       "password_set": "تم تعيين كلمة المرور"
     },
     "tabDocuments": "وثائق السفر",
-    "travelDocsTitle": "وثائق السفر الخاصة بي"
+    "travelDocsTitle": "وثائق السفر الخاصة بي",
+    "contractPdf": "العقد (PDF)",
+    "contractToSign": "وقّعت الوكالة على عقد الإيجار. يرجى توقيعه أنت أيضًا لإتمام تسليم المفاتيح.",
+    "signContract": "توقيع العقد"
   },
   "Auth": {
     "loginTitle": "تسجيل الدخول",
@@ -432,7 +436,8 @@
     "contract": "العقد",
     "extras": "الإضافات",
     "seo": "تحسين محركات البحث",
-    "allCars": "كل السيارات"
+    "allCars": "كل السيارات",
+    "backup": "النسخ الاحتياطي"
   },
   "Managers": {
     "title": "المسيّرون",
@@ -661,7 +666,9 @@
     "selectAll": "تحديد الكل",
     "selectRow": "تحديد السطر",
     "bulkHint": "إجراء جماعي: حدّد أسطرًا",
-    "bulkLabel": "إجراء جماعي"
+    "bulkLabel": "إجراء جماعي",
+    "exportRow": "تصدير هذا السطر",
+    "exportSelection": "تصدير المحدد ({count})"
   },
   "Fleet": {
     "title": "أسطول السيارات",
@@ -736,7 +743,8 @@
       "available": "متاحة",
       "rented": "مؤجَّرة",
       "maintenance": "في الإصلاح",
-      "deactivated": "معطَّلة"
+      "deactivated": "معطَّلة",
+      "pending": "حجز غير مؤكد"
     },
     "managers": "المسيّرون",
     "tabStats": "الإحصائيات",
@@ -839,7 +847,8 @@
     "removeFromAgency": "إزالة من الوكالة",
     "viewMode": "العرض",
     "viewTable": "جدول",
-    "viewCalendar": "تقويم"
+    "viewCalendar": "تقويم",
+    "viewTimeline": "المخطط الزمني"
   },
   "Reservations": {
     "title": "الحجوزات",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "التأكيد",
       "reminder": "تذكير قبل يوم",
-      "return": "الإرجاع"
+      "return": "الإرجاع",
+      "received": "تم استلام الطلب"
     },
     "blacklistedClient": "زبون في القائمة السوداء:",
     "licenseTitle": "التحقق من الرخصة",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "قبول",
     "refuseExtension": "رفض",
-    "clientDocuments": "وثائق العميل"
+    "clientDocuments": "وثائق العميل",
+    "agencySignTitle": "توقيع الوكالة",
+    "agencySignHint": "بتسليم المفاتيح، توقّع العقد باسم الوكالة. سيُطلب من العميل توقيعه بعد ذلك.",
+    "agencySigner": "وقّعه {name}",
+    "pickedUpSigned": "تم تسليم المفاتيح: وقّعت الوكالة العقد، ودُعي العميل لتوقيعه.",
+    "confirmInspectionTitle": "حالة السيارة عند الانطلاق",
+    "confirmInspectionSubmit": "حفظ وتأكيد الحجز",
+    "returnInspectionTitle": "حالة السيارة عند الإرجاع",
+    "returnInspectionSubmit": "حفظ وتحديد كمُرجعة",
+    "contractPdf": "العقد PDF",
+    "reservationPdf": "الحجز PDF",
+    "bulkConfirm": "تأكيد",
+    "bulkReject": "رفض",
+    "bulkConfirmTitle": "تأكيد {count, plural, one {الحجز} other {# حجوزات}}",
+    "bulkRejectTitle": "رفض {count, plural, one {الحجز} other {# حجوزات}}",
+    "bulkConfirmHint": "لكل حجز، أدخل حالة الانطلاق (العداد، الوقود، الأضرار). يمكنك إضافة الصور والتوقيع من صفحة الحجز.",
+    "bulkConfirmed": "تم تأكيد {count} حجز",
+    "bulkRejected": "تم رفض {count} حجز",
+    "inspMileage": "العداد",
+    "inspFuel": "الوقود",
+    "inspDamages": "الأضرار الملاحظة"
   },
   "Status": {
     "pending": "قيد الانتظار",
@@ -913,7 +943,8 @@
     "ongoing": "جارٍ",
     "completed": "منتهٍ",
     "cancelled": "ملغى",
-    "rejected": "مرفوض"
+    "rejected": "مرفوض",
+    "pendingClient": "في انتظار الحجز"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "عبارة التأكيد غير مطابقة.",
     "delete_self": "لا يمكنك حذف حسابك.",
     "already_signed": "هذا العقد موقّع مسبقًا.",
-    "mismatch": "كلمتا المرور غير متطابقتين."
+    "mismatch": "كلمتا المرور غير متطابقتين.",
+    "supplement_locked": "الحجز مؤكد بالفعل: لا يمكن تعديل الإضافات.",
+    "inspection_departure_required": "أدخل أولًا حالة الانطلاق.",
+    "inspection_return_required": "أدخل أولًا حالة الإرجاع."
   },
   "About": {
     "title": "وكالة مغربية بسيارات في حالة جيدة",
@@ -1656,7 +1690,8 @@
       "renting": "يستأجر حاليًا",
       "negotiating": "في التفاوض",
       "rented": "سبق أن استأجر",
-      "never": "لم يستأجر أبدًا"
+      "never": "لم يستأجر أبدًا",
+      "toConfirm": "حجز للتأكيد"
     },
     "addedBy": "أضافه",
     "addedOn": "تاريخ الإضافة",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, one {تم تعطيل عميل واحد} other {تم تعطيل # عملاء}}",
     "bulkDeactivateTitle": "{count, plural, one {تعطيل عميل واحد} other {تعطيل # عملاء}}",
     "bulkDeactivateReason": "سبب التعطيل",
-    "tabDocuments": "وثائق السفر"
+    "tabDocuments": "وثائق السفر",
+    "tabHistory": "السجل"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1879,7 +1915,8 @@
     "social_x": "صفحة X (تويتر)",
     "social_tiktok": "صفحة تيك توك",
     "topBarNote": "عبارة الشريط العلوي",
-    "topBarNoteLabel": "تظهر يسار الشريط بجانب «مفتوح 24/24 · 7/7»"
+    "topBarNoteLabel": "تظهر يسار الشريط بجانب «مفتوح 24/24 · 7/7»",
+    "social_linkedin": "صفحة LinkedIn"
   },
   "TopBar": {
     "always": "مفتوح 24/24 · 7/7"
@@ -2072,11 +2109,13 @@
     "occupancy": "نسبة الإشغال: {percent}%",
     "count": "{cars} سيارات · {bookings} حجوزات",
     "status": {
-      "pending": "في الانتظار",
+      "pending": "غير مؤكدة",
       "confirmed": "مؤكَّد",
       "ongoing": "جارٍ",
       "completed": "منتهٍ"
-    }
+    },
+    "deactivated": "معطّلة",
+    "pickDay": "انقر على يوم لعرض حالة كل سيارة."
   },
   "Contract": {
     "title": "عقد الكراء",
@@ -2180,7 +2219,9 @@
     "signHint": "وقّع داخل الإطار بإصبعك أو بالفأرة.",
     "close": "إغلاق",
     "signerName": "اسم الموقّع",
-    "saveSignature": "حفظ التوقيع"
+    "saveSignature": "حفظ التوقيع",
+    "printOnly": "طباعة",
+    "downloadPdf": "تنزيل PDF"
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2243,14 +2284,19 @@
       "kmLeft": "تبقّى {km} كلم",
       "kmOver": "تجاوز بـ {km} كلم"
     },
-    "markAllRead": "تعليم الكل كمقروء"
+    "markAllRead": "تعليم الكل كمقروء",
+    "clientsOnline": "العملاء المتصلون",
+    "clientsOnlineCount": "{count, plural, =0 {لا أحد} one {متصل واحد} other {# متصلون}}",
+    "noClientsOnline": "لا يوجد عميل متصل الآن.",
+    "activeAgo": "نشط {when}"
   },
   "WhatsApp": {
-    "confirm": "مرحبًا {name}، تم تأكيد حجزك {reference} ✅\n🚗 {car}\n📅 من {start} إلى {end}\n📍 الاستلام: {agency}\n📍 الإرجاع: {returnAgency}\n💰 المجموع: {total}\n\n{docs}\n\nحجزك: {link}",
+    "confirm": "{carLink}\n\nمرحبًا {name}، تم تأكيد حجزك {reference}.\nالسيارة: {car}\nمن {start} إلى {end}\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\n{docs}\n\nحجزك: {link}",
     "reminder": "مرحبًا {name}، تذكير: يبدأ كراء {car} غدًا ({start}) في {agency}. لا تنسَ رخصة السياقة وبطاقة الهوية. إلى الغد!",
     "return": "مرحبًا {name}، ينتهي كراء {car} في {end}. الإرجاع في {returnAgency} بنفس مستوى الوقود. تريد التمديد؟ أجب على هذه الرسالة.",
     "docsMissing": "المرجو إرسال ما يلي هنا (أو إيداعه في حجزك): {list}.",
-    "docsOk": "وثائقك كاملة، شكرًا!"
+    "docsOk": "وثائقك كاملة، شكرًا!",
+    "received": "{carLink}\n\nمرحبًا {name}، توصلنا بطلب حجزك {reference} لسيارة {car} من {start} إلى {end}.\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\nالطلب في انتظار التأكيد، وسنعود إليك قريبًا جدًا.\nحجزك: {link}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2268,7 +2314,12 @@
     "driverPrice": "سعر السائق لليوم (درهم)",
     "driverPriceHint": "0 = حسب العرض. يظهر للعميل: {example} لليوم.",
     "responseHours": "أجل الرد المعلن (بالساعات)",
-    "responseHoursHint": "يظهر للعميل بعد طلب الحجز أو التمديد."
+    "responseHoursHint": "يظهر للعميل بعد طلب الحجز أو التمديد.",
+    "translations": "الترجمات",
+    "translationsTitle": "الترجمات: {name}",
+    "translationsHint": "اسم الإضافة كما يظهر للعميل بكل لغة. إذا تُرك فارغًا يظهر الاسم الفرنسي.",
+    "translationsDone": "تم",
+    "staffOnly": "يضيفه الفريق إلى الحجز"
   },
   "SeoAdmin": {
     "title": "تحسين محركات البحث والمشاركة",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "متاحة",
-    "pending": "محجوزة (قيد الانتظار)",
+    "pending": "حجز غير مؤكد",
     "rented": "مكتراة",
     "extended": "كراء ممدّد",
     "returned": "أُرجعت، متاحة من جديد",
@@ -2302,7 +2353,8 @@
     "autoHint": "المكتراة والممدّدة والمُرجعة تُحدَّث تلقائيًا من الحجوزات.",
     "today": "اليوم، {date}",
     "range": "من شهرين قبل إلى 3 أشهر بعد",
-    "overdue": "مكتراة، الإرجاع متأخر (كان مقررًا في {date})"
+    "overdue": "مكتراة، الإرجاع متأخر (كان مقررًا في {date})",
+    "pendingSince": "حجز غير مؤكد (ابتداءً من {date})"
   },
   "Delete": {
     "delete": "حذف",
@@ -2454,5 +2506,56 @@
     "mismatch": "كلمتا المرور غير متطابقتين.",
     "save": "حفظ كلمة المرور",
     "logout": "تسجيل الخروج"
+  },
+  "Backup": {
+    "title": "النسخ الاحتياطي للبيانات",
+    "subtitle": "صدّر جميع بيانات الموقع (لقطة JSON أو SQL) واستعدها في حال الاختراق أو فقدان قاعدة البيانات.",
+    "exportTitle": "تصدير",
+    "exportHint": "جميع الجداول: السيارات والوكالات والحجوزات والعملاء والعقود والإعدادات والسجل…",
+    "exportJson": "لقطة JSON",
+    "exportSql": "سكربت SQL",
+    "sensitive": "يحتوي الملف على بيانات شخصية وبصمات كلمات المرور: احفظه في مكان آمن ولا تشاركه. تبقى الصور والوثائق على Cloudinary.",
+    "importTitle": "استعادة",
+    "importHint": "اختر لقطة JSON مُصدّرة من هنا. تُضاف الأسطر الناقصة ولا تُعدَّل الأسطر الموجودة أبدًا.",
+    "chooseFile": "اختر ملف JSON",
+    "sqlRestore": "سكربت SQL: يُنفّذه تقني على قاعدة فارغة عبر psql ‏(psql \"$DATABASE_URL\" -f backup.sql) بعد npm run db:migrate.",
+    "history": "آخر العمليات",
+    "noHistory": "لا توجد نسخة احتياطية بعد.",
+    "didExport": "تصدير {format}",
+    "didImport": "استعادة {format}",
+    "confirmTitle": "استعادة هذه النسخة؟",
+    "confirmBody": "ستُضاف بيانات «{name}» غير الموجودة في القاعدة. لا يُحذف أو يُستبدل شيء.",
+    "confirmWord": "استعادة",
+    "typeToConfirm": "اكتب {word} للتأكيد",
+    "restore": "استعادة",
+    "restored": "اكتملت الاستعادة: أُضيف {count} سطرًا.",
+    "invalid": "هذا الملف ليس نسخة SCar صالحة.",
+    "failed": "فشلت الاستعادة.",
+    "reportTitle": "نتيجة الاستعادة",
+    "reportLine": "{inserted} مضافة / {received} · {failed} فاشلة",
+    "unknownTables": "جداول متجاهلة (غير موجودة في هذا الإصدار): {names}"
+  },
+  "CarShare": {
+    "publish": "نشر",
+    "title": "النشر على الشبكات الاجتماعية",
+    "hint": "تُفتح فيسبوك وX ولينكدإن مع رابط السيارة. في إنستغرام وتيك توك يُنسخ النص وتُنزَّل الصورة (أو تُشارك مباشرة من الهاتف).",
+    "caption": "نص المنشور",
+    "defaultCaption": "🚗 {car} متاحة للإيجار في {city}، ابتداءً من {price} / اليوم. احجز عبر الإنترنت:",
+    "copyText": "نسخ النص",
+    "downloadPhoto": "تنزيل الصورة",
+    "readyToPost": "تم نسخ النص وتنزيل الصورة: الصقهما في {network}.",
+    "close": "إغلاق"
+  },
+  "Supplements": {
+    "title": "إضافات الوكالة",
+    "hint": "قبل التأكيد: توصيل السيارة إلى العميل أو استلامها منه بالسعر الذي تحدده. يُحدَّث المجموع.",
+    "delivery": "توصيل السيارة إلى العميل",
+    "collection": "استلام السيارة من العميل",
+    "price": "السعر",
+    "add": "إضافة",
+    "update": "تعديل",
+    "remove": "إزالة",
+    "saved": "تم حفظ الإضافة وتحديث المجموع.",
+    "removed": "تمت إزالة الإضافة."
   }
 }

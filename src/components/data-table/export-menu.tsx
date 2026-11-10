@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<ExportFormat, typeof FileText> = {
   pdf: FileDown,
+  xlsx: FileSpreadsheet,
   csv: FileSpreadsheet,
   docx: FileType2,
   pptx: Presentation,
@@ -18,7 +19,7 @@ const ICONS: Record<ExportFormat, typeof FileText> = {
   txt: FileText,
 };
 
-/** Menu "Exporter" : PDF, CSV, DOC, PPT, JSON, XML, TXT. */
+/** Menu "Exporter" : PDF, Excel, CSV, DOC, PPT, JSON, XML, TXT. */
 export function ExportMenu({
   onExport,
   trigger,

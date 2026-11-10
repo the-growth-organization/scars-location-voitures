@@ -181,7 +181,7 @@ export function ProfileForm({
           <div className="grid gap-5 sm:grid-cols-2">
             {role === "client" && (
               <>
-                <Field label={tm("civility")} className="sm:col-span-2">
+                <Field label={tm("civility")} required error={msg(errors.civility)} className="sm:col-span-2">
                   {(p) => (
                     <Select {...p} value={v.civility} onChange={(x) => set("civility", x.target.value as Values["civility"])}>
                       <option value="">—</option>
@@ -207,7 +207,7 @@ export function ProfileForm({
                 {(p) => <Input {...p} type="email" dir="ltr" value={v.email} onChange={(x) => set("email", x.target.value)} autoComplete="email" />}
               </Field>
             )}
-            <Field label={tm("phone")} required={role === "manager"} error={msg(errors.phone)}>
+            <Field label={tm("phone")} required={role === "manager" || role === "client"} error={msg(errors.phone)}>
               {(p) => <PhoneInput {...p} value={v.phone} onChange={(x) => set("phone", x)} />}
             </Field>
             {role === "client" && (

@@ -75,6 +75,8 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
   const [pending, start] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [v, setV] = useState({ ...initial, withDriver: false, flightNumber: "", clientNote: "", pickupPlace: "", returnPlace: "" });
+  // Case « lieu de retour différent » : sinon la voiture est rendue au lieu de départ.
+  const [diffReturn, setDiffReturn] = useState(initial.returnAgencyId !== initial.pickupAgencyId);
   const [p, setP] = useState<Profile | null>(profile);
   const [identify, setIdentify] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
@@ -237,26 +239,39 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
                   value={v.pickupPlace || agencyLabel(v.pickupAgencyId)}
                   onChange={(val) => {
                     const ag = agencies.find((x) => x.label === val);
-                    const sameReturn = v.returnPlace === v.pickupPlace && v.returnAgencyId === v.pickupAgencyId;
+                    const sameReturn = !diffReturn || (v.returnPlace === v.pickupPlace && v.returnAgencyId === v.pickupAgencyId);
                     const next = ag ? { pickupAgencyId: ag.id, pickupPlace: "" } : { pickupAgencyId: initial.pickupAgencyId, pickupPlace: val };
                     setV((s) => ({ ...s, ...next, ...(sameReturn ? { returnAgencyId: next.pickupAgencyId, returnPlace: next.pickupPlace } : {}) }));
                   }}
                 />
               )}
             </Field>
-            <Field label={t("returnAgency")} required hint={v.returnPlace ? t("placeHint") : agencies.find((x) => x.id === v.returnAgencyId)?.address}>
-              {(f) => (
-                <LocationCombobox
-                  {...f}
-                  agencies={agencies}
-                  value={v.returnPlace || agencyLabel(v.returnAgencyId)}
-                  onChange={(val) => {
-                    const ag = agencies.find((x) => x.label === val);
-                    setV((s) => ({ ...s, ...(ag ? { returnAgencyId: ag.id, returnPlace: "" } : { returnAgencyId: initial.returnAgencyId, returnPlace: val }) }));
-                  }}
-                />
-              )}
-            </Field>
+            <div className="flex items-end pb-1">
+              <Checkbox
+                checked={diffReturn}
+                onChange={(e) => {
+                  const on = e.target.checked;
+                  setDiffReturn(on);
+                  if (!on) setV((s) => ({ ...s, returnAgencyId: s.pickupAgencyId, returnPlace: s.pickupPlace }));
+                }}
+                label={t("differentReturn")}
+              />
+            </div>
+            {diffReturn && (
+              <Field className="sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]" label={t("returnAgency")} required hint={v.returnPlace ? t("placeHint") : agencies.find((x) => x.id === v.returnAgencyId)?.address}>
+                {(f) => (
+                  <LocationCombobox
+                    {...f}
+                    agencies={agencies}
+                    value={v.returnPlace || agencyLabel(v.returnAgencyId)}
+                    onChange={(val) => {
+                      const ag = agencies.find((x) => x.label === val);
+                      setV((s) => ({ ...s, ...(ag ? { returnAgencyId: ag.id, returnPlace: "" } : { returnAgencyId: initial.returnAgencyId, returnPlace: val }) }));
+                    }}
+                  />
+                )}
+              </Field>
+            )}
             <div className="grid grid-cols-[1fr_7rem] gap-2">
               <Field label={t("startDate")} required error={err("startDate")}>
                 {(f) => <Input {...f} type="date" min={todayISO()} value={v.startDate} onChange={(e) => { set("startDate", e.target.value); if (e.target.value >= v.endDate) set("endDate", e.target.value); }} />}

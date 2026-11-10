@@ -255,7 +255,8 @@
     "existingAccountLogin": "An account already exists with these details: log in to follow your booking.",
     "loginToFollow": "Log in to follow my booking",
     "delivery": "delivery",
-    "placeHint": "Delivery in this city, at the address agreed with the agency."
+    "placeHint": "Delivery in this city, at the address agreed with the agency.",
+    "differentReturn": "Different return location"
   },
   "Extras": {
     "child_seat": "Child seat",
@@ -345,7 +346,10 @@
       "password_set": "Password set"
     },
     "tabDocuments": "Travel documents",
-    "travelDocsTitle": "My travel documents"
+    "travelDocsTitle": "My travel documents",
+    "contractPdf": "Contract (PDF)",
+    "contractToSign": "The agency has signed your rental contract. Please sign it too to complete the key handover.",
+    "signContract": "Sign the contract"
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -432,7 +436,8 @@
     "contract": "Contract",
     "extras": "Extras",
     "seo": "SEO",
-    "allCars": "All cars"
+    "allCars": "All cars",
+    "backup": "Backup"
   },
   "Managers": {
     "title": "Managers",
@@ -661,7 +666,9 @@
     "selectAll": "Select all",
     "selectRow": "Select row",
     "bulkHint": "Bulk action: select rows",
-    "bulkLabel": "Bulk action"
+    "bulkLabel": "Bulk action",
+    "exportRow": "Export this row",
+    "exportSelection": "Export selection ({count})"
   },
   "Fleet": {
     "title": "Fleet",
@@ -736,7 +743,8 @@
       "available": "Available",
       "rented": "Rented",
       "maintenance": "In repair",
-      "deactivated": "Deactivated"
+      "deactivated": "Deactivated",
+      "pending": "Unconfirmed booking"
     },
     "managers": "Managers",
     "tabStats": "Statistics",
@@ -839,7 +847,8 @@
     "removeFromAgency": "Remove from agency",
     "viewMode": "View",
     "viewTable": "Table",
-    "viewCalendar": "Calendar"
+    "viewCalendar": "Calendar",
+    "viewTimeline": "Timeline"
   },
   "Reservations": {
     "title": "Bookings",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "Confirmation",
       "reminder": "Day-before reminder",
-      "return": "Return"
+      "return": "Return",
+      "received": "Request received"
     },
     "blacklistedClient": "Blacklisted client:",
     "licenseTitle": "Check the licence",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "Accept",
     "refuseExtension": "Refuse",
-    "clientDocuments": "Customer documents"
+    "clientDocuments": "Customer documents",
+    "agencySignTitle": "Agency signature",
+    "agencySignHint": "By handing over the keys, you sign the contract on behalf of the agency. The customer will then be asked to sign it.",
+    "agencySigner": "Signed by {name}",
+    "pickedUpSigned": "Keys handed over: contract signed by the agency, the customer is asked to sign it.",
+    "confirmInspectionTitle": "Departure inspection",
+    "confirmInspectionSubmit": "Save and confirm the booking",
+    "returnInspectionTitle": "Return inspection",
+    "returnInspectionSubmit": "Save and mark as returned",
+    "contractPdf": "Contract PDF",
+    "reservationPdf": "Booking PDF",
+    "bulkConfirm": "Confirm",
+    "bulkReject": "Reject",
+    "bulkConfirmTitle": "Confirm {count, plural, one {the booking} other {# bookings}}",
+    "bulkRejectTitle": "Reject {count, plural, one {the booking} other {# bookings}}",
+    "bulkConfirmHint": "For each booking, fill in the departure inspection (mileage, fuel, damage). You can add photos and a signature from the booking page.",
+    "bulkConfirmed": "{count, plural, one {# booking confirmed} other {# bookings confirmed}}",
+    "bulkRejected": "{count, plural, one {# booking rejected} other {# bookings rejected}}",
+    "inspMileage": "Mileage",
+    "inspFuel": "Fuel",
+    "inspDamages": "Damage noted"
   },
   "Status": {
     "pending": "Pending",
@@ -913,7 +943,8 @@
     "ongoing": "On rent",
     "completed": "Completed",
     "cancelled": "Cancelled",
-    "rejected": "Declined"
+    "rejected": "Declined",
+    "pendingClient": "Booking pending"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "The confirmation phrase does not match.",
     "delete_self": "You cannot delete your own account.",
     "already_signed": "This contract is already signed.",
-    "mismatch": "The two passwords do not match."
+    "mismatch": "The two passwords do not match.",
+    "supplement_locked": "The booking is already confirmed: supplements can no longer be changed.",
+    "inspection_departure_required": "Fill in the departure inspection first.",
+    "inspection_return_required": "Fill in the return inspection first."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -1656,7 +1690,8 @@
       "renting": "Renting now",
       "negotiating": "Negotiating",
       "rented": "Rented before",
-      "never": "Never rented"
+      "never": "Never rented",
+      "toConfirm": "Booking to confirm"
     },
     "addedBy": "Added by",
     "addedOn": "Added on",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, one {# customer deactivated} other {# customers deactivated}}",
     "bulkDeactivateTitle": "{count, plural, one {Deactivate # customer} other {Deactivate # customers}}",
     "bulkDeactivateReason": "Reason for deactivation",
-    "tabDocuments": "Travel documents"
+    "tabDocuments": "Travel documents",
+    "tabHistory": "History"
   },
   "Appointments": {
     "title": "Planned appointments",
@@ -1879,7 +1915,8 @@
     "social_x": "X (Twitter) page",
     "social_tiktok": "TikTok page",
     "topBarNote": "Top bar sentence",
-    "topBarNoteLabel": "Shown on the left of the top bar, next to “Open 24/7”"
+    "topBarNoteLabel": "Shown on the left of the top bar, next to “Open 24/7”",
+    "social_linkedin": "LinkedIn page"
   },
   "TopBar": {
     "always": "Open 24/7"
@@ -2072,11 +2109,13 @@
     "occupancy": "Occupancy: {percent}%",
     "count": "{cars} cars · {bookings} bookings",
     "status": {
-      "pending": "Pending",
+      "pending": "Unconfirmed",
       "confirmed": "Confirmed",
       "ongoing": "Ongoing",
       "completed": "Completed"
-    }
+    },
+    "deactivated": "Deactivated",
+    "pickDay": "Click a day to see each car's status."
   },
   "Contract": {
     "title": "Rental contract",
@@ -2180,7 +2219,9 @@
     "signHint": "Sign inside the box with your finger or the mouse.",
     "close": "Close",
     "signerName": "Signer's name",
-    "saveSignature": "Save signature"
+    "saveSignature": "Save signature",
+    "printOnly": "Print",
+    "downloadPdf": "Download PDF"
   },
   "AlertSettings": {
     "title": "Alerts",
@@ -2243,14 +2284,19 @@
       "kmLeft": "{km} km left",
       "kmOver": "{km} km overdue"
     },
-    "markAllRead": "Mark all read"
+    "markAllRead": "Mark all read",
+    "clientsOnline": "Customers online",
+    "clientsOnlineCount": "{count, plural, =0 {none} other {# online}}",
+    "noClientsOnline": "No customer online right now.",
+    "activeAgo": "active {when}"
   },
   "WhatsApp": {
-    "confirm": "Hello {name}, your booking {reference} is confirmed ✅\n🚗 {car}\n📅 From {start} to {end}\n📍 Pick-up: {agency}\n📍 Return: {returnAgency}\n💰 Total: {total}\n\n{docs}\n\nYour booking: {link}",
+    "confirm": "{carLink}\n\nHello {name}, your booking {reference} is confirmed.\nCar: {car}\nFrom {start} to {end}\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\n{docs}\n\nYour booking: {link}",
     "reminder": "Hello {name}, a quick reminder: your {car} rental starts tomorrow ({start}) at {agency}. Please bring your driving licence and ID. See you tomorrow!",
     "return": "Hello {name}, your {car} rental ends on {end}. Return at {returnAgency}, with the same fuel level. Need to extend? Just reply to this message.",
     "docsMissing": "Please send us here (or upload on your booking): {list}.",
-    "docsOk": "Your documents are complete, thank you!"
+    "docsOk": "Your documents are complete, thank you!",
+    "received": "{carLink}\n\nHello {name}, we have received your booking request {reference} for the {car}, from {start} to {end}.\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\nIt is awaiting confirmation: we will get back to you very soon.\nYour booking: {link}"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -2268,7 +2314,12 @@
     "driverPrice": "Driver price per day (MAD)",
     "driverPriceHint": "0 = on quote. Shown to customers: {example} per day.",
     "responseHours": "Announced response time (hours)",
-    "responseHoursHint": "Shown to the customer after a booking or extension request."
+    "responseHoursHint": "Shown to the customer after a booking or extension request.",
+    "translations": "Translations",
+    "translationsTitle": "Translations: {name}",
+    "translationsHint": "Extra name shown to customers in each language. Left empty, the French name is shown.",
+    "translationsDone": "Done",
+    "staffOnly": "Added by the team on a booking"
   },
   "SeoAdmin": {
     "title": "SEO and sharing",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "Available",
-    "pending": "Booked (pending)",
+    "pending": "Unconfirmed booking",
     "rented": "Rented",
     "extended": "Rental extended",
     "returned": "Returned, available again",
@@ -2302,7 +2353,8 @@
     "autoHint": "Rented, extended and returned update automatically from bookings.",
     "today": "Today, {date}",
     "range": "From 2 months before to 3 months after",
-    "overdue": "Rented, return overdue (due {date})"
+    "overdue": "Rented, return overdue (due {date})",
+    "pendingSince": "Unconfirmed booking (from {date})"
   },
   "Delete": {
     "delete": "Delete",
@@ -2454,5 +2506,56 @@
     "mismatch": "The two passwords do not match.",
     "save": "Save my password",
     "logout": "Log out"
+  },
+  "Backup": {
+    "title": "Data backup",
+    "subtitle": "Export all site data (JSON or SQL snapshot) and restore it if the site or database is hacked or lost.",
+    "exportTitle": "Export",
+    "exportHint": "All tables: cars, agencies, bookings, customers, contracts, settings, history…",
+    "exportJson": "JSON snapshot",
+    "exportSql": "SQL script",
+    "sensitive": "The file contains personal data and password hashes: keep it somewhere safe (encrypted disk, vault) and do not share it. Photos and documents stay on Cloudinary.",
+    "importTitle": "Restore",
+    "importHint": "Choose a JSON snapshot exported here. Missing rows are added; existing rows are never changed.",
+    "chooseFile": "Choose a JSON file",
+    "sqlRestore": "SQL script: to be replayed by a technician on an empty database with psql (psql \"$DATABASE_URL\" -f backup.sql), after npm run db:migrate.",
+    "history": "Recent operations",
+    "noHistory": "No backup yet.",
+    "didExport": "{format} export",
+    "didImport": "{format} restore",
+    "confirmTitle": "Restore this backup?",
+    "confirmBody": "Data from “{name}” missing from the database will be added. Nothing is deleted or overwritten.",
+    "confirmWord": "RESTORE",
+    "typeToConfirm": "Type {word} to confirm",
+    "restore": "Restore",
+    "restored": "Restore complete: {count} rows added.",
+    "invalid": "This file is not a valid SCar backup.",
+    "failed": "The restore failed.",
+    "reportTitle": "Restore result",
+    "reportLine": "{inserted} added / {received} · {failed} failed",
+    "unknownTables": "Skipped tables (not in this version): {names}"
+  },
+  "CarShare": {
+    "publish": "Publish",
+    "title": "Post on social media",
+    "hint": "Facebook, X and LinkedIn open with the car's link. For Instagram and TikTok, the text is copied and the photo downloaded (or shared directly from a phone).",
+    "caption": "Post text",
+    "defaultCaption": "🚗 {car} available for rent in {city}, from {price} / day. Book online:",
+    "copyText": "Copy text",
+    "downloadPhoto": "Download photo",
+    "readyToPost": "Text copied and photo downloaded: paste them into {network}.",
+    "close": "Close"
+  },
+  "Supplements": {
+    "title": "Agency supplements",
+    "hint": "Before confirmation: delivering or collecting the car at the customer's, at the price you set. The total is updated.",
+    "delivery": "Delivering the car to the customer",
+    "collection": "Collecting the car from the customer",
+    "price": "Price",
+    "add": "Add",
+    "update": "Update",
+    "remove": "Remove",
+    "saved": "Supplement saved, total updated.",
+    "removed": "Supplement removed."
   }
 }

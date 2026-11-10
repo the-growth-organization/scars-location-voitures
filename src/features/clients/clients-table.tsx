@@ -1,6 +1,6 @@
 "use client";
 
-import { CarFront, Handshake, History, UserRoundX, UsersRound } from "lucide-react";
+import { CalendarClock, CarFront, Handshake, History, UserRoundX, UsersRound } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { DataTable, type Column } from "@/components/data-table/data-table";
@@ -17,6 +17,7 @@ import { deleteClients } from "@/server/actions/deletions";
 
 const SEGMENTS: { id: ClientSegment; Icon: typeof CarFront; tone: Tone }[] = [
   { id: "renting", Icon: CarFront, tone: "dark" },
+  { id: "toConfirm", Icon: CalendarClock, tone: "info" },
   { id: "negotiating", Icon: Handshake, tone: "warning" },
   { id: "rented", Icon: History, tone: "success" },
   { id: "never", Icon: UserRoundX, tone: "neutral" },
@@ -97,12 +98,12 @@ export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; ba
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <button
           type="button"
           onClick={() => setSegment("all")}
           aria-pressed={segment === "all"}
-          className={cn("col-span-2 rounded-2xl border p-5 text-start transition-colors lg:col-span-1", segment === "all" ? "border-ink bg-ink text-chalk" : "border-mist bg-paper hover:border-mist-2")}
+          className={cn("col-span-2 rounded-2xl border p-5 text-start transition-colors sm:col-span-1", segment === "all" ? "border-ink bg-ink text-chalk" : "border-mist bg-paper hover:border-mist-2")}
         >
           <span className={cn("flex items-center gap-2 text-xs font-semibold", segment === "all" ? "text-chalk/70" : "text-ink-3")}><UsersRound className="size-4" />{t("all")}</span>
           <span className="mt-2 block text-3xl font-extrabold tabular" style={{ fontStretch: "112%" }}>{rows.length}</span>
@@ -127,6 +128,7 @@ export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; ba
         exportTitle={t("title")}
         exportFilename="clients"
         onRowClick={(r) => router.push(`${base}/clients/${r.id}`)}
+        rowExport={{ title: (r) => `${r.firstName} ${r.lastName}`.trim(), filename: (r) => `client-${r.lastName}-${r.firstName}` }}
         bulkActions={(selected, clear) => (
           <>
           <BulkStatusActions

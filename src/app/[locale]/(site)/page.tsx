@@ -26,7 +26,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
   const t = await getTranslations("Home");
   const e = await getTranslations("Enums");
   const tc = await getTranslations("Common");
-  const [agencies, all, site] = await Promise.all([listAgencies(), listPublicCars({ sort: "newest", limit: 300 }), publicSite()]);
+  const [agencies, all, site] = await Promise.all([listAgencies(), listPublicCars({ sort: "newest", limit: 300, availableNow: true }), publicSite()]);
   const cities = Array.from(new Map(agencies.map((a) => [a.city, a])).values());
   const multiAgency = agencies.length > 1;
   // Une seule agence : seul le classement par carrosserie a du sens.

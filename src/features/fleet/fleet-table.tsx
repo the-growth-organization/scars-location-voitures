@@ -103,6 +103,21 @@ export function FleetTable({
       // Agence de rattachement : filtre par liste de choix
       { id: "city", header: t("agency"), text: (r) => `${r.city}, ${r.agencyName}`, filter: { type: "select", options: agencyOptions } },
       {
+        id: "status",
+        header: c("status"),
+        text: (r) => t(`state.${carState(r)}`),
+        filter: { type: "select", options: CAR_STATES.map((s) => ({ value: t(`state.${s}`), label: t(`state.${s}`) })) },
+        cell: (r) => {
+          const s = carState(r);
+          return (
+            <Badge tone={STATE_TONE[s]} dot>
+              {t(`state.${s}`)}
+              {s === "deactivated" && ` (${e(`carDeactivation.${r.deactivationReason ?? "other"}`)})`}
+            </Badge>
+          );
+        },
+      },
+      {
         id: "extraAgencies",
         header: t("extraAgencies"),
         text: (r) => r.extraAgencies.join(" · "),
@@ -141,21 +156,6 @@ export function FleetTable({
         header: t("nextBooking"),
         text: (r) => (r.onRoad ? ts("ongoing") : r.nextBooking ? formatDate(r.nextBooking, locale) : t("free")),
         sortValue: (r) => r.nextBooking,
-      },
-      {
-        id: "status",
-        header: c("status"),
-        text: (r) => t(`state.${carState(r)}`),
-        filter: { type: "select", options: CAR_STATES.map((s) => ({ value: t(`state.${s}`), label: t(`state.${s}`) })) },
-        cell: (r) => {
-          const s = carState(r);
-          return (
-            <Badge tone={STATE_TONE[s]} dot>
-              {t(`state.${s}`)}
-              {s === "deactivated" && ` (${e(`carDeactivation.${r.deactivationReason ?? "other"}`)})`}
-            </Badge>
-          );
-        },
       },
     ],
     [t, e, ts, c, locale, base, agencyOptions],

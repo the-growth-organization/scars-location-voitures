@@ -1,12 +1,12 @@
 "use client";
 
-import { BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck } from "lucide-react";
+import { BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck, DatabaseBackup } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-const ICONS = { dashboard: LayoutGrid, managers: UsersRound, fleet: CarFront, reservations: CalendarRange, profile: CircleUserRound, security: ShieldCheck, administration: Mails, clients: Contact, agencies: Building2, marketing: Megaphone, site: Globe, documentation: BookOpen, contract: FileSignature, extras: PackagePlus, seo: SearchCheck };
+const ICONS = { dashboard: LayoutGrid, managers: UsersRound, fleet: CarFront, reservations: CalendarRange, profile: CircleUserRound, security: ShieldCheck, administration: Mails, clients: Contact, agencies: Building2, marketing: Megaphone, site: Globe, documentation: BookOpen, contract: FileSignature, extras: PackagePlus, seo: SearchCheck, backup: DatabaseBackup };
 export type NavChild = { href: string; label: string; exactQuery?: boolean };
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean; children?: NavChild[] };
 
@@ -29,20 +29,20 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
           <Menu className="size-5" />
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
-          <DropdownMenu.Content align="start" sideOffset={8} className="z-50 min-w-56 rounded-2xl border border-mist bg-paper p-1.5 shadow-xl">
+          <DropdownMenu.Content align="start" sideOffset={8} className="scroll-thin z-50 max-h-[calc(100dvh-80px)] w-[min(86vw,300px)] overflow-y-auto rounded-2xl border border-mist bg-paper p-1.5 shadow-xl">
             {items.map((i) => {
               const Icon = ICONS[i.icon];
               return (
                 <div key={i.href}>
                   <DropdownMenu.Item asChild>
-                    <Link href={i.href} className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm outline-none data-[highlighted]:bg-chalk", isActive(i) ? "font-semibold text-majorelle" : "text-ink-2")}>
+                    <Link href={i.href} className={cn("flex items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none data-[highlighted]:bg-chalk", isActive(i) ? "font-semibold text-majorelle" : "text-ink-2")}>
                       <Icon className="size-4" />
                       {i.label}
                     </Link>
                   </DropdownMenu.Item>
                   {i.children?.map((c) => (
                     <DropdownMenu.Item key={c.href} asChild>
-                      <Link href={c.href} className={cn("ms-7 flex items-center rounded-lg px-3 py-2 text-sm outline-none data-[highlighted]:bg-chalk", childActive(c) ? "font-semibold text-majorelle" : "text-ink-3")}>
+                      <Link href={c.href} className={cn("ms-7 flex items-center rounded-lg px-3 py-1.5 text-[13px] outline-none data-[highlighted]:bg-chalk", childActive(c) ? "font-semibold text-majorelle" : "text-ink-3")}>
                         {c.label}
                       </Link>
                     </DropdownMenu.Item>

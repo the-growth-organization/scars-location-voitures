@@ -30,9 +30,10 @@ export const siteSettingsSchema = z.object({
       facebook: socialUrl,
       instagram: socialUrl,
       x: socialUrl,
+      linkedin: socialUrl.optional().default(""),
       tiktok: socialUrl,
     })
-    .default({ address: "", email: "", phone: "", whatsapp: "", facebook: "", instagram: "", x: "", tiktok: "" }),
+    .default({ address: "", email: "", phone: "", whatsapp: "", facebook: "", instagram: "", linkedin: "", x: "", tiktok: "" }),
   pages: z.partialRecord(z.enum(SITE_PAGES), localized).default({}),
 });
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;

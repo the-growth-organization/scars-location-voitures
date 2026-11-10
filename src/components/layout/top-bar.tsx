@@ -30,7 +30,7 @@ export async function TopBar({ wide = false }: { wide?: boolean } = {}) {
           </span>
         )}
         <span className="flex-1" />
-        <SocialLinks tone="light" size="sm" className="hidden md:flex" links={{ facebook: c.facebook, instagram: c.instagram, x: c.x, tiktok: c.tiktok }} />
+        <SocialLinks tone="light" size="sm" className="hidden md:flex" links={{ facebook: c.facebook, instagram: c.instagram, linkedin: c.linkedin, x: c.x, tiktok: c.tiktok }} />
         {contact.email && (
           <a href={`mailto:${contact.email}`} aria-label={contact.email} className="inline-flex items-center gap-1.5 opacity-85 hover:opacity-100">
             <Mail className="size-3.5" />

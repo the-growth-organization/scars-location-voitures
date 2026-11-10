@@ -73,6 +73,7 @@ Pour chaque fournisseur, l'URL de rappel est `https://VOTRE-DOMAINE/api/auth/cal
 | Fournisseur | `<id>` | Variables | Console |
 | --- | --- | --- | --- |
 | Google (Gmail) | `google` | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | console.cloud.google.com → Identifiants OAuth |
+| Apple | `apple` | `AUTH_APPLE_ID` (Services ID), `AUTH_APPLE_SECRET` (JWT signé avec la clé .p8, à renouveler tous les 6 mois) | developer.apple.com → Certificates, IDs & Profiles → Services IDs → Sign in with Apple |
 | Facebook | `facebook` | `AUTH_FACEBOOK_ID`, `AUTH_FACEBOOK_SECRET` | developers.facebook.com → Facebook Login |
 | X (Twitter) | `twitter` | `AUTH_TWITTER_ID`, `AUTH_TWITTER_SECRET` | developer.x.com → OAuth 2.0 |
 | TikTok | `tiktok` | `AUTH_TIKTOK_ID` (client key), `AUTH_TIKTOK_SECRET` | developers.tiktok.com → Login Kit |

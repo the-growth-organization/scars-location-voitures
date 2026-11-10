@@ -19,12 +19,12 @@ export type SignatureView = { url: string | null; name: string | null; at: strin
  * Bas du contrat : signature du client et signature de l'agence. Non signée : bouton « Faire signer »
  * (masqué à l'impression) ; signée : l'image, le nom du signataire et la date.
  */
-export function ContractSignatures({ reservationId, client, agency, defaults, canSign }: { reservationId: string; client: SignatureView; agency: SignatureView; defaults: { client: string; agency: string }; canSign: boolean }) {
+export function ContractSignatures({ reservationId, client, agency, defaults, canSign, only }: { reservationId: string; client: SignatureView; agency: SignatureView; defaults: { client: string; agency: string }; canSign: boolean; only?: "client" }) {
   const t = useTranslations("Contract");
   return (
     <section className="mt-10 grid grid-cols-2 gap-8" style={{ breakInside: "avoid" }}>
       <SignatureBox label={t("signClient")} who="client" view={client} reservationId={reservationId} defaultName={defaults.client} canSign={canSign} />
-      <SignatureBox label={t("signAgency")} who="agency" view={agency} reservationId={reservationId} defaultName={defaults.agency} canSign={canSign} />
+      <SignatureBox label={t("signAgency")} who="agency" view={agency} reservationId={reservationId} defaultName={defaults.agency} canSign={canSign && only !== "client"} />
     </section>
   );
 }

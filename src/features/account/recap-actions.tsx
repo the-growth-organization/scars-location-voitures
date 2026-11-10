@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarPlus, Check, Download, Eye, FileUp, Printer } from "lucide-react";
+import { CalendarPlus, Check, Download, Eye, FileSignature, FileUp, PenLine, Printer } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { Panel } from "@/components/ui/misc";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { downloadElementPdf } from "@/lib/pdf-capture";
 import { ACCEPT_DOCS, uploadFile } from "@/lib/upload-client";
 import { formatDateTime } from "@/lib/utils";
 import { requestExtension } from "@/server/actions/reservations";
@@ -16,24 +17,33 @@ import { clientDocumentUrl, uploadClientDocument } from "@/server/actions/client
 import { CancelReservationButton } from "@/app/[locale]/(site)/account/cancel-button";
 
 /** Imprimer, télécharger en PDF, annuler, demander une prolongation. */
-export function RecapActions({ id, reference, canCancel, canExtend, endDate }: { id: string; reference: string; canCancel: boolean; canExtend: boolean; endDate: string }) {
+export function RecapActions({
+  id,
+  reference,
+  canCancel,
+  canExtend,
+  endDate,
+  contract = null,
+}: {
+  id: string;
+  reference: string;
+  canCancel: boolean;
+  canExtend: boolean;
+  endDate: string;
+  /** Contrat disponible après la remise des clés (signé par l'agence) ; le client le signe à son tour */
+  contract?: { clientSigned: boolean } | null;
+}) {
   const t = useTranslations("Account");
   const [pdf, setPdf] = useState(false);
   const [extending, setExtending] = useState(false);
 
-  /** PDF du récapitulatif tel qu'il s'affiche (sans les boutons). */
+  /** PDF du récapitulatif tel qu'il s'affiche (sans les boutons), sur plusieurs pages si besoin. */
   const download = async () => {
+    const el = document.getElementById("recap");
+    if (!el) return;
     setPdf(true);
     try {
-      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([import("html2canvas-pro"), import("jspdf")]);
-      const el = document.getElementById("recap");
-      if (!el) return;
-      const canvas = await html2canvas(el, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
-      const doc = new jsPDF({ unit: "mm", format: "a4" });
-      const w = 190;
-      const h = (canvas.height * w) / canvas.width;
-      doc.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 10, 10, w, Math.min(h, 277));
-      doc.save(`reservation-${reference}.pdf`);
+      await downloadElementPdf(el, `reservation-${reference}`);
     } finally {
       setPdf(false);
     }
@@ -41,9 +51,18 @@ export function RecapActions({ id, reference, canCancel, canExtend, endDate }: {
 
   return (
     <>
+      {contract && !contract.clientSigned && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-majorelle/30 bg-majorelle-soft px-4 py-3">
+          <p className="text-sm font-medium text-majorelle">{t("contractToSign")}</p>
+          <Button asChild size="sm"><Link href={`/contract/${id}`}><PenLine />{t("signContract")}</Link></Button>
+        </div>
+      )}
       <div className="mt-5 flex flex-wrap gap-2">
         <Button variant="outline" onClick={() => window.print()}><Printer />{t("print")}</Button>
         <Button variant="outline" loading={pdf} onClick={download}><Download />{t("downloadPdf")}</Button>
+        {contract && (
+          <Button asChild variant="outline"><Link href={`/contract/${id}?download=1`}><FileSignature />{t("contractPdf")}</Link></Button>
+        )}
         {canExtend && <Button variant="outline" onClick={() => setExtending(true)}><CalendarPlus />{t("extend")}</Button>}
         {canCancel && <CancelReservationButton id={id} />}
       </div>

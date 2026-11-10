@@ -42,18 +42,19 @@ La page Réservation affiche le **nombre de voitures disponibles** sur la pério
 
 ### Réserver une voiture
 La page de réservation reprend tous les détails de la voiture, puis :
-- les **lieux de départ et de retour** : par défaut l'agence de la voiture ; la liste propose aussi toutes les villes du Maroc, pour une **livraison** dans la ville choisie ;
+- le **lieu de départ** : par défaut l'agence de la voiture ; la liste propose aussi toutes les villes du Maroc, pour une **livraison** dans la ville choisie. La voiture est rendue au même endroit, sauf si le client coche **Lieu de retour différent**, qui affiche le lieu de retour ;
+- seules les voitures **disponibles** sont présentées sur la page d'accueil ;
 - les dates et les heures (facultatives) ;
 - les **suppléments** (« Vous avez besoin d'un chauffeur ? », GPS, siège enfant, siège bébé, assistance…), facturés par jour ou une seule fois ;
 - le récapitulatif : location, suppléments, code promo, **dépôt de garantie** et **somme totale** ;
 - la case **J'accepte les conditions générales**, avec un lien qui les affiche dans une fenêtre. Les conditions précisent que le client est inscrit automatiquement à la newsletter.
 
 Au clic sur **Réserver**, le visiteur non connecté choisit :
-- un **réseau social** (Google, Facebook, X, TikTok, Instagram) ; à son retour, il complète son numéro de carte d'identité et de permis ;
+- un **réseau social** (Google, Apple, Facebook, X, TikTok, Instagram) ; à son retour, il complète son numéro de carte d'identité et de permis ;
 - **J'ai un compte** : email et mot de passe ;
 - **Nouveau client** : civilité, nom, prénom, ville, téléphone (case « c'est mon WhatsApp », sinon un champ WhatsApp facultatif) et email facultatif.
 
-Un nouveau client est connecté automatiquement. Comme il n'a pas encore de mot de passe, un écran lui demande d'abord de **choisir son mot de passe et de le retaper** (sauf s'il s'est connecté avec un réseau social). Il arrive ensuite sur le **récapitulatif** de sa réservation, avec le message « demande prise en compte, réponse sous 1 heure maximum » (délai réglable). La réservation commence **en attente** : l'administrateur et les responsables de l'agence et de la voiture reçoivent un email avec les boutons **Accepter** et **Refuser**.
+Un nouveau client est connecté automatiquement. Comme il n'a pas encore de mot de passe, un écran lui demande d'abord de **choisir son mot de passe et de le retaper** (sauf s'il s'est connecté avec un réseau social). Il arrive ensuite sur le **récapitulatif** de sa réservation, avec le message « demande prise en compte, réponse sous 1 heure maximum » (délai réglable). La réservation commence **en attente de réservation** (c'est le libellé vu par le client) : l'administrateur et les responsables de l'agence et de la voiture reçoivent un email avec les boutons **Accepter** et **Refuser**.
 
 ### Pages d'information
 **À propos** (qui nous sommes, mission, vision, services), **Contact** (adresse, carte, email, téléphone, WhatsApp, réseaux sociaux et formulaire), **Conditions de location** et **Confidentialité**. Tous ces textes se modifient dans Site public, langue par langue.
@@ -70,7 +71,7 @@ La connexion, l'inscription, le mot de passe oublié, la réservation et le form
     id: "client-space",
     title: "L'espace client",
     body: `L'espace client ressemble à la fiche d'un gestionnaire, avec quatre onglets :
-- **Informations** : identité, téléphone, WhatsApp, ville, carte d'identité, permis ;
+- **Informations** : civilité et téléphone obligatoires, WhatsApp, ville, carte d'identité, permis ;
 - **Réservations** : toutes ses locations, avec la vraie photo de chaque voiture ;
 - **Documents de voyage** : carte d'identité et permis, recto et verso, déposés une fois pour toutes ;
 - **Historique** : inscription, connexions et déconnexions, réservations, confirmations, départs, retours, prolongations, documents déposés et mot de passe défini.
@@ -78,7 +79,7 @@ La connexion, l'inscription, le mot de passe oublié, la réservation et le form
 Un client connecté sans mot de passe (compte créé pendant une réservation) voit d'abord un écran qui lui demande de le choisir et de le retaper.
 
 ### Le récapitulatif d'une réservation
-Tous les détails (agences, dates et heures, chauffeur, suppléments, total, caution) avec les boutons **Imprimer**, **Télécharger en PDF**, **Annuler** (tant que c'est possible) et **Prolonger**. Une prolongation est une **demande** : l'équipe qui valide reçoit un email avec Accepter / Refuser, puis le client reçoit la réponse par email. Le client y dépose aussi son **permis** et sa **carte d'identité**, recto et verso ; ces documents sont privés et visibles par l'équipe dans la réservation.
+Tous les détails (agences, dates et heures, chauffeur, suppléments, total, caution) avec les boutons **Imprimer**, **Télécharger en PDF**, **Contrat PDF** et **Signer le contrat** (une fois les clés remises et le contrat signé par l'agence), **Annuler** (tant que c'est possible) et **Prolonger**. Une prolongation est une **demande** : l'équipe qui valide reçoit un email avec Accepter / Refuser, puis le client reçoit la réponse par email. Le client y dépose aussi son **permis** et sa **carte d'identité**, recto et verso ; ces documents sont privés et visibles par l'équipe dans la réservation.
 
 Un client ajouté par l'équipe avec un email reçoit une invitation : il choisit son mot de passe puis complète son profil.`,
   },
@@ -159,7 +160,15 @@ Le super administrateur est l'adresse définie dans la variable SEED_ADMIN_EMAIL
 Le sous-menu **Parc automobile** du menu de gauche liste **Toutes les voitures**, puis chaque agence : un clic affiche seulement les voitures de cette agence.
 
 ### États d'une voiture
-Disponible, en location, en réparation ou désactivée. Une voiture **désactivée** (volée, vendue, accidentée…) disparaît du site, ses réservations à venir sont annulées avec un email au client, et ses données sont figées.
+Disponible, **réservation non confirmée** (une réservation en attente, en cours ou à venir), en location, en réparation ou désactivée. Dans la liste, la colonne **Statut** suit l'agence de rattachement. Une voiture **désactivée** (volée, vendue, accidentée…) disparaît du site, ses réservations à venir sont annulées avec un email au client, et ses données sont figées.
+
+### Trois affichages
+- **Tableau** : la liste des voitures.
+- **Calendrier** : un mois ; chaque jour résume l'état des voitures (non confirmée, confirmée, en cours, terminée, réparation, libre). Un clic sur un jour liste toutes les voitures avec leur état ce jour-là et la référence de la réservation.
+- **Planning** : une ligne par voiture, une barre par réservation.
+
+### Publier sur les réseaux sociaux
+Le bouton **Publier**, en haut de la fiche d'une voiture, prépare une publication (texte modifiable, photo principale et lien de la voiture). Facebook, X et LinkedIn s'ouvrent avec le lien ; pour Instagram et TikTok, le texte est copié et la photo téléchargée (sur téléphone, elle est partagée directement vers l'application).
 
 ### Actions groupées
 Cochez des voitures pour : désactiver, remettre en service, mettre en réparation, affecter à des gestionnaires (administrateur), changer d'agence principale ou appliquer une promotion.
@@ -182,7 +191,7 @@ Au départ et au retour de chaque location : kilométrage, niveau de carburant (
 Chiffre d'affaires des locations, toutes les dépenses (assurance, vignette, vidange, visite, entretien, réparations, pneus…), **marge réelle**, et ce qu'il reste à amortir sur le prix d'achat. Un graphique montre les 12 derniers mois. Les dépenses s'ajoutent en bas de l'onglet.
 
 ### Statut de la voiture
-En haut de la fiche, le statut du jour : **Disponible**, **Louée jusqu'au…**, **Location prolongée jusqu'au…**, **Remise** (rendue, à nouveau disponible), **En réparation** ou **Désactivée**. Cliquez dessus pour passer la voiture en réparation, la remettre disponible ou la désactiver (motif obligatoire). Louée, prolongée et remise suivent les réservations.
+En haut de la fiche, le statut du jour : **Disponible**, **Réservation non confirmée (à partir du…)**, **Louée jusqu'au…**, **Location prolongée jusqu'au…**, **Remise** (rendue, à nouveau disponible), **En réparation** ou **Désactivée**. Cliquez dessus pour passer la voiture en réparation, la remettre disponible ou la désactiver (motif obligatoire). Louée, prolongée et remise suivent les réservations.
 
 ### Planning et réservations
 Un seul onglet, avec trois vues :
@@ -191,12 +200,15 @@ Un seul onglet, avec trois vues :
 - **Tableau** : tous les clients qui ont réservé la voiture (référence, client, dates, statut, total), un clic ouvre la réservation.
 
 ### Le parc en calendrier
-Dans **Parc automobile**, le bouton **Calendrier** affiche toutes les voitures du périmètre sur un mois : une ligne par voiture, une barre par réservation. Un clic sur une barre ouvre la réservation.`,
+Dans **Parc automobile**, **Calendrier** montre l'état des voitures jour par jour, et **Planning** une ligne par voiture avec une barre par réservation.`,
   },
   {
     id: "reservations",
     title: "Les réservations",
     body: `Une réservation passe par les étapes **en attente → confirmée → en cours → terminée**. Elle peut aussi être **refusée** ou **annulée**.
+
+### La liste des réservations
+Cochez des réservations pour les **confirmer** (une fenêtre demande l'état des lieux de départ de chacune : kilométrage, carburant, dégâts) ou les **refuser** (motif commun), et pour les exporter. Chaque ligne s'exporte aussi seule (PDF, Excel, Word, CSV, JSON…). La colonne Actions propose **Confirmer**, **Refuser**, **Remettre les clés**, **Retour** et **Prolonger** ; confirmer, remettre les clés et le retour ouvrent la fiche, avec la bonne fenêtre déjà ouverte.
 
 ### Qui valide
 Confirmer ou refuser une réservation est réservé à l'**administrateur**, aux **responsables de l'agence de départ** et aux **responsables de la voiture**. La fiche de la réservation affiche qui peut la valider. Les autres gestionnaires du périmètre enregistrent le départ et le retour.
@@ -212,20 +224,37 @@ Les demandes du client apparaissent dans la réservation avec **Accepter** et **
 ### Détails et documents
 La réservation affiche la vraie photo de la voiture, les heures de départ et de retour, les lieux (agence ou ville de livraison), les suppléments et les documents déposés par le client (permis, carte d'identité).
 
+### Confirmer : état des lieux de départ
+**Confirmer** ouvre d'abord l'**état des lieux de départ** (kilométrage, carburant, dégâts, photos, signature). La réservation n'est confirmée qu'une fois l'état des lieux enregistré ; la base refuse une confirmation sans état des lieux.
+
+### Suppléments de l'agence
+Tant que la réservation est **en attente**, l'administrateur et les responsables peuvent ajouter **Déplacement de la voiture jusqu'au client** et **Récupération de la voiture chez le client**, au prix de leur choix. Le total est recalculé et le client voit ces lignes dans sa réservation. Ces suppléments ne sont pas proposés aux clients sur le site.
+
+### Retour : état des lieux de retour
+**Retour** ouvre l'état des lieux de retour ; la voiture n'est marquée rendue qu'après son enregistrement.
+
 ### Remise des clés
-Avant de remettre les clés, l'équipe **vérifie le permis** : numéro, date de validité (elle doit couvrir toute la location) et original présenté. Sans cette vérification, la location ne peut pas démarrer. La fiche de la réservation affiche « Permis vérifié ».
+Avant de remettre les clés, l'équipe **vérifie le permis** : numéro, date de validité (elle doit couvrir toute la location) et original présenté. Sans cette vérification, la location ne peut pas démarrer. La fiche de la réservation affiche « Permis vérifié ». Dans la même fenêtre, la personne qui remet les clés **signe le contrat au nom de l'agence** : le contrat devient disponible et le client est invité, dans son espace, à le **signer à son tour**. Une fois les deux signatures posées, le contrat s'exporte en PDF avec la voiture, la réservation et les états des lieux.
 
 ### Prolonger
 Une location confirmée ou en cours se **prolonge** avec une nouvelle date de retour ; le prix est recalculé avec le même prix par jour et les mêmes options. La base refuse si la voiture est déjà réservée sur les jours ajoutés.
 
-### Contrat PDF
-Le bouton **Contrat PDF** ouvre le contrat de location rempli avec les données du client, de la voiture, de la location et des états des lieux, prêt à imprimer ou à enregistrer en PDF.
+### Télécharger en PDF
+**Réservation PDF** enregistre la fiche de la réservation ; **Contrat PDF** télécharge le contrat. Le client a les mêmes boutons dans son espace (le contrat dès que l'agence l'a signé).
+
+### Contrat
+Le bouton **Contrat** ouvre le contrat de location rempli avec les données du client, de la voiture, de la location et des états des lieux, prêt à imprimer ou à enregistrer en PDF.
 
 ### Signature du contrat
 Sous le contrat, deux cadres : **Signature du client** et **Signature de l'agence**. **Signer** ouvre une fenêtre : le nom du signataire, puis la signature au doigt (tablette, téléphone) ou à la souris, comme pour l'état des lieux. Une signature enregistrée ne se modifie plus ; elle apparaît sur le contrat imprimé avec le nom, la date et l'heure.
 
 ### Messages WhatsApp
-Trois messages pré-remplis, dans la langue de la réservation : **confirmation**, **rappel la veille** et **retour**. Un clic ouvre WhatsApp avec le message prêt à envoyer au client.
+Quatre messages pré-remplis, dans la langue de la réservation : **réservation reçue**, **confirmation**, **rappel la veille** et **retour**, avec le lien de la réservation et celui de la voiture (WhatsApp affiche alors sa photo principale).
+
+### Selon les coordonnées du client
+- Avec un **email** : il reçoit l'email de la réservation avec le lien vers sa réservation.
+- Avec **WhatsApp** seulement : envoyez le message « Réservation reçue » depuis la fiche.
+- Avec un **téléphone** seulement : rien n'est envoyé ; à sa première connexion, son espace lui demande d'abord de choisir un mot de passe (et de le confirmer), puis il retrouve sa réservation. Un clic ouvre WhatsApp avec le message prêt à envoyer au client.
 
 ### Garanties
 Une même voiture ne peut pas être réservée deux fois sur la même période, et une voiture désactivée ne peut pas être réservée.`,
@@ -234,7 +263,7 @@ Une même voiture ne peut pas être réservée deux fois sur la même période, 
     id: "clients",
     title: "Clients, deals et rendez-vous",
     body: `### Clients
-La liste des clients et leur fiche : informations, réservations, **documents de voyage** (carte d'identité et permis, recto et verso), deals et rendez-vous. Un client ajouté avec un email reçoit une invitation. Cochez des clients pour les **activer**, les **désactiver** (motif obligatoire) ou les **supprimer** (taper « Delete Client » ou « Delete Clients »), et exportez la liste (PDF, CSV, Word…). Un client supprimé perd son email et son téléphone et ne peut plus se connecter ; son nom reste sur ses anciennes réservations. Impossible s'il a une location en cours ou à venir.
+La liste des clients, répartis en segments (en location, **réservation à confirmer**, en négociation, a déjà loué, jamais loué), et leur fiche : informations, réservations, **documents de voyage** (carte d'identité et permis, recto et verso), deals, rendez-vous et **historique** (inscription, connexions et déconnexions, réservations, documents déposés). Chaque ligne s'exporte seule, ou la sélection en entier. Un client ajouté avec un email reçoit une invitation. Cochez des clients pour les **activer**, les **désactiver** (motif obligatoire) ou les **supprimer** (taper « Delete Client » ou « Delete Clients »), et exportez la liste (PDF, CSV, Word…). Un client supprimé perd son email et son téléphone et ne peut plus se connecter ; son nom reste sur ses anciennes réservations. Impossible s'il a une location en cours ou à venir.
 
 ### Liste noire
 Cochez un ou plusieurs clients puis **Mettre sur liste noire**, avec un motif. Un client sur liste noire ne peut plus réserver, ses réservations ne peuvent plus être confirmées et les clés ne peuvent pas lui être remises. Sa fiche affiche un bandeau rouge avec le motif.
@@ -251,6 +280,7 @@ Les rendez-vous se planifient avec les clients ; les réalisations récapitulent
     body: `- **Alertes** (triangle) : voitures à nouveau disponibles, voitures en réparation, et échéances proches ou dépassées pour l'assurance, la vidange (en jours ou en kilomètres), la vignette et la visite technique. L'administrateur règle les délais avec **Régler**.
 - **Notifications** (cloche) : les événements récents (nouvelle réservation, location démarrée, voiture à nouveau disponible, prolongation, nouveau gestionnaire, nouveau client en négociation, nouvelle voiture). Le chiffre rouge compte les non lues ; le bouton **Tout lu** les marque toutes comme lues.
 - **Gestionnaires** : toute l'équipe avec son état de connexion, point vert pour les personnes en ligne, gris pour les autres.
+- **Clients connectés** : uniquement les clients en ligne (actifs depuis moins de 5 minutes), avec un lien vers leur fiche.
 
 Un gestionnaire limité à des agences ne voit que les alertes et notifications des voitures de son périmètre.`,
   },
@@ -263,7 +293,7 @@ Un gestionnaire limité à des agences ne voit que les alertes et notifications 
     id: "site",
     title: "Site public (réglages)",
     adminOnly: true,
-    body: `- **Contact** : adresse principale, email, téléphone, WhatsApp, pages Facebook, Instagram, X et TikTok, et la phrase du bandeau du haut (par langue).
+    body: `- **Contact** : adresse principale, email, téléphone, WhatsApp, pages Facebook, Instagram, LinkedIn, X et TikTok, et la phrase du bandeau du haut (par langue).
 - **À propos** : qui nous sommes, mission, vision et services (un intertitre « ## » par service).
 - **Conditions de location** et **Confidentialité**.
 
@@ -275,7 +305,9 @@ Chaque texte se règle langue par langue (drapeau à côté de chaque langue). U
     adminOnly: true,
     body: `**Suppléments** liste les options proposées à la réservation : nom, prix, facturation **par jour** ou **une seule fois**, actif ou non, et l'ordre d'affichage (flèches). Un supplément n'est jamais supprimé : décochez « Actif » pour le masquer ; les réservations passées gardent leur prix.
 
-Le chauffeur est un supplément comme les autres : « **Vous avez besoin d'un chauffeur ?** », avec son prix par jour. On y règle aussi le **délai de réponse** annoncé au client après sa demande (1 heure par défaut).`,
+Le chauffeur est un supplément comme les autres : « **Vous avez besoin d'un chauffeur ?** », avec son prix par jour. On y règle aussi le **délai de réponse** annoncé au client après sa demande (1 heure par défaut).
+
+Le bouton **Langues** de chaque supplément donne son nom dans les autres langues du site (sinon le nom français est affiché). Les suppléments **Déplacement de la voiture jusqu'au client** et **Récupération de la voiture chez le client** sont réservés à l'équipe : ils s'ajoutent depuis la réservation, avant sa confirmation, avec leur prix.`
   },
   {
     id: "seo",
@@ -328,6 +360,18 @@ Les emails de confirmation, de refus et d'annulation de réservation, de mot de 
 - Chaque action importante est enregistrée dans l'historique, avec son auteur.`,
   },
   {
+    id: "backup",
+    title: "Sauvegarde",
+    adminOnly: true,
+    body: `**Sauvegarde** (menu de gauche) exporte toutes les données du site : un **instantané JSON** ou un **script SQL**. Gardez ces fichiers en lieu sûr : ils contiennent des données personnelles et les empreintes des mots de passe. Les photos et documents restent sur Cloudinary.
+
+### Restaurer
+Choisissez un instantané JSON puis tapez RESTAURER : les lignes absentes de la base sont ajoutées, les lignes existantes ne sont jamais modifiées ni supprimées. Un rapport indique, table par table, les lignes ajoutées.
+
+### Repartir de zéro
+Sur une base vide : npm run db:migrate, puis restaurez l'instantané JSON depuis cette page, ou rejouez le script SQL avec psql "$DATABASE_URL" -f sauvegarde.sql.`,
+  },
+  {
     id: "history",
     title: "Historique",
     body: `Connexions, parc, réservations, clients, deals, agences et fiches : chaque événement est enregistré avec son auteur, son rôle et sa date, en frise ou en tableau. L'administrateur voit toute l'équipe ; un gestionnaire voit son activité. Les exports de tableaux sont aussi tracés.`,
@@ -337,7 +381,7 @@ Les emails de confirmation, de refus et d'annulation de réservation, de mot de 
     title: "Mise en ligne et maintenance",
     adminOnly: true,
     body: `- **Hébergement** : Netlify, relié au dépôt GitHub. Chaque envoi sur la branche main redéploie le site.
-- **Base de données** : PostgreSQL (Neon). Après une mise à jour qui ajoute une migration, lancez npm run db:migrate depuis votre poste. Les migrations ne sont pas lancées pendant le déploiement.
+- **Base de données** : PostgreSQL (Neon). Les migrations sont appliquées automatiquement par Netlify avant chaque build ; si l'une échoue, l'ancien site reste en ligne.
 - **Emails** : Resend, avec le domaine vérifié (enregistrements DNS chez OVH).
 - **Photos** : Cloudinary.
 - **reCAPTCHA** : variables RECAPTCHA_KEY et RECAPTCHA_SECRET, avec les domaines du site autorisés dans la console Google.

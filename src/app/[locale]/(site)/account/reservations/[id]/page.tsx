@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { CarPhoto } from "@/components/car-photo";
 import { Badge, reservationTone } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
-import { extraCost } from "@/lib/pricing";
+import { extraCost, extraName } from "@/lib/pricing";
 import { formatDate, formatDateTime, formatMoney, todayISO } from "@/lib/utils";
 import { getBookingSettings } from "@/server/app-settings";
 import { latestClientDocuments } from "@/server/queries/client-documents";
@@ -38,7 +38,7 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
   ]);
   const time = (x: string | null) => (x ? ` · ${x.slice(0, 5)}` : "");
   const pendingExt = extensions.find((x) => x.status === "pending");
-  const extraLabel = (x: (typeof r.extras)[number]) => x.extra.name ?? (tx.has(x.extra.code as "gps") ? tx(x.extra.code as "gps") : x.extra.code);
+  const extraLabel = (x: (typeof r.extras)[number]) => extraName(x.extra, tx, locale);
   const rows: [string, string][] = [
     [tb("rental"), `${r.days} × ${formatMoney(r.dailyPrice, locale)} = ${formatMoney(r.dailyPrice * r.days, locale)}`],
     ...(r.withDriver ? [[tb("driverLine"), r.driverTotal > 0 ? formatMoney(r.driverTotal, locale) : tb("onQuote")] as [string, string]] : []),
@@ -76,7 +76,7 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-extrabold text-ink">{r.car.brand} {r.car.model}</h1>
-              <Badge tone={reservationTone[r.status]} dot>{ts(r.status)}</Badge>
+              <Badge tone={reservationTone[r.status]} dot>{ts(r.status === "pending" ? "pendingClient" : r.status)}</Badge>
             </div>
             <p className="mt-1 font-mono text-sm text-ink-3" dir="ltr">{r.reference}</p>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
@@ -111,6 +111,9 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
           canCancel={["pending", "confirmed"].includes(r.status) && r.startDate > todayISO()}
           canExtend={["pending", "confirmed", "ongoing"].includes(r.status) && !pendingExt}
           endDate={r.endDate}
+          contract={
+            r.contractAgencySignature && ["ongoing", "completed"].includes(r.status) ? { clientSigned: Boolean(r.contractClientSignature) } : null
+          }
         />
         {extensions.length > 0 && (
           <section className="mt-8">

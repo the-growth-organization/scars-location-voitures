@@ -15,7 +15,8 @@ import { cn, formatDate, formatDateTime } from "@/lib/utils";
 import { addInspection, inspectionMedia } from "@/server/actions/car-file";
 import type { InspectionRow } from "@/server/queries/car-file";
 
-type Res = { id: string; reference: string; status: string; startDate: string; endDate: string; name: string };
+export type InspectionReservation = { id: string; reference: string; status: string; startDate: string; endDate: string; name: string };
+type Res = InspectionReservation;
 
 /** Jauge de carburant en huitièmes. */
 export function FuelGauge({ value, onChange }: { value: number; onChange?: (v: number) => void }) {
@@ -149,13 +150,21 @@ function MediaDialog({ row, onClose }: { row: InspectionRow; onClose: () => void
   );
 }
 
-function InspectionDialog({
+/**
+ * Saisie d'un état des lieux. Depuis une réservation (lock) : type et réservation fixés, et onSaved enchaîne
+ * l'étape suivante (confirmer la réservation, enregistrer le retour).
+ */
+export function InspectionDialog({
   carId,
   kind: initialKind,
   reservationId,
   reservations,
   currentMileage,
   onClose,
+  lock = false,
+  title,
+  submitLabel,
+  onSaved,
 }: {
   carId: string;
   kind: "departure" | "return";
@@ -163,6 +172,10 @@ function InspectionDialog({
   reservations: Res[];
   currentMileage: number;
   onClose: () => void;
+  lock?: boolean;
+  title?: string;
+  submitLabel?: string;
+  onSaved?: (inspectionId: string) => void | Promise<void>;
 }) {
   const t = useTranslations("Inspection");
   const tc = useTranslations("Common");
@@ -226,14 +239,16 @@ function InspectionDialog({
         return void toast.error(te(r.error as "unknown"));
       }
       toast.success(t("saved"));
+      if (onSaved) return void (await onSaved(r.data!.id));
       onClose();
       router.refresh();
     });
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent title={kind === "departure" ? t("newDeparture") : t("newReturn")} description={t("dialogHint")} closeLabel={tc("close")} className="max-w-2xl">
+      <DialogContent title={title ?? (kind === "departure" ? t("newDeparture") : t("newReturn"))} description={t("dialogHint")} closeLabel={tc("close")} className="max-w-2xl">
         <div ref={wrapRef} className="grid max-h-[68vh] gap-4 overflow-y-auto pe-1 sm:grid-cols-2">
+          {!lock && (<>
           <Field label={t("kind")} required>
             {(p) => (
               <Select {...p} value={kind} onChange={(x) => setKind(x.target.value as "departure" | "return")}>
@@ -258,6 +273,7 @@ function InspectionDialog({
               </Select>
             )}
           </Field>
+          </>)}
           <Field label={t("mileage")} required error={errors.mileage ? te(errors.mileage as "required") : undefined}>
             {(p) => <Input {...p} type="number" min={0} inputMode="numeric" value={mileage} onChange={(x) => setMileage(x.target.value)} />}
           </Field>
@@ -300,7 +316,7 @@ function InspectionDialog({
         </div>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>{tc("cancel")}</Button>
-          <Button loading={pending} disabled={uploading} onClick={submit}>{tc("save")}</Button>
+          <Button loading={pending} disabled={uploading} onClick={submit}>{submitLabel ?? tc("save")}</Button>
         </div>
       </DialogContent>
     </Dialog>

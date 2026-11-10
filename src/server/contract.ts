@@ -66,7 +66,7 @@ export async function renderContract(reservationId: string, locale: string) {
     pickup_agency: r.pickupPlace ?? `${r.pickupAgency.name}, ${r.pickupAgency.city}`,
     return_agency: r.returnPlace ?? `${r.returnAgency.name}, ${r.returnAgency.city}`,
     daily_price: money(r.dailyPrice),
-    extras: [...(r.withDriver ? [tb("driverService")] : []), ...r.extras.map((x) => extraName(x.extra, tx))].join(", ") || "—",
+    extras: [...(r.withDriver ? [tb("driverService")] : []), ...r.extras.map((x) => extraName(x.extra, tx, locale))].join(", ") || "—",
     extras_total: money(r.extrasTotal + (r.driverTotal ?? 0)),
     discount: money(r.discountAmount),
     total_price: money(r.totalPrice),

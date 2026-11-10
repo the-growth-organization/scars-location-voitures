@@ -87,6 +87,8 @@ export async function carStatus(carId: string) {
   // Statut du jour, avec « jusqu'au » ou « depuis ».
   let live: CarLiveStatus;
   const current = resRes.rows.find((r) => r.status === "ongoing") ?? resRes.rows.find((r) => r.status === "confirmed" && r.start_date <= today && r.end_date >= today);
+  // Réservation non confirmée en cours ou à venir (la plus proche).
+  const pendingNext = resRes.rows.find((r) => r.status === "pending" && r.end_date >= today);
   const lastReturn = resRes.rows
     .map((r) => r.returned_at)
     .filter(Boolean)
@@ -98,6 +100,8 @@ export async function carStatus(carId: string) {
   else if (current) {
     const isExtended = (extended.get(current.id)?.length ?? 0) > 0;
     live = { kind: isExtended ? "extended" : "rented", until: current.end_date, reference: current.reference, reservationId: current.id, client: current.client };
+  } else if (pendingNext) {
+    live = { kind: "pending", since: pendingNext.start_date, reference: pendingNext.reference, reservationId: pendingNext.id, client: pendingNext.client };
   } else if (lastReturn && Date.now() - new Date(lastReturn).getTime() < cfg.availableHours * 3_600_000) live = { kind: "returned", since: lastReturn };
   else live = { kind: "available" };
 

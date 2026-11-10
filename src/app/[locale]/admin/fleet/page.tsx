@@ -7,5 +7,5 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const { view, agency } = await searchParams;
   setRequestLocale(locale);
   const user = await requireRole(["admin"]);
-  return <FleetListPage base="/admin" userId={user.id} view={view === "calendar" ? "calendar" : "table"} agencyId={Number(agency) || undefined} />;
+  return <FleetListPage base="/admin" userId={user.id} view={view === "calendar" || view === "timeline" ? view : "table"} agencyId={Number(agency) || undefined} />;
 }

@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { updateSiteSettings } from "@/server/actions/site";
 
 type Settings = {
-  contact: { address: string; email: string; phone: string; whatsapp: string; facebook: string; instagram: string; x: string; tiktok: string };
+  contact: { address: string; email: string; phone: string; whatsapp: string; facebook: string; instagram: string; linkedin: string; x: string; tiktok: string };
   pages: Partial<Record<SitePage, Record<string, string>>>;
 };
 type Tab = "contact" | "about" | "terms" | "privacy";

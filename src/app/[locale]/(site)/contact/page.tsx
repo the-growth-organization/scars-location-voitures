@@ -18,7 +18,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   setRequestLocale(locale);
   const t = await getTranslations("Contact");
   const { contact, agencies, multiAgency, settings } = await publicSite();
-  const social = { facebook: settings.contact.facebook, instagram: settings.contact.instagram, x: settings.contact.x, tiktok: settings.contact.tiktok };
+  const social = { facebook: settings.contact.facebook, instagram: settings.contact.instagram, linkedin: settings.contact.linkedin, x: settings.contact.x, tiktok: settings.contact.tiktok };
   const items = [
     contact.address && { icon: <MapPin />, label: t("address"), value: contact.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}` },
     contact.email && { icon: <Mail />, label: t("email"), value: contact.email, href: `mailto:${contact.email}` },

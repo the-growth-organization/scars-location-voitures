@@ -255,7 +255,8 @@
     "existingAccountLogin": "Un compte existe déjà avec ces coordonnées : connectez-vous pour suivre votre réservation.",
     "loginToFollow": "Me connecter pour suivre ma réservation",
     "delivery": "livraison",
-    "placeHint": "Livraison dans cette ville, à l'adresse convenue avec l'agence."
+    "placeHint": "Livraison dans cette ville, à l'adresse convenue avec l'agence.",
+    "differentReturn": "Lieu de retour différent"
   },
   "Extras": {
     "child_seat": "Siège enfant",
@@ -345,7 +346,10 @@
       "password_set": "Mot de passe défini"
     },
     "tabDocuments": "Documents de voyage",
-    "travelDocsTitle": "Mes documents de voyage"
+    "travelDocsTitle": "Mes documents de voyage",
+    "contractPdf": "Contrat (PDF)",
+    "contractToSign": "L'agence a signé votre contrat de location. Signez-le à votre tour pour finaliser la remise des clés.",
+    "signContract": "Signer le contrat"
   },
   "Auth": {
     "loginTitle": "Connexion",
@@ -432,7 +436,8 @@
     "contract": "Contrat",
     "extras": "Suppléments",
     "seo": "SEO",
-    "allCars": "Toutes les voitures"
+    "allCars": "Toutes les voitures",
+    "backup": "Sauvegarde"
   },
   "Managers": {
     "title": "Gestionnaires",
@@ -661,7 +666,9 @@
     "selectAll": "Tout sélectionner",
     "selectRow": "Sélectionner la ligne",
     "bulkHint": "Action groupée : sélectionnez des lignes",
-    "bulkLabel": "Action groupée"
+    "bulkLabel": "Action groupée",
+    "exportRow": "Exporter cette ligne",
+    "exportSelection": "Exporter la sélection ({count})"
   },
   "Fleet": {
     "title": "Parc automobile",
@@ -736,7 +743,8 @@
       "available": "Disponible",
       "rented": "En location",
       "maintenance": "En réparation",
-      "deactivated": "Désactivée"
+      "deactivated": "Désactivée",
+      "pending": "Réservation non confirmée"
     },
     "managers": "Gestionnaires",
     "tabStats": "Statistiques",
@@ -839,7 +847,8 @@
     "removeFromAgency": "Retirer de l'agence",
     "viewMode": "Affichage",
     "viewTable": "Tableau",
-    "viewCalendar": "Calendrier"
+    "viewCalendar": "Calendrier",
+    "viewTimeline": "Planning"
   },
   "Reservations": {
     "title": "Réservations",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "Confirmation",
       "reminder": "Rappel la veille",
-      "return": "Retour"
+      "return": "Retour",
+      "received": "Demande reçue"
     },
     "blacklistedClient": "Client sur liste noire :",
     "licenseTitle": "Vérifier le permis",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "Accepter",
     "refuseExtension": "Refuser",
-    "clientDocuments": "Documents du client"
+    "clientDocuments": "Documents du client",
+    "agencySignTitle": "Signature de l'agence",
+    "agencySignHint": "En remettant les clés, vous signez le contrat au nom de l'agence. Le client sera invité à le signer à son tour.",
+    "agencySigner": "Signé par {name}",
+    "pickedUpSigned": "Clés remises : contrat signé par l'agence, le client est invité à le signer.",
+    "confirmInspectionTitle": "État des lieux de départ",
+    "confirmInspectionSubmit": "Enregistrer et confirmer la réservation",
+    "returnInspectionTitle": "État des lieux de retour",
+    "returnInspectionSubmit": "Enregistrer et marquer comme rendue",
+    "contractPdf": "Contrat PDF",
+    "reservationPdf": "Réservation PDF",
+    "bulkConfirm": "Confirmer",
+    "bulkReject": "Refuser",
+    "bulkConfirmTitle": "Confirmer {count, plural, one {la réservation} other {# réservations}}",
+    "bulkRejectTitle": "Refuser {count, plural, one {la réservation} other {# réservations}}",
+    "bulkConfirmHint": "Pour chaque réservation, renseignez l'état des lieux de départ (kilométrage, carburant, dégâts). Vous pourrez ajouter photos et signature depuis la fiche.",
+    "bulkConfirmed": "{count, plural, one {# réservation confirmée} other {# réservations confirmées}}",
+    "bulkRejected": "{count, plural, one {# réservation refusée} other {# réservations refusées}}",
+    "inspMileage": "Kilométrage",
+    "inspFuel": "Carburant",
+    "inspDamages": "Dégâts constatés"
   },
   "Status": {
     "pending": "En attente",
@@ -913,7 +943,8 @@
     "ongoing": "En cours",
     "completed": "Terminée",
     "cancelled": "Annulée",
-    "rejected": "Refusée"
+    "rejected": "Refusée",
+    "pendingClient": "En attente de réservation"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "La phrase de confirmation ne correspond pas.",
     "delete_self": "Vous ne pouvez pas supprimer votre propre compte.",
     "already_signed": "Ce contrat est déjà signé.",
-    "mismatch": "Les deux mots de passe ne sont pas identiques."
+    "mismatch": "Les deux mots de passe ne sont pas identiques.",
+    "supplement_locked": "La réservation est déjà confirmée : les suppléments ne peuvent plus être modifiés.",
+    "inspection_departure_required": "Renseignez d'abord l'état des lieux de départ.",
+    "inspection_return_required": "Renseignez d'abord l'état des lieux de retour."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -1656,7 +1690,8 @@
       "renting": "En location",
       "negotiating": "En négociation",
       "rented": "A déjà loué",
-      "never": "Jamais loué"
+      "never": "Jamais loué",
+      "toConfirm": "Réservation à confirmer"
     },
     "addedBy": "Ajouté par",
     "addedOn": "Ajouté le",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, one {# client désactivé} other {# clients désactivés}}",
     "bulkDeactivateTitle": "{count, plural, one {Désactiver # client} other {Désactiver # clients}}",
     "bulkDeactivateReason": "Motif de la désactivation",
-    "tabDocuments": "Documents de voyage"
+    "tabDocuments": "Documents de voyage",
+    "tabHistory": "Historique"
   },
   "Appointments": {
     "title": "Rendez-vous planifiés",
@@ -1879,7 +1915,8 @@
     "social_x": "Page X (Twitter)",
     "social_tiktok": "Page TikTok",
     "topBarNote": "Phrase du bandeau",
-    "topBarNoteLabel": "Affichée à gauche du bandeau, à côté de « Ouvert 24h/24 · 7j/7 »"
+    "topBarNoteLabel": "Affichée à gauche du bandeau, à côté de « Ouvert 24h/24 · 7j/7 »",
+    "social_linkedin": "Page LinkedIn"
   },
   "TopBar": {
     "always": "Ouvert 24h/24 · 7j/7"
@@ -2072,11 +2109,13 @@
     "occupancy": "Occupation : {percent} %",
     "count": "{cars} voitures · {bookings} réservations",
     "status": {
-      "pending": "En attente",
+      "pending": "Non confirmée",
       "confirmed": "Confirmée",
       "ongoing": "En cours",
       "completed": "Terminée"
-    }
+    },
+    "deactivated": "Désactivée",
+    "pickDay": "Cliquez sur un jour pour voir l'état de chaque voiture."
   },
   "Contract": {
     "title": "Contrat de location",
@@ -2180,7 +2219,9 @@
     "signHint": "Signez dans le cadre avec le doigt ou la souris.",
     "close": "Fermer",
     "signerName": "Nom du signataire",
-    "saveSignature": "Enregistrer la signature"
+    "saveSignature": "Enregistrer la signature",
+    "printOnly": "Imprimer",
+    "downloadPdf": "Télécharger en PDF"
   },
   "AlertSettings": {
     "title": "Alertes",
@@ -2243,14 +2284,19 @@
       "kmLeft": "encore {km} km",
       "kmOver": "dépassée de {km} km"
     },
-    "markAllRead": "Tout lu"
+    "markAllRead": "Tout lu",
+    "clientsOnline": "Clients connectés",
+    "clientsOnlineCount": "{count, plural, =0 {aucun} one {# en ligne} other {# en ligne}}",
+    "noClientsOnline": "Aucun client connecté en ce moment.",
+    "activeAgo": "actif {when}"
   },
   "WhatsApp": {
-    "confirm": "Bonjour {name}, votre réservation {reference} est confirmée ✅\n🚗 {car}\n📅 Du {start} au {end}\n📍 Départ : {agency}\n📍 Retour : {returnAgency}\n💰 Total : {total}\n\n{docs}\n\nVotre réservation : {link}",
+    "confirm": "{carLink}\n\nBonjour {name}, votre réservation {reference} est confirmée.\nVoiture : {car}\nDu {start} au {end}\nDépart : {agency}\nRetour : {returnAgency}\nTotal : {total}\n\n{docs}\n\nVotre réservation : {link}",
     "reminder": "Bonjour {name}, petit rappel : votre location {car} commence demain ({start}) à {agency}. Pensez à votre permis et à votre pièce d'identité. À demain !",
     "return": "Bonjour {name}, votre location {car} se termine le {end}. Retour prévu à {returnAgency}, avec le même niveau de carburant. Besoin de prolonger ? Répondez à ce message.",
     "docsMissing": "Merci de nous envoyer ici (ou de déposer sur votre réservation) : {list}.",
-    "docsOk": "Vos documents sont complets, merci !"
+    "docsOk": "Vos documents sont complets, merci !",
+    "received": "{carLink}\n\nBonjour {name}, nous avons bien reçu votre demande de réservation {reference} pour la {car}, du {start} au {end}.\nDépart : {agency}\nRetour : {returnAgency}\nTotal : {total}\n\nElle est en attente de confirmation : nous revenons vers vous très vite.\nVotre réservation : {link}"
   },
   "ExtrasAdmin": {
     "title": "Suppléments",
@@ -2268,7 +2314,12 @@
     "driverPrice": "Prix du chauffeur par jour (MAD)",
     "driverPriceHint": "0 = sur devis. Affiché au client : {example} par jour.",
     "responseHours": "Délai de réponse annoncé (heures)",
-    "responseHoursHint": "Affiché au client après sa demande de réservation ou de prolongation."
+    "responseHoursHint": "Affiché au client après sa demande de réservation ou de prolongation.",
+    "translations": "Traductions",
+    "translationsTitle": "Traductions : {name}",
+    "translationsHint": "Nom du supplément affiché au client dans chaque langue. Laissé vide, le nom français est affiché.",
+    "translationsDone": "Valider",
+    "staffOnly": "Ajouté par l'équipe sur une réservation"
   },
   "SeoAdmin": {
     "title": "SEO et partage",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "Disponible",
-    "pending": "Réservée (en attente)",
+    "pending": "Réservation non confirmée",
     "rented": "Louée",
     "extended": "Location prolongée",
     "returned": "Remise, à nouveau disponible",
@@ -2302,7 +2353,8 @@
     "autoHint": "Louée, prolongée et remise se mettent à jour seuls depuis les réservations.",
     "today": "Aujourd'hui, {date}",
     "range": "De 2 mois avant à 3 mois après",
-    "overdue": "Louée, retour en retard (prévu le {date})"
+    "overdue": "Louée, retour en retard (prévu le {date})",
+    "pendingSince": "Réservation non confirmée (à partir du {date})"
   },
   "Delete": {
     "delete": "Supprimer",
@@ -2454,5 +2506,56 @@
     "mismatch": "Les deux mots de passe ne sont pas identiques.",
     "save": "Enregistrer mon mot de passe",
     "logout": "Me déconnecter"
+  },
+  "Backup": {
+    "title": "Sauvegarde des données",
+    "subtitle": "Exportez toutes les données du site (instantané JSON ou SQL) et restaurez-les en cas de piratage ou de perte de la base.",
+    "exportTitle": "Exporter",
+    "exportHint": "Toutes les tables : voitures, agences, réservations, clients, contrats, réglages, historique…",
+    "exportJson": "Instantané JSON",
+    "exportSql": "Script SQL",
+    "sensitive": "Le fichier contient des données personnelles et les empreintes des mots de passe : conservez-le en lieu sûr (disque chiffré, coffre) et ne le partagez pas. Les photos et documents restent sur Cloudinary.",
+    "importTitle": "Restaurer",
+    "importHint": "Choisissez un instantané JSON exporté ici. Les lignes absentes sont ajoutées ; les lignes existantes ne sont jamais modifiées.",
+    "chooseFile": "Choisir un fichier JSON",
+    "sqlRestore": "Script SQL : à rejouer par un technicien sur une base vide avec psql (psql \"$DATABASE_URL\" -f sauvegarde.sql), après npm run db:migrate.",
+    "history": "Dernières opérations",
+    "noHistory": "Aucune sauvegarde pour le moment.",
+    "didExport": "Export {format}",
+    "didImport": "Restauration {format}",
+    "confirmTitle": "Restaurer cette sauvegarde ?",
+    "confirmBody": "Les données de « {name} » absentes de la base seront ajoutées. Rien n'est supprimé ni écrasé.",
+    "confirmWord": "RESTAURER",
+    "typeToConfirm": "Tapez {word} pour confirmer",
+    "restore": "Restaurer",
+    "restored": "Restauration terminée : {count} lignes ajoutées.",
+    "invalid": "Ce fichier n'est pas une sauvegarde SCar valide.",
+    "failed": "La restauration a échoué.",
+    "reportTitle": "Résultat de la restauration",
+    "reportLine": "{inserted} ajoutées / {received} · {failed} en échec",
+    "unknownTables": "Tables ignorées (absentes de cette version) : {names}"
+  },
+  "CarShare": {
+    "publish": "Publier",
+    "title": "Publier sur les réseaux sociaux",
+    "hint": "Facebook, X et LinkedIn s'ouvrent avec le lien de la voiture. Pour Instagram et TikTok, le texte est copié et la photo téléchargée (ou partagée directement depuis un téléphone).",
+    "caption": "Texte de la publication",
+    "defaultCaption": "🚗 {car} disponible à la location à {city}, à partir de {price} / jour. Réservez en ligne :",
+    "copyText": "Copier le texte",
+    "downloadPhoto": "Télécharger la photo",
+    "readyToPost": "Texte copié et photo téléchargée : collez-les dans {network}.",
+    "close": "Fermer"
+  },
+  "Supplements": {
+    "title": "Suppléments de l'agence",
+    "hint": "Avant la confirmation : livraison ou récupération de la voiture chez le client, au prix que vous fixez. Le total est mis à jour.",
+    "delivery": "Déplacement de la voiture jusqu'au client",
+    "collection": "Récupération de la voiture chez le client",
+    "price": "Prix",
+    "add": "Ajouter",
+    "update": "Modifier",
+    "remove": "Retirer",
+    "saved": "Supplément enregistré, total mis à jour.",
+    "removed": "Supplément retiré."
   }
 }

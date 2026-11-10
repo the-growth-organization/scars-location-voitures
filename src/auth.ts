@@ -4,6 +4,7 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import Credentials from "next-auth/providers/credentials";
 import { readBookingToken } from "@/server/booking-token";
 import Google from "next-auth/providers/google";
+import Apple from "next-auth/providers/apple";
 import Facebook from "next-auth/providers/facebook";
 import Twitter from "next-auth/providers/twitter";
 import TikTok from "next-auth/providers/tiktok";
@@ -82,6 +83,8 @@ function InstagramLogin(clientId: string, clientSecret: string): Provider {
 /** Fournisseurs sociaux activés selon les variables d'environnement présentes. */
 export const socialProviders = {
   google: Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET),
+  // Apple : AUTH_APPLE_SECRET est un jeton JWT signé avec la clé .p8 (valable 6 mois au plus).
+  apple: Boolean(process.env.AUTH_APPLE_ID && process.env.AUTH_APPLE_SECRET),
   facebook: Boolean(process.env.AUTH_FACEBOOK_ID && process.env.AUTH_FACEBOOK_SECRET),
   twitter: Boolean(process.env.AUTH_TWITTER_ID && process.env.AUTH_TWITTER_SECRET),
   tiktok: Boolean(process.env.AUTH_TIKTOK_ID && process.env.AUTH_TIKTOK_SECRET),
@@ -157,6 +160,7 @@ const providers: Provider[] = [
   }),
 ];
 if (socialProviders.google) providers.push(Google);
+if (socialProviders.apple) providers.push(Apple);
 if (socialProviders.facebook) providers.push(Facebook);
 if (socialProviders.twitter) providers.push(Twitter);
 if (socialProviders.tiktok) providers.push(TikTok);
@@ -206,9 +210,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const sec = await getSecuritySettings();
       const limit = row.role === "client" ? sec.clientSessionDays * 86_400_000 : sec.staffSessionHours * 3_600_000;
       if (Date.now() - (token.authAt as number) > limit) return null;
-      // Présence (« En ligne ») : au plus une écriture par minute, sans bloquer la page.
-      if (row.role !== "client")
-        void db
+      // Présence (« En ligne », équipe et clients) : au plus une écriture par minute, sans bloquer la page.
+      void db
           .update(users)
           .set({ lastSeenAt: new Date() })
           .where(and(eq(users.id, id), or(isNull(users.lastSeenAt), lt(users.lastSeenAt, new Date(Date.now() - 60_000)))))

@@ -10,7 +10,14 @@ export function extrasCost(list: PricedExtra[], days: number) {
 }
 
 /** Nom d'un supplément : celui saisi par l'administrateur, sinon la traduction du code. */
-export function extraName(x: { name: string | null; code: string }, tx: { has: (k: string) => boolean; (k: string): string } | ((k: string) => string)) {
+export function extraName(
+  x: { name: string | null; code: string; names?: Record<string, string> | null },
+  tx: { has: (k: string) => boolean; (k: string): string } | ((k: string) => string),
+  locale?: string,
+) {
+  // Traduction saisie par l'administrateur pour cette langue, sinon le nom (français), sinon la traduction du code.
+  const translated = locale && locale !== "fr" ? x.names?.[locale]?.trim() : "";
+  if (translated) return translated;
   if (x.name) return x.name;
   const t = tx as { has?: (k: string) => boolean; (k: string): string };
   return !t.has || t.has(x.code) ? t(x.code) : x.code;

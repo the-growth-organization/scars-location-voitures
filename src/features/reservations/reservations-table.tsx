@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { DataTable, type Column } from "@/components/data-table/data-table";
 import { useRowPatches } from "@/components/data-table/use-row-patches";
 import { ReservationRowActions } from "./reservation-actions";
+import { BulkReservationActions } from "./bulk-reservation-actions";
 import { Badge, reservationTone } from "@/components/ui/misc";
 import { Link, useRouter } from "@/i18n/navigation";
 import { reservationStatusEnum } from "@/db/schema";
@@ -66,7 +67,7 @@ export function ReservationsTable({
         text: () => "",
         isAction: true,
         align: "end",
-        cell: (r) => <ReservationRowActions id={r.id} status={r.status} canValidate={isAdmin || r.responsibleUserIds.includes(userId)} onDone={(status) => patch(r.id, { status })} detailHref={`${base}/reservations/${r.id}`} />,
+        cell: (r) => <ReservationRowActions id={r.id} status={r.status} canValidate={isAdmin || r.responsibleUserIds.includes(userId)} onDone={(status) => patch(r.id, { status })} detailHref={`${base}/reservations/${r.id}`} endDate={r.endDate} />,
       },
     ],
     [t, ts, c, locale, base, patch, isAdmin, userId],
@@ -81,6 +82,17 @@ export function ReservationsTable({
       exportTitle={t("title")}
       exportFilename="reservations"
       onRowClick={(r) => router.push(`${base}/reservations/${r.id}`)}
+      rowExport={{ title: (r) => `${t("title")} ${r.reference}`, filename: (r) => `reservation-${r.reference}` }}
+      bulkActions={(selected, clear) => (
+        <BulkReservationActions
+          selected={selected}
+          canValidate={(r) => isAdmin || r.responsibleUserIds.includes(userId)}
+          onDone={(ids, status) => {
+            patch(ids, { status });
+            clear();
+          }}
+        />
+      )}
     />
   );
 }

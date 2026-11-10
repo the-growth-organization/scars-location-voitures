@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { intlLocale, localeMeta, type Locale } from "@/i18n/config";
-import { exportTable, type ExportFormat } from "@/lib/export";
+import { exportRecord, exportTable, type ExportFormat } from "@/lib/export";
 import { cn } from "@/lib/utils";
 import { saveTablePreferences } from "@/server/actions/managers";
 import { logExport } from "@/server/actions/audit";
@@ -48,6 +48,7 @@ export function DataTable<T extends { id: string }>({
   rowClassName,
   onRowClick,
   bulkActions,
+  rowExport,
 }: {
   tableKey: string;
   columns: Column<T>[];
@@ -60,6 +61,8 @@ export function DataTable<T extends { id: string }>({
   onRowClick?: (row: T) => void;
   /** Active la sélection de lignes et affiche ces actions groupées quand des lignes sont cochées */
   bulkActions?: (rows: T[], clear: () => void) => ReactNode;
+  /** Ajoute en bout de ligne un bouton « Exporter » (PDF, Excel, Word, JSON…) pour cette seule ligne */
+  rowExport?: { title: (row: T) => string; filename: (row: T) => string };
 }) {
   const t = useTranslations("Table");
   const locale = useLocale() as Locale;
@@ -149,23 +152,46 @@ export function DataTable<T extends { id: string }>({
   const toggleSort = (id: string) =>
     setSort((s) => (!s || s.id !== id ? { id, dir: "asc" } : s.dir === "asc" ? { id, dir: "desc" } : null));
 
+  // Export : les lignes cochées s'il y en a (action groupée), sinon toutes les lignes filtrées.
   const onExport = useCallback(
     async (format: ExportFormat) => {
+      const rows = selectedRows.length ? sorted.filter((r) => selected.has(r.id)) : sorted;
       await exportTable(
         {
           title: exportTitle,
-          subtitle: `${new Date().toLocaleString(intlLocale(locale))} · ${sorted.length}`,
+          subtitle: `${new Date().toLocaleString(intlLocale(locale))} · ${rows.length}`,
           columns: orderedVisible.map((c) => ({ key: c.id, label: c.header })),
-          rows: sorted.map((r) => orderedVisible.map((c) => c.text(r))),
+          rows: rows.map((r) => orderedVisible.map((c) => c.text(r))),
           filename: `${exportFilename}-${new Date().toISOString().slice(0, 10)}`,
           rtl: localeMeta[locale].dir === "rtl",
         },
         format,
       );
-      void logExport({ kind: "table", key: tableKey, title: exportTitle, format, rows: sorted.length });
+      void logExport({ kind: "table", key: tableKey, title: exportTitle, format, rows: rows.length });
     },
-    [exportTitle, exportFilename, sorted, orderedVisible, locale, tableKey],
+    [exportTitle, exportFilename, sorted, selected, selectedRows.length, orderedVisible, locale, tableKey],
   );
+  /** Export d'une seule ligne : chaque colonne devient un champ (libellé, valeur). */
+  const exportRow = useCallback(
+    async (row: T, format: ExportFormat) => {
+      if (!rowExport) return;
+      const title = rowExport.title(row);
+      await exportRecord(
+        {
+          title,
+          subtitle: new Date().toLocaleString(intlLocale(locale)),
+          fields: hideable.map((c) => ({ key: c.id, label: c.header, value: c.text(row) || "—" })),
+          filename: rowExport.filename(row).replace(/[^\p{L}\p{N}_-]+/gu, "-").toLowerCase(),
+          rtl: localeMeta[locale].dir === "rtl",
+          labels: { field: t("field"), value: t("value") },
+        },
+        format,
+      );
+      void logExport({ kind: "record", key: tableKey, title, format, rows: 1 });
+    },
+    [rowExport, hideable, locale, t, tableKey],
+  );
+
 
   const hasFilters = query || Object.values(filters).some(Boolean);
   const from = sorted.length ? current * pageSize + 1 : 0;
@@ -258,7 +284,7 @@ export function DataTable<T extends { id: string }>({
               </Popover.Content>
             </Popover.Portal>
           </Popover.Root>
-          <ExportMenu onExport={onExport} />
+          <ExportMenu onExport={onExport} label={selectedRows.length ? t("exportSelection", { count: selectedRows.length }) : undefined} />
         </div>
       </div>
 
@@ -307,6 +333,7 @@ export function DataTable<T extends { id: string }>({
                   </th>
                 );
               })}
+              {rowExport && <th rowSpan={2} className="w-12 px-2" aria-label={t("export")} />}
             </tr>
             {/* Recherche par colonne */}
             <tr className="border-b border-mist bg-chalk/60">
@@ -352,7 +379,7 @@ export function DataTable<T extends { id: string }>({
           <tbody>
             {slice.length === 0 ? (
               <tr>
-                <td colSpan={shown.length + (bulkActions ? 1 : 0)} className="px-4 py-16 text-center text-ink-3">{t("noResults")}</td>
+                <td colSpan={shown.length + (bulkActions ? 1 : 0) + (rowExport ? 1 : 0)} className="px-4 py-16 text-center text-ink-3">{t("noResults")}</td>
               </tr>
             ) : (
               slice.map((row) => (
@@ -393,6 +420,11 @@ export function DataTable<T extends { id: string }>({
                       {c.cell ? c.cell(row) : c.text(row) || "—"}
                     </td>
                   ))}
+                  {rowExport && (
+                    <td className="w-12 px-2" onClick={(e) => e.stopPropagation()}>
+                      <ExportMenu size="icon" label={t("exportRow")} onExport={(f) => exportRow(row, f)} />
+                    </td>
+                  )}
                 </tr>
               ))
             )}

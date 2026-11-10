@@ -1,13 +1,13 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck } from "lucide-react";
+import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, UserRoundCheck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { intlLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
-import { alerts, markNotificationsSeen, notifications, teamPresence, type AlertItem, type NotificationItem, type TeamMember } from "@/server/actions/header";
+import { alerts, markNotificationsSeen, notifications, teamPresence, onlineClients, type AlertItem, type NotificationItem, type OnlineClient, type TeamMember } from "@/server/actions/header";
 
 /** Recharge les données toutes les minutes, et au retour sur l'onglet. */
 function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000) {
@@ -103,6 +103,56 @@ function TeamMenu({ base }: { base: string }) {
               );
             })}
             {team && team.length === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noTeam")}</p>}
+          </div>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
+
+/** Clients connectés en ce moment (seulement ceux-là), avec le lien vers leur fiche. */
+function ClientsMenu({ base }: { base: string }) {
+  const t = useTranslations("HeaderPanels");
+  const locale = useLocale();
+  const load = useCallback(async () => {
+    const r = await onlineClients();
+    return r.ok ? r.data! : null;
+  }, []);
+  const [clients] = usePolling<OnlineClient[]>(load);
+  const n = clients?.length ?? 0;
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger className={trigger} aria-label={t("clientsOnline")} title={t("clientsOnline")}>
+        <UserRoundCheck />
+        {n > 0 && <span className="absolute -end-0.5 -top-0.5 grid min-w-4.5 place-items-center rounded-full bg-palm px-1 text-[10px] font-bold text-white ring-2 ring-chalk">{n}</span>}
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content align="end" sideOffset={8} className={panel}>
+          <div className="flex items-center justify-between border-b border-mist px-4 py-3">
+            <p className="text-sm font-bold text-ink">{t("clientsOnline")}</p>
+            <span className="text-xs text-ink-3">{t("clientsOnlineCount", { count: n })}</span>
+          </div>
+          <div className="scroll-thin max-h-[60vh] overflow-y-auto p-1.5">
+            {(clients ?? []).map((c) => (
+              <DropdownMenu.Item key={c.id} asChild>
+                <Link href={`${base}/clients/${c.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">
+                  <span className="relative shrink-0">
+                    {c.photoUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.photoUrl} alt="" className="size-9 rounded-full object-cover" />
+                    ) : (
+                      <span className="grid size-9 place-items-center rounded-full bg-palm-soft text-xs font-bold text-palm">{c.name.split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>
+                    )}
+                    <span className="absolute -end-0.5 -bottom-0.5 size-3 rounded-full bg-palm ring-2 ring-paper" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-ink">{c.name}</span>
+                    <span className="block truncate text-xs text-ink-3">{[c.city, t("activeAgo", { when: ago(c.lastSeen, locale) })].filter(Boolean).join(" · ")}</span>
+                  </span>
+                </Link>
+              </DropdownMenu.Item>
+            ))}
+            {clients && n === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noClientsOnline")}</p>}
           </div>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -254,6 +304,7 @@ export function HeaderPanels({ base }: { base: "/admin" | "/manager" }) {
       <AlertsMenu base={base} />
       <NotificationsMenu />
       <TeamMenu base={base} />
+      <ClientsMenu base={base} />
     </>
   );
 }

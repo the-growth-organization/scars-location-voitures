@@ -30,7 +30,8 @@ export async function listPublicCars(f: PublicCarFilters) {
   if (f.cityName) where.push(eq(agencies.city, f.cityName));
   if (f.agencyId) where.push(eq(agencies.id, f.agencyId));
   if (f.availableNow)
-    where.push(sql`NOT EXISTS (SELECT 1 FROM ${reservations} r WHERE r.car_id = ${cars.id} AND r.status IN ('confirmed','ongoing') AND r.start_date <= CURRENT_DATE AND r.end_date > CURRENT_DATE)`);
+    // Disponible aujourd'hui : ni louée, ni réservée (même en attente de confirmation), ni en retard de retour.
+    where.push(sql`NOT EXISTS (SELECT 1 FROM ${reservations} r WHERE r.car_id = ${cars.id} AND (r.status = 'ongoing' OR (r.status IN ('pending','confirmed') AND r.start_date <= CURRENT_DATE AND r.end_date > CURRENT_DATE)))`);
   if (f.category) where.push(eq(cars.category, f.category));
   if (f.transmission) where.push(eq(cars.transmission, f.transmission));
   if (f.fuel) where.push(eq(cars.fuel, f.fuel));

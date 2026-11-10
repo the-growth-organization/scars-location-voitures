@@ -255,7 +255,8 @@
     "existingAccountLogin": "كاين حساب بهاد المعلومات: دخل باش تتبّع الحجز ديالك.",
     "loginToFollow": "دخل باش نتبّع الحجز ديالي",
     "delivery": "توصيل",
-    "placeHint": "التوصيل فهاد المدينة، للعنوان اللي تفاهمتي عليه مع الوكالة."
+    "placeHint": "التوصيل فهاد المدينة، للعنوان اللي تفاهمتي عليه مع الوكالة.",
+    "differentReturn": "بلاصة الرجوع مختلفة"
   },
   "Extras": {
     "child_seat": "كرسي ديال الدراري الصغار",
@@ -345,7 +346,10 @@
       "password_set": "تم تعيين كلمة المرور"
     },
     "tabDocuments": "وثائق السفر",
-    "travelDocsTitle": "وراق السفر ديالي"
+    "travelDocsTitle": "وراق السفر ديالي",
+    "contractPdf": "الكونترا (PDF)",
+    "contractToSign": "الوكالة سنيات الكونترا ديال الكرا. سني تا نتا باش نكملو تسليم الساروت.",
+    "signContract": "سني الكونترا"
   },
   "Auth": {
     "loginTitle": "الدخول",
@@ -432,7 +436,8 @@
     "contract": "العقد",
     "extras": "الإضافات",
     "seo": "تحسين محركات البحث",
-    "allCars": "كاع الطوموبيلات"
+    "allCars": "كاع الطوموبيلات",
+    "backup": "النسخة الاحتياطية"
   },
   "Managers": {
     "title": "المسيّرين",
@@ -661,7 +666,9 @@
     "selectAll": "ختار كولشي",
     "selectRow": "ختار السطر",
     "bulkHint": "إجراء جماعي: ختار شي سطورة",
-    "bulkLabel": "إجراء جماعي"
+    "bulkLabel": "إجراء جماعي",
+    "exportRow": "خرّج هاد السطر",
+    "exportSelection": "خرّج المختارين ({count})"
   },
   "Fleet": {
     "title": "الطوموبيلات ديال الشركة",
@@ -736,7 +743,8 @@
       "available": "متوفرة",
       "rented": "مكرية",
       "maintenance": "فالإصلاح",
-      "deactivated": "موقفة"
+      "deactivated": "موقفة",
+      "pending": "حجز ما متأكدش"
     },
     "managers": "المسيّرين",
     "tabStats": "الإحصائيات",
@@ -839,7 +847,8 @@
     "removeFromAgency": "حيد من الوكالة",
     "viewMode": "العرض",
     "viewTable": "جدول",
-    "viewCalendar": "تقويم"
+    "viewCalendar": "تقويم",
+    "viewTimeline": "البلانينگ"
   },
   "Reservations": {
     "title": "الحجوزات",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "التأكيد",
       "reminder": "تذكير قبل بنهار",
-      "return": "الرجوع"
+      "return": "الرجوع",
+      "received": "الطلب وصل"
     },
     "blacklistedClient": "كليان فاللائحة الكحلة:",
     "licenseTitle": "تأكد من البيرمي",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "قبول",
     "refuseExtension": "رفض",
-    "clientDocuments": "وثائق العميل"
+    "clientDocuments": "وثائق العميل",
+    "agencySignTitle": "سينياتور الوكالة",
+    "agencySignHint": "ملي كتسلم الساروت، كتسني الكونترا باسم الوكالة. من بعد غادي نطلبو من الكليان يسني.",
+    "agencySigner": "سنياه {name}",
+    "pickedUpSigned": "الساروت تسلم: الوكالة سنيات الكونترا، والكليان مطلوب يسني.",
+    "confirmInspectionTitle": "حالة الطوموبيل فالخروج",
+    "confirmInspectionSubmit": "سجّل وأكد الحجز",
+    "returnInspectionTitle": "حالة الطوموبيل فالرجوع",
+    "returnInspectionSubmit": "سجّل وعلّم بلي رجعات",
+    "contractPdf": "الكونترا PDF",
+    "reservationPdf": "الحجز PDF",
+    "bulkConfirm": "أكّد",
+    "bulkReject": "رفض",
+    "bulkConfirmTitle": "تأكيد {count, plural, one {الحجز} other {# حجوزات}}",
+    "bulkRejectTitle": "رفض {count, plural, one {الحجز} other {# حجوزات}}",
+    "bulkConfirmHint": "لكل حجز، عمّر حالة الخروج (الكيلومترات، الليصانص، الضرر). تقدر تزيد التصاور والسينياتور من الفيش.",
+    "bulkConfirmed": "تأكدو {count} حجوزات",
+    "bulkRejected": "ترفضو {count} حجوزات",
+    "inspMileage": "الكيلومترات",
+    "inspFuel": "الليصانص",
+    "inspDamages": "الضرر اللي تلاحظ"
   },
   "Status": {
     "pending": "كيتسنّى",
@@ -913,7 +943,8 @@
     "ongoing": "فالطريق",
     "completed": "سالا",
     "cancelled": "ملغي",
-    "rejected": "مرفوض"
+    "rejected": "مرفوض",
+    "pendingClient": "كيتسنّى الحجز"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "عبارة التأكيد غير مطابقة.",
     "delete_self": "لا يمكنك حذف حسابك.",
     "already_signed": "هذا العقد موقّع مسبقًا.",
-    "mismatch": "كلمتا المرور غير متطابقتين."
+    "mismatch": "كلمتا المرور غير متطابقتين.",
+    "supplement_locked": "الحجز تأكد: الزيادات ما بقاوش كيتبدلو.",
+    "inspection_departure_required": "عمّر الأول حالة الخروج.",
+    "inspection_return_required": "عمّر الأول حالة الرجوع."
   },
   "About": {
     "title": "وكالة مغربية، وطوموبيلات مقادّين",
@@ -1656,7 +1690,8 @@
       "renting": "كيكري دابا",
       "negotiating": "فالمفاوضة",
       "rented": "سبق ليه كرا",
-      "never": "عمرو ما كرا"
+      "never": "عمرو ما كرا",
+      "toConfirm": "حجز خاصو يتأكد"
     },
     "addedBy": "زادو",
     "addedOn": "تزاد نهار",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, one {تم تعطيل عميل واحد} other {تم تعطيل # عملاء}}",
     "bulkDeactivateTitle": "{count, plural, one {تعطيل عميل واحد} other {تعطيل # عملاء}}",
     "bulkDeactivateReason": "سبب التعطيل",
-    "tabDocuments": "وثائق السفر"
+    "tabDocuments": "وثائق السفر",
+    "tabHistory": "التاريخ"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1879,7 +1915,8 @@
     "social_x": "صفحة X (تويتر)",
     "social_tiktok": "صفحة تيك توك",
     "topBarNote": "الجملة ديال البارة",
-    "topBarNoteLabel": "كتبان على اليسار ديال البارة حدا «محلولين 24/24 · 7/7»"
+    "topBarNoteLabel": "كتبان على اليسار ديال البارة حدا «محلولين 24/24 · 7/7»",
+    "social_linkedin": "صفحة LinkedIn"
   },
   "TopBar": {
     "always": "محلولين 24/24 · 7/7"
@@ -2072,11 +2109,13 @@
     "occupancy": "نسبة الإشغال: {percent}%",
     "count": "{cars} سيارات · {bookings} حجوزات",
     "status": {
-      "pending": "في الانتظار",
+      "pending": "ما متأكداش",
       "confirmed": "مؤكَّد",
       "ongoing": "جارٍ",
       "completed": "منتهٍ"
-    }
+    },
+    "deactivated": "مطفية",
+    "pickDay": "كليكي على نهار باش تشوف الحالة ديال كل طوموبيل."
   },
   "Contract": {
     "title": "عقد الكرا",
@@ -2180,7 +2219,9 @@
     "signHint": "سيني وسط الكادر بصبعك ولا بالفأرة.",
     "close": "إغلاق",
     "signerName": "اسم الموقّع",
-    "saveSignature": "حفظ التوقيع"
+    "saveSignature": "حفظ التوقيع",
+    "printOnly": "طبع",
+    "downloadPdf": "حمّل PDF"
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2243,14 +2284,19 @@
       "kmLeft": "تبقّى {km} كلم",
       "kmOver": "تجاوز بـ {km} كلم"
     },
-    "markAllRead": "كلشي مقري"
+    "markAllRead": "كلشي مقري",
+    "clientsOnline": "الكليان المتصلين",
+    "clientsOnlineCount": "{count, plural, =0 {حتى واحد} other {# متصلين}}",
+    "noClientsOnline": "حتى كليان ما متصل دابا.",
+    "activeAgo": "نشيط {when}"
   },
   "WhatsApp": {
-    "confirm": "السلام {name}، الحجز ديالك {reference} تأكّد ✅\n🚗 {car}\n📅 من {start} حتى {end}\n📍 الخروج: {agency}\n📍 الرجوع: {returnAgency}\n💰 المجموع: {total}\n\n{docs}\n\nالحجز ديالك: {link}",
+    "confirm": "{carLink}\n\nالسلام {name}، الحجز ديالك {reference} تأكّد.\nالطوموبيل: {car}\nمن {start} حتى {end}\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\n{docs}\n\nالحجز ديالك: {link}",
     "reminder": "السلام {name}، تذكير: الكرا ديال {car} كيبدا غدا ({start}) فـ {agency}. ما تنساش البيرمي ولاكارط. حتى لغدا!",
     "return": "السلام {name}، الكرا ديال {car} كيسالي نهار {end}. الرجوع فـ {returnAgency} بنفس الليصانص. بغيتي تمدد؟ جاوب على هاد الميساج.",
     "docsMissing": "عافاك صيفط لينا هنا (ولا حطهم فالحجز ديالك): {list}.",
-    "docsOk": "الوراق ديالك كاملين، شكرا!"
+    "docsOk": "الوراق ديالك كاملين، شكرا!",
+    "received": "{carLink}\n\nالسلام {name}، وصلنا الطلب ديال الحجز {reference} ديال {car}، من {start} حتى {end}.\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\nكيتسنّى التأكيد، غادي نرجعو ليك قريب بزاف.\nالحجز ديالك: {link}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2268,7 +2314,12 @@
     "driverPrice": "سعر السائق لليوم (درهم)",
     "driverPriceHint": "0 = حسب العرض. يظهر للعميل: {example} لليوم.",
     "responseHours": "أجل الرد المعلن (بالساعات)",
-    "responseHoursHint": "يظهر للعميل بعد طلب الحجز أو التمديد."
+    "responseHoursHint": "يظهر للعميل بعد طلب الحجز أو التمديد.",
+    "translations": "الترجمات",
+    "translationsTitle": "الترجمات: {name}",
+    "translationsHint": "سمية الإضافة اللي كيشوفها الكليان بكل لغة. إلا خليتيها خاوية كتبان السمية بالفرنسية.",
+    "translationsDone": "صافي",
+    "staffOnly": "كيزيدو الفريق فالحجز"
   },
   "SeoAdmin": {
     "title": "تحسين محركات البحث والمشاركة",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "خاوية",
-    "pending": "محجوزة (قيد الانتظار)",
+    "pending": "حجز ما متأكدش",
     "rented": "مكرية",
     "extended": "الكرا تمدّد",
     "returned": "رجعات، خاوية من جديد",
@@ -2302,7 +2353,8 @@
     "autoHint": "المكتراة والممدّدة والمُرجعة تُحدَّث تلقائيًا من الحجوزات.",
     "today": "اليوم، {date}",
     "range": "من شهرين قبل إلى 3 أشهر بعد",
-    "overdue": "مكرية، الرجوع معطّل (كان نهار {date})"
+    "overdue": "مكرية، الرجوع معطّل (كان نهار {date})",
+    "pendingSince": "حجز ما متأكدش (من {date})"
   },
   "Delete": {
     "delete": "مسح",
@@ -2454,5 +2506,56 @@
     "mismatch": "جوج كلمات السر ماشي بحال بحال.",
     "save": "سجّل كلمة السر",
     "logout": "خرج"
+  },
+  "Backup": {
+    "title": "نسخة احتياطية ديال الداتا",
+    "subtitle": "خرج كاع الداتا ديال السيت (JSON ولا SQL) ورجعها إلا تقرصن السيت ولا ضاعت قاعدة البيانات.",
+    "exportTitle": "تصدير",
+    "exportHint": "كاع الجداول: الطوموبيلات، الوكالات، الحجوزات، الكليان، الكونترات، الإعدادات، التاريخ…",
+    "exportJson": "نسخة JSON",
+    "exportSql": "سكريبت SQL",
+    "sensitive": "الملف فيه داتا شخصية وبصمات ديال كلمات السر: خبيه فبلاصة آمنة وما تبارطاجيهش. التصاور والوثائق كيبقاو ف Cloudinary.",
+    "importTitle": "استرجاع",
+    "importHint": "ختار نسخة JSON خرجتيها من هنا. السطورا اللي ناقصين كيتزادو، واللي كاينين ما كيتبدلوش.",
+    "chooseFile": "ختار ملف JSON",
+    "sqlRestore": "سكريبت SQL: كيدوزو تقني فقاعدة خاوية ب psql ‏(psql \"$DATABASE_URL\" -f backup.sql) من بعد npm run db:migrate.",
+    "history": "آخر العمليات",
+    "noHistory": "ما كاينة حتى نسخة احتياطية دابا.",
+    "didExport": "تصدير {format}",
+    "didImport": "استرجاع {format}",
+    "confirmTitle": "نرجعو هاد النسخة؟",
+    "confirmBody": "الداتا ديال «{name}» اللي ما كايناش غادي تتزاد. والو ما كيتمسح ولا كيتبدل.",
+    "confirmWord": "استرجاع",
+    "typeToConfirm": "كتب {word} باش تأكد",
+    "restore": "رجّع",
+    "restored": "تسالا الاسترجاع: تزادو {count} سطر.",
+    "invalid": "هاد الملف ماشي نسخة SCar صالحة.",
+    "failed": "الاسترجاع ما نجحش.",
+    "reportTitle": "نتيجة الاسترجاع",
+    "reportLine": "{inserted} تزادو / {received} · {failed} فشلو",
+    "unknownTables": "جداول تخطيناهم (ما كاينينش ف هاد النسخة): {names}"
+  },
+  "CarShare": {
+    "publish": "پارطاجي",
+    "title": "نشر فالريزو سوسيو",
+    "hint": "فيسبوك وX ولينكدإن كيتحلو بالرابط ديال الطوموبيل. ف إنستغرام وتيك توك النص كيتكوبيا والتصويرة كتتحمل (ولا كتبارطاجيها نيشان من التيليفون).",
+    "caption": "النص ديال البوبليكاسيون",
+    "defaultCaption": "🚗 {car} متوفرة للكرا ف {city}، من {price} / النهار. حجز أونلاين:",
+    "copyText": "كوبي النص",
+    "downloadPhoto": "حمّل التصويرة",
+    "readyToPost": "النص تكوبيا والتصويرة تحملات: لصقهم ف {network}.",
+    "close": "سدّ"
+  },
+  "Supplements": {
+    "title": "زيادات الوكالة",
+    "hint": "قبل التأكيد: توصيل الطوموبيل للكليان ولا جيبانها من عندو، بالثمن اللي حددتي. المجموع كيتحدث.",
+    "delivery": "توصيل الطوموبيل للكليان",
+    "collection": "جيبان الطوموبيل من عند الكليان",
+    "price": "الثمن",
+    "add": "زيد",
+    "update": "بدّل",
+    "remove": "حيّد",
+    "saved": "الزيادة تسجلات والمجموع تحدث.",
+    "removed": "الزيادة تحيدات."
   }
 }

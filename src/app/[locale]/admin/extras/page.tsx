@@ -23,7 +23,7 @@ export default async function ExtrasPage({ params }: PageProps<"/[locale]/admin/
       <ExtrasForm
         locale={locale}
         booking={booking}
-        initial={rows.map((x) => ({ id: x.id, name: x.name ?? (tx.has(x.code as "gps") ? tx(x.code as "gps") : x.code), price: x.pricePerDay, pricing: x.pricing, isActive: x.isActive }))}
+        initial={rows.map((x) => ({ id: x.id, name: x.name ?? (tx.has(x.code as "gps") ? tx(x.code as "gps") : x.code), price: x.pricePerDay, pricing: x.pricing, isActive: x.isActive, names: x.names ?? {}, staffOnly: x.staffOnly }))}
       />
     </>
   );

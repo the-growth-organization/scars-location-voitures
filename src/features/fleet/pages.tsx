@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
-import { Building2, CalendarDays, ClipboardCheck, ClipboardList, Droplets, Lock, Plus, ShieldCheck, Stamp, Table2, Wallet } from "lucide-react";
+import { Building2, CalendarDays, ChartGantt, ClipboardCheck, ClipboardList, Droplets, Lock, Plus, ShieldCheck, Stamp, Table2, Wallet } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { tablePreferences } from "@/db/schema";
@@ -19,7 +19,10 @@ import type { CarRecordKind } from "@/db/schema";
 import { CarRecordsTab } from "./car-file/records-tab";
 import { InspectionsTab } from "./car-file/inspections-tab";
 import { FinancePanel } from "./car-file/finance-panel";
-import { CarCalendar, FleetCalendar } from "./car-file/calendar";
+import { activePromoPercent, promoPrice } from "@/lib/car-promo";
+import { CarShareButton } from "./car-share";
+import { APP_BASE_URL } from "@/server/email";
+import { CarCalendar, FleetCalendar, FleetMonthCalendar } from "./car-file/calendar";
 import { CarHeader, CarStats } from "./car-header";
 import { RentalsTab } from "@/features/managers/rentals-tab";
 import { carStatus } from "@/server/queries/car-status";
@@ -30,7 +33,7 @@ import { ReservationsTable } from "@/features/reservations/reservations-table";
 import { listReservationsForStaff } from "@/server/queries/reservations";
 import { auth } from "@/auth";
 import { RentalsChart } from "@/features/my/rentals-chart";
-import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
+import { formatDate, formatDateTime, formatMoney, todayISO } from "@/lib/utils";
 import { FleetTable } from "./fleet-table";
 import { CarPromotion } from "./car-promotion";
 import { CarForm } from "./car-form";
@@ -39,7 +42,7 @@ import type { CarView } from "@/lib/car-views";
 
 type Base = "/admin" | "/manager";
 
-export async function FleetListPage({ base, userId, view = "table", agencyId }: { base: Base; userId: string; view?: "table" | "calendar"; agencyId?: number }) {
+export async function FleetListPage({ base, userId, view = "table", agencyId }: { base: Base; userId: string; view?: "table" | "calendar" | "timeline"; agencyId?: number }) {
   const t = await getTranslations("Fleet");
   const [all, [prefs], scope] = await Promise.all([
     listFleet(),
@@ -59,7 +62,7 @@ export async function FleetListPage({ base, userId, view = "table", agencyId }: 
         subtitle={t("subtitle")}
         actions={<Button asChild><Link href={`${base}/fleet/new`}><Plus />{t("new")}</Link></Button>}
       />
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((s) => (
           <Panel key={s.label} className="p-5">
             <p className="text-xs font-medium text-ink-3">{s.label}</p>
@@ -69,20 +72,25 @@ export async function FleetListPage({ base, userId, view = "table", agencyId }: 
       </div>
       {/* Vue tableau ou vue calendrier (planning de toutes les voitures) */}
       <div role="tablist" aria-label={t("viewMode")} className="mb-4 inline-flex rounded-xl bg-mist/60 p-1 text-sm font-semibold">
-        {(["table", "calendar"] as const).map((v) => (
+        {(["table", "calendar", "timeline"] as const).map((v) => (
           <Link
             key={v}
             role="tab"
             aria-selected={view === v}
-            href={v === "table" ? `${base}/fleet${q ? `?${q}` : ""}` : `${base}/fleet?view=calendar${q ? `&${q}` : ""}`}
+            href={v === "table" ? `${base}/fleet${q ? `?${q}` : ""}` : `${base}/fleet?view=${v}${q ? `&${q}` : ""}`}
             className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors ${view === v ? "bg-paper text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}
           >
-            {v === "table" ? <Table2 className="size-4" /> : <CalendarDays className="size-4" />}
-            {t(v === "table" ? "viewTable" : "viewCalendar")}
+            {v === "table" ? <Table2 className="size-4" /> : v === "calendar" ? <CalendarDays className="size-4" /> : <ChartGantt className="size-4" />}
+            {t(v === "table" ? "viewTable" : v === "calendar" ? "viewCalendar" : "viewTimeline")}
           </Link>
         ))}
       </div>
       {view === "calendar" ? (
+        <FleetMonthCalendar
+          base={base}
+          cars={rows.map((r) => ({ id: r.id, brand: r.brand, model: r.model, plateNumber: r.plateNumber, status: r.status, city: r.city }))}
+        />
+      ) : view === "timeline" ? (
         <FleetCalendar
           base={base}
           cars={rows.filter((r) => r.status !== "deactivated").map((r) => ({ id: r.id, brand: r.brand, model: r.model, plateNumber: r.plateNumber, status: r.status, city: r.city }))}
@@ -234,7 +242,12 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
           </div>
         )}
         {header(
-          undefined,
+          <CarShareButton
+            url={`${APP_BASE_URL}/${locale}/cars/${car.id}`}
+            photo={car.images[0]?.url ?? null}
+            filename={`${car.brand}-${car.model}-${car.year}`.toLowerCase().replace(/[^a-z0-9-]+/g, "-")}
+            caption={(await getTranslations("CarShare"))("defaultCaption", { car: `${car.brand} ${car.model} ${car.year}`, price: formatMoney(promoPrice(car.dailyPrice, activePromoPercent({ promoPercent: car.promoPercent, promoStartsOn: car.promoStartsOn, promoEndsOn: car.promoEndsOn }, todayISO())), locale), city: car.agency.city })}
+          />,
           status ? <CarStatusControl carId={car.id} name={name} status={status.live} base={base} readOnly={outOfScope} /> : undefined,
         )}
         <CarForm

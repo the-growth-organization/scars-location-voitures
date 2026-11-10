@@ -141,6 +141,13 @@
       "when": 1794138260734,
       "tag": "0019_deletions_places_contract_emails",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1794304748219,
+      "tag": "0020_extras_i18n_staff",
+      "breakpoints": true
     }
   ]
 }

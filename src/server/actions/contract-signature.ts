@@ -22,16 +22,18 @@ const inputSchema = z.object({
  */
 export async function signContract(input: unknown): Promise<ActionResult> {
   try {
-    const staff = await assertRole(["admin", "manager"]);
+    const staff = await assertRole(["admin", "manager", "client"]);
     const p = inputSchema.safeParse(input);
     if (!p.success) return { ok: false, error: "validation", fieldErrors: { name: "required" } };
-    await assertReservationInScope(staff, p.data.reservationId);
+    if (staff.role !== "client") await assertReservationInScope(staff, p.data.reservationId);
     const [r] = await db
-      .select({ client: reservations.contractClientSignature, agency: reservations.contractAgencySignature, status: reservations.status })
+      .select({ client: reservations.contractClientSignature, agency: reservations.contractAgencySignature, status: reservations.status, clientId: reservations.clientId })
       .from(reservations)
       .where(eq(reservations.id, p.data.reservationId))
       .limit(1);
     if (!r) return { ok: false, error: "not_found" };
+    // Le client signe lui-même son contrat, depuis son espace, une fois les clés remises (contrat signé par l'agence).
+    if (staff.role === "client" && (r.clientId !== staff.id || p.data.who !== "client" || !r.agency || !["ongoing", "completed"].includes(r.status))) return { ok: false, error: "forbidden" };
     if (r.status === "rejected" || r.status === "cancelled") return { ok: false, error: "invalid_status" };
     if ((p.data.who === "client" ? r.client : r.agency) !== null) return { ok: false, error: "already_signed" };
     const file = await verifyUpload(p.data.publicId, "document", "image");

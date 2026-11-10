@@ -52,6 +52,8 @@ const extraRowSchema = z.object({
   price: z.coerce.number().min(0, "number").max(100000, "number"),
   pricing: z.enum(["per_day", "once"]),
   isActive: z.boolean(),
+  /** Traductions du nom : { en: "...", ar: "..." } (le français est name) */
+  names: z.record(z.string().regex(/^[a-z]{2,3}$/), z.string().trim().max(160)).optional().default({}),
 });
 
 /**
@@ -66,7 +68,8 @@ export async function saveExtras(rows: unknown, booking: unknown): Promise<Actio
     if (!list.success || !b.success) return { ok: false, error: "validation" };
     await db.transaction(async (tx) => {
       for (const [i, x] of list.data.entries()) {
-        const values = { name: x.name, pricePerDay: x.price, pricing: x.pricing, isActive: x.isActive, sortOrder: i };
+        const names = Object.fromEntries(Object.entries(x.names).filter(([, v]) => v));
+        const values = { name: x.name, names, pricePerDay: x.price, pricing: x.pricing, isActive: x.isActive, sortOrder: i };
         if (x.id) await tx.update(extras).set(values).where(eq(extras.id, x.id));
         else await tx.insert(extras).values({ ...values, code: `x_${randomBytes(5).toString("hex")}` });
       }

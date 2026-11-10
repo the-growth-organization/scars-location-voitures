@@ -5,10 +5,10 @@ import { accounts, clientProfiles, managers, users } from "@/db/schema";
 
 /**
  * Segment d'un client, du plus actif au moins actif (un client n'est que dans un segment) :
- * renting = location en cours, negotiating = deal ouvert, rented = a déjà loué, never = jamais loué.
+ * renting = location en cours, toConfirm = réservation en attente de confirmation, negotiating = deal ouvert, rented = a déjà loué, never = jamais loué.
  */
-export type ClientSegment = "renting" | "negotiating" | "rented" | "never";
-export const CLIENT_SEGMENTS: ClientSegment[] = ["renting", "negotiating", "rented", "never"];
+export type ClientSegment = "renting" | "toConfirm" | "negotiating" | "rented" | "never";
+export const CLIENT_SEGMENTS: ClientSegment[] = ["renting", "toConfirm", "negotiating", "rented", "never"];
 
 export async function listClients() {
   const res = await db.execute<{
@@ -27,6 +27,7 @@ export async function listClients() {
     preferred_locale: string | null;
     rentals: number;
     renting: boolean;
+    to_confirm: boolean;
     open_deals: number;
     total_spent: string;
     last_rental: string | null;
@@ -44,6 +45,7 @@ export async function listClients() {
            (SELECT count(*)::int FROM reservations r WHERE r.client_id = u.id AND r.status IN ('confirmed', 'ongoing', 'completed')) AS rentals,
            EXISTS (SELECT 1 FROM reservations r WHERE r.client_id = u.id
                    AND (r.status = 'ongoing' OR (r.status = 'confirmed' AND current_date >= r.start_date AND current_date < r.end_date))) AS renting,
+           EXISTS (SELECT 1 FROM reservations r WHERE r.client_id = u.id AND r.status = 'pending') AS to_confirm,
            (SELECT count(*)::int FROM deals d WHERE d.client_id = u.id AND d.type IN ('prospect', 'question', 'negotiation', 'promotion')) AS open_deals,
            (SELECT coalesce(sum(r.total_price), 0) FROM reservations r WHERE r.client_id = u.id AND r.status IN ('confirmed', 'ongoing', 'completed')) AS total_spent,
            (SELECT max(r.start_date)::text FROM reservations r WHERE r.client_id = u.id AND r.status IN ('confirmed', 'ongoing', 'completed')) AS last_rental
@@ -53,7 +55,7 @@ export async function listClients() {
     ORDER BY u.status, coalesce(p.last_name, u.name), p.first_name
   `);
   return res.rows.map((r) => {
-    const segment: ClientSegment = r.renting ? "renting" : r.open_deals > 0 ? "negotiating" : r.rentals > 0 ? "rented" : "never";
+    const segment: ClientSegment = r.renting ? "renting" : r.to_confirm ? "toConfirm" : r.open_deals > 0 ? "negotiating" : r.rentals > 0 ? "rented" : "never";
     const [first, ...rest] = (r.name ?? "").split(" ");
     return {
       id: r.id,

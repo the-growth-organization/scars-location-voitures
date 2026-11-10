@@ -255,7 +255,8 @@
     "existingAccountLogin": "この情報のアカウントがすでにあります。ログインして予約をご確認ください。",
     "loginToFollow": "ログインして予約を確認",
     "delivery": "配車",
-    "placeHint": "この都市内の、店舗と合意した住所へお届けします。"
+    "placeHint": "この都市内の、店舗と合意した住所へお届けします。",
+    "differentReturn": "返却場所が異なる"
   },
   "Extras": {
     "child_seat": "チャイルドシート",
@@ -345,7 +346,10 @@
       "password_set": "パスワード設定"
     },
     "tabDocuments": "旅行書類",
-    "travelDocsTitle": "旅行書類"
+    "travelDocsTitle": "旅行書類",
+    "contractPdf": "契約書（PDF）",
+    "contractToSign": "代理店が賃貸契約書に署名しました。鍵の受け渡しを完了するため、お客様も署名してください。",
+    "signContract": "契約書に署名"
   },
   "Auth": {
     "loginTitle": "ログイン",
@@ -432,7 +436,8 @@
     "contract": "契約書",
     "extras": "オプション",
     "seo": "SEO",
-    "allCars": "すべての車"
+    "allCars": "すべての車",
+    "backup": "バックアップ"
   },
   "Managers": {
     "title": "マネージャー",
@@ -661,7 +666,9 @@
     "selectAll": "すべて選択",
     "selectRow": "行を選択",
     "bulkHint": "一括操作：行を選択してください",
-    "bulkLabel": "一括操作"
+    "bulkLabel": "一括操作",
+    "exportRow": "この行をエクスポート",
+    "exportSelection": "選択をエクスポート（{count}）"
   },
   "Fleet": {
     "title": "車両管理",
@@ -736,7 +743,8 @@
       "available": "空き",
       "rented": "レンタル中",
       "maintenance": "修理中",
-      "deactivated": "無効"
+      "deactivated": "無効",
+      "pending": "未確認の予約"
     },
     "managers": "マネージャー",
     "tabStats": "統計",
@@ -839,7 +847,8 @@
     "removeFromAgency": "店舗から外す",
     "viewMode": "表示",
     "viewTable": "表",
-    "viewCalendar": "カレンダー"
+    "viewCalendar": "カレンダー",
+    "viewTimeline": "タイムライン"
   },
   "Reservations": {
     "title": "予約",
@@ -883,7 +892,8 @@
     "wa": {
       "confirm": "確定のお知らせ",
       "reminder": "前日のリマインダー",
-      "return": "返却"
+      "return": "返却",
+      "received": "受付"
     },
     "blacklistedClient": "ブラックリストの顧客：",
     "licenseTitle": "免許証を確認",
@@ -905,7 +915,27 @@
     },
     "acceptExtension": "承認",
     "refuseExtension": "却下",
-    "clientDocuments": "顧客の書類"
+    "clientDocuments": "顧客の書類",
+    "agencySignTitle": "店舗の署名",
+    "agencySignHint": "鍵の受け渡し時に店舗を代表して契約書に署名します。その後、お客様にも署名を依頼します。",
+    "agencySigner": "署名者：{name}",
+    "pickedUpSigned": "鍵を受け渡しました：店舗が署名済み、お客様に署名を依頼しました。",
+    "confirmInspectionTitle": "出発時の車両チェック",
+    "confirmInspectionSubmit": "保存して予約を確定",
+    "returnInspectionTitle": "返却時の車両チェック",
+    "returnInspectionSubmit": "保存して返却済みにする",
+    "contractPdf": "契約書PDF",
+    "reservationPdf": "予約PDF",
+    "bulkConfirm": "確定",
+    "bulkReject": "却下",
+    "bulkConfirmTitle": "{count}件の予約を確定",
+    "bulkRejectTitle": "{count}件の予約を却下",
+    "bulkConfirmHint": "各予約について出発時のチェック（走行距離・燃料・損傷）を入力してください。写真と署名は予約ページで追加できます。",
+    "bulkConfirmed": "{count}件の予約を確定しました",
+    "bulkRejected": "{count}件の予約を却下しました",
+    "inspMileage": "走行距離",
+    "inspFuel": "燃料",
+    "inspDamages": "確認された損傷"
   },
   "Status": {
     "pending": "確認待ち",
@@ -913,7 +943,8 @@
     "ongoing": "貸出中",
     "completed": "完了",
     "cancelled": "キャンセル",
-    "rejected": "お断り"
+    "rejected": "お断り",
+    "pendingClient": "予約待ち"
   },
   "Enums": {
     "civility": {
@@ -1030,7 +1061,10 @@
     "delete_phrase": "確認フレーズが一致しません。",
     "delete_self": "自分のアカウントは削除できません。",
     "already_signed": "この契約はすでに署名済みです。",
-    "mismatch": "2つのパスワードが一致しません。"
+    "mismatch": "2つのパスワードが一致しません。",
+    "supplement_locked": "予約は確定済みのため、追加料金は変更できません。",
+    "inspection_departure_required": "先に出発時のチェックを入力してください。",
+    "inspection_return_required": "先に返却時のチェックを入力してください。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -1656,7 +1690,8 @@
       "renting": "レンタル中",
       "negotiating": "商談中",
       "rented": "利用歴あり",
-      "never": "利用歴なし"
+      "never": "利用歴なし",
+      "toConfirm": "確認待ちの予約"
     },
     "addedBy": "登録者",
     "addedOn": "登録日",
@@ -1681,7 +1716,8 @@
     "bulkDeactivated": "{count, plural, other {#名の顧客を無効化しました}}",
     "bulkDeactivateTitle": "{count, plural, other {#名の顧客を無効化}}",
     "bulkDeactivateReason": "無効化の理由",
-    "tabDocuments": "旅行書類"
+    "tabDocuments": "旅行書類",
+    "tabHistory": "履歴"
   },
   "Appointments": {
     "title": "予定",
@@ -1879,7 +1915,8 @@
     "social_x": "X（Twitter）ページ",
     "social_tiktok": "TikTokページ",
     "topBarNote": "上部バーの文言",
-    "topBarNoteLabel": "上部バーの左、「年中無休・24時間営業」の横に表示"
+    "topBarNoteLabel": "上部バーの左、「年中無休・24時間営業」の横に表示",
+    "social_linkedin": "LinkedInページ"
   },
   "TopBar": {
     "always": "年中無休・24時間営業"
@@ -2072,11 +2109,13 @@
     "occupancy": "稼働率：{percent}%",
     "count": "車両{cars}台・予約{bookings}件",
     "status": {
-      "pending": "保留中",
+      "pending": "未確認",
       "confirmed": "確定",
       "ongoing": "利用中",
       "completed": "完了"
-    }
+    },
+    "deactivated": "無効",
+    "pickDay": "日付をクリックすると各車両の状態が表示されます。"
   },
   "Contract": {
     "title": "レンタル契約書",
@@ -2180,7 +2219,9 @@
     "signHint": "枠内に指またはマウスで署名してください。",
     "close": "閉じる",
     "signerName": "署名者の氏名",
-    "saveSignature": "署名を保存"
+    "saveSignature": "署名を保存",
+    "printOnly": "印刷",
+    "downloadPdf": "PDFをダウンロード"
   },
   "AlertSettings": {
     "title": "アラート",
@@ -2243,14 +2284,19 @@
       "kmLeft": "残り{km} km",
       "kmOver": "{km} km超過"
     },
-    "markAllRead": "すべて既読"
+    "markAllRead": "すべて既読",
+    "clientsOnline": "オンラインの顧客",
+    "clientsOnlineCount": "{count, plural, other {#人がオンライン}}",
+    "noClientsOnline": "現在オンラインの顧客はいません。",
+    "activeAgo": "{when}に操作"
   },
   "WhatsApp": {
-    "confirm": "{name} 様、ご予約 {reference} が確定しました ✅\n🚗 {car}\n📅 {start} 〜 {end}\n📍 受取：{agency}\n📍 返却：{returnAgency}\n💰 合計：{total}\n\n{docs}\n\nご予約：{link}",
+    "confirm": "{carLink}\n\n{name} 様、ご予約 {reference} が確定しました。\n車：{car}\n{start} 〜 {end}\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n{docs}\n\nご予約：{link}",
     "reminder": "{name}様、明日（{start}）から{agency}で{car}のレンタルが始まります。運転免許証と身分証をお持ちください。明日お待ちしています！",
     "return": "{name}様、{car}のレンタルは{end}に終了します。{returnAgency}へ同じ燃料量でご返却ください。延長をご希望の場合はこのメッセージにご返信ください。",
     "docsMissing": "こちらに送信（または予約ページにアップロード）してください：{list}。",
-    "docsOk": "書類はすべて揃っています。ありがとうございます！"
+    "docsOk": "書類はすべて揃っています。ありがとうございます！",
+    "received": "{carLink}\n\n{name} 様、{car}（{start}〜{end}）のご予約リクエスト {reference} を受け付けました。\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n現在確認待ちです。まもなくご連絡します。\nご予約：{link}"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -2268,7 +2314,12 @@
     "driverPrice": "運転手の1日料金（MAD）",
     "driverPriceHint": "0 = 見積もり。お客様への表示：1日 {example}",
     "responseHours": "案内する回答時間（時間）",
-    "responseHoursHint": "予約または延長のリクエスト後にお客様に表示されます。"
+    "responseHoursHint": "予約または延長のリクエスト後にお客様に表示されます。",
+    "translations": "翻訳",
+    "translationsTitle": "翻訳：{name}",
+    "translationsHint": "各言語でお客様に表示するオプション名です。空欄の場合はフランス語名が表示されます。",
+    "translationsDone": "完了",
+    "staffOnly": "スタッフが予約に追加"
   },
   "SeoAdmin": {
     "title": "SEOと共有",
@@ -2285,7 +2336,7 @@
   },
   "CarStatus": {
     "available": "空車",
-    "pending": "予約済み（保留中）",
+    "pending": "未確認の予約",
     "rented": "貸出中",
     "extended": "延長中",
     "returned": "返却済み・再び空車",
@@ -2302,7 +2353,8 @@
     "autoHint": "貸出中・延長中・返却済みは予約から自動で更新されます。",
     "today": "今日（{date}）",
     "range": "2か月前から3か月後まで",
-    "overdue": "貸出中・返却遅延（予定 {date}）"
+    "overdue": "貸出中・返却遅延（予定 {date}）",
+    "pendingSince": "未確認の予約（{date}から）"
   },
   "Delete": {
     "delete": "削除",
@@ -2454,5 +2506,56 @@
     "mismatch": "2つのパスワードが一致しません。",
     "save": "パスワードを保存",
     "logout": "ログアウト"
+  },
+  "Backup": {
+    "title": "データのバックアップ",
+    "subtitle": "サイトの全データ（JSONまたはSQLスナップショット）をエクスポートし、ハッキングやデータ消失時に復元できます。",
+    "exportTitle": "エクスポート",
+    "exportHint": "全テーブル：車両、店舗、予約、顧客、契約、設定、履歴…",
+    "exportJson": "JSONスナップショット",
+    "exportSql": "SQLスクリプト",
+    "sensitive": "ファイルには個人データとパスワードのハッシュが含まれます。安全な場所に保管し、共有しないでください。写真と書類はCloudinaryに残ります。",
+    "importTitle": "復元",
+    "importHint": "ここでエクスポートしたJSONスナップショットを選択してください。不足している行が追加され、既存の行は変更されません。",
+    "chooseFile": "JSONファイルを選択",
+    "sqlRestore": "SQLスクリプト：技術者が npm run db:migrate の後、空のデータベースに psql で実行します（psql \"$DATABASE_URL\" -f backup.sql）。",
+    "history": "最近の操作",
+    "noHistory": "まだバックアップはありません。",
+    "didExport": "{format}エクスポート",
+    "didImport": "{format}復元",
+    "confirmTitle": "このバックアップを復元しますか？",
+    "confirmBody": "「{name}」のうちデータベースにないデータが追加されます。削除や上書きは行われません。",
+    "confirmWord": "復元",
+    "typeToConfirm": "確認のため {word} と入力してください",
+    "restore": "復元する",
+    "restored": "復元完了：{count} 行を追加しました。",
+    "invalid": "このファイルは有効なSCarバックアップではありません。",
+    "failed": "復元に失敗しました。",
+    "reportTitle": "復元結果",
+    "reportLine": "{inserted} 追加 / {received} · {failed} 失敗",
+    "unknownTables": "スキップしたテーブル（このバージョンにありません）：{names}"
+  },
+  "CarShare": {
+    "publish": "投稿",
+    "title": "SNSに投稿",
+    "hint": "Facebook、X、LinkedInは車両リンク付きで開きます。InstagramとTikTokでは、テキストがコピーされ写真がダウンロードされます（スマホからは直接共有）。",
+    "caption": "投稿テキスト",
+    "defaultCaption": "🚗 {car}、{city}でレンタル可能。1日 {price} から。オンライン予約：",
+    "copyText": "テキストをコピー",
+    "downloadPhoto": "写真をダウンロード",
+    "readyToPost": "テキストをコピーし写真をダウンロードしました。{network}に貼り付けてください。",
+    "close": "閉じる"
+  },
+  "Supplements": {
+    "title": "店舗の追加料金",
+    "hint": "確定前：お客様への車両の配車・引き取りを設定料金で追加できます。合計が更新されます。",
+    "delivery": "お客様への配車",
+    "collection": "お客様からの車両引き取り",
+    "price": "料金",
+    "add": "追加",
+    "update": "変更",
+    "remove": "削除",
+    "saved": "追加料金を保存し、合計を更新しました。",
+    "removed": "追加料金を削除しました。"
   }
 }

@@ -414,6 +414,10 @@ export const extras = pgTable("extras", {
   pricing: extraPricingEnum("pricing").notNull().default("per_day"),
   sortOrder: smallint("sort_order").notNull().default(0),
   isActive: boolean("is_active").notNull().default(true),
+  /** Nom traduit par langue (en, es, ar…) ; le français est dans name */
+  names: jsonb("names").$type<Record<string, string>>().notNull().default({}),
+  /** Réservé à l'équipe : ajouté sur une réservation avec son prix (déplacement, récupération), jamais proposé au client */
+  staffOnly: boolean("staff_only").notNull().default(false),
 });
 
 /** Codes promo : pourcentage ou montant fixe, sur une période, avec une durée minimale de location. */

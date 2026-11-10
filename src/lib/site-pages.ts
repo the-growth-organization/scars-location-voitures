@@ -2,7 +2,7 @@
 /** Sections de la page À propos : présentation, mission, vision et services. */
 export const ABOUT_SECTIONS = ["who", "mission", "vision", "services"] as const;
 export const SITE_PAGES = ["about_who", "about_history", "about_mission", "about_vision", "about_services", "terms", "privacy", "topbar_note"] as const;
-export const SOCIALS = ["facebook", "instagram", "x", "tiktok"] as const;
+export const SOCIALS = ["facebook", "instagram", "linkedin", "x", "tiktok"] as const;
 export type SitePage = (typeof SITE_PAGES)[number];
 
 /**
