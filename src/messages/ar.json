@@ -646,7 +646,8 @@
     "noAgencyMatch": "لا توجد وكالة تطابق الفلاتر.",
     "agenciesAssignedCount": "{on} من {total} وكالات معيّنة",
     "chat": "محادثة",
-    "tabChat": "محادثة"
+    "tabChat": "محادثة",
+    "tabStats": "إحصاءات"
   },
   "Documents": {
     "cin_front": "البطاقة الوطنية (CINE) — الوجه",
@@ -992,7 +993,33 @@
       "contract": "تذكير الزبون بالتوقيع",
       "pickup": "تذكير اليوم السابق",
       "return": "تذكير بالإرجاع"
-    }
+    },
+    "msgKind": {
+      "received": "تم استلام الطلب",
+      "confirmed": "التأكيد",
+      "rejected": "الرفض",
+      "cancelled": "الإلغاء",
+      "contract_signed": "العقد الموقع",
+      "contract_reminder": "تذكير بالتوقيع",
+      "pickup_reminder": "تذكير اليوم السابق",
+      "return_reminder": "تذكير بالإرجاع"
+    },
+    "msg": {
+      "sent": "أُرسل",
+      "delivered": "وصل",
+      "read": "مقروء",
+      "failed": "فشل",
+      "skipped": "لم يُرسل",
+      "manual": "فُتح في واتساب",
+      "via": {
+        "pixel": "فُتح البريد",
+        "link": "تم النقر على الرابط",
+        "whatsapp": "إشعار القراءة في واتساب"
+      }
+    },
+    "reopenStep": "العودة إلى هذه المرحلة",
+    "backToCurrent": "العودة إلى المرحلة {n}",
+    "sentMessages": "الرسائل المرسلة إلى الزبون"
   },
   "Status": {
     "pending": "قيد الانتظار",
@@ -2404,7 +2431,10 @@
     "pushDenied": "إشعارات المتصفح محظورة: اسمح بها من إعدادات الموقع (الأيقونة يسار العنوان).",
     "connected": "الأشخاص المتصلون",
     "tabTeam": "المسيرون ({count}/{total})",
-    "tabClients": "الزبائن ({count})"
+    "tabClients": "الزبائن ({count})",
+    "prev": "السابق",
+    "next": "التالي",
+    "pageOf": "صفحة {page} من {pages}"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nمرحبًا {name}، تم تأكيد حجزك {reference}.\nالسيارة: {car}\nمن {start} إلى {end}\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\n{docs}\n\nحجزك: {link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "ابحث عن زبون لمراسلته حتى لو لم يكن متصلًا.",
     "openAll": "كل الرسائل",
     "newMessage": "رسالة جديدة",
-    "newMessageHint": "اختر مسيرًا أو زبونًا، متصلًا أو لا."
+    "newMessageHint": "اختر مسيرًا أو زبونًا، متصلًا أو لا.",
+    "onlineNow": "متصلون",
+    "offlineSection": "غير متصلين",
+    "waitingReply": "في انتظار الرد",
+    "onlineAndRecent": "متصلون وحديثون",
+    "lastConnected": "آخر 10 متصلين",
+    "seenOn": "شوهد في {date}",
+    "openFull": "فتح في الرسائل",
+    "expand": "تكبير",
+    "minimize": "تصغير"
   },
   "Reminders": {
     "title": "التذكيرات",
@@ -2875,6 +2914,62 @@
       "subject": "إرجاع كرائك {ref}",
       "title": "كراؤك ينتهي قريبًا",
       "cta": "عرض حجزي"
+    }
+  },
+  "Stats": {
+    "title": "إحصاءات آخر 12 شهرًا",
+    "noData": "لا توجد بيانات بعد.",
+    "revenue": "رقم المعاملات",
+    "rentals": "الكراءات",
+    "kpi": {
+      "revenue": "رقم المعاملات",
+      "rentals": "الكراءات المنجزة",
+      "avgBasket": "متوسط السلة",
+      "avgDays": "متوسط المدة",
+      "days": "{count} يوم",
+      "occupancy": "نسبة الإشغال",
+      "lostRate": "الطلبات الضائعة",
+      "lostHint": "مرفوضة أو ملغاة",
+      "thisMonth": "هذا الشهر: {value}",
+      "trend": "هذا الشهر: {value} ({percent}٪ مقارنة بالشهر الماضي)"
+    },
+    "revenueByMonth": "رقم المعاملات والكراءات شهريًا",
+    "revenueByMonthHint": "الكراءات المؤكدة أو الجارية أو المنتهية، محسوبة في شهر انطلاقها.",
+    "fleetNow": "الأسطول اليوم",
+    "fleetNowHint": "مؤجرة أو متاحة أو في الإصلاح.",
+    "fleet": {
+      "onRoad": "مؤجرة",
+      "available": "متاحة",
+      "maintenance": "في الإصلاح",
+      "deactivated": "معطلة"
+    },
+    "occupancy": "نسبة الإشغال شهريًا",
+    "occupancyHint": "الأيام المؤجرة من أيام الأسطول المتاحة.",
+    "carOccupancyHint": "الأيام المؤجرة من أيام الشهر.",
+    "byAgency": "رقم المعاملات حسب الوكالة",
+    "byAgencyHint": "وكالة الانطلاق، آخر 12 شهرًا.",
+    "rentalsByAgency": "الكراءات حسب الوكالة",
+    "rentalsByAgencyHint": "عدد الكراءات المنجزة.",
+    "carsByAgency": "السيارات حسب الوكالة",
+    "topCars": "السيارات الأكثر ربحًا",
+    "topCarsHint": "رقم المعاملات خلال 12 شهرًا.",
+    "byStatus": "الحجوزات حسب الحالة",
+    "byStatusHint": "المنشأة خلال آخر 12 شهرًا.",
+    "byWeekday": "الانطلاقات حسب يوم الأسبوع",
+    "byWeekdayHint": "لتخطيط الفريق والسيارات.",
+    "byCategory": "السيارات حسب الفئة",
+    "revenueByManager": "رقم المعاملات حسب المسير",
+    "revenueByManagerHint": "الكراءات التي عالجها كل واحد، آخر 12 شهرًا.",
+    "rentalsByManager": "الكراءات حسب المسير",
+    "managerHint": "الكراءات التي عالجها هذا المسير، آخر 12 شهرًا.",
+    "weekday": {
+      "0": "الإثنين",
+      "1": "الثلاثاء",
+      "2": "الأربعاء",
+      "3": "الخميس",
+      "4": "الجمعة",
+      "5": "السبت",
+      "6": "الأحد"
     }
   }
 }

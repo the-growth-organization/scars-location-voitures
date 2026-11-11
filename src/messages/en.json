@@ -646,7 +646,8 @@
     "noAgencyMatch": "No agency matches the filters.",
     "agenciesAssignedCount": "{on} of {total} agencies assigned",
     "chat": "Chat",
-    "tabChat": "Chat"
+    "tabChat": "Chat",
+    "tabStats": "Statistics"
   },
   "Documents": {
     "cin_front": "National ID card (CINE), front",
@@ -992,7 +993,33 @@
       "contract": "Remind the client to sign",
       "pickup": "Day-before reminder",
       "return": "Return reminder"
-    }
+    },
+    "msgKind": {
+      "received": "Request received",
+      "confirmed": "Confirmation",
+      "rejected": "Decline",
+      "cancelled": "Cancellation",
+      "contract_signed": "Co-signed contract",
+      "contract_reminder": "Signature reminder",
+      "pickup_reminder": "Day-before reminder",
+      "return_reminder": "Return reminder"
+    },
+    "msg": {
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "read": "Read",
+      "failed": "Failed",
+      "skipped": "Not sent",
+      "manual": "Opened in WhatsApp",
+      "via": {
+        "pixel": "email opened",
+        "link": "link clicked",
+        "whatsapp": "WhatsApp read receipt"
+      }
+    },
+    "reopenStep": "Go back to this step",
+    "backToCurrent": "Back to step {n}",
+    "sentMessages": "Messages sent to the client"
   },
   "Status": {
     "pending": "Pending",
@@ -2404,7 +2431,10 @@
     "pushDenied": "Browser notifications are blocked: allow them in the site settings (icon left of the address).",
     "connected": "People online",
     "tabTeam": "Managers ({count}/{total})",
-    "tabClients": "Clients ({count})"
+    "tabClients": "Clients ({count})",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHello {name}, your booking {reference} is confirmed.\nCar: {car}\nFrom {start} to {end}\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\n{docs}\n\nYour booking: {link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "Search a client to write to them, even if they are offline.",
     "openAll": "All messages",
     "newMessage": "New message",
-    "newMessageHint": "Choose a manager or a client, online or not."
+    "newMessageHint": "Choose a manager or a client, online or not.",
+    "onlineNow": "Online",
+    "offlineSection": "Offline",
+    "waitingReply": "Waiting for a reply",
+    "onlineAndRecent": "Online and recent",
+    "lastConnected": "Last 10 online",
+    "seenOn": "seen {date}",
+    "openFull": "Open in messages",
+    "expand": "Expand",
+    "minimize": "Minimize"
   },
   "Reminders": {
     "title": "Reminders",
@@ -2875,6 +2914,62 @@
       "subject": "Return of your rental {ref}",
       "title": "Your rental ends soon",
       "cta": "View my booking"
+    }
+  },
+  "Stats": {
+    "title": "Statistics for the last 12 months",
+    "noData": "No data yet.",
+    "revenue": "Revenue",
+    "rentals": "Rentals",
+    "kpi": {
+      "revenue": "Revenue",
+      "rentals": "Completed rentals",
+      "avgBasket": "Average basket",
+      "avgDays": "Average length",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "occupancy": "Occupancy rate",
+      "lostRate": "Lost requests",
+      "lostHint": "declined or cancelled",
+      "thisMonth": "This month: {value}",
+      "trend": "This month: {value} ({percent}% vs last month)"
+    },
+    "revenueByMonth": "Revenue and rentals by month",
+    "revenueByMonthHint": "Confirmed, ongoing or completed rentals, counted in their start month.",
+    "fleetNow": "The fleet today",
+    "fleetNowHint": "Rented, available or in repair.",
+    "fleet": {
+      "onRoad": "Rented",
+      "available": "Available",
+      "maintenance": "In repair",
+      "deactivated": "Deactivated"
+    },
+    "occupancy": "Occupancy rate by month",
+    "occupancyHint": "Rented days out of the fleet's available days.",
+    "carOccupancyHint": "Rented days out of the days in the month.",
+    "byAgency": "Revenue by agency",
+    "byAgencyHint": "Pickup agency, last 12 months.",
+    "rentalsByAgency": "Rentals by agency",
+    "rentalsByAgencyHint": "Number of completed rentals.",
+    "carsByAgency": "Cars by agency",
+    "topCars": "Top-earning cars",
+    "topCarsHint": "Revenue over 12 months.",
+    "byStatus": "Bookings by status",
+    "byStatusHint": "Created in the last 12 months.",
+    "byWeekday": "Pickups by weekday",
+    "byWeekdayHint": "To plan staff and cars.",
+    "byCategory": "Cars by category",
+    "revenueByManager": "Revenue by manager",
+    "revenueByManagerHint": "Rentals each one handled (confirmed), last 12 months.",
+    "rentalsByManager": "Rentals by manager",
+    "managerHint": "Rentals handled by this manager, last 12 months.",
+    "weekday": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
     }
   }
 }

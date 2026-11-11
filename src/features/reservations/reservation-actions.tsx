@@ -1,10 +1,10 @@
 "use client";
 
-import { Ban, BellRing, CalendarPlus, Check, CheckCircle2, ClipboardCheck, Download, FileSignature, KeyRound, Mail, MessageSquare, Printer, ShieldAlert, Undo2, XCircle } from "lucide-react";
+import { Ban, BellRing, CalendarPlus, Check, CheckCheck, CheckCircle2, RotateCcw, ClipboardCheck, Download, FileSignature, KeyRound, Mail, MessageSquare, Printer, ShieldAlert, Undo2, XCircle } from "lucide-react";
 import { remindClient, type ReminderKind } from "@/server/actions/client-reminders";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,32 @@ export type ReservationExtras = {
   step: { done: boolean[]; current: number; stopped: boolean; finished: boolean };
   /** Canal pour prévenir le client */
   clientChannel: "email" | "whatsapp" | "sms" | null;
+  /** Messages envoyés au client, avec leur suivi (envoyé, délivré, lu) */
+  messages: SentMessage[];
 };
+
+export type SentMessage = { id: number; kind: string; channel: string; status: string; sentAt: string; deliveredAt: string | null; readAt: string | null; readVia: string | null };
+
+/** Étape de chaque message envoyé au client. */
+const MESSAGE_STEP: Record<string, number> = { received: 1, rejected: 1, cancelled: 1, confirmed: 2, contract_reminder: 2, contract_signed: 2, pickup_reminder: 3, return_reminder: 4 };
+
+/** Envoyé ✓, délivré ✓✓, lu ✓✓ bleu (email ouvert, WhatsApp lu ou lien cliqué). */
+function MessageStatus({ m }: { m: SentMessage }) {
+  const t = useTranslations("Reservations");
+  const locale = useLocale();
+  const at = (iso: string) => new Date(iso).toLocaleString(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  const ChannelIcon = m.channel === "email" ? Mail : m.channel === "whatsapp" ? WhatsAppIcon : MessageSquare;
+  const state = m.readAt ? "read" : m.status === "failed" ? "failed" : m.status === "skipped" ? "skipped" : m.deliveredAt ? "delivered" : m.status === "manual" ? "manual" : "sent";
+  const title = [t(`msgKind.${m.kind}` as "msgKind.received"), t(`channel.${m.channel}` as "channel.email"), `${t("msg.sent")} ${at(m.sentAt)}`, m.deliveredAt ? `${t("msg.delivered")} ${at(m.deliveredAt)}` : null, m.readAt ? `${t("msg.read")} ${at(m.readAt)} (${t(`msg.via.${m.readVia ?? "pixel"}` as "msg.via.pixel")})` : null].filter(Boolean).join(" · ");
+  return (
+    <li title={title} className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium", state === "read" ? "border-sky-300 bg-sky-50 text-sky-700 dark:border-sky-700 dark:bg-sky-950 dark:text-sky-300" : state === "failed" ? "border-danger/40 bg-danger-soft text-danger" : "border-mist bg-paper text-ink-2")}>
+      <ChannelIcon className="size-3.5" />
+      <span>{t(`msgKind.${m.kind}` as "msgKind.received")}</span>
+      {state === "read" || state === "delivered" ? <CheckCheck className={cn("size-3.5", state === "read" ? "text-sky-500" : "text-ink-3")} /> : state === "failed" ? <XCircle className="size-3.5" /> : state === "sent" || state === "manual" ? <Check className="size-3.5 text-ink-3" /> : null}
+      <span className="text-ink-3">{t(`msg.${state}` as "msg.sent")} · {at(m.readAt ?? m.deliveredAt ?? m.sentAt)}</span>
+    </li>
+  );
+}
 
 type Action = "confirm" | "reject" | "pickup" | "return" | "cancel";
 
@@ -102,6 +127,8 @@ export function ReservationActions({
 
   // Prévenir le client par son canal (email, sinon WhatsApp, sinon SMS).
   const [reminding, setReminding] = useState<ReminderKind | null>(null);
+  // Revenir à une étape précédente le temps de refaire une action, puis retourner à l'étape en cours.
+  const [revisit, setRevisit] = useState<number | null>(null);
   const remind = async (kind: ReminderKind) => {
     setReminding(kind);
     try {
@@ -109,6 +136,7 @@ export function ReservationActions({
       if (!r.ok) return void toast.error(te.has(r.error as "unknown") ? te(r.error as "unknown") : te("unknown"));
       if (r.data!.waLink) window.open(r.data!.waLink, "_blank", "noopener");
       else toast.success(t("remindSent", { channel: t(`channel.${r.data!.channel}`) }));
+      router.refresh();
     } finally {
       setReminding(null);
     }
@@ -178,14 +206,16 @@ export function ReservationActions({
       <ol className="space-y-2">
         {stepGroups.map((g) => {
           const state = more.step.stopped ? "off" : g.step === more.step.current ? "current" : more.step.done[g.step] ? "done" : g.step < more.step.current ? "missed" : "off";
-          const active = state === "current" || state === "missed";
+          const reopened = revisit === g.step;
+          const active = state === "current" || state === "missed" || reopened;
+          const canReopen = !active && g.step < more.step.current && !more.step.stopped;
+          const sent = more.messages.filter((m) => MESSAGE_STEP[m.kind] === g.step);
           return (
             <li
               key={g.step}
               className={cn(
                 "rounded-2xl border p-3",
-                state === "current" ? "border-majorelle/50 bg-majorelle-soft/30" : state === "missed" ? "border-saffron/50 bg-saffron/10" : "border-mist",
-                !active && "opacity-60",
+                state === "current" || reopened ? "border-majorelle/50 bg-majorelle-soft/30" : state === "missed" ? "border-saffron/50 bg-saffron/10" : "border-mist",
               )}
             >
               <p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-wide text-ink-2 uppercase">
@@ -195,8 +225,19 @@ export function ReservationActions({
                 {tst(`staff.${g.key}`)}
                 {state === "done" && <span className="font-medium normal-case text-palm">· {tst("done")}</span>}
                 {state === "missed" && <span className="font-medium normal-case text-saffron-ink">· {tst("missed")}</span>}
+                {canReopen && (
+                  <button type="button" onClick={() => setRevisit(g.step)} className="ms-auto inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold normal-case text-majorelle hover:bg-majorelle-soft">
+                    <RotateCcw className="size-3" />
+                    {t("reopenStep")}
+                  </button>
+                )}
+                {reopened && (
+                  <button type="button" onClick={() => setRevisit(null)} className="ms-auto inline-flex items-center gap-1 rounded-lg bg-majorelle px-2 py-0.5 text-[11px] font-semibold normal-case text-white dark:text-[#0f1322]">
+                    {t("backToCurrent", { n: Math.min(more.step.current, 4) + 1 })}
+                  </button>
+                )}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className={cn("flex flex-wrap gap-2", !active && "opacity-60")}>
                 {g.actions.map((x) => (
                   <span key={x.id} title={active ? undefined : t("stepOnly", { n: g.step + 1 })}>
                     {x.href && active ? (
@@ -212,6 +253,11 @@ export function ReservationActions({
                   </span>
                 ))}
               </div>
+              {sent.length > 0 && (
+                <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("sentMessages")}>
+                  {sent.slice(0, 4).map((m) => <MessageStatus key={m.id} m={m} />)}
+                </ul>
+              )}
             </li>
           );
         })}

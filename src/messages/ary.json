@@ -646,7 +646,8 @@
     "noAgencyMatch": "حتى وكالة ما كتوافق الفيلترات.",
     "agenciesAssignedCount": "{on} من {total} وكالات معينين",
     "chat": "هضر",
-    "tabChat": "الدردشة"
+    "tabChat": "الدردشة",
+    "tabStats": "إحصائيات"
   },
   "Documents": {
     "cin_front": "لاكارط ناسيونال (CINE) — القدّام",
@@ -992,7 +993,33 @@
       "contract": "فكر الكليان يسني",
       "pickup": "تذكير نهار قبل",
       "return": "تذكير بالرجوع"
-    }
+    },
+    "msgKind": {
+      "received": "الطلب وصل",
+      "confirmed": "التأكيد",
+      "rejected": "الرفض",
+      "cancelled": "الإلغاء",
+      "contract_signed": "الكونترا مسيني",
+      "contract_reminder": "تذكير بالتسنية",
+      "pickup_reminder": "تذكير نهار قبل",
+      "return_reminder": "تذكير بالرجوع"
+    },
+    "msg": {
+      "sent": "تصيفط",
+      "delivered": "وصل",
+      "read": "تقرا",
+      "failed": "فشل",
+      "skipped": "ما تصيفطش",
+      "manual": "تحل فالواتساب",
+      "via": {
+        "pixel": "الإيميل تحل",
+        "link": "كليكا على الرابط",
+        "whatsapp": "علامة القراية فالواتساب"
+      }
+    },
+    "reopenStep": "رجع لهاد المرحلة",
+    "backToCurrent": "رجع للمرحلة {n}",
+    "sentMessages": "الميساجات اللي تصيفطو للكليان"
   },
   "Status": {
     "pending": "كيتسنّى",
@@ -2404,7 +2431,10 @@
     "pushDenied": "الإشعارات ديال المتصفح مبلوكيين: سمح ليهم من إعدادات الموقع (الأيقونة حدا العنوان).",
     "connected": "الناس الكونيكطيين",
     "tabTeam": "المسيرين ({count}/{total})",
-    "tabClients": "الكليان ({count})"
+    "tabClients": "الكليان ({count})",
+    "prev": "اللي قبل",
+    "next": "اللي من بعد",
+    "pageOf": "صفحة {page} من {pages}"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nالسلام {name}، الحجز ديالك {reference} تأكّد.\nالطوموبيل: {car}\nمن {start} حتى {end}\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\n{docs}\n\nالحجز ديالك: {link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "قلب على كليان باش تكتب ليه، واخا ماشي كونيكطي.",
     "openAll": "كاع الميساجات",
     "newMessage": "ميساج جديد",
-    "newMessageHint": "ختار مسير ولا كليان، كونيكطي ولا لا."
+    "newMessageHint": "ختار مسير ولا كليان، كونيكطي ولا لا.",
+    "onlineNow": "كونيكطيين",
+    "offlineSection": "ماشي كونيكطيين",
+    "waitingReply": "كيتسناو الجواب",
+    "onlineAndRecent": "كونيكطيين وجداد",
+    "lastConnected": "آخر 10 كونيكطاو",
+    "seenOn": "تشاف {date}",
+    "openFull": "حل فالميساجات",
+    "expand": "كبر",
+    "minimize": "صغر"
   },
   "Reminders": {
     "title": "التفكيرات",
@@ -2875,6 +2914,62 @@
       "subject": "رجوع الكرا ديالك {ref}",
       "title": "الكرا ديالك قريب يسالي",
       "cta": "شوف الحجز ديالي"
+    }
+  },
+  "Stats": {
+    "title": "إحصائيات آخر 12 شهر",
+    "noData": "مازال ما كاين بيانات.",
+    "revenue": "رقم المعاملات",
+    "rentals": "الكرا",
+    "kpi": {
+      "revenue": "رقم المعاملات",
+      "rentals": "الكرا اللي تدار",
+      "avgBasket": "المعدل ديال الكرا",
+      "avgDays": "المعدل ديال المدة",
+      "days": "{count} نهار",
+      "occupancy": "نسبة الاستعمال",
+      "lostRate": "الطلبات اللي ضاعو",
+      "lostHint": "مرفوضين ولا ملغيين",
+      "thisMonth": "هاد الشهر: {value}",
+      "trend": "هاد الشهر: {value} ({percent}% مقارنة مع الشهر اللي فات)"
+    },
+    "revenueByMonth": "رقم المعاملات والكرا كل شهر",
+    "revenueByMonthHint": "الكرا المأكد ولا الجاري ولا اللي سالا، محسوب فشهر الخروج.",
+    "fleetNow": "الطوموبيلات اليوم",
+    "fleetNowHint": "مكريين، موجودين ولا فالإصلاح.",
+    "fleet": {
+      "onRoad": "مكريين",
+      "available": "موجودين",
+      "maintenance": "فالإصلاح",
+      "deactivated": "موقفين"
+    },
+    "occupancy": "نسبة الاستعمال كل شهر",
+    "occupancyHint": "النهارات المكريين على النهارات الموجودة.",
+    "carOccupancyHint": "النهارات المكريين من نهارات الشهر.",
+    "byAgency": "رقم المعاملات حسب الوكالة",
+    "byAgencyHint": "وكالة الخروج، آخر 12 شهر.",
+    "rentalsByAgency": "الكرا حسب الوكالة",
+    "rentalsByAgencyHint": "عدد الكرا اللي تدار.",
+    "carsByAgency": "الطوموبيلات حسب الوكالة",
+    "topCars": "الطوموبيلات اللي كيجيبو كثر",
+    "topCarsHint": "رقم المعاملات ف 12 شهر.",
+    "byStatus": "الحجوزات حسب الحالة",
+    "byStatusHint": "اللي تدارو ف آخر 12 شهر.",
+    "byWeekday": "الخروج حسب نهار السيمانة",
+    "byWeekdayHint": "باش تنظم الفريق والطوموبيلات.",
+    "byCategory": "الطوموبيلات حسب الصنف",
+    "revenueByManager": "رقم المعاملات حسب المسير",
+    "revenueByManagerHint": "الكرا اللي عالجو كل واحد، آخر 12 شهر.",
+    "rentalsByManager": "الكرا حسب المسير",
+    "managerHint": "الكرا اللي عالج هاد المسير، آخر 12 شهر.",
+    "weekday": {
+      "0": "الاثنين",
+      "1": "الثلاثاء",
+      "2": "الأربعاء",
+      "3": "الخميس",
+      "4": "الجمعة",
+      "5": "السبت",
+      "6": "الحد"
     }
   }
 }

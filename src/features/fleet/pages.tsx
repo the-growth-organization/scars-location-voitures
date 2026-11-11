@@ -1,3 +1,5 @@
+import { CarStatsCharts, FleetStats, StatsDisclosure } from "@/features/stats/sections";
+import { getLocale } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
@@ -70,6 +72,7 @@ export async function FleetListPage({ base, userId, view = "table", agencyId }: 
           </Panel>
         ))}
       </div>
+      <StatsDisclosure><FleetStats filter={{ scope, agencyId }} locale={await getLocale()} /></StatsDisclosure>
       {/* Vue tableau ou vue calendrier (planning de toutes les voitures) */}
       <div role="tablist" aria-label={t("viewMode")} className="mb-4 inline-flex rounded-xl bg-mist/60 p-1 text-sm font-semibold">
         {(["table", "calendar", "timeline"] as const).map((v) => (
@@ -160,6 +163,7 @@ export async function CarDetailPage({ base, id, locale, query = {} }: { base: Ba
     <div className="space-y-4">
       <CarStats summary={summary} locale={locale} />
       <RentalsChart rows={rentals} />
+      <CarStatsCharts carId={car.id} />
     </div>
   );
 

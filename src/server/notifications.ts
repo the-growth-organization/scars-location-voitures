@@ -1,4 +1,5 @@
 import { phoneNotifySafe } from "@/server/phone-notify";
+import { startTracking } from "@/server/message-tracking";
 import "server-only";
 import { extraName } from "@/lib/pricing";
 import { and, eq, inArray, sql } from "drizzle-orm";
@@ -205,7 +206,8 @@ export async function notifyReservationCreated(reservationId: string) {
   // Équipe : administrateur, responsables et gestionnaires de l'agence, gestionnaires et responsables de la voiture.
   const team = await reservationTeam(r.id);
   const clientLink = `${APP_BASE_URL}/${c.l}/account/reservations/${r.id}`;
-  recipients.push({ to: r.client.email, locale: c.l, vars: { ...c.vars, destinataire: r.driverFirstName, lien_reservation: clientLink, bouton_reservation: emailButton(c.m("tplBtnBooking"), clientLink) } });
+  const trackId = r.client.email ? await startTracking({ reservationId: r.id, kind: "received", channel: "email", to: r.client.email }) : null;
+  recipients.push({ to: r.client.email, locale: c.l, trackId, vars: { ...c.vars, destinataire: r.driverFirstName, lien_reservation: clientLink, bouton_reservation: emailButton(c.m("tplBtnBooking"), clientLink) } });
   for (const s of team) {
     const v = await varsFor(s.locale);
     const link = `${APP_BASE_URL}/${v.l}/${s.role === "admin" ? "admin" : "manager"}/reservations/${r.id}`;
@@ -555,9 +557,10 @@ export async function notifyContractSigned(reservationId: string) {
   const vars = { ref: r.reference, car: `${r.car.brand} ${r.car.model}`, client: `${r.driverFirstName} ${r.driverLastName}` };
   if (r.client.email) {
     const { m, locale: l } = await tr(r.locale);
+    const trackId = await startTracking({ reservationId: r.id, kind: "contract_signed", channel: "email", to: r.client.email });
     await sendSimpleEmail("contract_signed", r.client.email, l, m("contractSignedSubject", vars), m("contractSignedTitle"), m("contractSignedBody", vars), [
       { label: m("contractSignedCta"), href: `${APP_BASE_URL}/${l}/contract/${r.id}?download=1` },
-    ]).catch((e) => console.error("[email] contrat co-signé", e));
+    ], trackId).catch((e) => console.error("[email] contrat co-signé", e));
   }
   // Client sans email : contrat co-signé envoyé par WhatsApp ou SMS.
   else await phoneNotifySafe(reservationId, "contract_signed");

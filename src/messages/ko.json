@@ -646,7 +646,8 @@
     "noAgencyMatch": "필터에 맞는 지점이 없습니다.",
     "agenciesAssignedCount": "{total}개 지점 중 {on}개 배정",
     "chat": "채팅",
-    "tabChat": "채팅"
+    "tabChat": "채팅",
+    "tabStats": "통계"
   },
   "Documents": {
     "cin_front": "신분증(CINE) 앞면",
@@ -992,7 +993,33 @@
       "contract": "고객에게 서명 요청",
       "pickup": "전날 알림",
       "return": "반납 알림"
-    }
+    },
+    "msgKind": {
+      "received": "요청 접수",
+      "confirmed": "확정",
+      "rejected": "거절",
+      "cancelled": "취소",
+      "contract_signed": "서명 완료 계약",
+      "contract_reminder": "서명 알림",
+      "pickup_reminder": "전날 알림",
+      "return_reminder": "반납 알림"
+    },
+    "msg": {
+      "sent": "발송됨",
+      "delivered": "전달됨",
+      "read": "읽음",
+      "failed": "실패",
+      "skipped": "미발송",
+      "manual": "WhatsApp에서 열림",
+      "via": {
+        "pixel": "이메일 열람",
+        "link": "링크 클릭",
+        "whatsapp": "WhatsApp 읽음 확인"
+      }
+    },
+    "reopenStep": "이 단계로 돌아가기",
+    "backToCurrent": "{n}단계로 돌아가기",
+    "sentMessages": "고객에게 보낸 메시지"
   },
   "Status": {
     "pending": "대기 중",
@@ -2404,7 +2431,10 @@
     "pushDenied": "브라우저 알림이 차단되었습니다. 사이트 설정(주소 왼쪽 아이콘)에서 허용하세요.",
     "connected": "접속 중인 사람",
     "tabTeam": "관리자({count}/{total})",
-    "tabClients": "고객({count})"
+    "tabClients": "고객({count})",
+    "prev": "이전",
+    "next": "다음",
+    "pageOf": "{pages}페이지 중 {page}"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 님, 예약 {reference}이(가) 확정되었습니다.\n차량: {car}\n{start} ~ {end}\n인수: {agency}\n반납: {returnAgency}\n합계: {total}\n\n{docs}\n\n예약: {link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "오프라인이어도 고객을 검색해 메시지를 보낼 수 있습니다.",
     "openAll": "전체 메시지",
     "newMessage": "새 메시지",
-    "newMessageHint": "관리자나 고객을 선택하세요(오프라인 가능)."
+    "newMessageHint": "관리자나 고객을 선택하세요(오프라인 가능).",
+    "onlineNow": "온라인",
+    "offlineSection": "오프라인",
+    "waitingReply": "답장 대기",
+    "onlineAndRecent": "온라인 및 최근",
+    "lastConnected": "최근 접속 10명",
+    "seenOn": "{date} 접속",
+    "openFull": "메시지에서 열기",
+    "expand": "펼치기",
+    "minimize": "최소화"
   },
   "Reminders": {
     "title": "알림",
@@ -2875,6 +2914,62 @@
       "subject": "대여 {ref} 반납 안내",
       "title": "대여가 곧 종료됩니다",
       "cta": "내 예약 보기"
+    }
+  },
+  "Stats": {
+    "title": "최근 12개월 통계",
+    "noData": "아직 데이터가 없습니다.",
+    "revenue": "매출",
+    "rentals": "대여",
+    "kpi": {
+      "revenue": "매출",
+      "rentals": "완료된 대여",
+      "avgBasket": "평균 금액",
+      "avgDays": "평균 기간",
+      "days": "{count}일",
+      "occupancy": "가동률",
+      "lostRate": "놓친 요청",
+      "lostHint": "거절 또는 취소",
+      "thisMonth": "이번 달: {value}",
+      "trend": "이번 달: {value}(전월 대비 {percent}%)"
+    },
+    "revenueByMonth": "월별 매출과 대여",
+    "revenueByMonthHint": "확정·진행·완료된 대여(출발 월 기준).",
+    "fleetNow": "오늘의 차량",
+    "fleetNowHint": "대여 중, 이용 가능, 수리 중.",
+    "fleet": {
+      "onRoad": "대여 중",
+      "available": "이용 가능",
+      "maintenance": "수리 중",
+      "deactivated": "비활성"
+    },
+    "occupancy": "월별 가동률",
+    "occupancyHint": "차량 가용 일수 대비 대여 일수.",
+    "carOccupancyHint": "월 일수 대비 대여 일수.",
+    "byAgency": "지점별 매출",
+    "byAgencyHint": "출발 지점, 최근 12개월.",
+    "rentalsByAgency": "지점별 대여",
+    "rentalsByAgencyHint": "완료된 대여 수.",
+    "carsByAgency": "지점별 차량",
+    "topCars": "매출 상위 차량",
+    "topCarsHint": "12개월 매출.",
+    "byStatus": "상태별 예약",
+    "byStatusHint": "최근 12개월 생성.",
+    "byWeekday": "요일별 픽업",
+    "byWeekdayHint": "인력과 차량 계획용.",
+    "byCategory": "카테고리별 차량",
+    "revenueByManager": "관리자별 매출",
+    "revenueByManagerHint": "각자 처리한 대여, 최근 12개월.",
+    "rentalsByManager": "관리자별 대여",
+    "managerHint": "이 관리자가 처리한 대여, 최근 12개월.",
+    "weekday": {
+      "0": "월",
+      "1": "화",
+      "2": "수",
+      "3": "목",
+      "4": "금",
+      "5": "토",
+      "6": "일"
     }
   }
 }

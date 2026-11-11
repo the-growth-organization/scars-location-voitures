@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { messageLogs } from "@/db/schema";
 import { waNumber } from "@/lib/wa";
 import { shortenText } from "@/server/short-links";
+import { setTrackingStatus, TWILIO_STATUS_URL } from "@/server/message-tracking";
 
 /**
  * Envoi automatique par SMS et WhatsApp (Twilio), sans clic de l'équipe, pour les clients sans email.
@@ -60,32 +61,35 @@ async function twilio(params: Record<string, string>) {
  * Envoie un message (liens raccourcis : dizy-cars.com/e2F). Ne lève jamais : un SMS qui échoue ne doit pas faire
  * échouer l'action de l'utilisateur ; tout est noté dans le journal des envois.
  */
-export async function sendPhoneMessage(channel: PhoneChannel, kind: string, rawTo: string | null | undefined, text: string, firstName = "") {
+export async function sendPhoneMessage(channel: PhoneChannel, kind: string, rawTo: string | null | undefined, text: string, firstName = "", trackId?: number | null) {
   const to = e164(rawTo);
   if (!to) return { ok: false as const, error: "no_number" };
-  const body = await shortenText(text);
+  const body = await shortenText(text, trackId);
   const ready = channel === "sms" ? PHONE_SETUP.sms : PHONE_SETUP.whatsapp;
   if (!ready) {
     await log(channel, kind, to, body, "skipped", "Twilio non configuré");
+    await setTrackingStatus(trackId, "skipped");
     return { ok: false as const, error: "not_configured" };
   }
   try {
     let id: string | null;
     if (channel === "sms") {
-      id = await twilio({ To: to, Body: body.slice(0, 1500), ...(SMS_SERVICE ? { MessagingServiceSid: SMS_SERVICE } : { From: SMS_FROM }) });
+      id = await twilio({ To: to, Body: body.slice(0, 1500), StatusCallback: TWILIO_STATUS_URL, ...(SMS_SERVICE ? { MessagingServiceSid: SMS_SERVICE } : { From: SMS_FROM }) });
     } else {
       const from = `whatsapp:${WA_FROM.startsWith("+") ? WA_FROM : `+${WA_FROM.replace(/\D/g, "")}`}`;
       // Modèle approuvé : le message passe même hors de la fenêtre de 24 h de WhatsApp.
       const msg: Record<string, string> = WA_TEMPLATE
         ? { ContentSid: WA_TEMPLATE, ContentVariables: JSON.stringify({ 1: firstName || "", 2: body.replace(/\n{2,}/g, "\n").slice(0, 900) }) }
         : { Body: body.slice(0, 1500) };
-      id = await twilio({ To: `whatsapp:${to}`, From: from, ...msg });
+      id = await twilio({ To: `whatsapp:${to}`, From: from, StatusCallback: TWILIO_STATUS_URL, ...msg });
     }
     await log(channel, kind, to, body, "sent", null, id);
+    await setTrackingStatus(trackId, "sent", id);
     return { ok: true as const };
   } catch (e) {
     console.error(`[${channel}] échec Twilio`, e);
     await log(channel, kind, to, body, "failed", (e as Error).message);
+    await setTrackingStatus(trackId, "failed");
     return { ok: false as const, error: "failed" };
   }
 }

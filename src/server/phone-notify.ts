@@ -7,6 +7,7 @@ import { formatDate, formatMoney } from "@/lib/utils";
 import { APP_BASE_URL } from "@/server/email";
 import { phoneRoute, sendPhoneMessage, type PhoneChannel } from "@/server/phone-messages";
 import { issuePasswordToken } from "@/server/tokens";
+import { startTracking } from "@/server/message-tracking";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 
 /** Événements automatiques (client sans email) et rappels envoyés depuis la fiche de la réservation. */
@@ -79,7 +80,8 @@ export async function buildClientMessage(reservationId: string, kind: ClientMess
 export async function phoneNotifyReservation(reservationId: string, event: PhoneEvent, reason?: string | null) {
   const m = await buildClientMessage(reservationId, event, reason);
   if (!m || m.email || !m.phone) return;
-  await sendPhoneMessage(m.phone.channel, `reservation_${event}`, m.phone.to, m.text, m.firstName);
+  const trackId = await startTracking({ reservationId, kind: event, channel: m.phone.channel, to: m.phone.to });
+  await sendPhoneMessage(m.phone.channel, `reservation_${event}`, m.phone.to, m.text, m.firstName, trackId);
 }
 
 /** Variante qui n'échoue jamais (appelée après une action de l'utilisateur). */

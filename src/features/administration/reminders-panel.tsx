@@ -11,6 +11,7 @@ import { Badge, Panel } from "@/components/ui/misc";
 import { useRouter } from "@/i18n/navigation";
 import { formatDate, todayISO } from "@/lib/utils";
 import { deleteReminder, saveReminder } from "@/server/actions/reminders";
+import { emitAppEvent } from "@/lib/app-events";
 
 export type ReminderRow = { id: number; title: string; note: string | null; dueDate: string; remindDays: number; autoDeleteDays: number; audience: "all" | "admins" };
 type Draft = { title: string; note: string; dueDate: string; remindDays: string; autoDeleteDays: string; audience: "all" | "admins" };
@@ -44,6 +45,7 @@ export function RemindersPanel({ rows }: { rows: ReminderRow[] }) {
       toast.success(t("saved"));
       setEditing(null);
       router.refresh();
+      emitAppEvent("alerts");
     });
   const remove = (id: number) =>
     start(async () => {
@@ -51,6 +53,7 @@ export function RemindersPanel({ rows }: { rows: ReminderRow[] }) {
       if (!res.ok) return void toast.error(te(res.error as "unknown"));
       toast.success(t("deleted"));
       router.refresh();
+      emitAppEvent("alerts");
     });
   const err = (k: string) => (errors[k] ? te(errors[k] as "required") : undefined);
   const state = (r: ReminderRow) => {

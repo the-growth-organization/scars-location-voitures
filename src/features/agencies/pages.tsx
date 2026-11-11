@@ -1,3 +1,6 @@
+import { AgenciesStats, AgencyStatsCharts, StatsDisclosure } from "@/features/stats/sections";
+import { agencyScope } from "@/server/agency-scope";
+import { getLocale } from "next-intl/server";
 import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { BarChart3, CarFront, IdCard, Plus, UserRoundCog, UsersRound, Building2 } from "lucide-react";
@@ -39,6 +42,7 @@ export async function AgenciesListPage({ base, me }: { base: Base; me: SessionUs
         subtitle={isAdmin ? t("subtitle") : t("readOnlySubtitle")}
         actions={isAdmin ? <Button asChild><Link href={`${base}/agencies/new`}><Plus />{t("new")}</Link></Button> : undefined}
       />
+      <StatsDisclosure><AgenciesStats filter={{ scope: await agencyScope(me) }} locale={await getLocale()} /></StatsDisclosure>
       <AgenciesTable rows={rows} base={base} isAdmin={isAdmin} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
     </>
   );
@@ -223,6 +227,13 @@ export async function AgencyPage({ base, id, me, tab, locale }: { base: Base; id
         <Stat label={t("statRevenue")} value={formatMoney(stats.revenue, locale)} />
         <Stat label={t("statRentals30")} value={stats.rentals30} />
         <Stat label={t("statRevenue30")} value={formatMoney(stats.revenue30, locale)} />
+      </div>
+    );
+    // Graphiques de l'agence (12 mois).
+    body = (
+      <div className="space-y-6">
+        {body}
+        <AgencyStatsCharts agencyId={a.agencyId} locale={locale} />
       </div>
     );
   }

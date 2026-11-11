@@ -1,4 +1,5 @@
-import { CalendarClock, Handshake, History, IdCard, KeyRound, MailWarning, Building2, MessagesSquare } from "lucide-react";
+import { CalendarClock, Handshake, History, IdCard, KeyRound, MailWarning, Building2, MessagesSquare, BarChart3 } from "lucide-react";
+import { ManagerStats } from "@/features/stats/sections";
 import { ChatPanel } from "@/features/chat/chat-panel";
 import { StaffInbox } from "@/features/chat/staff-inbox";
 import { getTranslations } from "next-intl/server";
@@ -28,7 +29,7 @@ import { AppointmentsSection } from "@/features/my/pages";
 import { listFleet } from "@/server/queries/fleet";
 import { managerDisplayStatus } from "@/lib/manager-status";
 
-export const PROFILE_TABS = ["infos", "agencies", "password", "cars", "rentals", "deals", "history", "chat"] as const;
+export const PROFILE_TABS = ["infos", "agencies", "password", "cars", "rentals", "stats", "deals", "history", "chat"] as const;
 export type ProfileTab = (typeof PROFILE_TABS)[number];
 
 export function parseTab(v: string | string[] | undefined): ProfileTab {
@@ -75,6 +76,7 @@ export async function ManagerProfile({
       ? []
       : [
           { id: "rentals" as const, label: t("tabRentals"), Icon: CalendarClock },
+          { id: "stats" as const, label: t("tabStats"), Icon: BarChart3 },
           { id: "deals" as const, label: t("tabDeals"), Icon: Handshake },
           { id: "history" as const, label: t("tabHistory"), Icon: History },
         ]),
@@ -103,7 +105,9 @@ export async function ManagerProfile({
   };
 
   let body: React.ReactNode;
-  if (tab === "chat") {
+  if (tab === "stats") {
+    body = <ManagerStats userId={m.userId} locale={locale} />;
+  } else if (tab === "chat") {
     body = isSelf ? <StaffInbox base={isAdmin ? "/admin" : "/manager"} initial={null} embedded /> : <ChatPanel target={{ kind: "staff", userId: m.userId }} title={name} />;
   } else if (tab === "password" && (isAdmin || isSelf)) {
     body = isSelf ? <PasswordForm hasPassword={m.user.hasPassword} /> : <AdminSetPasswordForm managerId={m.id} name={name} />;

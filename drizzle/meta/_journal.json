@@ -197,6 +197,13 @@
       "when": 1794402673516,
       "tag": "0027_short_links",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1794405184571,
+      "tag": "0028_client_messages",
+      "breakpoints": true
     }
   ]
 }

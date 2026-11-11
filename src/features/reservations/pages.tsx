@@ -1,3 +1,6 @@
+import { ReservationsStats, StatsDisclosure } from "@/features/stats/sections";
+import { currentAgencyScope } from "@/server/agency-scope";
+import { getLocale } from "next-intl/server";
 import { ReservationSteps } from "./reservation-steps";
 import { reservationSteps } from "@/lib/reservation-step";
 import { notFound } from "next/navigation";
@@ -6,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { and, desc, eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
-import { carResponsibles, clientProfiles, managerAgencies, managers, reservationExtensions, tablePreferences } from "@/db/schema";
+import { carResponsibles, clientMessages, clientProfiles, managerAgencies, managers, reservationExtensions, tablePreferences } from "@/db/schema";
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { CarPhoto } from "@/components/car-photo";
@@ -44,6 +47,7 @@ export async function ReservationsListPage({ base, userId }: { base: Base; userI
           </Button>
         }
       />
+      <StatsDisclosure><ReservationsStats filter={{ scope: await currentAgencyScope() }} locale={await getLocale()} /></StatsDisclosure>
       <ReservationsTable rows={rows} base={base} userId={userId} isAdmin={base === "/admin"} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
     </>
   );
@@ -115,6 +119,17 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     agencySigned: Boolean(r.contractAgencySignature),
     contractFinal: Boolean(r.contractAgencySignature && r.contractClientSignature),
     clientSigned: Boolean(r.contractClientSignature),
+    // Messages envoyés au client (email, SMS, WhatsApp) et leur suivi de lecture.
+    messages: (await db.select().from(clientMessages).where(eq(clientMessages.reservationId, r.id)).orderBy(desc(clientMessages.sentAt)).limit(60)).map((x) => ({
+      id: x.id,
+      kind: x.kind,
+      channel: x.channel,
+      status: x.status,
+      sentAt: x.sentAt.toISOString(),
+      deliveredAt: x.deliveredAt?.toISOString() ?? null,
+      readAt: x.readAt?.toISOString() ?? null,
+      readVia: x.readVia,
+    })),
     docsComplete: missingDocs.length === 0,
     // Étape en cours : seules ses actions sont actives, les autres sont grisées.
     step: reservationSteps({ status: r.status, clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature), docsComplete: missingDocs.length === 0, pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }, "staff"),

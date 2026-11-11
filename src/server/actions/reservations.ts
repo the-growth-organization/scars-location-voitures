@@ -21,6 +21,7 @@ import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { assertCarsInScope, assertReservationInScope } from "@/server/agency-scope";
 import { APP_BASE_URL, sendReservationEmail } from "@/server/email";
 import { phoneNotifySafe } from "@/server/phone-notify";
+import { startTracking } from "@/server/message-tracking";
 import { notifyClientInvite, notifyClientRegistered, notifyExtensionDecision, notifyExtensionRequest, notifyReservationCreated } from "@/server/notifications";
 import { isLocale } from "@/i18n/config";
 import { computeDiscount, findApplicablePromotion, promotionLabel } from "@/server/promotions";
@@ -55,7 +56,10 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
   ]);
   const at = (d: string, time: string | null) => `${formatDate(d, l)}${time ? ` ${time.slice(0, 5)}` : ""}`;
   const missing = CLIENT_DOC_KINDS.filter((k) => !docs[k]).map((k) => ta(`doc.${k}`));
+  // Suivi de lecture de l'email (affiché à l'étape concernée de la réservation).
+  const trackId = r.client.email ? await startTracking({ reservationId: r.id, kind, channel: "email", to: r.client.email }) : null;
   await sendReservationEmail(kind, {
+    trackId,
     to: r.client.email,
     locale: l,
     id: r.id,

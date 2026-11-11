@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { and, desc, eq, gt, isNull, or } from "drizzle-orm";
 import { db } from "@/db";
+import { markMessageRead } from "@/server/message-tracking";
 import { shortLinks } from "@/db/schema";
 
 /**
@@ -29,12 +30,13 @@ function makeCode(len: number) {
   }
 }
 
-export async function shortUrl(url: string): Promise<string> {
+/** messageId : lien d'un message suivi (un clic marque le message comme lu) ; toujours un nouveau code. */
+export async function shortUrl(url: string, messageId?: number | null): Promise<string> {
   if (!enabled() || !url.startsWith(`${APP_URL}/`) || url.length < 30) return url;
   try {
     const secret = isSecretLink(url);
     // Même lien déjà raccourci (et encore valable) : même code.
-    if (!secret) {
+    if (!secret && !messageId) {
       const [hit] = await db
         .select({ code: shortLinks.code })
         .from(shortLinks)
@@ -48,7 +50,7 @@ export async function shortUrl(url: string): Promise<string> {
       const code = makeCode(secret ? 10 : 3 + Math.floor(i / 2));
       const [row] = await db
         .insert(shortLinks)
-        .values({ code, url, expiresAt: secret ? new Date(Date.now() + 7 * 86_400_000) : null })
+        .values({ code, url, messageId: messageId ?? null, expiresAt: secret ? new Date(Date.now() + 7 * 86_400_000) : null })
         .onConflictDoNothing()
         .returning({ code: shortLinks.code });
       if (row) return `${APP_URL}/${row.code}`;
@@ -66,21 +68,22 @@ export async function resolveShortCode(code: string) {
   const [row] = await db.select().from(shortLinks).where(eq(shortLinks.code, code)).limit(1);
   if (!row || (row.expiresAt && row.expiresAt < new Date())) return null;
   await db.update(shortLinks).set({ hits: row.hits + 1 }).where(eq(shortLinks.code, code)).catch(() => undefined);
+  if (row.messageId) await markMessageRead(row.messageId, "link");
   return row.url;
 }
 
 /** Raccourcit tous les liens du site dans un texte (WhatsApp, SMS). */
-export async function shortenText(text: string) {
+export async function shortenText(text: string, messageId?: number | null) {
   const urls = [...new Set(text.match(/https?:\/\/[^\s<>"')]+/g) ?? [])];
-  const pairs = await Promise.all(urls.map(async (u) => [u, await shortUrl(u)] as const));
+  const pairs = await Promise.all(urls.map(async (u) => [u, await shortUrl(u, messageId)] as const));
   return pairs.reduce((t, [u, s]) => (u === s ? t : t.split(u).join(s)), text);
 }
 
 /** Raccourcit les liens (href) du site dans un email HTML. Les images restent telles quelles. */
-export async function shortenHtmlLinks(html: string) {
+export async function shortenHtmlLinks(html: string, messageId?: number | null) {
   const urls = [...new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&")))];
   if (!urls.length) return html;
-  const pairs = await Promise.all(urls.map(async (u) => [u, await shortUrl(u)] as const));
+  const pairs = await Promise.all(urls.map(async (u) => [u, await shortUrl(u, messageId)] as const));
   let out = html;
   for (const [u, s] of pairs) if (u !== s) out = out.split(`href="${u.replace(/&/g, "&amp;")}"`).join(`href="${s}"`).split(`href="${u}"`).join(`href="${s}"`);
   return out;

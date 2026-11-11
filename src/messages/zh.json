@@ -646,7 +646,8 @@
     "noAgencyMatch": "没有符合筛选条件的门店。",
     "agenciesAssignedCount": "已分配 {on}/{total} 家门店",
     "chat": "聊天",
-    "tabChat": "聊天"
+    "tabChat": "聊天",
+    "tabStats": "统计"
   },
   "Documents": {
     "cin_front": "身份证（CINE）正面",
@@ -992,7 +993,33 @@
       "contract": "提醒客户签署",
       "pickup": "前一天提醒",
       "return": "还车提醒"
-    }
+    },
+    "msgKind": {
+      "received": "已收到申请",
+      "confirmed": "确认",
+      "rejected": "拒绝",
+      "cancelled": "取消",
+      "contract_signed": "已签合同",
+      "contract_reminder": "签署提醒",
+      "pickup_reminder": "前一天提醒",
+      "return_reminder": "还车提醒"
+    },
+    "msg": {
+      "sent": "已发送",
+      "delivered": "已送达",
+      "read": "已读",
+      "failed": "失败",
+      "skipped": "未发送",
+      "manual": "已在 WhatsApp 打开",
+      "via": {
+        "pixel": "邮件已打开",
+        "link": "已点击链接",
+        "whatsapp": "WhatsApp 已读回执"
+      }
+    },
+    "reopenStep": "返回此步骤",
+    "backToCurrent": "返回第 {n} 步",
+    "sentMessages": "已发送给客户的消息"
   },
   "Status": {
     "pending": "待确认",
@@ -2404,7 +2431,10 @@
     "pushDenied": "浏览器通知已被阻止：请在网站设置中允许（地址栏左侧图标）。",
     "connected": "在线人员",
     "tabTeam": "管理员（{count}/{total}）",
-    "tabClients": "客户（{count}）"
+    "tabClients": "客户（{count}）",
+    "prev": "上一页",
+    "next": "下一页",
+    "pageOf": "第 {page} / {pages} 页"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 您好，您的预订 {reference} 已确认。\n车辆：{car}\n{start} 至 {end}\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n{docs}\n\n您的预订：{link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "搜索客户即可给其留言，即使对方不在线。",
     "openAll": "全部消息",
     "newMessage": "新消息",
-    "newMessageHint": "选择管理员或客户（在线或离线均可）。"
+    "newMessageHint": "选择管理员或客户（在线或离线均可）。",
+    "onlineNow": "在线",
+    "offlineSection": "离线",
+    "waitingReply": "等待回复",
+    "onlineAndRecent": "在线与最近",
+    "lastConnected": "最近在线的 10 人",
+    "seenOn": "{date} 在线",
+    "openFull": "在消息中打开",
+    "expand": "展开",
+    "minimize": "最小化"
   },
   "Reminders": {
     "title": "提醒",
@@ -2875,6 +2914,62 @@
       "subject": "租赁 {ref} 还车提醒",
       "title": "您的租赁即将结束",
       "cta": "查看我的预订"
+    }
+  },
+  "Stats": {
+    "title": "近 12 个月统计",
+    "noData": "暂无数据。",
+    "revenue": "营业额",
+    "rentals": "租赁",
+    "kpi": {
+      "revenue": "营业额",
+      "rentals": "已完成租赁",
+      "avgBasket": "平均客单价",
+      "avgDays": "平均时长",
+      "days": "{count} 天",
+      "occupancy": "出租率",
+      "lostRate": "流失申请",
+      "lostHint": "被拒或取消",
+      "thisMonth": "本月：{value}",
+      "trend": "本月：{value}（环比 {percent}%）"
+    },
+    "revenueByMonth": "每月营业额与租赁",
+    "revenueByMonthHint": "已确认、进行中或已完成的租赁，按取车月份统计。",
+    "fleetNow": "今日车队",
+    "fleetNowHint": "出租中、可用或维修中。",
+    "fleet": {
+      "onRoad": "出租中",
+      "available": "可用",
+      "maintenance": "维修中",
+      "deactivated": "已停用"
+    },
+    "occupancy": "每月出租率",
+    "occupancyHint": "出租天数占车队可用天数的比例。",
+    "carOccupancyHint": "出租天数占当月天数的比例。",
+    "byAgency": "各门店营业额",
+    "byAgencyHint": "取车门店，近 12 个月。",
+    "rentalsByAgency": "各门店租赁数",
+    "rentalsByAgencyHint": "已完成租赁数量。",
+    "carsByAgency": "各门店车辆",
+    "topCars": "收入最高的车辆",
+    "topCarsHint": "12 个月营业额。",
+    "byStatus": "按状态的预订",
+    "byStatusHint": "近 12 个月创建。",
+    "byWeekday": "按星期取车",
+    "byWeekdayHint": "便于安排人员和车辆。",
+    "byCategory": "按类别车辆",
+    "revenueByManager": "各管理员营业额",
+    "revenueByManagerHint": "每人处理的租赁，近 12 个月。",
+    "rentalsByManager": "各管理员租赁数",
+    "managerHint": "该管理员处理的租赁，近 12 个月。",
+    "weekday": {
+      "0": "周一",
+      "1": "周二",
+      "2": "周三",
+      "3": "周四",
+      "4": "周五",
+      "5": "周六",
+      "6": "周日"
     }
   }
 }

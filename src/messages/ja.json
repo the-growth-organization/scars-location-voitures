@@ -646,7 +646,8 @@
     "noAgencyMatch": "条件に一致する店舗はありません。",
     "agenciesAssignedCount": "{total}店舗中 {on}店舗を割り当て",
     "chat": "チャット",
-    "tabChat": "チャット"
+    "tabChat": "チャット",
+    "tabStats": "統計"
   },
   "Documents": {
     "cin_front": "身分証明書（CINE）表面",
@@ -992,7 +993,33 @@
       "contract": "署名をお客様に催促",
       "pickup": "前日のリマインド",
       "return": "返却のリマインド"
-    }
+    },
+    "msgKind": {
+      "received": "申込受付",
+      "confirmed": "承認",
+      "rejected": "不承認",
+      "cancelled": "キャンセル",
+      "contract_signed": "署名済み契約",
+      "contract_reminder": "署名リマインド",
+      "pickup_reminder": "前日リマインド",
+      "return_reminder": "返却リマインド"
+    },
+    "msg": {
+      "sent": "送信済み",
+      "delivered": "配信済み",
+      "read": "既読",
+      "failed": "失敗",
+      "skipped": "未送信",
+      "manual": "WhatsApp で開いた",
+      "via": {
+        "pixel": "メール開封",
+        "link": "リンクをクリック",
+        "whatsapp": "WhatsApp の既読"
+      }
+    },
+    "reopenStep": "このステップに戻る",
+    "backToCurrent": "ステップ {n} に戻る",
+    "sentMessages": "お客様への送信メッセージ"
   },
   "Status": {
     "pending": "確認待ち",
@@ -2404,7 +2431,10 @@
     "pushDenied": "ブラウザ通知がブロックされています。サイト設定（アドレス左のアイコン）で許可してください。",
     "connected": "オンラインのユーザー",
     "tabTeam": "担当者（{count}/{total}）",
-    "tabClients": "お客様（{count}）"
+    "tabClients": "お客様（{count}）",
+    "prev": "前へ",
+    "next": "次へ",
+    "pageOf": "{page} / {pages} ページ"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 様、ご予約 {reference} が確定しました。\n車：{car}\n{start} 〜 {end}\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n{docs}\n\nご予約：{link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "オフラインでもお客様を検索してメッセージを送れます。",
     "openAll": "すべてのメッセージ",
     "newMessage": "新規メッセージ",
-    "newMessageHint": "担当者またはお客様を選んでください（オフラインでも可）。"
+    "newMessageHint": "担当者またはお客様を選んでください（オフラインでも可）。",
+    "onlineNow": "オンライン",
+    "offlineSection": "オフライン",
+    "waitingReply": "返信待ち",
+    "onlineAndRecent": "オンラインと最近",
+    "lastConnected": "最近オンラインの10人",
+    "seenOn": "{date} に確認",
+    "openFull": "メッセージで開く",
+    "expand": "展開",
+    "minimize": "最小化"
   },
   "Reminders": {
     "title": "リマインダー",
@@ -2875,6 +2914,62 @@
       "subject": "レンタル {ref} のご返却",
       "title": "レンタルがまもなく終了します",
       "cta": "予約を見る"
+    }
+  },
+  "Stats": {
+    "title": "過去12か月の統計",
+    "noData": "まだデータがありません。",
+    "revenue": "売上",
+    "rentals": "レンタル",
+    "kpi": {
+      "revenue": "売上",
+      "rentals": "実施レンタル",
+      "avgBasket": "平均単価",
+      "avgDays": "平均期間",
+      "days": "{count} 日",
+      "occupancy": "稼働率",
+      "lostRate": "失注率",
+      "lostHint": "不承認またはキャンセル",
+      "thisMonth": "今月：{value}",
+      "trend": "今月：{value}（前月比 {percent}%）"
+    },
+    "revenueByMonth": "月別の売上とレンタル",
+    "revenueByMonthHint": "確定・進行中・完了のレンタル（出発月で集計）。",
+    "fleetNow": "本日の車両",
+    "fleetNowHint": "貸出中・空き・修理中。",
+    "fleet": {
+      "onRoad": "貸出中",
+      "available": "空き",
+      "maintenance": "修理中",
+      "deactivated": "無効"
+    },
+    "occupancy": "月別稼働率",
+    "occupancyHint": "車両の利用可能日数に対する貸出日数。",
+    "carOccupancyHint": "月の日数に対する貸出日数。",
+    "byAgency": "代理店別売上",
+    "byAgencyHint": "出発代理店、過去12か月。",
+    "rentalsByAgency": "代理店別レンタル",
+    "rentalsByAgencyHint": "実施レンタル数。",
+    "carsByAgency": "代理店別車両",
+    "topCars": "売上上位の車",
+    "topCarsHint": "12か月の売上。",
+    "byStatus": "状態別予約",
+    "byStatusHint": "過去12か月に作成。",
+    "byWeekday": "曜日別の出発",
+    "byWeekdayHint": "スタッフと車両の計画用。",
+    "byCategory": "カテゴリー別車両",
+    "revenueByManager": "担当者別売上",
+    "revenueByManagerHint": "各担当者が対応したレンタル（過去12か月）。",
+    "rentalsByManager": "担当者別レンタル",
+    "managerHint": "この担当者が対応したレンタル（過去12か月）。",
+    "weekday": {
+      "0": "月",
+      "1": "火",
+      "2": "水",
+      "3": "木",
+      "4": "金",
+      "5": "土",
+      "6": "日"
     }
   }
 }

@@ -5,6 +5,7 @@ import { Logo } from "@/components/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { TopBar } from "@/components/layout/top-bar";
 import { HeaderPanels } from "./header-panels";
+import { ChatDockProvider } from "@/features/chat/chat-dock";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UserMenu } from "@/components/layout/user-menu";
 import type { SessionUser } from "@/server/guards";
@@ -56,7 +57,7 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
 
 
   return (
-    <>
+    <ChatDockProvider base={base}>
     {/* Même bandeau que le site public (horaires, livraison, contacts) */}
     <TopBar wide />
     <div className="min-h-dvh bg-chalk lg:grid lg:grid-cols-[248px_1fr]">
@@ -85,6 +86,6 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
         <main id="main" className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6">{children}</main>
       </div>
     </div>
-    </>
+    </ChatDockProvider>
   );
 }

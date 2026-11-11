@@ -100,9 +100,9 @@ export async function notifications(): Promise<ActionResult<{ items: Notificatio
         SELECT 'c' || c.id, 'car', c.created_at, '', c.brand || ' ' || c.model, 'fleet/' || c.id, c.created_by
           FROM cars c WHERE ${carFilter("c", scope)}
       ) e
-      WHERE e.at > now() - interval '30 days'
+      WHERE e.at > now() - interval '90 days'
       ORDER BY e.at DESC
-      LIMIT 40`);
+      LIMIT 300`);
     const seen = me?.seen?.getTime() ?? 0;
     const items = res.rows.map((r) => {
       const at = new Date(r.at);

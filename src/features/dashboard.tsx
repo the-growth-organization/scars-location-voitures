@@ -1,3 +1,5 @@
+import { DashboardStats } from "@/features/stats/sections";
+import { agencyScope } from "@/server/agency-scope";
 import { ArrowDownToLine, ArrowUpFromLine, ShieldAlert } from "lucide-react";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -97,6 +99,10 @@ export async function Dashboard({ base, user, locale }: { base: "/admin" | "/man
         </Panel>
         {movement(t("todayDepartures"), ArrowUpFromLine, moves.departures)}
         {movement(t("todayReturns"), ArrowDownToLine, moves.returns)}
+      </div>
+      {/* Graphiques et indicateurs des 12 derniers mois (périmètre du gestionnaire). */}
+      <div className="mt-8">
+        <DashboardStats filter={{ scope: await agencyScope(user) }} locale={locale} />
       </div>
     </>
   );

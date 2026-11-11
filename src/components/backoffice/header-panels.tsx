@@ -6,17 +6,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ChatPicker } from "@/features/chat/chat-picker";
+import { useAppEvent, type AppEvent } from "@/lib/app-events";
 import { useBrowserNotify, useNotifyPermission, type BrowserNote } from "@/lib/browser-notify";
 import { intlLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import { chatInbox } from "@/server/actions/chat";
-import { alerts, markAlertsSeen, markNotificationsSeen, notifications, teamPresence, onlineClients, type AlertItem, type NotificationItem, type OnlineClient, type TeamMember } from "@/server/actions/header";
+import { alerts, markAlertsSeen, markNotificationsSeen, notifications, type AlertItem, type NotificationItem } from "@/server/actions/header";
 
 /**
  * Recharge les données toutes les minutes, et au retour sur l'onglet. background : continue aussi
  * onglet caché (notifications du navigateur pour ce qui arrive pendant qu'on travaille ailleurs).
  */
-function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000, background = false) {
+function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000, background = false, event?: AppEvent) {
   const [data, setData] = useState<T | null>(null);
   const refresh = useCallback(() => {
     load().then((d) => d !== null && setData(d));
@@ -31,6 +32,8 @@ function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000, backgrou
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [refresh, everyMs, background]);
+  // Changement fait ailleurs dans la page (rappel enregistré, supprimé…) : rechargé tout de suite.
+  useAppEvent(event, refresh);
   return [data, refresh, setData] as const;
 }
 
@@ -87,97 +90,7 @@ function ChatMenu({ base, meId }: { base: string; meId: string }) {
             <p className="text-sm font-bold text-ink">{t("title")}</p>
             <Link href={`${base}/messages`} onClick={() => setOpen(false)} className="text-xs font-semibold text-majorelle hover:underline">{t("openAll")}</Link>
           </div>
-          {open && <ChatPicker base={base} meId={meId} onPicked={() => setOpen(false)} className="min-h-0 flex-1" />}
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
-  );
-}
-
-/** Personnes connectées : onglet Gestionnaires (équipe, point vert = connecté) et onglet Clients (connectés en ce moment). */
-function PeopleMenu({ base }: { base: string }) {
-  const t = useTranslations("HeaderPanels");
-  const locale = useLocale();
-  const [tab, setTab] = useState<"team" | "clients">("team");
-  const loadTeam = useCallback(async () => {
-    const r = await teamPresence();
-    return r.ok ? r.data! : null;
-  }, []);
-  const loadClients = useCallback(async () => {
-    const r = await onlineClients();
-    return r.ok ? r.data! : null;
-  }, []);
-  const [team] = usePolling<TeamMember[]>(loadTeam);
-  const [clients] = usePolling<OnlineClient[]>(loadClients);
-  const online = team?.filter((m) => m.online).length ?? 0;
-  const nClients = clients?.length ?? 0;
-  const avatar = (name: string, photo: string | null, on: boolean, tone: string) => (
-    <span className="relative shrink-0">
-      {photo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="" className="size-9 rounded-full object-cover" />
-      ) : (
-        <span className={cn("grid size-9 place-items-center rounded-full text-xs font-bold", tone)}>{name.split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>
-      )}
-      <span className={cn("absolute -end-0.5 -bottom-0.5 size-3 rounded-full ring-2 ring-paper", on ? "bg-palm" : "bg-mist-2")} aria-hidden />
-    </span>
-  );
-  return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger className={trigger} aria-label={t("connected")} title={t("connected")}>
-        <UsersRound />
-        {online + nClients > 0 && <span className="absolute -end-0.5 -top-0.5 grid min-w-4.5 place-items-center rounded-full bg-palm px-1 text-[10px] font-bold text-white ring-2 ring-chalk">{online + nClients}</span>}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={8} className={panel}>
-          <div className="flex gap-1 border-b border-mist p-2 text-xs font-semibold" role="tablist">
-            <button type="button" role="tab" aria-selected={tab === "team"} onClick={(e) => { e.preventDefault(); setTab("team"); }} className={cn("rounded-lg px-3 py-1.5", tab === "team" ? "bg-majorelle-soft text-majorelle" : "text-ink-3 hover:bg-chalk")}>
-              {t("tabTeam", { count: online, total: team?.length ?? 0 })}
-            </button>
-            <button type="button" role="tab" aria-selected={tab === "clients"} onClick={(e) => { e.preventDefault(); setTab("clients"); }} className={cn("rounded-lg px-3 py-1.5", tab === "clients" ? "bg-majorelle-soft text-majorelle" : "text-ink-3 hover:bg-chalk")}>
-              {t("tabClients", { count: nClients })}
-            </button>
-          </div>
-          <div className="scroll-thin max-h-[60vh] overflow-y-auto p-1.5">
-            {tab === "team" ? (
-              <>
-                {(team ?? []).map((m) => {
-                  const row = (
-                    <>
-                      {avatar(m.name, m.photoUrl, m.online, "bg-majorelle-soft text-majorelle")}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-ink">{m.name}</span>
-                        <span className="block truncate text-xs text-ink-3">
-                          {m.role === "admin" ? t("roleAdmin") : t("roleManager")} · {m.online ? t("online") : m.lastSeen ? t("lastSeen", { when: ago(m.lastSeen, locale) }) : t("offline")}
-                        </span>
-                      </span>
-                    </>
-                  );
-                  return (
-                    <DropdownMenu.Item key={m.id} asChild>
-                      <Link href={`${base}/managers/${m.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">{row}</Link>
-                    </DropdownMenu.Item>
-                  );
-                })}
-                {team && team.length === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noTeam")}</p>}
-              </>
-            ) : (
-              <>
-                {(clients ?? []).map((c) => (
-                  <DropdownMenu.Item key={c.id} asChild>
-                    <Link href={`${base}/clients/${c.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">
-                      {avatar(c.name, c.photoUrl, true, "bg-palm-soft text-palm")}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-ink">{c.name}</span>
-                        <span className="block truncate text-xs text-ink-3">{[c.city, t("activeAgo", { when: ago(c.lastSeen, locale) })].filter(Boolean).join(" · ")}</span>
-                      </span>
-                    </Link>
-                  </DropdownMenu.Item>
-                ))}
-                {clients && nClients === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noClientsOnline")}</p>}
-              </>
-            )}
-          </div>
+          {open && <ChatPicker base={base} meId={meId} dock onPicked={() => setOpen(false)} className="min-h-0 flex-1" />}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
@@ -202,8 +115,14 @@ function NotificationsMenu() {
     const r = await notifications();
     return r.ok ? r.data! : null;
   }, []);
-  const [data, , setData] = usePolling(load, 30_000, true);
+  const [data, , setData] = usePolling(load, 30_000, true, "notifications");
   const unread = data?.unread ?? 0;
+  // Pagination : 15 notifications par page.
+  const PAGE = 15;
+  const [page, setPage] = useState(0);
+  const all = data?.items ?? [];
+  const pages = Math.max(1, Math.ceil(all.length / PAGE));
+  const shown = all.slice(Math.min(page, pages - 1) * PAGE, Math.min(page, pages - 1) * PAGE + PAGE);
   const notes = useMemo<BrowserNote[] | null>(
     () => data?.items.filter((n) => n.unread).map((n) => ({ key: `n-${n.key}`, title: t("notifications"), body: t(`n.${n.kind}`, { who: n.who, what: n.what }), href: n.href })) ?? null,
     [data, t],
@@ -240,7 +159,7 @@ function NotificationsMenu() {
           </div>
           <NotifyPrompt />
           <div className="scroll-thin max-h-[65vh] overflow-y-auto p-1.5">
-            {(data?.items ?? []).map((n) => (
+            {shown.map((n) => (
               <DropdownMenu.Item key={n.key} asChild>
                 <Link
                   href={n.href}
@@ -263,6 +182,17 @@ function NotificationsMenu() {
             ))}
             {data && data.items.length === 0 && <p className="px-3 py-8 text-center text-sm text-ink-3">{t("noNotifications")}</p>}
           </div>
+          {pages > 1 && (
+            <div className="flex items-center justify-between border-t border-mist px-3 py-2 text-xs">
+              <button type="button" disabled={page === 0} onClick={(e) => { e.preventDefault(); setPage((p) => Math.max(0, p - 1)); }} className="rounded-lg px-2 py-1 font-semibold text-majorelle hover:bg-majorelle-soft disabled:opacity-40">
+                ← {t("prev")}
+              </button>
+              <span className="text-ink-3 tabular">{t("pageOf", { page: Math.min(page, pages - 1) + 1, pages })}</span>
+              <button type="button" disabled={page >= pages - 1} onClick={(e) => { e.preventDefault(); setPage((p) => Math.min(pages - 1, p + 1)); }} className="rounded-lg px-2 py-1 font-semibold text-majorelle hover:bg-majorelle-soft disabled:opacity-40">
+                {t("next")} →
+              </button>
+            </div>
+          )}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
@@ -287,7 +217,7 @@ function AlertsMenu({ base }: { base: string }) {
     const r = await alerts();
     return r.ok ? r.data! : null;
   }, []);
-  const [data, , setData] = usePolling(load, 60_000, true);
+  const [data, , setData] = usePolling(load, 30_000, true, "alerts");
   const items = data?.items ?? [];
   const unread = items.filter((a) => a.unread);
   const urgent = unread.filter((a) => !["available", "repair"].includes(a.kind)).length;
@@ -394,8 +324,8 @@ export function HeaderPanels({ base, meId }: { base: "/admin" | "/manager"; meId
     <>
       <AlertsMenu base={base} />
       <NotificationsMenu />
+      {/* Messagerie : les personnes connectées apparaissent en tête de ses deux onglets. */}
       <ChatMenu base={base} meId={meId} />
-      <PeopleMenu base={base} />
     </>
   );
 }

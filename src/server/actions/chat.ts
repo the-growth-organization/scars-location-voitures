@@ -230,7 +230,7 @@ export async function clearChat(conversationId: string | null): Promise<ActionRe
   }
 }
 
-export type ChatClientHit = { id: string; name: string; phone: string | null; city: string | null };
+export type ChatClientHit = { id: string; name: string; phone: string | null; city: string | null; lastSeen: string | null; online: boolean };
 
 /** Recherche d'un client (nom, téléphone, email) pour lui écrire, même s'il n'est pas connecté. */
 export async function searchChatClients(q: string): Promise<ActionResult<ChatClientHit[]>> {
@@ -238,14 +238,19 @@ export async function searchChatClients(q: string): Promise<ActionResult<ChatCli
     const me = (await assertRole(["admin", "manager"])) as Me;
     if (!(await isClientDesk(me))) return { ok: false, error: "forbidden" };
     const term = `%${q.trim().slice(0, 60).replace(/[%_]/g, "")}%`;
-    const res = await db.execute<{ id: string; name: string | null; phone: string | null; city: string | null }>(sql`
-      SELECT u.id, COALESCE(NULLIF(trim(coalesce(cp.first_name,'') || ' ' || coalesce(cp.last_name,'')), ''), u.name, u.phone, u.email) AS name, u.phone, cp.city
+    const res = await db.execute<{ id: string; name: string | null; phone: string | null; city: string | null; last_seen_at: string | null }>(sql`
+      SELECT u.id, COALESCE(NULLIF(trim(coalesce(cp.first_name,'') || ' ' || coalesce(cp.last_name,'')), ''), u.name, u.phone, u.email) AS name, u.phone, cp.city, u.last_seen_at
       FROM users u LEFT JOIN client_profiles cp ON cp.user_id = u.id
       WHERE u.role = 'client' AND u.deleted_at IS NULL
         AND (${q.trim() === ""} OR (coalesce(cp.first_name,'') || ' ' || coalesce(cp.last_name,'') || ' ' || coalesce(u.name,'') || ' ' || coalesce(u.email,'') || ' ' || coalesce(u.phone,'')) ILIKE ${term})
       ORDER BY u.last_seen_at DESC NULLS LAST
-      LIMIT 12`);
-    return { ok: true, data: res.rows.map((r) => ({ id: r.id, name: r.name ?? "—", phone: r.phone, city: r.city })) };
+      LIMIT ${q.trim() ? 20 : 10}`);
+    // Sans recherche : les 10 derniers clients connectés (ceux connectés en ce moment en premier).
+    const now = Date.now();
+    return {
+      ok: true,
+      data: res.rows.map((r) => ({ id: r.id, name: r.name ?? "—", phone: r.phone, city: r.city, lastSeen: r.last_seen_at ? new Date(r.last_seen_at).toISOString() : null, online: Boolean(r.last_seen_at && now - new Date(r.last_seen_at).getTime() < 5 * 60_000) })),
+    };
   } catch (err) {
     return toActionError(err);
   }

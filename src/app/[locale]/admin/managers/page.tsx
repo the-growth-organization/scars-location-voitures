@@ -1,3 +1,4 @@
+import { ManagersStats } from "@/features/stats/sections";
 import { and, eq } from "drizzle-orm";
 import { Plus } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -45,6 +46,10 @@ export default async function ManagersPage({ params }: PageProps<"/[locale]/admi
       <ManagersTable rows={rows} meUserId={admin.id} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
       <div className="mt-6">
         <ManagersCharts managers={rows} trend={trend} />
+      </div>
+      {/* Chiffre d'affaires et locations traitées par gestionnaire (12 mois). */}
+      <div className="mt-6">
+        <ManagersStats locale={locale} />
       </div>
     </>
   );

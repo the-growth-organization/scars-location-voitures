@@ -4,6 +4,7 @@ import { Search, User, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { useChatDock, type DockTarget } from "./chat-dock";
 import { cn } from "@/lib/utils";
 import { chatInbox, searchChatClients, type ChatClientHit, type InboxItem } from "@/server/actions/chat";
 import { teamPresence, type TeamMember } from "@/server/actions/header";
@@ -13,7 +14,16 @@ import { teamPresence, type TeamMember } from "@/server/actions/header";
  * (conversations récentes, ou recherche de n'importe quel client pour lui écrire en premier).
  * Un clic ouvre la conversation dans la messagerie (créée si besoin).
  */
-export function ChatPicker({ base, meId, onPicked, className }: { base: string; meId: string; onPicked?: () => void; className?: string }) {
+export function ChatPicker({ base, meId, onPicked, className, dock = false }: { base: string; meId: string; onPicked?: () => void; className?: string; /** Ouvre la conversation dans une fenêtre en bas à droite */ dock?: boolean }) {
+  const chatDock = useChatDock();
+  const row = "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-start hover:bg-chalk";
+  // Une personne : fenêtre de discussion en bas à droite (dock), sinon la page Messages.
+  const Pick = ({ href, target, children }: { href: string; target: DockTarget; children: React.ReactNode }) =>
+    dock && chatDock ? (
+      <button type="button" onClick={() => { chatDock.open(target); onPicked?.(); }} className={row}>{children}</button>
+    ) : (
+      <Link href={href} onClick={onPicked} className={row}>{children}</Link>
+    );
   const t = useTranslations("Chat");
   const [tab, setTab] = useState<"team" | "clients">("team");
   const [team, setTeam] = useState<TeamMember[] | null>(null);
@@ -25,9 +35,10 @@ export function ChatPicker({ base, meId, onPicked, className }: { base: string; 
     teamPresence().then((r) => r.ok && setTeam(r.data!));
     chatInbox().then((r) => r.ok && setInbox(r.data!));
   }, []);
+  // Recherche dès le premier caractère ; sans recherche, les 10 derniers clients connectés.
   useEffect(() => {
-    if (tab !== "clients" || !q.trim()) return;
-    const id = setTimeout(() => searchChatClients(q).then((r) => setHits(r.ok ? r.data! : [])), 250);
+    if (tab !== "clients") return;
+    const id = setTimeout(() => searchChatClients(q).then((r) => setHits(r.ok ? r.data! : [])), q ? 150 : 0);
     return () => clearTimeout(id);
   }, [q, tab]);
 
@@ -39,9 +50,12 @@ export function ChatPicker({ base, meId, onPicked, className }: { base: string; 
     }
     return m;
   }, [inbox]);
-  const recentClients = (inbox?.items ?? []).filter((i) => i.kind === "client" && i.clientId);
+  // Clients qui attendent une réponse : toujours en tête (sans recherche).
+  const waiting = (inbox?.items ?? []).filter((i) => i.kind === "client" && i.clientId && i.unread > 0);
+  const shownHits = (hits ?? []).filter((c) => q.trim() || !waiting.some((w) => w.clientId === c.id)).sort((a, b) => Number(b.online) - Number(a.online));
+  const sortedTeam = (team ?? []).filter((m) => m.userId !== meId).sort((a, b) => Number(b.online) - Number(a.online));
+  const section = (label: string) => <p className="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wide text-ink-3 uppercase">{label}</p>;
   const desk = inbox?.clientDesk ?? false;
-  const row = "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-start hover:bg-chalk";
   const badge = (n: number | undefined) => (n ? <span className="grid min-w-5 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">{n}</span> : null);
   const avatar = (name: string, photo?: string | null, online?: boolean) => (
     <span className="relative shrink-0">
@@ -70,17 +84,19 @@ export function ChatPicker({ base, meId, onPicked, className }: { base: string; 
           team === null ? (
             <p className="p-4 text-center text-sm text-ink-3">{t("loading")}</p>
           ) : (
-            team
-              .filter((m) => m.userId !== meId)
-              .map((m) => (
-                <Link key={m.id} href={`${base}/messages?to=${m.userId}`} onClick={onPicked} className={row}>
+            sortedTeam.map((m, i) => (
+                <div key={m.id}>
+                {i === 0 && m.online && section(t("onlineNow"))}
+                {!m.online && (i === 0 || sortedTeam[i - 1].online) && section(t("offlineSection"))}
+                <Pick href={`${base}/messages?to=${m.userId}`} target={{ kind: "staff", userId: m.userId, title: m.name }}>
                   {avatar(m.name, m.photoUrl, m.online)}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-ink">{m.name}</span>
                     <span className="block text-xs text-ink-3">{m.online ? t("online") : t("offline")}</span>
                   </span>
                   {badge(unreadOf.get(m.userId))}
-                </Link>
+                </Pick>
+                </div>
               ))
           )
         ) : (
@@ -89,29 +105,30 @@ export function ChatPicker({ base, meId, onPicked, className }: { base: string; 
               <Search className="size-4 text-ink-3" />
               <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchClient")} className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
             </label>
-            {q.trim()
-              ? (hits ?? []).map((c) => (
-                  <Link key={c.id} href={`${base}/messages?client=${c.id}`} onClick={onPicked} className={row}>
-                    {avatar(c.name)}
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-ink">{c.name}</span>
-                      <span className="block truncate text-xs text-ink-3" dir="ltr">{[c.phone, c.city].filter(Boolean).join(" · ")}</span>
-                    </span>
-                    {badge(unreadOf.get(c.id))}
-                  </Link>
-                ))
-              : recentClients.map((i) => (
-                  <Link key={i.id} href={`${base}/messages?c=${i.id}`} onClick={onPicked} className={row}>
-                    {avatar(i.title)}
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-ink">{i.title}</span>
-                      <span className="block truncate text-xs text-ink-3">{i.last}</span>
-                    </span>
-                    {badge(i.unread)}
-                  </Link>
-                ))}
-            {q.trim() && hits && hits.length === 0 && <p className="p-4 text-center text-sm text-ink-3">{t("noClientFound")}</p>}
-            {!q.trim() && recentClients.length === 0 && <p className="p-4 text-center text-sm text-ink-3">{t("searchClientHint")}</p>}
+            {!q.trim() && waiting.length > 0 && section(t("waitingReply"))}
+            {!q.trim() &&
+              waiting.map((i) => (
+                <Pick key={i.id} href={`${base}/messages?c=${i.id}`} target={{ kind: "conv", id: i.id, title: i.title }}>
+                  {avatar(i.title)}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-ink">{i.title}</span>
+                    <span className="block truncate text-xs text-ink-3">{i.last}</span>
+                  </span>
+                  {badge(i.unread)}
+                </Pick>
+              ))}
+            {!q.trim() && shownHits.length > 0 && section(shownHits.some((c) => c.online) ? t("onlineAndRecent") : t("lastConnected"))}
+            {shownHits.map((c) => (
+              <Pick key={c.id} href={`${base}/messages?client=${c.id}`} target={{ kind: "client", clientId: c.id, title: c.name }}>
+                {avatar(c.name, null, c.online)}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold text-ink">{c.name}</span>
+                  <span className="block truncate text-xs text-ink-3" dir="auto">{[c.online ? t("online") : c.lastSeen ? t("seenOn", { date: new Date(c.lastSeen).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" }) }) : null, c.phone, c.city].filter(Boolean).join(" · ")}</span>
+                </span>
+                {badge(unreadOf.get(c.id))}
+              </Pick>
+            ))}
+            {hits && shownHits.length === 0 && (q.trim() || waiting.length === 0) && <p className="p-4 text-center text-sm text-ink-3">{t(q.trim() ? "noClientFound" : "searchClientHint")}</p>}
           </>
         )}
       </div>

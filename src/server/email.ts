@@ -10,6 +10,7 @@ import { emailLogs } from "@/db/schema";
 import { getEmailSettings } from "@/server/app-settings";
 import { SWITCHABLE_KINDS, type EmailKind } from "@/lib/email-kinds";
 import { shortenHtmlLinks } from "@/server/short-links";
+import { trackingPixel } from "@/server/message-tracking";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const FROM = process.env.EMAIL_FROM ?? "Dizy Cars <onboarding@resend.dev>";
@@ -61,7 +62,7 @@ async function logEmail(kind: string, to: string, subject: string, status: "sent
  * Envoi d'un email, avec contrôle du réglage et trace dans le journal (Administration → Emails).
  * Ne lève jamais : un email qui échoue ne doit pas faire échouer l'action de l'utilisateur.
  */
-async function deliver(kind: EmailKind, to: string | null | undefined, subject: string, html: string, replyTo?: string | null) {
+async function deliver(kind: EmailKind, to: string | null | undefined, subject: string, html: string, replyTo?: string | null, trackId?: number | null) {
   if (!to) return { skipped: true as const };
   if (!(await emailEnabled(kind))) {
     await logEmail(kind, to, subject, "disabled");
@@ -74,7 +75,9 @@ async function deliver(kind: EmailKind, to: string | null | undefined, subject: 
   }
   try {
     // Liens courts du site (dizy-cars.com/e2F) ; SHORT_LINKS_EMAIL=off les garde entiers dans les emails.
-    if ((process.env.SHORT_LINKS_EMAIL ?? "on").toLowerCase() !== "off") html = await shortenHtmlLinks(html);
+    if ((process.env.SHORT_LINKS_EMAIL ?? "on").toLowerCase() !== "off" || trackId) html = await shortenHtmlLinks(html, trackId);
+    // Email suivi : image invisible qui signale son ouverture.
+    if (trackId) html = html.includes("</body>") ? html.replace("</body>", `${trackingPixel(trackId)}</body>`) : html + trackingPixel(trackId);
     // Réponses du destinataire : vers l'adresse donnée, sinon EMAIL_REPLY_TO (une vraie boîte de réception).
     const reply = replyTo || process.env.EMAIL_REPLY_TO || null;
     const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...(reply ? { replyTo: reply } : {}) });
@@ -182,6 +185,8 @@ export type ReservationMail = {
   missingDocs?: string[];
   /** Adresse à laquelle le client peut répondre (agence ou contact du site) */
   replyTo?: string | null;
+  /** Suivi de lecture (client_messages) */
+  trackId?: number | null;
 };
 
 export async function sendReservationEmail(kind: "received" | "confirmed" | "rejected" | "cancelled", r: ReservationMail) {
@@ -219,12 +224,12 @@ export async function sendReservationEmail(kind: "received" | "confirmed" | "rej
   const body = `<p>${escapeHtml(t(`${kind}Body`))}</p>${reason}<table width="100%" style="border-top:1px solid #e3e5ef;margin-top:14px">${rows}</table>${extra}`;
   if (!r.to) return { skipped: true as const };
   const html = layout(locale, t(`${kind}Title`), body, { label: t("viewThisReservation"), href: link });
-  return deliver(kind === "received" ? "reservation_created" : (`reservation_${kind}` as EmailKind), r.to, t(`${kind}Subject`, { ref: r.reference }), html, r.replyTo);
+  return deliver(kind === "received" ? "reservation_created" : (`reservation_${kind}` as EmailKind), r.to, t(`${kind}Subject`, { ref: r.reference }), html, r.replyTo, r.trackId);
 }
 
 /** Email simple : titre, texte (sauts de ligne conservés) et boutons. */
-export async function sendSimpleEmail(kind: EmailKind, to: string, locale: string, subject: string, title: string, text: string, buttons: { label: string; href: string }[] = []) {
-  return deliver(kind, to, subject, simpleEmailHtml(locale, title, text, buttons));
+export async function sendSimpleEmail(kind: EmailKind, to: string, locale: string, subject: string, title: string, text: string, buttons: { label: string; href: string }[] = [], trackId?: number | null) {
+  return deliver(kind, to, subject, simpleEmailHtml(locale, title, text, buttons), null, trackId);
 }
 
 /** HTML d'un email simple (aperçu et envoi). */
@@ -257,7 +262,7 @@ export { emailButton };
  * Envoie un modèle d'email (Administration → Modèles d'email) à chaque destinataire,
  * avec ses propres valeurs de variables (prénom, lien vers son espace…).
  */
-export async function sendTemplate(key: TemplateKey, recipients: { to: string | null | undefined; locale?: string | null; vars: Record<string, string> }[]) {
+export async function sendTemplate(key: TemplateKey, recipients: { to: string | null | undefined; locale?: string | null; vars: Record<string, string>; trackId?: number | null }[]) {
   const seen = new Set<string>();
   const out = { sent: 0, failed: 0, skipped: 0 };
   for (const r of recipients) {
@@ -271,7 +276,7 @@ export async function sendTemplate(key: TemplateKey, recipients: { to: string | 
     let body = fillTemplate(tpl.html, vars, { html: true });
     // Modèle personnalisé sans le lien de la réservation : le bouton est ajouté à la fin (toujours un accès direct).
     if (vars.bouton_reservation && !tpl.html.includes("{bouton_reservation}") && !tpl.html.includes("{lien_reservation}")) body += `<p style="margin:20px 0 0">${vars.bouton_reservation}</p>`;
-    const res = await deliver(kind, r.to, fillTemplate(tpl.subject, vars, { html: false }), brandedEmail(body, locale)).catch((e) => {
+    const res = await deliver(kind, r.to, fillTemplate(tpl.subject, vars, { html: false }), brandedEmail(body, locale), null, r.trackId).catch((e) => {
       console.error(`[email] modèle ${key} vers ${r.to}`, e);
       return { skipped: false as const, error: e };
     });

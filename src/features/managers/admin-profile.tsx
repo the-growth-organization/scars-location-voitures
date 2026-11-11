@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
-import { Building2, CalendarClock, CarFront, Handshake, History, IdCard, KeyRound, MessagesSquare } from "lucide-react";
+import { Building2, CalendarClock, CarFront, Handshake, History, IdCard, KeyRound, MessagesSquare, BarChart3 } from "lucide-react";
+import { ManagerStats } from "@/features/stats/sections";
 import { StaffInbox } from "@/features/chat/staff-inbox";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +24,7 @@ import { StaffHeader } from "./staff-header";
 import { RentalsTab } from "./rentals-tab";
 import { HistoryTab } from "./history-tab";
 
-export const ADMIN_PROFILE_TABS = ["infos", "agencies", "password", "cars", "rentals", "deals", "history", "chat"] as const;
+export const ADMIN_PROFILE_TABS = ["infos", "agencies", "password", "cars", "rentals", "stats", "deals", "history", "chat"] as const;
 export type AdminProfileTab = (typeof ADMIN_PROFILE_TABS)[number];
 export const parseAdminTab = (v: unknown): AdminProfileTab => (ADMIN_PROFILE_TABS.includes(v as AdminProfileTab) ? (v as AdminProfileTab) : "infos");
 
@@ -56,6 +57,7 @@ export async function AdminProfile({ me, tab, locale }: { me: SessionUser; tab: 
     { id: "password" as const, label: t("tabPassword"), Icon: KeyRound },
     { id: "cars" as const, label: t("tabCars"), Icon: CarFront },
     { id: "rentals" as const, label: t("tabRentals"), Icon: CalendarClock },
+    { id: "stats" as const, label: t("tabStats"), Icon: BarChart3 },
     { id: "deals" as const, label: t("tabDeals"), Icon: Handshake },
     { id: "history" as const, label: t("tabHistory"), Icon: History },
     { id: "chat" as const, label: t("tabChat"), Icon: MessagesSquare },
@@ -94,6 +96,7 @@ export async function AdminProfile({ me, tab, locale }: { me: SessionUser; tab: 
       </>
     );
   }
+  else if (tab === "stats") body = <ManagerStats userId={me.id} locale={locale} />;
   else if (tab === "chat") body = <StaffInbox base="/admin" initial={null} embedded />;
   else if (tab === "history") body = <HistoryTab rows={await activityLog({ userId: me.id, managerId: null })} tableKey="admin-self-history" />;
   else

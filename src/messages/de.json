@@ -646,7 +646,8 @@
     "noAgencyMatch": "Keine Agentur entspricht den Filtern.",
     "agenciesAssignedCount": "{on} von {total} Agenturen zugeordnet",
     "chat": "Chatten",
-    "tabChat": "Chat"
+    "tabChat": "Chat",
+    "tabStats": "Statistik"
   },
   "Documents": {
     "cin_front": "Personalausweis (CINE), Vorderseite",
@@ -992,7 +993,33 @@
       "contract": "Kunden an Unterschrift erinnern",
       "pickup": "Erinnerung am Vortag",
       "return": "Rückgabe-Erinnerung"
-    }
+    },
+    "msgKind": {
+      "received": "Anfrage erhalten",
+      "confirmed": "Bestätigung",
+      "rejected": "Ablehnung",
+      "cancelled": "Stornierung",
+      "contract_signed": "Unterschriebener Vertrag",
+      "contract_reminder": "Unterschrift-Erinnerung",
+      "pickup_reminder": "Erinnerung Vortag",
+      "return_reminder": "Rückgabe-Erinnerung"
+    },
+    "msg": {
+      "sent": "Gesendet",
+      "delivered": "Zugestellt",
+      "read": "Gelesen",
+      "failed": "Fehlgeschlagen",
+      "skipped": "Nicht gesendet",
+      "manual": "In WhatsApp geöffnet",
+      "via": {
+        "pixel": "E-Mail geöffnet",
+        "link": "Link geklickt",
+        "whatsapp": "WhatsApp-Lesebestätigung"
+      }
+    },
+    "reopenStep": "Zu diesem Schritt zurück",
+    "backToCurrent": "Zurück zu Schritt {n}",
+    "sentMessages": "An den Kunden gesendete Nachrichten"
   },
   "Status": {
     "pending": "Offen",
@@ -2404,7 +2431,10 @@
     "pushDenied": "Browser-Benachrichtigungen blockiert: in den Website-Einstellungen erlauben (Symbol links neben der Adresse).",
     "connected": "Online-Personen",
     "tabTeam": "Verwalter ({count}/{total})",
-    "tabClients": "Kunden ({count})"
+    "tabClients": "Kunden ({count})",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {page} von {pages}"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHallo {name}, Ihre Buchung {reference} ist bestätigt.\nAuto: {car}\nVom {start} bis {end}\nAbholung: {agency}\nRückgabe: {returnAgency}\nGesamt: {total}\n\n{docs}\n\nIhre Buchung: {link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "Suchen Sie einen Kunden, um ihm zu schreiben, auch offline.",
     "openAll": "Alle Nachrichten",
     "newMessage": "Neue Nachricht",
-    "newMessageHint": "Wählen Sie einen Verwalter oder Kunden, online oder nicht."
+    "newMessageHint": "Wählen Sie einen Verwalter oder Kunden, online oder nicht.",
+    "onlineNow": "Online",
+    "offlineSection": "Offline",
+    "waitingReply": "Warten auf Antwort",
+    "onlineAndRecent": "Online und kürzlich",
+    "lastConnected": "Zuletzt online (10)",
+    "seenOn": "gesehen am {date}",
+    "openFull": "In Nachrichten öffnen",
+    "expand": "Aufklappen",
+    "minimize": "Minimieren"
   },
   "Reminders": {
     "title": "Erinnerungen",
@@ -2875,6 +2914,62 @@
       "subject": "Rückgabe Ihrer Miete {ref}",
       "title": "Ihre Miete endet bald",
       "cta": "Meine Buchung ansehen"
+    }
+  },
+  "Stats": {
+    "title": "Statistik der letzten 12 Monate",
+    "noData": "Noch keine Daten.",
+    "revenue": "Umsatz",
+    "rentals": "Mieten",
+    "kpi": {
+      "revenue": "Umsatz",
+      "rentals": "Durchgeführte Mieten",
+      "avgBasket": "Durchschnittswert",
+      "avgDays": "Durchschnittsdauer",
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "occupancy": "Auslastung",
+      "lostRate": "Verlorene Anfragen",
+      "lostHint": "abgelehnt oder storniert",
+      "thisMonth": "Dieser Monat: {value}",
+      "trend": "Dieser Monat: {value} ({percent} % ggü. Vormonat)"
+    },
+    "revenueByMonth": "Umsatz und Mieten pro Monat",
+    "revenueByMonthHint": "Bestätigte, laufende oder beendete Mieten im Monat ihres Beginns.",
+    "fleetNow": "Die Flotte heute",
+    "fleetNowHint": "Vermietet, verfügbar oder in Reparatur.",
+    "fleet": {
+      "onRoad": "Vermietet",
+      "available": "Verfügbar",
+      "maintenance": "In Reparatur",
+      "deactivated": "Deaktiviert"
+    },
+    "occupancy": "Auslastung pro Monat",
+    "occupancyHint": "Vermietete Tage im Verhältnis zu verfügbaren Tagen.",
+    "carOccupancyHint": "Vermietete Tage im Monat.",
+    "byAgency": "Umsatz pro Agentur",
+    "byAgencyHint": "Abholagentur, letzte 12 Monate.",
+    "rentalsByAgency": "Mieten pro Agentur",
+    "rentalsByAgencyHint": "Anzahl durchgeführter Mieten.",
+    "carsByAgency": "Autos pro Agentur",
+    "topCars": "Umsatzstärkste Autos",
+    "topCarsHint": "Umsatz über 12 Monate.",
+    "byStatus": "Buchungen nach Status",
+    "byStatusHint": "In den letzten 12 Monaten erstellt.",
+    "byWeekday": "Abholungen nach Wochentag",
+    "byWeekdayHint": "Zur Planung von Personal und Autos.",
+    "byCategory": "Autos nach Kategorie",
+    "revenueByManager": "Umsatz pro Verwalter",
+    "revenueByManagerHint": "Von jedem bearbeitete Mieten, letzte 12 Monate.",
+    "rentalsByManager": "Mieten pro Verwalter",
+    "managerHint": "Von diesem Verwalter bearbeitete Mieten, letzte 12 Monate.",
+    "weekday": {
+      "0": "Mo",
+      "1": "Di",
+      "2": "Mi",
+      "3": "Do",
+      "4": "Fr",
+      "5": "Sa",
+      "6": "So"
     }
   }
 }

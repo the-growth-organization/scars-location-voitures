@@ -86,7 +86,7 @@ Un client ajouté par l'équipe avec un email reçoit une invitation : il choisi
   {
     id: "backoffice",
     title: "Le back-office",
-    body: `Le menu de gauche donne accès au **Tableau de bord**, à **Mes agences**, aux **Gestionnaires**, au **Parc automobile** (sous-menu **Toutes les voitures**, puis une entrée par agence), aux **Clients**, aux **Réservations**, à l'**Email Marketing** et à cette **Documentation**. L'administrateur a en plus **Site public**, **Templates des emails** et **Sécurité** ; le gestionnaire a **Mon profil**. En haut à droite : thème clair ou sombre, menu du compte (historique, mes voitures, déconnexion) et langue.
+    body: `Le menu de gauche donne accès au **Tableau de bord**, à **Mes agences**, aux **Gestionnaires**, au **Parc automobile** (sous-menu **Toutes les voitures**, puis une entrée par agence), aux **Clients**, aux **Réservations**, aux **Messages**, aux **Emails** et à cette **Documentation**. L'administrateur a en plus **Site public**, **Contrat**, **Suppléments**, **SEO**, **Sécurité** et **Sauvegarde** ; le gestionnaire a **Mon profil**. En haut à droite : thème clair ou sombre, menu du compte (historique, mes voitures, déconnexion) et langue.
 
 ### Les tableaux
 Tous les tableaux fonctionnent de la même façon :
@@ -97,7 +97,10 @@ Tous les tableaux fonctionnent de la même façon :
 - **export** de ce qui est affiché en PDF, CSV, Word, PowerPoint, JSON, XML ou texte.
 
 ### Tableau de bord
-Les départs et retours du jour, les réservations en attente et les chiffres clés.`,
+Les départs et retours du jour, les réservations en attente et les chiffres clés.
+
+### Statistiques et graphiques
+Le tableau de bord, les listes (agences, gestionnaires, réservations, parc) et les fiches (agence, gestionnaire, voiture : onglet **Statistiques**) montrent les 12 derniers mois : chiffre d'affaires et locations par mois, taux d'occupation, panier moyen, durée moyenne, demandes perdues, répartition par état, par agence, par catégorie, jours de départ et voitures qui rapportent le plus. Un gestionnaire ne voit que son périmètre. Au-dessus des listes, le titre **Statistiques des 12 derniers mois** replie ou déplie les graphiques.`,
   },
   {
     id: "agencies",
@@ -219,6 +222,10 @@ Une étape sautée (par exemple clés remises sans contrat signé) est signalée
 ### Actions par étape
 Sous les étapes, les actions sont rangées par étape : seules celles de l'étape en cours (ou d'une étape sautée, en orange) sont actives, les autres sont grisées. Exemple : à l'étape Contrat et documents, **Signer le contrat** et **Rappeler au client de signer**.
 Chaque bouton de rappel prévient le client **par son canal** : email s'il en a un ; sinon WhatsApp s'il a un numéro WhatsApp ; sinon SMS. Sans Twilio configuré, WhatsApp s'ouvre avec le message prêt à envoyer.
+**Revenir à cette étape** rouvre une étape déjà faite le temps de refaire une action (renvoyer un rappel, refaire un état des lieux) ; **Retour à l'étape N** revient à l'étape en cours.
+
+### Messages envoyés et lus
+Sous chaque étape, les messages envoyés au client s'affichent avec leur suivi : ✓ envoyé, ✓✓ délivré, ✓✓ bleu **lu**. Un email est lu quand il est ouvert ou que son lien est cliqué ; un WhatsApp quand le client l'a lu (si ses confirmations de lecture sont activées) ou a cliqué le lien ; un SMS n'a pas d'accusé de lecture chez les opérateurs : il est marqué lu quand le client clique son lien.
 
 ### Créer une réservation pour un client
 **Nouvelle réservation** (en haut de la liste) : un client existant (recherche par nom, téléphone ou email) ou un nouveau client (civilité, nom, prénom, ville, téléphone, WhatsApp s'il est différent, email facultatif), la voiture, l'agence de départ (celle de la voiture par défaut) ou une ville de livraison, le lieu de retour s'il est différent, les dates et heures, les suppléments et, si besoin, un autre conducteur. La réservation commence **en attente**, comme celles du site.
@@ -412,7 +419,7 @@ Dans la liste des gestionnaires, la bulle de chaque ligne ouvre une conversation
 L'icône de bulle en haut a deux onglets, **Gestionnaires** et **Clients** : un clic sur une personne ouvre la conversation, même si elle n'est pas connectée (onglet Clients : cherchez par nom, téléphone ou email). Dans la page Messages, **Nouveau message** fait de même. **Messages** est aussi dans le menu en haut à droite, sous Profil, pour tout le monde.
 
 ### Personnes connectées
-L'icône des personnes, en haut, a deux onglets : les gestionnaires (point vert = connecté) et les clients connectés en ce moment.
+Dans l'icône des messages, les personnes connectées sont en tête de chaque onglet (point vert). Onglet Clients : ceux qui attendent une réponse, puis les 10 derniers clients connectés ; la recherche démarre dès la première lettre. Un clic ouvre une **fenêtre de discussion en bas à droite**, sans quitter la page (trois fenêtres au plus, à réduire ou fermer).
 
 Les messages s'actualisent tout seuls toutes les quelques secondes ; Entrée envoie, Maj+Entrée passe à la ligne.
 

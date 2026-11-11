@@ -1294,7 +1294,38 @@ export const shortLinks = pgTable(
     /** Liens personnels (jeton) : expirent ; les autres restent valables */
     expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }),
     hits: integer("hits").notNull().default(0),
+    /** Lien d'un message suivi (client_messages) : un clic le marque comme lu */
+    messageId: integer("message_id"),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (t) => [index("short_links_url_idx").on(t.url)],
+);
+
+/**
+ * Messages envoyés au client pour une réservation (email, SMS, WhatsApp), avec leur suivi :
+ * envoyé, délivré (SMS / WhatsApp), lu (email ouvert, WhatsApp lu, ou lien cliqué).
+ */
+export const clientMessages = pgTable(
+  "client_messages",
+  {
+    id: serial("id").primaryKey(),
+    reservationId: uuid("reservation_id")
+      .notNull()
+      .references(() => reservations.id),
+    /** received, confirmed, rejected, cancelled, contract_signed, contract_reminder, pickup_reminder, return_reminder */
+    kind: varchar("kind", { length: 30 }).notNull(),
+    /** email, sms, whatsapp */
+    channel: varchar("channel", { length: 10 }).notNull(),
+    toAddr: varchar("to_addr", { length: 255 }).notNull(),
+    /** sent, failed, skipped, manual (WhatsApp ouvert par l'équipe) */
+    status: varchar("status", { length: 12 }).notNull().default("sent"),
+    providerId: varchar("provider_id", { length: 64 }),
+    sentBy: uuid("sent_by").references(() => users.id),
+    sentAt: timestamp("sent_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    deliveredAt: timestamp("delivered_at", { withTimezone: true, mode: "date" }),
+    readAt: timestamp("read_at", { withTimezone: true, mode: "date" }),
+    /** pixel (email ouvert), link (lien cliqué), whatsapp (accusé de lecture) */
+    readVia: varchar("read_via", { length: 10 }),
+  },
+  (t) => [index("client_messages_res_idx").on(t.reservationId), index("client_messages_provider_idx").on(t.providerId)],
 );

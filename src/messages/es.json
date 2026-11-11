@@ -646,7 +646,8 @@
     "noAgencyMatch": "Ninguna agencia coincide con los filtros.",
     "agenciesAssignedCount": "{on} de {total} agencias asignadas",
     "chat": "Chatear",
-    "tabChat": "Chat"
+    "tabChat": "Chat",
+    "tabStats": "Estadísticas"
   },
   "Documents": {
     "cin_front": "Documento de identidad (CINE), anverso",
@@ -992,7 +993,33 @@
       "contract": "Recordar al cliente que firme",
       "pickup": "Recordatorio la víspera",
       "return": "Recordatorio de devolución"
-    }
+    },
+    "msgKind": {
+      "received": "Solicitud recibida",
+      "confirmed": "Confirmación",
+      "rejected": "Rechazo",
+      "cancelled": "Cancelación",
+      "contract_signed": "Contrato firmado",
+      "contract_reminder": "Recordatorio de firma",
+      "pickup_reminder": "Recordatorio víspera",
+      "return_reminder": "Recordatorio devolución"
+    },
+    "msg": {
+      "sent": "Enviado",
+      "delivered": "Entregado",
+      "read": "Leído",
+      "failed": "Fallido",
+      "skipped": "No enviado",
+      "manual": "Abierto en WhatsApp",
+      "via": {
+        "pixel": "correo abierto",
+        "link": "enlace pulsado",
+        "whatsapp": "confirmación de lectura de WhatsApp"
+      }
+    },
+    "reopenStep": "Volver a esta etapa",
+    "backToCurrent": "Volver a la etapa {n}",
+    "sentMessages": "Mensajes enviados al cliente"
   },
   "Status": {
     "pending": "Pendiente",
@@ -2404,7 +2431,10 @@
     "pushDenied": "Notificaciones del navegador bloqueadas: permítalas en la configuración del sitio (icono a la izquierda de la dirección).",
     "connected": "Personas conectadas",
     "tabTeam": "Gestores ({count}/{total})",
-    "tabClients": "Clientes ({count})"
+    "tabClients": "Clientes ({count})",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {pages}"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHola {name}, su reserva {reference} está confirmada.\nCoche: {car}\nDel {start} al {end}\nRecogida: {agency}\nDevolución: {returnAgency}\nTotal: {total}\n\n{docs}\n\nSu reserva: {link}",
@@ -2782,7 +2812,16 @@
     "searchClientHint": "Busque un cliente para escribirle, aunque no esté conectado.",
     "openAll": "Toda la mensajería",
     "newMessage": "Nuevo mensaje",
-    "newMessageHint": "Elija un gestor o un cliente, conectado o no."
+    "newMessageHint": "Elija un gestor o un cliente, conectado o no.",
+    "onlineNow": "Conectados",
+    "offlineSection": "Desconectados",
+    "waitingReply": "Esperando respuesta",
+    "onlineAndRecent": "Conectados y recientes",
+    "lastConnected": "Últimos 10 conectados",
+    "seenOn": "visto el {date}",
+    "openFull": "Abrir en mensajería",
+    "expand": "Ampliar",
+    "minimize": "Minimizar"
   },
   "Reminders": {
     "title": "Recordatorios",
@@ -2875,6 +2914,62 @@
       "subject": "Devolución de su alquiler {ref}",
       "title": "Su alquiler termina pronto",
       "cta": "Ver mi reserva"
+    }
+  },
+  "Stats": {
+    "title": "Estadísticas de los últimos 12 meses",
+    "noData": "Aún no hay datos.",
+    "revenue": "Facturación",
+    "rentals": "Alquileres",
+    "kpi": {
+      "revenue": "Facturación",
+      "rentals": "Alquileres realizados",
+      "avgBasket": "Ticket medio",
+      "avgDays": "Duración media",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "occupancy": "Tasa de ocupación",
+      "lostRate": "Solicitudes perdidas",
+      "lostHint": "rechazadas o canceladas",
+      "thisMonth": "Este mes: {value}",
+      "trend": "Este mes: {value} ({percent} % vs mes anterior)"
+    },
+    "revenueByMonth": "Facturación y alquileres por mes",
+    "revenueByMonthHint": "Alquileres confirmados, en curso o terminados, contados en su mes de salida.",
+    "fleetNow": "La flota hoy",
+    "fleetNowHint": "Alquilados, disponibles o en reparación.",
+    "fleet": {
+      "onRoad": "Alquilados",
+      "available": "Disponibles",
+      "maintenance": "En reparación",
+      "deactivated": "Desactivados"
+    },
+    "occupancy": "Tasa de ocupación por mes",
+    "occupancyHint": "Días alquilados sobre los días disponibles de la flota.",
+    "carOccupancyHint": "Días alquilados sobre los días del mes.",
+    "byAgency": "Facturación por agencia",
+    "byAgencyHint": "Agencia de salida, últimos 12 meses.",
+    "rentalsByAgency": "Alquileres por agencia",
+    "rentalsByAgencyHint": "Número de alquileres realizados.",
+    "carsByAgency": "Coches por agencia",
+    "topCars": "Coches más rentables",
+    "topCarsHint": "Facturación en 12 meses.",
+    "byStatus": "Reservas por estado",
+    "byStatusHint": "Creadas en los últimos 12 meses.",
+    "byWeekday": "Salidas por día de la semana",
+    "byWeekdayHint": "Para planificar personal y coches.",
+    "byCategory": "Coches por categoría",
+    "revenueByManager": "Facturación por gestor",
+    "revenueByManagerHint": "Alquileres gestionados por cada uno, últimos 12 meses.",
+    "rentalsByManager": "Alquileres por gestor",
+    "managerHint": "Alquileres gestionados por este gestor, últimos 12 meses.",
+    "weekday": {
+      "0": "Lun",
+      "1": "Mar",
+      "2": "Mié",
+      "3": "Jue",
+      "4": "Vie",
+      "5": "Sáb",
+      "6": "Dom"
     }
   }
 }
