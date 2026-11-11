@@ -1,8 +1,9 @@
 "use client";
 
-import { Ban, CalendarPlus, CheckCircle2, ClipboardCheck, Download, FileSignature, KeyRound, Printer, ShieldAlert, Undo2, XCircle } from "lucide-react";
+import { Ban, BellRing, CalendarPlus, Check, CheckCircle2, ClipboardCheck, Download, FileSignature, KeyRound, Mail, MessageSquare, Printer, ShieldAlert, Undo2, XCircle } from "lucide-react";
+import { remindClient, type ReminderKind } from "@/server/actions/client-reminders";
+import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { whatsappAccessLink } from "@/server/actions/client-access";
 import { useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -35,6 +36,12 @@ export type ReservationExtras = {
   agencySigned: boolean;
   /** Nom proposé pour la signature de l'agence */
   agentName: string;
+  clientSigned: boolean;
+  docsComplete: boolean;
+  /** Étape en cours (voir reservationSteps) */
+  step: { done: boolean[]; current: number; stopped: boolean; finished: boolean };
+  /** Canal pour prévenir le client */
+  clientChannel: "email" | "whatsapp" | "sms" | null;
 };
 
 type Action = "confirm" | "reject" | "pickup" | "return" | "cancel";
@@ -64,6 +71,7 @@ export function ReservationActions({
   openPickup?: boolean;
 }) {
   const t = useTranslations("Reservations");
+  const tst = useTranslations("Steps");
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
   const router = useRouter();
@@ -92,16 +100,67 @@ export function ReservationActions({
       } else toast.error(te(res.error as "unknown"));
     });
 
-  const buttons: { action: Action; label: string; icon: typeof Ban; variant: "primary" | "dangerOutline" | "success" | "outline"; ask?: boolean }[] = [];
-  if (status === "pending" && canValidate) {
-    buttons.push({ action: "confirm", label: t("confirm"), icon: CheckCircle2, variant: "primary" });
-    buttons.push({ action: "reject", label: t("reject"), icon: XCircle, variant: "dangerOutline", ask: true });
-  }
-  if (status === "confirmed") {
-    buttons.push({ action: "pickup", label: t("markPickedUp"), icon: KeyRound, variant: "primary" });
-    buttons.push({ action: "cancel", label: t("cancel"), icon: Ban, variant: "dangerOutline", ask: true });
-  }
-  if (status === "ongoing") buttons.push({ action: "return", label: t("markReturned"), icon: Undo2, variant: "success" });
+  // Prévenir le client par son canal (email, sinon WhatsApp, sinon SMS).
+  const [reminding, setReminding] = useState<ReminderKind | null>(null);
+  const remind = async (kind: ReminderKind) => {
+    setReminding(kind);
+    try {
+      const r = await remindClient(id, kind);
+      if (!r.ok) return void toast.error(te.has(r.error as "unknown") ? te(r.error as "unknown") : te("unknown"));
+      if (r.data!.waLink) window.open(r.data!.waLink, "_blank", "noopener");
+      else toast.success(t("remindSent", { channel: t(`channel.${r.data!.channel}`) }));
+    } finally {
+      setReminding(null);
+    }
+  };
+  const ChannelIcon = more.clientChannel === "email" ? Mail : more.clientChannel === "whatsapp" ? WhatsAppIcon : MessageSquare;
+  const remindAction = (kind: ReminderKind, label: string) => ({
+    id: kind,
+    label: more.clientChannel ? `${label} (${t(`channel.${more.clientChannel}`)})` : label,
+    icon: more.clientChannel ? ChannelIcon : BellRing,
+    disabled: !more.clientChannel,
+    busy: reminding === kind,
+    onClick: () => void remind(kind),
+  });
+  type StepAction = { id: string; label: string; icon: React.ComponentType<{ className?: string }>; variant?: "primary" | "dangerOutline" | "success" | "outline"; href?: string; newTab?: boolean; disabled?: boolean; busy?: boolean; onClick?: () => void };
+  const stepGroups: { step: number; key: "validation" | "contract" | "pickup" | "return"; actions: StepAction[] }[] = [
+    {
+      step: 1,
+      key: "validation",
+      actions: [
+        { id: "confirm", label: t("confirm"), icon: CheckCircle2, variant: "primary", disabled: !canValidate || status !== "pending", busy: pending && !asking, onClick: () => setInspecting("departure") },
+        { id: "reject", label: t("reject"), icon: XCircle, variant: "dangerOutline", disabled: !canValidate || status !== "pending", onClick: () => setAsking("reject") },
+        remindAction("received", t("remind.received")),
+      ],
+    },
+    {
+      step: 2,
+      key: "contract",
+      actions: [
+        { id: "sign", label: t(more.agencySigned ? "contractView" : "contractSign"), icon: FileSignature, variant: more.agencySigned ? "outline" : "primary", href: `/contract/${id}`, newTab: true },
+        ...(!more.clientSigned || !more.docsComplete ? [remindAction("contract_reminder", t("remind.contract"))] : []),
+      ],
+    },
+    {
+      step: 3,
+      key: "pickup",
+      actions: [
+        { id: "pickup", label: t("markPickedUp"), icon: KeyRound, variant: "primary", disabled: status !== "confirmed", busy: pending && !asking, onClick: () => setLicenseOpen(true) },
+        { id: "inspection-departure", label: t("inspectionDeparture"), icon: ClipboardCheck, href: `${more.base}/fleet/${more.carId}?tab=inspections&new=departure&reservation=${id}` },
+        remindAction("pickup_reminder", t("remind.pickup")),
+      ],
+    },
+    {
+      step: 4,
+      key: "return",
+      actions: [
+        { id: "return", label: t("markReturned"), icon: Undo2, variant: "success", disabled: status !== "ongoing", busy: pending && !asking, onClick: () => setInspecting("return") },
+        { id: "inspection-return", label: t("inspectionReturn"), icon: ClipboardCheck, href: `${more.base}/fleet/${more.carId}?tab=inspections&new=return&reservation=${id}` },
+        { id: "extend", label: t("extend"), icon: CalendarPlus, onClick: () => setExtendOpen(true) },
+        remindAction("return_reminder", t("remind.return")),
+      ],
+    },
+  ];
 
   return (
     <div className="space-y-5">
@@ -109,32 +168,56 @@ export function ReservationActions({
         <p className="rounded-xl bg-saffron/15 px-4 py-3 text-sm text-saffron-ink">{responsible ? t("awaitingValidationBy", { name: responsible }) : t("awaitingValidation")}</p>
       )}
       {fromEmail === "confirm" && <p className="rounded-xl bg-majorelle/10 px-4 py-3 text-sm font-medium text-majorelle">{t("decideFromEmail")}</p>}
-      {buttons.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {buttons.map((b) => (
-            <Button key={b.action} variant={b.variant} className={fromEmail === b.action ? "ring-4 ring-majorelle/30" : undefined} loading={pending && !asking} onClick={() =>
-                b.action === "pickup" ? setLicenseOpen(true) : b.action === "confirm" ? setInspecting("departure") : b.action === "return" ? setInspecting("return") : b.ask ? setAsking(b.action) : run(b.action)
-              }>
-              <b.icon />
-              {b.label}
-            </Button>
-          ))}
-        </div>
-      )}
       {more.blacklisted && (
         <p className="flex items-start gap-2 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
           <ShieldAlert className="mt-0.5 size-4 shrink-0" />
           <span><span className="font-semibold">{t("blacklistedClient")}</span> {more.blacklisted}</span>
         </p>
       )}
-      {/* Contrat, états des lieux, prolongation */}
+      {/* Actions par étape : seules celles de l'étape en cours (ou d'une étape sautée) sont actives. */}
+      <ol className="space-y-2">
+        {stepGroups.map((g) => {
+          const state = more.step.stopped ? "off" : g.step === more.step.current ? "current" : more.step.done[g.step] ? "done" : g.step < more.step.current ? "missed" : "off";
+          const active = state === "current" || state === "missed";
+          return (
+            <li
+              key={g.step}
+              className={cn(
+                "rounded-2xl border p-3",
+                state === "current" ? "border-majorelle/50 bg-majorelle-soft/30" : state === "missed" ? "border-saffron/50 bg-saffron/10" : "border-mist",
+                !active && "opacity-60",
+              )}
+            >
+              <p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-wide text-ink-2 uppercase">
+                <span className={cn("grid size-5 place-items-center rounded-full text-[11px] text-white", state === "done" ? "bg-palm" : state === "current" ? "bg-majorelle" : state === "missed" ? "bg-saffron" : "bg-mist-2")}>
+                  {state === "done" ? <Check className="size-3" /> : g.step + 1}
+                </span>
+                {tst(`staff.${g.key}`)}
+                {state === "done" && <span className="font-medium normal-case text-palm">· {tst("done")}</span>}
+                {state === "missed" && <span className="font-medium normal-case text-saffron-ink">· {tst("missed")}</span>}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {g.actions.map((x) => (
+                  <span key={x.id} title={active ? undefined : t("stepOnly", { n: g.step + 1 })}>
+                    {x.href && active ? (
+                      <Button asChild size="sm" variant={x.variant ?? "outline"}>
+                        <Link href={x.href} target={x.newTab ? "_blank" : undefined} rel={x.newTab ? "noopener" : undefined}><x.icon />{x.label}</Link>
+                      </Button>
+                    ) : (
+                      <Button size="sm" variant={x.variant ?? "outline"} disabled={!active || x.disabled} loading={x.busy} className={fromEmail && x.id === fromEmail ? "ring-4 ring-majorelle/30" : undefined} onClick={x.onClick}>
+                        <x.icon />
+                        {x.label}
+                      </Button>
+                    )}
+                  </span>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {/* Documents : toujours disponibles. */}
       <div className="flex flex-wrap gap-2">
-        {/* Contrat : à signer par l'agence, puis à consulter ; une fois co-signé, seul le PDF co-signé reste. */}
-        {!more.contractFinal && (
-          <Button asChild size="sm" variant={more.agencySigned ? "outline" : "primary"}>
-            <Link href={`/contract/${id}`} target="_blank" rel="noopener"><FileSignature />{t(more.agencySigned ? "contractView" : "contractSign")}</Link>
-          </Button>
-        )}
         {more.contractFinal ? (
           <Button asChild size="sm" className="bg-palm text-white hover:bg-palm/90">
             <Link href={`/contract/${id}?download=1`} target="_blank" rel="noopener"><FileSignature />{t("contractFinal")}</Link>
@@ -162,45 +245,10 @@ export function ReservationActions({
           <Download />
           {t("reservationPdf")}
         </Button>
-        {(status === "confirmed" || status === "ongoing") && (
-          <Button asChild size="sm" variant="outline">
-            <Link href={`${more.base}/fleet/${more.carId}?tab=inspections&new=departure&reservation=${id}`}><ClipboardCheck />{t("inspectionDeparture")}</Link>
-          </Button>
-        )}
-        {(status === "ongoing" || status === "completed") && (
-          <Button asChild size="sm" variant="outline">
-            <Link href={`${more.base}/fleet/${more.carId}?tab=inspections&new=return&reservation=${id}`}><ClipboardCheck />{t("inspectionReturn")}</Link>
-          </Button>
-        )}
-        {(status === "confirmed" || status === "ongoing") && (
-          <Button size="sm" variant="outline" onClick={() => setExtendOpen(true)}><CalendarPlus />{t("extend")}</Button>
+        {status === "confirmed" && (
+          <Button size="sm" variant="dangerOutline" onClick={() => setAsking("cancel")}><Ban />{t("cancel")}</Button>
         )}
       </div>
-      {more.whatsapp && (
-        <div>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-ink-3 uppercase">{t("whatsappTitle")}</p>
-          <div className="flex flex-wrap gap-2">
-            {(status === "rejected" ? (["rejected"] as const) : (["received", "confirm", "reminder", "return"] as const)).map((k) => (
-              <a
-                key={k}
-                href={more.whatsapp![k]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#25D366]/40 bg-[#25D366]/10 px-3 text-[13px] font-semibold text-[#128C4B] hover:bg-[#25D366]/20 dark:text-[#5BE38E]"
-              >
-                <WhatsAppIcon className="size-4" />
-                {t(`wa.${k}`)}
-              </a>
-            ))}
-            {status !== "rejected" && status !== "cancelled" && (
-              <WaAccessButton id={id} purpose="access" label={t("wa.access")} />
-            )}
-            {(status === "confirmed" || status === "ongoing" || status === "completed") && (
-              <WaAccessButton id={id} purpose="contract" label={t("wa.contract")} />
-            )}
-          </div>
-        </div>
-      )}
       <div>
         <Field label={t("internalNote")}>{(p) => <Textarea {...p} value={note} onChange={(x) => setNote(x.target.value)} rows={3} />}</Field>
         <div className="mt-2 flex justify-end">
@@ -487,34 +535,3 @@ function ExtendDialog({ open, onOpenChange, id, endDate }: { open: boolean; onOp
   );
 }
 
-/** Lien d'accès personnel (48 h, usage unique) envoyé par WhatsApp : réservation ou contrat à signer. */
-function WaAccessButton({ id, purpose, label }: { id: string; purpose: "access" | "contract"; label: string }) {
-  const te = useTranslations("Errors");
-  const [busy, setBusy] = useState(false);
-  return (
-    <button
-      type="button"
-      disabled={busy}
-      onClick={async () => {
-        // Fenêtre ouverte tout de suite (sinon bloquée par le navigateur), puis dirigée vers WhatsApp.
-        const w = window.open("about:blank", "_blank");
-        setBusy(true);
-        try {
-          const r = await whatsappAccessLink(id, purpose);
-          if (!r.ok) {
-            w?.close();
-            return void toast.error(te(r.error as "unknown"));
-          }
-          if (w) w.location.href = r.data!.url;
-          else window.location.href = r.data!.url;
-        } finally {
-          setBusy(false);
-        }
-      }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#25D366]/40 bg-white px-3 text-[13px] font-semibold text-[#128C4B] hover:bg-[#25D366]/10 disabled:opacity-60 dark:bg-transparent dark:text-[#5BE38E]"
-    >
-      {purpose === "contract" ? <FileSignature className="size-4" /> : <KeyRound className="size-4" />}
-      {label}
-    </button>
-  );
-}

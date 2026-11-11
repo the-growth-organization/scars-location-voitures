@@ -1,10 +1,11 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, UserRoundCheck, BellRing, MessagesSquare } from "lucide-react";
+import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, BellRing, MessagesSquare } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { ChatPicker } from "@/features/chat/chat-picker";
 import { useBrowserNotify, useNotifyPermission, type BrowserNote } from "@/lib/browser-notify";
 import { intlLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
@@ -57,16 +58,17 @@ function ago(iso: string, locale: string) {
 }
 
 /** Équipe : administrateur et gestionnaires, point vert = connecté, gris = déconnecté. */
-/** Messagerie : lien vers les conversations, avec le nombre de messages non lus. */
-function MessagesLink({ base }: { base: string }) {
+/** Messagerie : bulle avec le nombre de non lus ; deux onglets (gestionnaires, clients) pour écrire à n'importe qui. */
+function ChatMenu({ base, meId }: { base: string; meId: string }) {
   const t = useTranslations("Chat");
   const locale = useLocale();
+  const [open, setOpen] = useState(false);
   const load = useCallback(async () => {
     const r = await chatInbox();
     return r.ok ? r.data! : null;
   }, []);
   const [inbox] = usePolling(load, 20_000, true);
-  const unread = inbox?.unread ?? null;
+  const unread = inbox?.unread ?? 0;
   // Nouveau message reçu : notification du navigateur (une par conversation et par message).
   const notes = useMemo<BrowserNote[] | null>(
     () => inbox?.items.filter((i) => i.unread > 0).map((i) => ({ key: `chat-${i.id}-${i.lastAt}`, title: t("newMessageFrom", { name: i.title }), body: i.last || t("attachment"), href: `${base}/messages?c=${i.id}` })) ?? null,
@@ -74,114 +76,107 @@ function MessagesLink({ base }: { base: string }) {
   );
   useBrowserNotify(notes, "chat", locale);
   return (
-    <Link href={`${base}/messages`} className={trigger} aria-label={t("unreadCount", { count: unread ?? 0 })} title={t("title")}>
-      <MessagesSquare />
-      <Count n={unread ?? 0} tone="danger" />
-    </Link>
-  );
-}
-
-function TeamMenu({ base }: { base: string }) {
-  const t = useTranslations("HeaderPanels");
-  const locale = useLocale();
-  const load = useCallback(async () => {
-    const r = await teamPresence();
-    return r.ok ? r.data! : null;
-  }, []);
-  const [team] = usePolling<TeamMember[]>(load);
-  const online = team?.filter((m) => m.online).length ?? 0;
-  return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger className={trigger} aria-label={t("team")} title={t("team")}>
-        <UsersRound />
-        {online > 0 && <span className="absolute end-1.5 bottom-1.5 size-2.5 rounded-full bg-palm ring-2 ring-chalk" aria-hidden />}
+    <DropdownMenu.Root open={open} onOpenChange={setOpen}>
+      <DropdownMenu.Trigger className={trigger} aria-label={t("unreadCount", { count: unread })} title={t("title")}>
+        <MessagesSquare />
+        <Count n={unread} tone="danger" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={8} className={panel}>
+        <DropdownMenu.Content align="end" sideOffset={8} className={cn(panel, "flex h-[min(70vh,520px)] flex-col")}>
           <div className="flex items-center justify-between border-b border-mist px-4 py-3">
-            <p className="text-sm font-bold text-ink">{t("team")}</p>
-            <span className="text-xs text-ink-3">{t("onlineCount", { count: online, total: team?.length ?? 0 })}</span>
+            <p className="text-sm font-bold text-ink">{t("title")}</p>
+            <Link href={`${base}/messages`} onClick={() => setOpen(false)} className="text-xs font-semibold text-majorelle hover:underline">{t("openAll")}</Link>
           </div>
-          <div className="scroll-thin max-h-[60vh] overflow-y-auto p-1.5">
-            {(team ?? []).map((m) => {
-              const row = (
-                <>
-                  <span className="relative shrink-0">
-                    {m.photoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={m.photoUrl} alt="" className="size-9 rounded-full object-cover" />
-                    ) : (
-                      <span className="grid size-9 place-items-center rounded-full bg-majorelle-soft text-xs font-bold text-majorelle">{m.name.split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>
-                    )}
-                    <span className={cn("absolute -end-0.5 -bottom-0.5 size-3 rounded-full ring-2 ring-paper", m.online ? "bg-palm" : "bg-mist-2")} aria-hidden />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{m.name}</span>
-                    <span className="block truncate text-xs text-ink-3">
-                      {m.role === "admin" ? t("roleAdmin") : t("roleManager")} · {m.online ? t("online") : m.lastSeen ? t("lastSeen", { when: ago(m.lastSeen, locale) }) : t("offline")}
-                    </span>
-                  </span>
-                </>
-              );
-              return base === "/admin" ? (
-                <DropdownMenu.Item key={m.id} asChild>
-                  <Link href={`${base}/managers/${m.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">{row}</Link>
-                </DropdownMenu.Item>
-              ) : (
-                <div key={m.id} className="flex items-center gap-3 rounded-xl px-2.5 py-2">{row}</div>
-              );
-            })}
-            {team && team.length === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noTeam")}</p>}
-          </div>
+          {open && <ChatPicker base={base} meId={meId} onPicked={() => setOpen(false)} className="min-h-0 flex-1" />}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
   );
 }
 
-/** Clients connectés en ce moment (seulement ceux-là), avec le lien vers leur fiche. */
-function ClientsMenu({ base }: { base: string }) {
+/** Personnes connectées : onglet Gestionnaires (équipe, point vert = connecté) et onglet Clients (connectés en ce moment). */
+function PeopleMenu({ base }: { base: string }) {
   const t = useTranslations("HeaderPanels");
   const locale = useLocale();
-  const load = useCallback(async () => {
+  const [tab, setTab] = useState<"team" | "clients">("team");
+  const loadTeam = useCallback(async () => {
+    const r = await teamPresence();
+    return r.ok ? r.data! : null;
+  }, []);
+  const loadClients = useCallback(async () => {
     const r = await onlineClients();
     return r.ok ? r.data! : null;
   }, []);
-  const [clients] = usePolling<OnlineClient[]>(load);
-  const n = clients?.length ?? 0;
+  const [team] = usePolling<TeamMember[]>(loadTeam);
+  const [clients] = usePolling<OnlineClient[]>(loadClients);
+  const online = team?.filter((m) => m.online).length ?? 0;
+  const nClients = clients?.length ?? 0;
+  const avatar = (name: string, photo: string | null, on: boolean, tone: string) => (
+    <span className="relative shrink-0">
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo} alt="" className="size-9 rounded-full object-cover" />
+      ) : (
+        <span className={cn("grid size-9 place-items-center rounded-full text-xs font-bold", tone)}>{name.split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>
+      )}
+      <span className={cn("absolute -end-0.5 -bottom-0.5 size-3 rounded-full ring-2 ring-paper", on ? "bg-palm" : "bg-mist-2")} aria-hidden />
+    </span>
+  );
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className={trigger} aria-label={t("clientsOnline")} title={t("clientsOnline")}>
-        <UserRoundCheck />
-        {n > 0 && <span className="absolute -end-0.5 -top-0.5 grid min-w-4.5 place-items-center rounded-full bg-palm px-1 text-[10px] font-bold text-white ring-2 ring-chalk">{n}</span>}
+      <DropdownMenu.Trigger className={trigger} aria-label={t("connected")} title={t("connected")}>
+        <UsersRound />
+        {online + nClients > 0 && <span className="absolute -end-0.5 -top-0.5 grid min-w-4.5 place-items-center rounded-full bg-palm px-1 text-[10px] font-bold text-white ring-2 ring-chalk">{online + nClients}</span>}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={8} className={panel}>
-          <div className="flex items-center justify-between border-b border-mist px-4 py-3">
-            <p className="text-sm font-bold text-ink">{t("clientsOnline")}</p>
-            <span className="text-xs text-ink-3">{t("clientsOnlineCount", { count: n })}</span>
+          <div className="flex gap-1 border-b border-mist p-2 text-xs font-semibold" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === "team"} onClick={(e) => { e.preventDefault(); setTab("team"); }} className={cn("rounded-lg px-3 py-1.5", tab === "team" ? "bg-majorelle-soft text-majorelle" : "text-ink-3 hover:bg-chalk")}>
+              {t("tabTeam", { count: online, total: team?.length ?? 0 })}
+            </button>
+            <button type="button" role="tab" aria-selected={tab === "clients"} onClick={(e) => { e.preventDefault(); setTab("clients"); }} className={cn("rounded-lg px-3 py-1.5", tab === "clients" ? "bg-majorelle-soft text-majorelle" : "text-ink-3 hover:bg-chalk")}>
+              {t("tabClients", { count: nClients })}
+            </button>
           </div>
           <div className="scroll-thin max-h-[60vh] overflow-y-auto p-1.5">
-            {(clients ?? []).map((c) => (
-              <DropdownMenu.Item key={c.id} asChild>
-                <Link href={`${base}/clients/${c.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">
-                  <span className="relative shrink-0">
-                    {c.photoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={c.photoUrl} alt="" className="size-9 rounded-full object-cover" />
-                    ) : (
-                      <span className="grid size-9 place-items-center rounded-full bg-palm-soft text-xs font-bold text-palm">{c.name.split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>
-                    )}
-                    <span className="absolute -end-0.5 -bottom-0.5 size-3 rounded-full bg-palm ring-2 ring-paper" aria-hidden />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{c.name}</span>
-                    <span className="block truncate text-xs text-ink-3">{[c.city, t("activeAgo", { when: ago(c.lastSeen, locale) })].filter(Boolean).join(" · ")}</span>
-                  </span>
-                </Link>
-              </DropdownMenu.Item>
-            ))}
-            {clients && n === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noClientsOnline")}</p>}
+            {tab === "team" ? (
+              <>
+                {(team ?? []).map((m) => {
+                  const row = (
+                    <>
+                      {avatar(m.name, m.photoUrl, m.online, "bg-majorelle-soft text-majorelle")}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-ink">{m.name}</span>
+                        <span className="block truncate text-xs text-ink-3">
+                          {m.role === "admin" ? t("roleAdmin") : t("roleManager")} · {m.online ? t("online") : m.lastSeen ? t("lastSeen", { when: ago(m.lastSeen, locale) }) : t("offline")}
+                        </span>
+                      </span>
+                    </>
+                  );
+                  return (
+                    <DropdownMenu.Item key={m.id} asChild>
+                      <Link href={`${base}/managers/${m.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">{row}</Link>
+                    </DropdownMenu.Item>
+                  );
+                })}
+                {team && team.length === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noTeam")}</p>}
+              </>
+            ) : (
+              <>
+                {(clients ?? []).map((c) => (
+                  <DropdownMenu.Item key={c.id} asChild>
+                    <Link href={`${base}/clients/${c.id}`} className="flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none data-[highlighted]:bg-chalk">
+                      {avatar(c.name, c.photoUrl, true, "bg-palm-soft text-palm")}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-ink">{c.name}</span>
+                        <span className="block truncate text-xs text-ink-3">{[c.city, t("activeAgo", { when: ago(c.lastSeen, locale) })].filter(Boolean).join(" · ")}</span>
+                      </span>
+                    </Link>
+                  </DropdownMenu.Item>
+                ))}
+                {clients && nClients === 0 && <p className="px-3 py-6 text-center text-sm text-ink-3">{t("noClientsOnline")}</p>}
+              </>
+            )}
           </div>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -394,14 +389,13 @@ function NotifyPrompt() {
 }
 
 /** En haut à droite, à gauche du compte : alertes, notifications, équipe. */
-export function HeaderPanels({ base }: { base: "/admin" | "/manager" }) {
+export function HeaderPanels({ base, meId }: { base: "/admin" | "/manager"; meId: string }) {
   return (
     <>
       <AlertsMenu base={base} />
       <NotificationsMenu />
-      <MessagesLink base={base} />
-      <TeamMenu base={base} />
-      <ClientsMenu base={base} />
+      <ChatMenu base={base} meId={meId} />
+      <PeopleMenu base={base} />
     </>
   );
 }

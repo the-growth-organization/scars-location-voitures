@@ -216,6 +216,10 @@ En haut de chaque réservation, les étapes s'affichent à l'horizontale, avec c
 - Client : **1 Demande envoyée → 2 Confirmation de l'agence → 3 Contrat et documents → 4 Prise de la voiture → 5 Restitution**.
 Une étape sautée (par exemple clés remises sans contrat signé) est signalée en orange.
 
+### Actions par étape
+Sous les étapes, les actions sont rangées par étape : seules celles de l'étape en cours (ou d'une étape sautée, en orange) sont actives, les autres sont grisées. Exemple : à l'étape Contrat et documents, **Signer le contrat** et **Rappeler au client de signer**.
+Chaque bouton de rappel prévient le client **par son canal** : email s'il en a un ; sinon WhatsApp s'il a un numéro WhatsApp ; sinon SMS. Sans Twilio configuré, WhatsApp s'ouvre avec le message prêt à envoyer.
+
 ### Créer une réservation pour un client
 **Nouvelle réservation** (en haut de la liste) : un client existant (recherche par nom, téléphone ou email) ou un nouveau client (civilité, nom, prénom, ville, téléphone, WhatsApp s'il est différent, email facultatif), la voiture, l'agence de départ (celle de la voiture par défaut) ou une ville de livraison, le lieu de retour s'il est différent, les dates et heures, les suppléments et, si besoin, un autre conducteur. La réservation commence **en attente**, comme celles du site.
 - Client avec un **email** : il reçoit la réservation et, s'il n'a pas encore de mot de passe, le lien pour le choisir, qui ouvre ensuite sa réservation.
@@ -404,6 +408,12 @@ Le client connecté a une bulle de discussion en bas à droite du site. Ses mess
 ### Dans l'équipe
 Dans la liste des gestionnaires, la bulle de chaque ligne ouvre une conversation privée avec cette personne.
 
+### Écrire à quelqu'un
+L'icône de bulle en haut a deux onglets, **Gestionnaires** et **Clients** : un clic sur une personne ouvre la conversation, même si elle n'est pas connectée (onglet Clients : cherchez par nom, téléphone ou email). Dans la page Messages, **Nouveau message** fait de même. **Messages** est aussi dans le menu en haut à droite, sous Profil, pour tout le monde.
+
+### Personnes connectées
+L'icône des personnes, en haut, a deux onglets : les gestionnaires (point vert = connecté) et les clients connectés en ce moment.
+
 Les messages s'actualisent tout seuls toutes les quelques secondes ; Entrée envoie, Maj+Entrée passe à la ligne.
 
 ### Onglet Discussion
@@ -433,7 +443,7 @@ Tous les emails, SMS et WhatsApp envoyés, avec la raison d'un échec.
 Configuration d'envoi, emails automatiques activés et texte de chaque modèle.
 
 ### SMS et WhatsApp automatiques
-Un client **sans email** reçoit les étapes de sa réservation (demande reçue, confirmation avec lien de signature, refus, annulation, contrat co-signé) **sans que personne clique** : par WhatsApp s'il a un numéro WhatsApp, sinon par SMS. Il faut configurer Twilio (voir le Journal des envois). Les liens envoyés par email, WhatsApp et SMS sont raccourcis par TinyURL, sauf les liens personnels (mot de passe, accès), qui restent entiers pour rester secrets.`,
+Un client **sans email** reçoit les étapes de sa réservation (demande reçue, confirmation avec lien de signature, refus, annulation, contrat co-signé) **sans que personne clique** : par WhatsApp s'il a un numéro WhatsApp, sinon par SMS. Il faut configurer Twilio (voir le Journal des envois). Les liens envoyés par email, WhatsApp et SMS sont raccourcis sur le site lui-même (par exemple dizy-cars.com/e2F) ; un lien personnel (mot de passe, accès) a un code plus long et expire après 7 jours.`,
   },
   {
     id: "backup",

@@ -10,14 +10,14 @@ import { pgArray } from "@/lib/utils";
 
 const ONLINE_MS = 5 * 60_000;
 
-export type TeamMember = { id: string; name: string; photoUrl: string | null; role: "admin" | "manager"; online: boolean; lastSeen: string | null };
+export type TeamMember = { id: string; userId: string; name: string; photoUrl: string | null; role: "admin" | "manager"; online: boolean; lastSeen: string | null };
 
 /** Équipe (administrateur et gestionnaires actifs) avec leur état de connexion : en ligne si actif depuis moins de 5 min. */
 export async function teamPresence(): Promise<ActionResult<TeamMember[]>> {
   try {
     await assertRole(["admin", "manager"]);
-    const res = await db.execute<{ id: string; name: string; photo_url: string | null; role: "admin" | "manager"; last_seen_at: string | null }>(sql`
-      SELECT m.id, m.first_name || ' ' || m.last_name AS name, m.photo_url, u.role, u.last_seen_at
+    const res = await db.execute<{ id: string; user_id: string; name: string; photo_url: string | null; role: "admin" | "manager"; last_seen_at: string | null }>(sql`
+      SELECT m.id, u.id AS user_id, m.first_name || ' ' || m.last_name AS name, m.photo_url, u.role, u.last_seen_at
       FROM managers m JOIN users u ON u.id = m.user_id
       WHERE m.status = 'active' AND m.deleted_at IS NULL AND u.deleted_at IS NULL AND u.role IN ('admin', 'manager')
       ORDER BY u.last_seen_at DESC NULLS LAST, m.last_name`);
@@ -26,7 +26,7 @@ export async function teamPresence(): Promise<ActionResult<TeamMember[]>> {
       ok: true,
       data: res.rows.map((r) => {
         const seen = r.last_seen_at ? new Date(r.last_seen_at) : null;
-        return { id: r.id, name: r.name, photoUrl: r.photo_url, role: r.role, online: Boolean(seen && now - seen.getTime() < ONLINE_MS), lastSeen: seen?.toISOString() ?? null };
+        return { id: r.id, userId: r.user_id, name: r.name, photoUrl: r.photo_url, role: r.role, online: Boolean(seen && now - seen.getTime() < ONLINE_MS), lastSeen: seen?.toISOString() ?? null };
       }),
     };
   } catch (err) {

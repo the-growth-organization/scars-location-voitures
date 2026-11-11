@@ -1,7 +1,7 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { CalendarCheck, CarFront, Handshake, History, LayoutDashboard, LogOut, Trophy, UserRound } from "lucide-react";
+import { CalendarCheck, CarFront, Handshake, History, LayoutDashboard, LogOut, MessagesSquare, Trophy, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { Link } from "@/i18n/navigation";
@@ -23,6 +23,8 @@ export function UserMenu({ user, tone = "light" }: { user: { name?: string | nul
   const profile = user.role === "client" ? "/account/profile" : `${home}/profile`;
   const links = [
     { href: profile, label: t("profile"), Icon: UserRound },
+    // Messages : sous le profil, pour tous (client : onglet Messages de son espace).
+    { href: staff ? `${home}/messages` : "/account?tab=messages", label: t("messages"), Icon: MessagesSquare },
     ...(staff
       ? [
           { href: `${profile}?tab=deals`, label: t("myDeals"), Icon: Handshake },

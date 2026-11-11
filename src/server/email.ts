@@ -73,9 +73,11 @@ async function deliver(kind: EmailKind, to: string | null | undefined, subject: 
     return { skipped: true as const };
   }
   try {
-    // Liens courts TinyURL (sauf liens secrets) ; SHORT_LINKS_EMAIL=off les garde entiers dans les emails.
+    // Liens courts du site (dizy-cars.com/e2F) ; SHORT_LINKS_EMAIL=off les garde entiers dans les emails.
     if ((process.env.SHORT_LINKS_EMAIL ?? "on").toLowerCase() !== "off") html = await shortenHtmlLinks(html);
-    const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...(replyTo ? { replyTo } : {}) });
+    // Réponses du destinataire : vers l'adresse donnée, sinon EMAIL_REPLY_TO (une vraie boîte de réception).
+    const reply = replyTo || process.env.EMAIL_REPLY_TO || null;
+    const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...(reply ? { replyTo: reply } : {}) });
     if (error) console.error("[email] échec Resend", error);
     await logEmail(kind, to, subject, error ? "failed" : "sent", error ? `${error.name}: ${error.message}` : null);
     return { skipped: false as const, error };

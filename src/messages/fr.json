@@ -64,7 +64,8 @@
     "myCars": "Mes voitures",
     "history": "Historique",
     "myDeals": "Mes Deals / Prospects",
-    "booking": "Réservation"
+    "booking": "Réservation",
+    "messages": "Messages"
   },
   "Footer": {
     "tagline": "Des voitures prêtes à partir dans six villes du Maroc, avec un prix annoncé qui ne change pas au comptoir.",
@@ -978,7 +979,20 @@
     "deposit": "Caution",
     "plate": "Immatriculation",
     "printTitle": "Réservation {reference}",
-    "printReservation": "Imprimer la réservation"
+    "printReservation": "Imprimer la réservation",
+    "stepOnly": "Disponible à l'étape {n}",
+    "remindSent": "Message envoyé au client ({channel}).",
+    "channel": {
+      "email": "email",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    },
+    "remind": {
+      "received": "Accusé de réception",
+      "contract": "Rappeler au client de signer",
+      "pickup": "Rappel la veille",
+      "return": "Rappel du retour"
+    }
   },
   "Status": {
     "pending": "En attente",
@@ -1085,7 +1099,7 @@
     "futureDate": "La date ne peut pas être dans le futur",
     "numberRange": "Saisissez un nombre entre {min} et {max}",
     "captcha": "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
-    "email_failed": "L'email n'a pas pu être envoyé (vérifiez le domaine dans Resend).",
+    "email_failed": "L'envoi de l'email a échoué : voir le Journal des envois.",
     "email_not_configured": "L'envoi d'emails n'est pas configuré (RESEND_API_KEY).",
     "no_client_email": "Le client n'a pas d'adresse email.",
     "agency_has_cars": "{count, plural, one {Il reste # voiture} other {Il reste # voitures}} dans cette agence : déplacez-les ou désactivez-les avant de la supprimer.",
@@ -1114,7 +1128,11 @@
     "car_has_bookings": "Impossible : {count, plural, one {une réservation est} other {# réservations sont}} en attente, confirmée(s) ou en cours sur ces voitures.",
     "reservation_ongoing": "Impossible : {count, plural, one {une location est en cours} other {# locations sont en cours}}. Enregistrez d'abord le retour.",
     "cin_required": "Le n° de CIN est obligatoire pour signer le contrat.",
-    "docs_required": "Remise des clés impossible : la CIN et le permis (recto et verso) du client doivent d'abord être déposés."
+    "docs_required": "Remise des clés impossible : la CIN et le permis (recto et verso) du client doivent d'abord être déposés.",
+    "no_contact": "Le client n'a ni email ni numéro de téléphone.",
+    "email_not_sent": "L'email n'est pas parti (envoi d'emails non configuré).",
+    "sms_not_configured": "SMS / WhatsApp non configurés (Twilio) : voir le Journal des envois.",
+    "sms_failed": "L'envoi a échoué : voir le Journal des envois."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -2383,7 +2401,10 @@
     "activeAgo": "actif {when}",
     "pushHint": "Recevez les notifications et alertes même quand l'onglet est en arrière-plan.",
     "pushEnable": "Activer",
-    "pushDenied": "Notifications du navigateur bloquées : autorisez-les dans les réglages du site (icône à gauche de l'adresse)."
+    "pushDenied": "Notifications du navigateur bloquées : autorisez-les dans les réglages du site (icône à gauche de l'adresse).",
+    "connected": "Personnes connectées",
+    "tabTeam": "Gestionnaires ({count}/{total})",
+    "tabClients": "Clients ({count})"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nBonjour {name}, votre réservation {reference} est confirmée.\nVoiture : {car}\nDu {start} au {end}\nDépart : {agency}\nRetour : {returnAgency}\nTotal : {total}\n\n{docs}\n\nVotre réservation : {link}",
@@ -2396,7 +2417,8 @@
     "contractLink": "Bonjour {name}, votre réservation {reference} ({car}, du {start} au {end}) est confirmée.\nMerci de signer votre contrat de location en ligne (vous pourrez ensuite le télécharger en PDF) :\n{link}\n\nCe lien est valable 48 heures et une seule fois : ne le transférez pas.",
     "rejected": "Bonjour {name}, nous sommes désolés : votre demande de réservation {reference} ({car}, du {start} au {end}) n'a pas pu être acceptée.\nMotif : {reason}\n\nD'autres voitures sont disponibles aux mêmes dates :\n{alternatives}",
     "cancelled": "Bonjour {name}, votre réservation {reference} ({car}, du {start} au {end}) est annulée.\nMotif : {reason}\n\nD'autres voitures sont disponibles :\n{alternatives}",
-    "contractSigned": "Bonjour {name}, votre contrat de location {reference} ({car}) est signé par vous et par l'agence. Téléchargez-le en PDF :\n{link}"
+    "contractSigned": "Bonjour {name}, votre contrat de location {reference} ({car}) est signé par vous et par l'agence. Téléchargez-le en PDF :\n{link}",
+    "contractReminder": "Bonjour {name}, petit rappel pour votre réservation {reference} ({car}, du {start} au {end}) : merci de signer votre contrat en ligne avant le départ.\n{docs}\n{link}"
   },
   "ExtrasAdmin": {
     "title": "Suppléments",
@@ -2613,6 +2635,10 @@
       "communication": {
         "label": "Communication par emails",
         "to": "Envoyés à la demande"
+      },
+      "client_reminder": {
+        "label": "Rappels au client (depuis la réservation)",
+        "to": "Envoyés à la demande"
       }
     },
     "colChannel": "Canal",
@@ -2620,7 +2646,7 @@
     "logEmails": "Emails ({count})",
     "logPhones": "SMS et WhatsApp ({count})",
     "phoneSetupTitle": "SMS et WhatsApp automatiques (Twilio)",
-    "phoneSetupHint": "Un client sans email reçoit les étapes de sa réservation par WhatsApp s'il a un numéro WhatsApp, sinon par SMS. Les liens sont raccourcis par TinyURL.",
+    "phoneSetupHint": "Un client sans email reçoit les étapes de sa réservation par WhatsApp s'il a un numéro WhatsApp, sinon par SMS. Les liens sont raccourcis sur le site (dizy-cars.com/e2F).",
     "phoneAccount": "Compte Twilio (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
     "phoneSms": "Envoi de SMS (TWILIO_SMS_FROM)",
     "phoneWhatsapp": "Envoi WhatsApp (TWILIO_WHATSAPP_FROM)",
@@ -2746,7 +2772,17 @@
     "cleared": "Historique effacé.",
     "enablePush": "Être prévenu des réponses (notifications du navigateur)",
     "noAccess": "Seuls les administrateurs et les responsables d'agence peuvent discuter avec les clients.",
-    "loadFailed": "La discussion n'a pas pu être ouverte."
+    "loadFailed": "La discussion n'a pas pu être ouverte.",
+    "tabTeam": "Gestionnaires",
+    "tabClients": "Clients",
+    "online": "Connecté",
+    "offline": "Déconnecté",
+    "searchClient": "Rechercher un client (nom, téléphone, email)",
+    "noClientFound": "Aucun client trouvé.",
+    "searchClientHint": "Cherchez un client pour lui écrire, même s'il n'est pas connecté.",
+    "openAll": "Toute la messagerie",
+    "newMessage": "Nouveau message",
+    "newMessageHint": "Choisissez un gestionnaire ou un client, connecté ou non."
   },
   "Reminders": {
     "title": "Rappels",
@@ -2817,6 +2853,28 @@
         "pickup": "Le jour du départ, présentez votre permis et votre pièce d'identité à l'agence.",
         "return": "Rendez la voiture à la date prévue, avec le même niveau de carburant."
       }
+    }
+  },
+  "ClientReminder": {
+    "received": {
+      "subject": "Votre demande {ref} est bien reçue",
+      "title": "Demande bien reçue",
+      "cta": "Voir ma réservation"
+    },
+    "contract_reminder": {
+      "subject": "Rappel : signez votre contrat {ref}",
+      "title": "Votre contrat attend votre signature",
+      "cta": "Signer mon contrat"
+    },
+    "pickup_reminder": {
+      "subject": "Votre location {ref} commence bientôt",
+      "title": "À très bientôt !",
+      "cta": "Voir ma réservation"
+    },
+    "return_reminder": {
+      "subject": "Retour de votre location {ref}",
+      "title": "Votre location se termine bientôt",
+      "cta": "Voir ma réservation"
     }
   }
 }

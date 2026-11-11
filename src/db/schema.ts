@@ -1284,3 +1284,17 @@ export const emailCommunications = pgTable("email_communications", {
   createdBy: uuid("created_by").references(() => users.id),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
 });
+
+/** Liens courts du site (dizy-cars.com/e2F) envoyés par email, WhatsApp et SMS. */
+export const shortLinks = pgTable(
+  "short_links",
+  {
+    code: varchar("code", { length: 16 }).primaryKey(),
+    url: text("url").notNull(),
+    /** Liens personnels (jeton) : expirent ; les autres restent valables */
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }),
+    hits: integer("hits").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("short_links_url_idx").on(t.url)],
+);

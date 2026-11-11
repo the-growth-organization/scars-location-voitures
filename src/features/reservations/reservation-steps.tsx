@@ -1,6 +1,7 @@
 import { Check, X, AlertTriangle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { cn, formatDate } from "@/lib/utils";
+import { reservationSteps, STEP_KEYS } from "@/lib/reservation-step";
 
 /**
  * Étapes numérotées d'une réservation, affichées à l'horizontale, pour que chacun sache où on en est
@@ -23,21 +24,12 @@ export type StepsData = {
   returnedAt: Date | null;
 };
 
-const KEYS = ["request", "validation", "contract", "pickup", "return"] as const;
+const KEYS = STEP_KEYS;
 
 export async function ReservationSteps({ side, data: d, locale }: { side: "staff" | "client"; data: StepsData; locale: string }) {
   const t = await getTranslations("Steps");
-  const confirmed = ["confirmed", "ongoing", "completed"].includes(d.status);
-  const started = ["ongoing", "completed"].includes(d.status) || Boolean(d.pickedUpAt);
-  const ended = d.status === "completed" || Boolean(d.returnedAt);
-  const contractDone = side === "staff" ? d.clientSigned && d.agencySigned : d.clientSigned && d.docsComplete;
-  const done = [true, confirmed, contractDone, started, ended];
+  const { done, current, stopped, finished } = reservationSteps(d, side);
   const dates: (Date | null)[] = [d.createdAt, d.confirmedAt, null, d.pickedUpAt, d.returnedAt];
-  const stopped = d.status === "rejected" || d.status === "cancelled";
-  // Étape en cours : celle qui suit la dernière étape faite ; une étape sautée reste signalée.
-  const lastDone = done.lastIndexOf(true);
-  const current = stopped ? Math.min(lastDone + 1, KEYS.length - 1) : lastDone + 1;
-  const finished = !stopped && current >= KEYS.length;
 
   const contractDetail = [
     { label: t("signClient"), ok: d.clientSigned },

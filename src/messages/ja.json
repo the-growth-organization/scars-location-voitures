@@ -64,7 +64,8 @@
     "myCars": "担当車両",
     "history": "履歴",
     "myDeals": "自分の商談・見込み客",
-    "booking": "予約"
+    "booking": "予約",
+    "messages": "メッセージ"
   },
   "Footer": {
     "tagline": "モロッコ6都市ですぐに出発できる車を。表示価格はカウンターでも変わりません。",
@@ -978,7 +979,20 @@
     "deposit": "保証金",
     "plate": "ナンバー",
     "printTitle": "予約 {reference}",
-    "printReservation": "予約を印刷"
+    "printReservation": "予約を印刷",
+    "stepOnly": "ステップ {n} で利用できます",
+    "remindSent": "お客様にメッセージを送信しました（{channel}）。",
+    "channel": {
+      "email": "メール",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    },
+    "remind": {
+      "received": "受付のお知らせ",
+      "contract": "署名をお客様に催促",
+      "pickup": "前日のリマインド",
+      "return": "返却のリマインド"
+    }
   },
   "Status": {
     "pending": "確認待ち",
@@ -1085,7 +1099,7 @@
     "futureDate": "未来の日付は指定できません",
     "numberRange": "{min}〜{max} の数値を入力してください",
     "captcha": "ボット対策の確認に失敗しました。ページを再読み込みしてもう一度お試しください。",
-    "email_failed": "メールを送信できませんでした（Resendのドメインを確認してください）。",
+    "email_failed": "送信に失敗しました。送信ログをご確認ください。",
     "email_not_configured": "メール送信が設定されていません（RESEND_API_KEY）。",
     "no_client_email": "顧客にメールアドレスがありません。",
     "agency_has_cars": "この店舗にはまだ{count, plural, other {#台}}の車があります：削除する前に移動または無効化してください。",
@@ -1114,7 +1128,11 @@
     "car_has_bookings": "削除できません：これらの車両に保留・確定・進行中の予約が{count}件あります。",
     "reservation_ongoing": "削除できません：進行中のレンタルが{count}件あります。先に返却を記録してください。",
     "cin_required": "契約書への署名には身分証番号が必要です。",
-    "docs_required": "鍵の受け渡し不可：先に顧客の身分証と運転免許証（表裏）をアップロードしてください。"
+    "docs_required": "鍵の受け渡し不可：先に顧客の身分証と運転免許証（表裏）をアップロードしてください。",
+    "no_contact": "お客様にはメールも電話番号もありません。",
+    "email_not_sent": "メールは送信されませんでした（送信未設定）。",
+    "sms_not_configured": "SMS / WhatsApp が未設定です（Twilio）。",
+    "sms_failed": "送信に失敗しました。送信ログをご確認ください。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -2383,7 +2401,10 @@
     "activeAgo": "{when}に操作",
     "pushHint": "タブがバックグラウンドでも通知とアラートを受け取れます。",
     "pushEnable": "有効にする",
-    "pushDenied": "ブラウザ通知がブロックされています。サイト設定（アドレス左のアイコン）で許可してください。"
+    "pushDenied": "ブラウザ通知がブロックされています。サイト設定（アドレス左のアイコン）で許可してください。",
+    "connected": "オンラインのユーザー",
+    "tabTeam": "担当者（{count}/{total}）",
+    "tabClients": "お客様（{count}）"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 様、ご予約 {reference} が確定しました。\n車：{car}\n{start} 〜 {end}\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n{docs}\n\nご予約：{link}",
@@ -2396,7 +2417,8 @@
     "contractLink": "{name}様、ご予約 {reference}（{car}、{start}〜{end}）が確定しました。\nオンラインで賃貸契約書に署名してください（署名後PDFでダウンロードできます）：\n{link}\n\nこのリンクは48時間・1回のみ有効です。転送しないでください。",
     "rejected": "{name}様、申し訳ございません。ご予約リクエスト {reference}（{car}、{start}〜{end}）はお受けできませんでした。\n理由：{reason}\n\n同じ日程で利用できる他の車両：\n{alternatives}",
     "cancelled": "{name} 様、ご予約 {reference}（{car}、{start}〜{end}）はキャンセルされました。\n理由：{reason}\n\nほかの空き車両：\n{alternatives}",
-    "contractSigned": "{name} 様、レンタル契約 {reference}（{car}）はお客様と代理店の署名が完了しました。PDF でダウンロード：\n{link}"
+    "contractSigned": "{name} 様、レンタル契約 {reference}（{car}）はお客様と代理店の署名が完了しました。PDF でダウンロード：\n{link}",
+    "contractReminder": "{name} 様、ご予約 {reference}（{car}、{start}〜{end}）のご案内です。出発前にオンラインで契約にご署名ください。\n{docs}\n{link}"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -2613,6 +2635,10 @@
       "communication": {
         "label": "メール配信",
         "to": "必要に応じて送信"
+      },
+      "client_reminder": {
+        "label": "お客様へのリマインド（予約から）",
+        "to": "必要に応じて送信"
       }
     },
     "colChannel": "チャネル",
@@ -2620,7 +2646,7 @@
     "logEmails": "メール（{count}）",
     "logPhones": "SMS・WhatsApp（{count}）",
     "phoneSetupTitle": "自動 SMS・WhatsApp（Twilio）",
-    "phoneSetupHint": "メールのないお客様には、WhatsApp 番号があれば WhatsApp で、なければ SMS で予約の各ステップを送ります。リンクは TinyURL で短縮されます。",
+    "phoneSetupHint": "メールのないお客様には、WhatsApp 番号があれば WhatsApp で、なければ SMS で予約の各ステップを送ります。リンクはサイト上で短縮されます（dizy-cars.com/e2F）。",
     "phoneAccount": "Twilio アカウント（TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN）",
     "phoneSms": "SMS 送信（TWILIO_SMS_FROM）",
     "phoneWhatsapp": "WhatsApp 送信（TWILIO_WHATSAPP_FROM）",
@@ -2746,7 +2772,17 @@
     "cleared": "履歴を消去しました。",
     "enablePush": "返信を通知で受け取る（ブラウザ通知）",
     "noAccess": "お客様とチャットできるのは管理者と代理店責任者のみです。",
-    "loadFailed": "会話を開けませんでした。"
+    "loadFailed": "会話を開けませんでした。",
+    "tabTeam": "担当者",
+    "tabClients": "お客様",
+    "online": "オンライン",
+    "offline": "オフライン",
+    "searchClient": "お客様を検索（名前・電話・メール）",
+    "noClientFound": "お客様が見つかりません。",
+    "searchClientHint": "オフラインでもお客様を検索してメッセージを送れます。",
+    "openAll": "すべてのメッセージ",
+    "newMessage": "新規メッセージ",
+    "newMessageHint": "担当者またはお客様を選んでください（オフラインでも可）。"
   },
   "Reminders": {
     "title": "リマインダー",
@@ -2817,6 +2853,28 @@
         "pickup": "受け取り日に代理店で免許証と身分証をご提示ください。",
         "return": "予定日に同じ燃料量で車を返却してください。"
       }
+    }
+  },
+  "ClientReminder": {
+    "received": {
+      "subject": "お申込み {ref} を受け付けました",
+      "title": "お申込み受付",
+      "cta": "予約を見る"
+    },
+    "contract_reminder": {
+      "subject": "ご案内：契約 {ref} にご署名ください",
+      "title": "契約がご署名をお待ちしています",
+      "cta": "契約に署名する"
+    },
+    "pickup_reminder": {
+      "subject": "レンタル {ref} がまもなく始まります",
+      "title": "まもなくお会いしましょう！",
+      "cta": "予約を見る"
+    },
+    "return_reminder": {
+      "subject": "レンタル {ref} のご返却",
+      "title": "レンタルがまもなく終了します",
+      "cta": "予約を見る"
     }
   }
 }

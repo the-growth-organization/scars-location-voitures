@@ -57,7 +57,7 @@ async function twilio(params: Record<string, string>) {
 }
 
 /**
- * Envoie un message (liens raccourcis par TinyURL). Ne lève jamais : un SMS qui échoue ne doit pas faire
+ * Envoie un message (liens raccourcis : dizy-cars.com/e2F). Ne lève jamais : un SMS qui échoue ne doit pas faire
  * échouer l'action de l'utilisateur ; tout est noté dans le journal des envois.
  */
 export async function sendPhoneMessage(channel: PhoneChannel, kind: string, rawTo: string | null | undefined, text: string, firstName = "") {

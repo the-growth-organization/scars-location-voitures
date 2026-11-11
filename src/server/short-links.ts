@@ -1,61 +1,84 @@
 import "server-only";
+import { randomBytes } from "node:crypto";
+import { and, desc, eq, gt, isNull, or } from "drizzle-orm";
+import { db } from "@/db";
+import { shortLinks } from "@/db/schema";
 
 /**
- * Liens courts TinyURL pour les emails, WhatsApp et SMS.
- * - TINYURL_API_TOKEN (recommandé) : API officielle (https://tinyurl.com/app/dev) ; sinon l'ancienne adresse publique.
- * - SHORT_LINKS=off : désactive les liens courts.
- * Les liens qui contiennent un jeton secret (choix du mot de passe, accès personnel) ne sont jamais raccourcis :
- * ils resteraient sinon enregistrés chez TinyURL, accessibles à quiconque devine le lien court.
- * En cas d'échec ou de lenteur, le lien d'origine est utilisé : un envoi n'échoue jamais à cause de TinyURL.
+ * Liens courts du site : dizy-cars.com/e2F → la vraie page. Utilisés dans les emails, WhatsApp et SMS.
+ * - Seules les adresses du site sont raccourcies (les liens externes restent tels quels).
+ * - Un code contient toujours une majuscule ou un chiffre : il ne peut pas être confondu avec une page
+ *   du site (toujours en minuscules) ni avec une langue (/fr, /ar…).
+ * - Liens personnels (choix du mot de passe, accès) : code long (10 caractères) qui expire après 7 jours.
+ * - SHORT_LINKS=off désactive tout ; SHORT_LINKS_EMAIL=off garde les liens entiers dans les emails.
+ * Un lien court qui ne peut pas être créé laisse le lien d'origine : un envoi n'échoue jamais pour ça.
  */
-const cache = new Map<string, string>();
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const enabled = () => (process.env.SHORT_LINKS ?? "on").toLowerCase() !== "off";
+const ALPHABET = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const SHORT_CODE = /^(?=[A-Za-z0-9]*[A-Z0-9])[A-Za-z0-9]{3,12}$/;
 
 export function isSecretLink(url: string) {
   return /[?&](token|code|key|secret)=/i.test(url) || /\/set-password|\/reset-password/i.test(url);
 }
 
+function makeCode(len: number) {
+  for (;;) {
+    const code = Array.from(randomBytes(len), (b) => ALPHABET[b % ALPHABET.length]).join("");
+    if (SHORT_CODE.test(code)) return code;
+  }
+}
+
 export async function shortUrl(url: string): Promise<string> {
-  if (!enabled() || !/^https:\/\//i.test(url) || isSecretLink(url) || url.length < 30) return url;
-  const hit = cache.get(url);
-  if (hit) return hit;
-  const signal = AbortSignal.timeout(4000);
+  if (!enabled() || !url.startsWith(`${APP_URL}/`) || url.length < 30) return url;
   try {
-    let short: string | null = null;
-    const token = process.env.TINYURL_API_TOKEN;
-    if (token) {
-      const res = await fetch("https://api.tinyurl.com/create", {
-        method: "POST",
-        headers: { authorization: `Bearer ${token}`, "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify({ url, domain: "tinyurl.com" }),
-        signal,
-      });
-      if (res.ok) short = ((await res.json()) as { data?: { tiny_url?: string } }).data?.tiny_url ?? null;
-    } else {
-      const res = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(url)}`, { signal });
-      const text = (await res.text()).trim();
-      if (res.ok && /^https?:\/\/tinyurl\.com\//.test(text)) short = text.replace(/^http:/, "https:");
+    const secret = isSecretLink(url);
+    // Même lien déjà raccourci (et encore valable) : même code.
+    if (!secret) {
+      const [hit] = await db
+        .select({ code: shortLinks.code })
+        .from(shortLinks)
+        .where(and(eq(shortLinks.url, url), or(isNull(shortLinks.expiresAt), gt(shortLinks.expiresAt, new Date()))))
+        .orderBy(desc(shortLinks.createdAt))
+        .limit(1);
+      if (hit) return `${APP_URL}/${hit.code}`;
     }
-    if (!short) return url;
-    if (cache.size > 2000) cache.clear();
-    cache.set(url, short);
-    return short;
+    for (let i = 0; i < 6; i++) {
+      // 3 caractères tant qu'il y a de la place, puis 4, 5… ; 10 pour un lien personnel.
+      const code = makeCode(secret ? 10 : 3 + Math.floor(i / 2));
+      const [row] = await db
+        .insert(shortLinks)
+        .values({ code, url, expiresAt: secret ? new Date(Date.now() + 7 * 86_400_000) : null })
+        .onConflictDoNothing()
+        .returning({ code: shortLinks.code });
+      if (row) return `${APP_URL}/${row.code}`;
+    }
+    return url;
   } catch (e) {
-    console.warn("[tinyurl] lien court indisponible", (e as Error).message);
+    console.warn("[lien court] indisponible", (e as Error).message);
     return url;
   }
 }
 
-/** Raccourcit tous les liens d'un texte (WhatsApp, SMS). */
+/** Adresse d'origine d'un code (null s'il n'existe pas ou a expiré) ; compte les clics. */
+export async function resolveShortCode(code: string) {
+  if (!SHORT_CODE.test(code)) return null;
+  const [row] = await db.select().from(shortLinks).where(eq(shortLinks.code, code)).limit(1);
+  if (!row || (row.expiresAt && row.expiresAt < new Date())) return null;
+  await db.update(shortLinks).set({ hits: row.hits + 1 }).where(eq(shortLinks.code, code)).catch(() => undefined);
+  return row.url;
+}
+
+/** Raccourcit tous les liens du site dans un texte (WhatsApp, SMS). */
 export async function shortenText(text: string) {
-  const urls = [...new Set(text.match(/https:\/\/[^\s<>"')]+/g) ?? [])];
+  const urls = [...new Set(text.match(/https?:\/\/[^\s<>"')]+/g) ?? [])];
   const pairs = await Promise.all(urls.map(async (u) => [u, await shortUrl(u)] as const));
   return pairs.reduce((t, [u, s]) => (u === s ? t : t.split(u).join(s)), text);
 }
 
-/** Raccourcit les liens (href) d'un email HTML. Les images et les liens secrets restent tels quels. */
+/** Raccourcit les liens (href) du site dans un email HTML. Les images restent telles quelles. */
 export async function shortenHtmlLinks(html: string) {
-  const urls = [...new Set([...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&")))];
+  const urls = [...new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&")))];
   if (!urls.length) return html;
   const pairs = await Promise.all(urls.map(async (u) => [u, await shortUrl(u)] as const));
   let out = html;

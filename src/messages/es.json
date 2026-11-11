@@ -64,7 +64,8 @@
     "myCars": "Mis coches",
     "history": "Historial",
     "myDeals": "Mis tratos / prospectos",
-    "booking": "Reserva"
+    "booking": "Reserva",
+    "messages": "Mensajes"
   },
   "Footer": {
     "tagline": "Coches listos para salir en seis ciudades de Marruecos, con un precio anunciado que no cambia en el mostrador.",
@@ -978,7 +979,20 @@
     "deposit": "Fianza",
     "plate": "Matrícula",
     "printTitle": "Reserva {reference}",
-    "printReservation": "Imprimir la reserva"
+    "printReservation": "Imprimir la reserva",
+    "stepOnly": "Disponible en la etapa {n}",
+    "remindSent": "Mensaje enviado al cliente ({channel}).",
+    "channel": {
+      "email": "correo",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    },
+    "remind": {
+      "received": "Acuse de recibo",
+      "contract": "Recordar al cliente que firme",
+      "pickup": "Recordatorio la víspera",
+      "return": "Recordatorio de devolución"
+    }
   },
   "Status": {
     "pending": "Pendiente",
@@ -1085,7 +1099,7 @@
     "futureDate": "La fecha no puede ser futura",
     "numberRange": "Introduzca un número entre {min} y {max}",
     "captcha": "La verificación antirrobots ha fallado. Recarga la página e inténtalo de nuevo.",
-    "email_failed": "No se pudo enviar el correo (revisa el dominio en Resend).",
+    "email_failed": "El envío falló: vea el registro de envíos.",
     "email_not_configured": "El envío de correos no está configurado (RESEND_API_KEY).",
     "no_client_email": "El cliente no tiene dirección de correo.",
     "agency_has_cars": "{count, plural, one {Queda # coche} other {Quedan # coches}} en esta agencia: muévalos o desactívelos antes de eliminarla.",
@@ -1114,7 +1128,11 @@
     "car_has_bookings": "Imposible: {count, plural, one {una reserva está} other {# reservas están}} pendientes, confirmadas o en curso en estos coches.",
     "reservation_ongoing": "Imposible: {count, plural, one {un alquiler está en curso} other {# alquileres están en curso}}. Registre antes la devolución.",
     "cin_required": "El n.º de documento es obligatorio para firmar el contrato.",
-    "docs_required": "Entrega imposible: primero deben subirse el documento de identidad y el permiso del cliente (anverso y reverso)."
+    "docs_required": "Entrega imposible: primero deben subirse el documento de identidad y el permiso del cliente (anverso y reverso).",
+    "no_contact": "El cliente no tiene correo ni teléfono.",
+    "email_not_sent": "El correo no se envió (envío no configurado).",
+    "sms_not_configured": "SMS / WhatsApp no configurados (Twilio): vea el registro de envíos.",
+    "sms_failed": "El envío falló: vea el registro de envíos."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -2383,7 +2401,10 @@
     "activeAgo": "activo {when}",
     "pushHint": "Reciba notificaciones y alertas aunque la pestaña esté en segundo plano.",
     "pushEnable": "Activar",
-    "pushDenied": "Notificaciones del navegador bloqueadas: permítalas en la configuración del sitio (icono a la izquierda de la dirección)."
+    "pushDenied": "Notificaciones del navegador bloqueadas: permítalas en la configuración del sitio (icono a la izquierda de la dirección).",
+    "connected": "Personas conectadas",
+    "tabTeam": "Gestores ({count}/{total})",
+    "tabClients": "Clientes ({count})"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHola {name}, su reserva {reference} está confirmada.\nCoche: {car}\nDel {start} al {end}\nRecogida: {agency}\nDevolución: {returnAgency}\nTotal: {total}\n\n{docs}\n\nSu reserva: {link}",
@@ -2396,7 +2417,8 @@
     "contractLink": "Hola {name}, su reserva {reference} ({car}, del {start} al {end}) está confirmada.\nFirme su contrato de alquiler en línea (después podrá descargarlo en PDF):\n{link}\n\nEste enlace es válido 48 horas y una sola vez: no lo reenvíe.",
     "rejected": "Hola {name}, lo sentimos: su solicitud de reserva {reference} ({car}, del {start} al {end}) no ha podido aceptarse.\nMotivo: {reason}\n\nHay otros coches disponibles en las mismas fechas:\n{alternatives}",
     "cancelled": "Hola {name}, su reserva {reference} ({car}, del {start} al {end}) ha sido cancelada.\nMotivo: {reason}\n\nOtros coches disponibles:\n{alternatives}",
-    "contractSigned": "Hola {name}, su contrato {reference} ({car}) está firmado por usted y la agencia. Descárguelo en PDF:\n{link}"
+    "contractSigned": "Hola {name}, su contrato {reference} ({car}) está firmado por usted y la agencia. Descárguelo en PDF:\n{link}",
+    "contractReminder": "Hola {name}, recordatorio de su reserva {reference} ({car}, del {start} al {end}): firme su contrato en línea antes de la salida.\n{docs}\n{link}"
   },
   "ExtrasAdmin": {
     "title": "Suplementos",
@@ -2613,6 +2635,10 @@
       "communication": {
         "label": "Comunicación por correo",
         "to": "Enviados a petición"
+      },
+      "client_reminder": {
+        "label": "Recordatorios al cliente (desde la reserva)",
+        "to": "Enviados a petición"
       }
     },
     "colChannel": "Canal",
@@ -2620,7 +2646,7 @@
     "logEmails": "Correos ({count})",
     "logPhones": "SMS y WhatsApp ({count})",
     "phoneSetupTitle": "SMS y WhatsApp automáticos (Twilio)",
-    "phoneSetupHint": "Un cliente sin correo recibe las etapas de su reserva por WhatsApp si tiene número de WhatsApp; si no, por SMS. Los enlaces se acortan con TinyURL.",
+    "phoneSetupHint": "Un cliente sin correo recibe las etapas de su reserva por WhatsApp si tiene número de WhatsApp; si no, por SMS. Los enlaces se acortan en el sitio (dizy-cars.com/e2F).",
     "phoneAccount": "Cuenta Twilio (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
     "phoneSms": "Envío de SMS (TWILIO_SMS_FROM)",
     "phoneWhatsapp": "Envío WhatsApp (TWILIO_WHATSAPP_FROM)",
@@ -2746,7 +2772,17 @@
     "cleared": "Historial borrado.",
     "enablePush": "Recibir aviso de las respuestas (notificaciones del navegador)",
     "noAccess": "Solo los administradores y responsables de agencia pueden chatear con los clientes.",
-    "loadFailed": "No se pudo abrir la conversación."
+    "loadFailed": "No se pudo abrir la conversación.",
+    "tabTeam": "Gestores",
+    "tabClients": "Clientes",
+    "online": "Conectado",
+    "offline": "Desconectado",
+    "searchClient": "Buscar un cliente (nombre, teléfono, correo)",
+    "noClientFound": "Ningún cliente encontrado.",
+    "searchClientHint": "Busque un cliente para escribirle, aunque no esté conectado.",
+    "openAll": "Toda la mensajería",
+    "newMessage": "Nuevo mensaje",
+    "newMessageHint": "Elija un gestor o un cliente, conectado o no."
   },
   "Reminders": {
     "title": "Recordatorios",
@@ -2817,6 +2853,28 @@
         "pickup": "El día de la recogida, presente su permiso y DNI en la agencia.",
         "return": "Devuelva el coche en la fecha prevista, con el mismo nivel de combustible."
       }
+    }
+  },
+  "ClientReminder": {
+    "received": {
+      "subject": "Hemos recibido su solicitud {ref}",
+      "title": "Solicitud recibida",
+      "cta": "Ver mi reserva"
+    },
+    "contract_reminder": {
+      "subject": "Recordatorio: firme su contrato {ref}",
+      "title": "Su contrato espera su firma",
+      "cta": "Firmar mi contrato"
+    },
+    "pickup_reminder": {
+      "subject": "Su alquiler {ref} empieza pronto",
+      "title": "¡Hasta muy pronto!",
+      "cta": "Ver mi reserva"
+    },
+    "return_reminder": {
+      "subject": "Devolución de su alquiler {ref}",
+      "title": "Su alquiler termina pronto",
+      "cta": "Ver mi reserva"
     }
   }
 }

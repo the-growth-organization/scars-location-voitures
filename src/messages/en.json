@@ -64,7 +64,8 @@
     "myCars": "My cars",
     "history": "History",
     "myDeals": "My deals / prospects",
-    "booking": "Booking"
+    "booking": "Booking",
+    "messages": "Messages"
   },
   "Footer": {
     "tagline": "Cars ready to go in six Moroccan cities, at a quoted price that doesn't change at the counter.",
@@ -978,7 +979,20 @@
     "deposit": "Deposit",
     "plate": "Plate number",
     "printTitle": "Booking {reference}",
-    "printReservation": "Print the booking"
+    "printReservation": "Print the booking",
+    "stepOnly": "Available at step {n}",
+    "remindSent": "Message sent to the client ({channel}).",
+    "channel": {
+      "email": "email",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    },
+    "remind": {
+      "received": "Acknowledge receipt",
+      "contract": "Remind the client to sign",
+      "pickup": "Day-before reminder",
+      "return": "Return reminder"
+    }
   },
   "Status": {
     "pending": "Pending",
@@ -1085,7 +1099,7 @@
     "futureDate": "The date can't be in the future",
     "numberRange": "Enter a number between {min} and {max}",
     "captcha": "The anti-bot check failed. Reload the page and try again.",
-    "email_failed": "The email could not be sent (check the domain in Resend).",
+    "email_failed": "Sending the email failed: see the sending log.",
     "email_not_configured": "Email sending is not configured (RESEND_API_KEY).",
     "no_client_email": "The customer has no email address.",
     "agency_has_cars": "{count, plural, one {# car is} other {# cars are}} still in this agency: move or deactivate them before deleting it.",
@@ -1114,7 +1128,11 @@
     "car_has_bookings": "Not possible: {count, plural, one {a booking is} other {# bookings are}} pending, confirmed or ongoing on these cars.",
     "reservation_ongoing": "Not possible: {count, plural, one {a rental is ongoing} other {# rentals are ongoing}}. Record the return first.",
     "cin_required": "The ID card number is required to sign the contract.",
-    "docs_required": "Key handover not possible: the customer's ID card and driving licence (front and back) must be uploaded first."
+    "docs_required": "Key handover not possible: the customer's ID card and driving licence (front and back) must be uploaded first.",
+    "no_contact": "The client has no email or phone number.",
+    "email_not_sent": "The email was not sent (email sending not configured).",
+    "sms_not_configured": "SMS / WhatsApp not configured (Twilio): see the sending log.",
+    "sms_failed": "Sending failed: see the sending log."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -2383,7 +2401,10 @@
     "activeAgo": "active {when}",
     "pushHint": "Get notifications and alerts even when the tab is in the background.",
     "pushEnable": "Enable",
-    "pushDenied": "Browser notifications are blocked: allow them in the site settings (icon left of the address)."
+    "pushDenied": "Browser notifications are blocked: allow them in the site settings (icon left of the address).",
+    "connected": "People online",
+    "tabTeam": "Managers ({count}/{total})",
+    "tabClients": "Clients ({count})"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHello {name}, your booking {reference} is confirmed.\nCar: {car}\nFrom {start} to {end}\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\n{docs}\n\nYour booking: {link}",
@@ -2396,7 +2417,8 @@
     "contractLink": "Hello {name}, your booking {reference} ({car}, {start} to {end}) is confirmed.\nPlease sign your rental contract online (you can then download it as a PDF):\n{link}\n\nThis link is valid for 48 hours and can be used once: please do not forward it.",
     "rejected": "Hello {name}, we are sorry: your booking request {reference} ({car}, {start} to {end}) could not be accepted.\nReason: {reason}\n\nOther cars are available on the same dates:\n{alternatives}",
     "cancelled": "Hello {name}, your booking {reference} ({car}, {start} to {end}) has been cancelled.\nReason: {reason}\n\nOther cars are available:\n{alternatives}",
-    "contractSigned": "Hello {name}, your rental contract {reference} ({car}) is signed by you and the agency. Download it as a PDF:\n{link}"
+    "contractSigned": "Hello {name}, your rental contract {reference} ({car}) is signed by you and the agency. Download it as a PDF:\n{link}",
+    "contractReminder": "Hello {name}, a quick reminder for your booking {reference} ({car}, {start} to {end}): please sign your contract online before pickup.\n{docs}\n{link}"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -2613,6 +2635,10 @@
       "communication": {
         "label": "Email communication",
         "to": "Sent on demand"
+      },
+      "client_reminder": {
+        "label": "Client reminders (from the booking)",
+        "to": "Sent on demand"
       }
     },
     "colChannel": "Channel",
@@ -2620,7 +2646,7 @@
     "logEmails": "Emails ({count})",
     "logPhones": "SMS and WhatsApp ({count})",
     "phoneSetupTitle": "Automatic SMS and WhatsApp (Twilio)",
-    "phoneSetupHint": "A client without email gets the booking steps by WhatsApp if they have a WhatsApp number, otherwise by SMS. Links are shortened with TinyURL.",
+    "phoneSetupHint": "A client without email gets the booking steps by WhatsApp if they have a WhatsApp number, otherwise by SMS. Links are shortened on the site (dizy-cars.com/e2F).",
     "phoneAccount": "Twilio account (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
     "phoneSms": "SMS sending (TWILIO_SMS_FROM)",
     "phoneWhatsapp": "WhatsApp sending (TWILIO_WHATSAPP_FROM)",
@@ -2746,7 +2772,17 @@
     "cleared": "History cleared.",
     "enablePush": "Get notified of replies (browser notifications)",
     "noAccess": "Only administrators and agency heads can chat with clients.",
-    "loadFailed": "The conversation could not be opened."
+    "loadFailed": "The conversation could not be opened.",
+    "tabTeam": "Managers",
+    "tabClients": "Clients",
+    "online": "Online",
+    "offline": "Offline",
+    "searchClient": "Search a client (name, phone, email)",
+    "noClientFound": "No client found.",
+    "searchClientHint": "Search a client to write to them, even if they are offline.",
+    "openAll": "All messages",
+    "newMessage": "New message",
+    "newMessageHint": "Choose a manager or a client, online or not."
   },
   "Reminders": {
     "title": "Reminders",
@@ -2817,6 +2853,28 @@
         "pickup": "On pickup day, show your licence and ID at the agency.",
         "return": "Return the car on the planned date, with the same fuel level."
       }
+    }
+  },
+  "ClientReminder": {
+    "received": {
+      "subject": "Your request {ref} has been received",
+      "title": "Request received",
+      "cta": "View my booking"
+    },
+    "contract_reminder": {
+      "subject": "Reminder: sign your contract {ref}",
+      "title": "Your contract is waiting for your signature",
+      "cta": "Sign my contract"
+    },
+    "pickup_reminder": {
+      "subject": "Your rental {ref} starts soon",
+      "title": "See you very soon!",
+      "cta": "View my booking"
+    },
+    "return_reminder": {
+      "subject": "Return of your rental {ref}",
+      "title": "Your rental ends soon",
+      "cta": "View my booking"
     }
   }
 }

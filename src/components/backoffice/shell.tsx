@@ -74,7 +74,7 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
           <SideNav items={items} mobile />
           <div className="ms-auto flex items-center gap-1">
             <ThemeToggle />
-            <HeaderPanels base={base} />
+            <HeaderPanels base={base} meId={user.id} />
             <UserMenu user={user} />
           </div>
           {/* La langue reste en haut à droite dans toutes les langues */}

@@ -64,7 +64,8 @@
     "myCars": "我的车辆",
     "history": "历史记录",
     "myDeals": "我的商机 / 潜在客户",
-    "booking": "预订"
+    "booking": "预订",
+    "messages": "消息"
   },
   "Footer": {
     "tagline": "摩洛哥六座城市随时可出发的车辆，标价在柜台也不会改变。",
@@ -978,7 +979,20 @@
     "deposit": "押金",
     "plate": "车牌号",
     "printTitle": "预订 {reference}",
-    "printReservation": "打印预订"
+    "printReservation": "打印预订",
+    "stepOnly": "第 {n} 步可用",
+    "remindSent": "已向客户发送消息（{channel}）。",
+    "channel": {
+      "email": "邮件",
+      "whatsapp": "WhatsApp",
+      "sms": "短信"
+    },
+    "remind": {
+      "received": "发送受理通知",
+      "contract": "提醒客户签署",
+      "pickup": "前一天提醒",
+      "return": "还车提醒"
+    }
   },
   "Status": {
     "pending": "待确认",
@@ -1085,7 +1099,7 @@
     "futureDate": "日期不能晚于今天",
     "numberRange": "请输入 {min} 到 {max} 之间的数字",
     "captcha": "人机验证失败。请刷新页面后重试。",
-    "email_failed": "邮件发送失败（请检查 Resend 中的域名）。",
+    "email_failed": "发送失败：请查看发送日志。",
     "email_not_configured": "未配置邮件发送（RESEND_API_KEY）。",
     "no_client_email": "该客户没有邮箱地址。",
     "agency_has_cars": "该门店仍有 {count, plural, other {# 辆车}}：删除前请先转移或停用。",
@@ -1114,7 +1128,11 @@
     "car_has_bookings": "无法删除：这些车辆有 {count} 个待确认、已确认或进行中的预订。",
     "reservation_ongoing": "无法删除：有 {count} 个进行中的租赁，请先登记还车。",
     "cin_required": "签署合同需要身份证号。",
-    "docs_required": "无法交车：请先上传客户的身份证和驾照（正反面）。"
+    "docs_required": "无法交车：请先上传客户的身份证和驾照（正反面）。",
+    "no_contact": "客户没有邮箱或电话。",
+    "email_not_sent": "邮件未发送（未配置发送）。",
+    "sms_not_configured": "短信 / WhatsApp 未配置（Twilio）。",
+    "sms_failed": "发送失败：请查看发送日志。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -2383,7 +2401,10 @@
     "activeAgo": "{when}活跃",
     "pushHint": "即使标签页在后台也能收到通知和提醒。",
     "pushEnable": "开启",
-    "pushDenied": "浏览器通知已被阻止：请在网站设置中允许（地址栏左侧图标）。"
+    "pushDenied": "浏览器通知已被阻止：请在网站设置中允许（地址栏左侧图标）。",
+    "connected": "在线人员",
+    "tabTeam": "管理员（{count}/{total}）",
+    "tabClients": "客户（{count}）"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 您好，您的预订 {reference} 已确认。\n车辆：{car}\n{start} 至 {end}\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n{docs}\n\n您的预订：{link}",
@@ -2396,7 +2417,8 @@
     "contractLink": "{name}您好，您的预订 {reference}（{car}，{start} 至 {end}）已确认。\n请在线签署租赁合同（签署后可下载 PDF）：\n{link}\n\n此链接 48 小时内有效且仅能使用一次，请勿转发。",
     "rejected": "{name}您好，很抱歉：您的预订申请 {reference}（{car}，{start} 至 {end}）未能通过。\n原因：{reason}\n\n相同日期还有其他可用车辆：\n{alternatives}",
     "cancelled": "{name} 您好，您的预订 {reference}（{car}，{start} 至 {end}）已取消。\n原因：{reason}\n\n其他可用车辆：\n{alternatives}",
-    "contractSigned": "{name} 您好，您的租车合同 {reference}（{car}）已由您和门店签署。下载 PDF：\n{link}"
+    "contractSigned": "{name} 您好，您的租车合同 {reference}（{car}）已由您和门店签署。下载 PDF：\n{link}",
+    "contractReminder": "{name} 您好，提醒您预订 {reference}（{car}，{start} 至 {end}）：请在取车前在线签署合同。\n{docs}\n{link}"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -2613,6 +2635,10 @@
       "communication": {
         "label": "邮件沟通",
         "to": "按需发送"
+      },
+      "client_reminder": {
+        "label": "客户提醒（来自预订）",
+        "to": "按需发送"
       }
     },
     "colChannel": "渠道",
@@ -2620,7 +2646,7 @@
     "logEmails": "邮件（{count}）",
     "logPhones": "短信和 WhatsApp（{count}）",
     "phoneSetupTitle": "自动短信和 WhatsApp（Twilio）",
-    "phoneSetupHint": "没有邮箱的客户会通过 WhatsApp（如有）或短信收到预订各步骤通知。链接通过 TinyURL 缩短。",
+    "phoneSetupHint": "没有邮箱的客户会通过 WhatsApp（如有）或短信收到预订各步骤通知。链接在本站缩短（dizy-cars.com/e2F）。",
     "phoneAccount": "Twilio 账户（TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN）",
     "phoneSms": "短信发送（TWILIO_SMS_FROM）",
     "phoneWhatsapp": "WhatsApp 发送（TWILIO_WHATSAPP_FROM）",
@@ -2746,7 +2772,17 @@
     "cleared": "记录已清除。",
     "enablePush": "收到回复时通知我（浏览器通知）",
     "noAccess": "只有管理员和门店负责人可以与客户聊天。",
-    "loadFailed": "无法打开对话。"
+    "loadFailed": "无法打开对话。",
+    "tabTeam": "管理员",
+    "tabClients": "客户",
+    "online": "在线",
+    "offline": "离线",
+    "searchClient": "搜索客户（姓名、电话、邮箱）",
+    "noClientFound": "未找到客户。",
+    "searchClientHint": "搜索客户即可给其留言，即使对方不在线。",
+    "openAll": "全部消息",
+    "newMessage": "新消息",
+    "newMessageHint": "选择管理员或客户（在线或离线均可）。"
   },
   "Reminders": {
     "title": "提醒",
@@ -2817,6 +2853,28 @@
         "pickup": "取车当天请在门店出示驾照和身份证。",
         "return": "请在约定日期以相同油量还车。"
       }
+    }
+  },
+  "ClientReminder": {
+    "received": {
+      "subject": "已收到您的申请 {ref}",
+      "title": "申请已收到",
+      "cta": "查看我的预订"
+    },
+    "contract_reminder": {
+      "subject": "提醒：请签署合同 {ref}",
+      "title": "您的合同等待签署",
+      "cta": "签署合同"
+    },
+    "pickup_reminder": {
+      "subject": "您的租赁 {ref} 即将开始",
+      "title": "期待与您见面！",
+      "cta": "查看我的预订"
+    },
+    "return_reminder": {
+      "subject": "租赁 {ref} 还车提醒",
+      "title": "您的租赁即将结束",
+      "cta": "查看我的预订"
     }
   }
 }

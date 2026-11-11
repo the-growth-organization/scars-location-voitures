@@ -26,6 +26,7 @@ export const EMAIL_KINDS = [
   { key: "password_reset", group: "always" },
   { key: "marketing", group: "always" },
   { key: "communication", group: "always" },
+  { key: "client_reminder", group: "always" },
   { key: "prospect_followup", group: "always" },
   { key: "test", group: "always" },
 ] as const;

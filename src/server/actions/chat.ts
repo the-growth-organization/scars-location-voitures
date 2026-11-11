@@ -121,7 +121,7 @@ export async function chatThread(conversationId: string, afterId = 0): Promise<A
   }
 }
 
-export type InboxItem = { id: string; kind: "client" | "staff"; title: string; subtitle: string; last: string; lastAt: string; unread: number; href: string | null };
+export type InboxItem = { id: string; kind: "client" | "staff"; title: string; subtitle: string; last: string; lastAt: string; unread: number; href: string | null; otherId: string | null; clientId: string | null };
 
 /** Boîte de réception de l'équipe : conversations des clients (si habilité) et conversations privées. */
 export async function chatInbox(): Promise<ActionResult<{ items: InboxItem[]; unread: number; clientDesk: boolean }>> {
@@ -154,6 +154,8 @@ export async function chatInbox(): Promise<ActionResult<{ items: InboxItem[]; un
       lastAt: new Date(r.last_at).toISOString(),
       unread: Number(r.unread),
       href: r.kind === "client" && r.client_id ? `${base}/clients/${r.client_id}` : null,
+      otherId: r.other_id,
+      clientId: r.client_id,
     }));
     return { ok: true, data: { items, unread: items.reduce((s, i) => s + i.unread, 0), clientDesk: desk } };
   } catch (err) {
@@ -223,6 +225,27 @@ export async function clearChat(conversationId: string | null): Promise<ActionRe
       .values({ conversationId: convId, userId: me.id, lastReadId: upTo, clearedId: upTo })
       .onConflictDoUpdate({ target: [chatReads.conversationId, chatReads.userId], set: { clearedId: upTo, lastReadId: sql`GREATEST(${chatReads.lastReadId}, ${upTo})` } });
     return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+export type ChatClientHit = { id: string; name: string; phone: string | null; city: string | null };
+
+/** Recherche d'un client (nom, téléphone, email) pour lui écrire, même s'il n'est pas connecté. */
+export async function searchChatClients(q: string): Promise<ActionResult<ChatClientHit[]>> {
+  try {
+    const me = (await assertRole(["admin", "manager"])) as Me;
+    if (!(await isClientDesk(me))) return { ok: false, error: "forbidden" };
+    const term = `%${q.trim().slice(0, 60).replace(/[%_]/g, "")}%`;
+    const res = await db.execute<{ id: string; name: string | null; phone: string | null; city: string | null }>(sql`
+      SELECT u.id, COALESCE(NULLIF(trim(coalesce(cp.first_name,'') || ' ' || coalesce(cp.last_name,'')), ''), u.name, u.phone, u.email) AS name, u.phone, cp.city
+      FROM users u LEFT JOIN client_profiles cp ON cp.user_id = u.id
+      WHERE u.role = 'client' AND u.deleted_at IS NULL
+        AND (${q.trim() === ""} OR (coalesce(cp.first_name,'') || ' ' || coalesce(cp.last_name,'') || ' ' || coalesce(u.name,'') || ' ' || coalesce(u.email,'') || ' ' || coalesce(u.phone,'')) ILIKE ${term})
+      ORDER BY u.last_seen_at DESC NULLS LAST
+      LIMIT 12`);
+    return { ok: true, data: res.rows.map((r) => ({ id: r.id, name: r.name ?? "—", phone: r.phone, city: r.city })) };
   } catch (err) {
     return toActionError(err);
   }
