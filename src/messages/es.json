@@ -1019,7 +1019,9 @@
     },
     "reopenStep": "Volver a esta etapa",
     "backToCurrent": "Volver a la etapa {n}",
-    "sentMessages": "Mensajes enviados al cliente"
+    "sentMessages": "Mensajes enviados al cliente",
+    "paperMark": "El cliente firma en papel (imprimir)",
+    "paperDone": "Firma en papel ✓ (anular)"
   },
   "Status": {
     "pending": "Pendiente",
@@ -1159,7 +1161,8 @@
     "no_contact": "El cliente no tiene correo ni teléfono.",
     "email_not_sent": "El correo no se envió (envío no configurado).",
     "sms_not_configured": "SMS / WhatsApp no configurados (Twilio): vea el registro de envíos.",
-    "sms_failed": "El envío falló: vea el registro de envíos."
+    "sms_failed": "El envío falló: vea el registro de envíos.",
+    "no_saved_signature": "No hay firma guardada."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -2357,7 +2360,23 @@
     "waitingClient": "Pendiente de la firma del cliente",
     "waitingAgency": "Pendiente de la firma de la agencia",
     "cinNumber": "N.º de documento",
-    "cinHint": "Obligatorio en el contrato; se guarda en su ficha."
+    "cinHint": "Obligatorio en el contrato; se guarda en su ficha.",
+    "paperBox": "Firma a mano en el contrato impreso",
+    "paperMark": "El cliente firma en papel",
+    "paperPrint": "Imprimir para firmar",
+    "paperUndo": "Anular firma en papel",
+    "paperOn": "Anotado: el cliente firma el contrato impreso.",
+    "paperOff": "Firma en papel anulada.",
+    "sigMode": {
+      "draw": "Dibujar",
+      "saved": "Mi firma",
+      "import": "Importar una imagen"
+    },
+    "sigDelete": "Eliminar mi firma guardada",
+    "sigDeleted": "Firma guardada eliminada.",
+    "sigImportHint": "Foto o escaneo de su firma, por ejemplo con el sello (PNG o JPG).",
+    "sigImportPick": "Elegir una imagen",
+    "sigKeep": "Guardar como mi firma para próximos contratos"
   },
   "AlertSettings": {
     "title": "Alertas",
@@ -2971,5 +2990,13 @@
       "5": "Sáb",
       "6": "Dom"
     }
+  },
+  "Calendar": {
+    "add": "Añadir al calendario",
+    "google": "Google Calendar",
+    "ics": "Apple, Outlook (.ics)",
+    "title": "Alquiler {car} · Dizy Cars",
+    "details": "Reserva {reference}\nSalida: {pickup}\nDevolución: {back}\nPresente su permiso y documento de identidad.\n{link}",
+    "alarm": "Mañana: recogida de su {car}"
   }
 }

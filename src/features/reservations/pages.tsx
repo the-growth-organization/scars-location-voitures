@@ -118,7 +118,10 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     reservation: { id: r.id, reference: r.reference, status: r.status, startDate: r.startDate, endDate: r.endDate, name: `${r.driverFirstName} ${r.driverLastName}` },
     agencySigned: Boolean(r.contractAgencySignature),
     contractFinal: Boolean(r.contractAgencySignature && r.contractClientSignature),
-    clientSigned: Boolean(r.contractClientSignature),
+    // Le client signe à la main sur le contrat imprimé (pas de signature en ligne).
+    paperSigned: Boolean(r.contractClientPaperAt),
+    clientSignedOnline: Boolean(r.contractClientSignature),
+    clientSigned: Boolean(r.contractClientSignature || r.contractClientPaperAt),
     // Messages envoyés au client (email, SMS, WhatsApp) et leur suivi de lecture.
     messages: (await db.select().from(clientMessages).where(eq(clientMessages.reservationId, r.id)).orderBy(desc(clientMessages.sentAt)).limit(60)).map((x) => ({
       id: x.id,
@@ -132,7 +135,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     })),
     docsComplete: missingDocs.length === 0,
     // Étape en cours : seules ses actions sont actives, les autres sont grisées.
-    step: reservationSteps({ status: r.status, clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature), docsComplete: missingDocs.length === 0, pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }, "staff"),
+    step: reservationSteps({ status: r.status, clientSigned: Boolean(r.contractClientSignature || r.contractClientPaperAt), agencySigned: Boolean(r.contractAgencySignature), docsComplete: missingDocs.length === 0, pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }, "staff"),
     // Canal pour prévenir le client : email, sinon WhatsApp, sinon SMS.
     clientChannel: (r.client.email ? "email" : profile?.whatsapp ? "whatsapp" : r.client.phone || r.driverPhone ? "sms" : null) as "email" | "whatsapp" | "sms" | null,
     agentName: session?.user?.name ?? "",
@@ -168,7 +171,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
         <ReservationSteps
           side="staff"
           locale={locale}
-          data={{ status: r.status, createdAt: r.createdAt, confirmedAt: r.confirmedAt, cancelledAt: r.cancelledAt, clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature), docsComplete: missingDocs.length === 0, pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }}
+          data={{ status: r.status, createdAt: r.createdAt, confirmedAt: r.confirmedAt, cancelledAt: r.cancelledAt, clientSigned: Boolean(r.contractClientSignature || r.contractClientPaperAt), agencySigned: Boolean(r.contractAgencySignature), docsComplete: missingDocs.length === 0, pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }}
         />
       </div>
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">

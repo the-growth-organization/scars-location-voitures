@@ -4,17 +4,22 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
-import { auditLogs, clientProfiles, reservations } from "@/db/schema";
+import { auditLogs, clientProfiles, reservations, userSignatures } from "@/db/schema";
 import { assertReservationInScope } from "@/server/agency-scope";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
-import { verifyUpload } from "@/server/uploads";
+import { documentViewUrl, verifyUpload } from "@/server/uploads";
 import { notifyContractSigned } from "@/server/notifications";
 
 const inputSchema = z.object({
   reservationId: z.string().uuid(),
   who: z.enum(["client", "agency"]),
   name: z.string().trim().min(2, "required").max(160),
-  publicId: z.string().min(1).max(300),
+  /** Image de la signature (dessinée ou importée) ; absente si on réutilise la signature enregistrée */
+  publicId: z.string().min(1).max(300).optional(),
+  /** Équipe : réutiliser ma signature enregistrée */
+  useSaved: z.boolean().optional(),
+  /** Équipe : enregistrer cette signature pour les prochains contrats */
+  saveAsMine: z.boolean().optional(),
   /** N° de CIN du client (obligatoire sur le contrat) : saisi au moment de signer s'il manque */
   idCardNumber: z.string().trim().min(4, "required").max(64).optional(),
 });
@@ -48,14 +53,25 @@ export async function signContract(input: unknown): Promise<ActionResult> {
       if (p.data.idCardNumber) await db.update(clientProfiles).set({ idCardNumber: p.data.idCardNumber, updatedAt: new Date() }).where(eq(clientProfiles.userId, r.clientId));
       else if (!prof?.cin) return { ok: false, error: "cin_required" };
     }
+    // Signature enregistrée de l'agent (dessinée ou importée, par exemple tamponnée), sinon l'image envoyée.
+    let sourceId = p.data.publicId;
+    if (p.data.useSaved && staff.role !== "client") {
+      const [saved] = await db.select({ publicId: userSignatures.publicId }).from(userSignatures).where(eq(userSignatures.userId, staff.id)).limit(1);
+      if (!saved) return { ok: false, error: "no_saved_signature" };
+      sourceId = saved.publicId;
+    }
+    if (!sourceId) return { ok: false, error: "validation", fieldErrors: { name: "required" } };
     let file: Awaited<ReturnType<typeof verifyUpload>>;
     try {
-      file = await verifyUpload(p.data.publicId, "document", "image");
+      file = await verifyUpload(sourceId, "document", "image");
     } catch (e) {
-      console.error("[contrat] signature : fichier introuvable", p.data.publicId, e);
+      console.error("[contrat] signature : fichier introuvable", sourceId, e);
       return { ok: false, error: "upload_failed" };
     }
     const now = new Date();
+    if (p.data.saveAsMine && staff.role !== "client" && !p.data.useSaved) {
+      await db.insert(userSignatures).values({ userId: staff.id, publicId: file.publicId }).onConflictDoUpdate({ target: userSignatures.userId, set: { publicId: file.publicId, updatedAt: now } });
+    }
     await db
       .update(reservations)
       .set(
@@ -71,6 +87,50 @@ export async function signContract(input: unknown): Promise<ActionResult> {
     return { ok: true };
   } catch (err) {
     console.error("[contrat] signature", err);
+    return toActionError(err);
+  }
+}
+
+/** Ma signature enregistrée (aperçu par lien temporaire), pour la réutiliser sur un contrat. */
+export async function mySavedSignature(): Promise<ActionResult<{ url: string | null }>> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    const [saved] = await db.select({ publicId: userSignatures.publicId }).from(userSignatures).where(eq(userSignatures.userId, staff.id)).limit(1);
+    return { ok: true, data: { url: saved ? documentViewUrl(saved.publicId, "image", "png") : null } };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+export async function deleteMySavedSignature(): Promise<ActionResult> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    await db.delete(userSignatures).where(eq(userSignatures.userId, staff.id));
+    return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/**
+ * Le client ne signe pas en ligne : l'agence signe, imprime le contrat et le client le signe à la main en agence.
+ * On note « signature sur papier » pour que l'étape Contrat soit faite et que les clés puissent être remises.
+ */
+export async function markClientPaperSigned(reservationId: string, on: boolean): Promise<ActionResult> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    if (!z.string().uuid().safeParse(reservationId).success) return { ok: false, error: "validation" };
+    await assertReservationInScope(staff, reservationId);
+    const [r] = await db.select({ status: reservations.status, client: reservations.contractClientSignature }).from(reservations).where(eq(reservations.id, reservationId)).limit(1);
+    if (!r) return { ok: false, error: "not_found" };
+    if (r.client) return { ok: false, error: "already_signed" };
+    if (r.status === "rejected" || r.status === "cancelled") return { ok: false, error: "invalid_status" };
+    await db.update(reservations).set({ contractClientPaperAt: on ? new Date() : null }).where(eq(reservations.id, reservationId));
+    await db.insert(auditLogs).values({ actorId: staff.id, entity: "reservation", entityId: reservationId, action: on ? "contract_paper" : "contract_paper_undo", changes: {} });
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (err) {
+    console.error("[contrat] signature papier", err);
     return toActionError(err);
   }
 }

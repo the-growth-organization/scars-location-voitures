@@ -519,6 +519,8 @@ export const reservations = pgTable(
     contractAgencySignature: text("contract_agency_signature"),
     contractAgencySignedName: varchar("contract_agency_signed_name", { length: 160 }),
     contractAgencySignedAt: timestamp("contract_agency_signed_at", { withTimezone: true, mode: "date" }),
+    /** Le client signe à la main sur le contrat imprimé, en agence (pas de signature en ligne) */
+    contractClientPaperAt: timestamp("contract_client_paper_at", { withTimezone: true, mode: "date" }),
     /** Prolongation : date de fin d'origine (la première fois qu'on prolonge) */
     originalEndDate: date("original_end_date", { mode: "string" }),
     extendedAt: timestamp("extended_at", { withTimezone: true, mode: "date" }),
@@ -1329,3 +1331,12 @@ export const clientMessages = pgTable(
   },
   (t) => [index("client_messages_res_idx").on(t.reservationId), index("client_messages_provider_idx").on(t.providerId)],
 );
+
+/** Signature enregistrée d'un membre de l'équipe (dessinée ou image importée, par exemple tamponnée), réutilisable sur les contrats. */
+export const userSignatures = pgTable("user_signatures", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id),
+  publicId: varchar("public_id", { length: 300 }).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+});

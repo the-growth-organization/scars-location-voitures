@@ -224,6 +224,13 @@ Sous les étapes, les actions sont rangées par étape : seules celles de l'éta
 Chaque bouton de rappel prévient le client **par son canal** : email s'il en a un ; sinon WhatsApp s'il a un numéro WhatsApp ; sinon SMS. Sans Twilio configuré, WhatsApp s'ouvre avec le message prêt à envoyer.
 **Revenir à cette étape** rouvre une étape déjà faite le temps de refaire une action (renvoyer un rappel, refaire un état des lieux) ; **Retour à l'étape N** revient à l'étape en cours.
 
+### Signature du contrat
+- **Agence** : dans la fenêtre de signature, on peut **dessiner**, réutiliser **Ma signature** enregistrée, ou **importer une image** (photo ou scan, par exemple signature tamponnée). La case « Enregistrer comme ma signature » la garde pour les prochains contrats ; on peut la supprimer au même endroit.
+- **Le client ne signe pas en ligne** : l'agence signe, clique **Le client signe sur papier**, imprime le contrat, et le client signe à la main en agence. L'étape Contrat est alors faite et les clés peuvent être remises.
+
+### Ajouter au calendrier
+Sur sa réservation, le client a **Ajouter au calendrier** : Google Agenda, ou un fichier .ics pour Apple Calendrier et Outlook (du départ au retour, avec l'agence et un rappel la veille).
+
 ### Messages envoyés et lus
 Sous chaque étape, les messages envoyés au client s'affichent avec leur suivi : ✓ envoyé, ✓✓ délivré, ✓✓ bleu **lu**. Un email est lu quand il est ouvert ou que son lien est cliqué ; un WhatsApp quand le client l'a lu (si ses confirmations de lecture sont activées) ou a cliqué le lien ; un SMS n'a pas d'accusé de lecture chez les opérateurs : il est marqué lu quand le client clique son lien.
 

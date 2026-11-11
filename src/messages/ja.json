@@ -1019,7 +1019,9 @@
     },
     "reopenStep": "このステップに戻る",
     "backToCurrent": "ステップ {n} に戻る",
-    "sentMessages": "お客様への送信メッセージ"
+    "sentMessages": "お客様への送信メッセージ",
+    "paperMark": "お客様は紙に署名（印刷）",
+    "paperDone": "紙署名 ✓（取消）"
   },
   "Status": {
     "pending": "確認待ち",
@@ -1159,7 +1161,8 @@
     "no_contact": "お客様にはメールも電話番号もありません。",
     "email_not_sent": "メールは送信されませんでした（送信未設定）。",
     "sms_not_configured": "SMS / WhatsApp が未設定です（Twilio）。",
-    "sms_failed": "送信に失敗しました。送信ログをご確認ください。"
+    "sms_failed": "送信に失敗しました。送信ログをご確認ください。",
+    "no_saved_signature": "保存済みの署名がありません。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -2357,7 +2360,23 @@
     "waitingClient": "顧客の署名待ち",
     "waitingAgency": "店舗の署名待ち",
     "cinNumber": "身分証番号",
-    "cinHint": "契約書に必須。プロフィールに保存されます。"
+    "cinHint": "契約書に必須。プロフィールに保存されます。",
+    "paperBox": "印刷した契約書に手書き署名",
+    "paperMark": "お客様は紙に署名",
+    "paperPrint": "署名用に印刷",
+    "paperUndo": "紙署名を取り消す",
+    "paperOn": "記録しました：お客様は印刷した契約書に署名します。",
+    "paperOff": "紙署名を取り消しました。",
+    "sigMode": {
+      "draw": "手書き",
+      "saved": "保存済み署名",
+      "import": "画像をインポート"
+    },
+    "sigDelete": "保存済み署名を削除",
+    "sigDeleted": "保存済み署名を削除しました。",
+    "sigImportHint": "署名の写真またはスキャン（社印付きなど、PNG / JPG）。",
+    "sigImportPick": "画像を選択",
+    "sigKeep": "今後の契約用に自分の署名として保存"
   },
   "AlertSettings": {
     "title": "アラート",
@@ -2971,5 +2990,13 @@
       "5": "土",
       "6": "日"
     }
+  },
+  "Calendar": {
+    "add": "カレンダーに追加",
+    "google": "Google カレンダー",
+    "ics": "Apple・Outlook (.ics)",
+    "title": "{car} レンタル · Dizy Cars",
+    "details": "予約 {reference}\n出発：{pickup}\n返却：{back}\n出発時に免許証と身分証をご提示ください。\n{link}",
+    "alarm": "明日：{car} のお受け取り"
   }
 }

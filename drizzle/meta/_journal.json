@@ -204,6 +204,13 @@
       "when": 1794405184571,
       "tag": "0028_client_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1794416518942,
+      "tag": "0029_paper_signature",
+      "breakpoints": true
     }
   ]
 }

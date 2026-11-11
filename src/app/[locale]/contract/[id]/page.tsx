@@ -48,6 +48,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
       contractAgencySignature: reservations.contractAgencySignature,
       contractAgencySignedName: reservations.contractAgencySignedName,
       contractAgencySignedAt: reservations.contractAgencySignedAt,
+      contractClientPaperAt: reservations.contractClientPaperAt,
     })
     .from(reservations)
     .where(eq(reservations.id, id))
@@ -78,6 +79,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
           reservationId={id}
           canSign={sig.canSign}
           signer={isClient ? "client" : "agency"}
+          paperAt={r?.contractClientPaperAt?.toISOString() ?? null}
           cin={r ? ((await db.select({ cin: clientProfiles.idCardNumber }).from(clientProfiles).where(eq(clientProfiles.userId, r.clientId)).limit(1))[0]?.cin ?? "") : ""}
           defaults={{ client: sig.clientName, agency: user.name ?? "" }}
           client={{ url: sig.clientUrl, name: sig.r?.contractClientSignedName ?? null, at: sig.r?.contractClientSignedAt?.toISOString() ?? null }}

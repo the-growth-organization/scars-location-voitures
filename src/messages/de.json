@@ -1019,7 +1019,9 @@
     },
     "reopenStep": "Zu diesem Schritt zurück",
     "backToCurrent": "Zurück zu Schritt {n}",
-    "sentMessages": "An den Kunden gesendete Nachrichten"
+    "sentMessages": "An den Kunden gesendete Nachrichten",
+    "paperMark": "Kunde unterschreibt auf Papier (drucken)",
+    "paperDone": "Papierunterschrift ✓ (rückgängig)"
   },
   "Status": {
     "pending": "Offen",
@@ -1159,7 +1161,8 @@
     "no_contact": "Der Kunde hat weder E-Mail noch Telefonnummer.",
     "email_not_sent": "Die E-Mail wurde nicht gesendet (Versand nicht eingerichtet).",
     "sms_not_configured": "SMS / WhatsApp nicht eingerichtet (Twilio): siehe Versandprotokoll.",
-    "sms_failed": "Versand fehlgeschlagen: siehe Versandprotokoll."
+    "sms_failed": "Versand fehlgeschlagen: siehe Versandprotokoll.",
+    "no_saved_signature": "Keine gespeicherte Unterschrift."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -2357,7 +2360,23 @@
     "waitingClient": "Wartet auf die Unterschrift des Kunden",
     "waitingAgency": "Wartet auf die Unterschrift der Agentur",
     "cinNumber": "Ausweisnummer",
-    "cinHint": "Pflichtangabe im Vertrag; wird in Ihrem Profil gespeichert."
+    "cinHint": "Pflichtangabe im Vertrag; wird in Ihrem Profil gespeichert.",
+    "paperBox": "Handschriftliche Unterschrift auf dem Ausdruck",
+    "paperMark": "Kunde unterschreibt auf Papier",
+    "paperPrint": "Zum Unterschreiben drucken",
+    "paperUndo": "Papierunterschrift rückgängig",
+    "paperOn": "Vermerkt: Der Kunde unterschreibt den Ausdruck.",
+    "paperOff": "Papierunterschrift rückgängig gemacht.",
+    "sigMode": {
+      "draw": "Zeichnen",
+      "saved": "Meine Unterschrift",
+      "import": "Bild importieren"
+    },
+    "sigDelete": "Gespeicherte Unterschrift löschen",
+    "sigDeleted": "Gespeicherte Unterschrift gelöscht.",
+    "sigImportHint": "Foto oder Scan Ihrer Unterschrift, z. B. mit Stempel (PNG oder JPG).",
+    "sigImportPick": "Bild wählen",
+    "sigKeep": "Als meine Unterschrift für künftige Verträge speichern"
   },
   "AlertSettings": {
     "title": "Warnungen",
@@ -2971,5 +2990,13 @@
       "5": "Sa",
       "6": "So"
     }
+  },
+  "Calendar": {
+    "add": "Zum Kalender hinzufügen",
+    "google": "Google Kalender",
+    "ics": "Apple, Outlook (.ics)",
+    "title": "Miete {car} · Dizy Cars",
+    "details": "Buchung {reference}\nAbholung: {pickup}\nRückgabe: {back}\nFührerschein und Ausweis bei Abholung mitbringen.\n{link}",
+    "alarm": "Morgen: Abholung Ihres {car}"
   }
 }

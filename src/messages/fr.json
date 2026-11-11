@@ -1019,7 +1019,9 @@
     },
     "reopenStep": "Revenir à cette étape",
     "backToCurrent": "Retour à l'étape {n}",
-    "sentMessages": "Messages envoyés au client"
+    "sentMessages": "Messages envoyés au client",
+    "paperMark": "Le client signe sur papier (imprimer)",
+    "paperDone": "Signature papier ✓ (annuler)"
   },
   "Status": {
     "pending": "En attente",
@@ -1159,7 +1161,8 @@
     "no_contact": "Le client n'a ni email ni numéro de téléphone.",
     "email_not_sent": "L'email n'est pas parti (envoi d'emails non configuré).",
     "sms_not_configured": "SMS / WhatsApp non configurés (Twilio) : voir le Journal des envois.",
-    "sms_failed": "L'envoi a échoué : voir le Journal des envois."
+    "sms_failed": "L'envoi a échoué : voir le Journal des envois.",
+    "no_saved_signature": "Aucune signature enregistrée."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -2357,7 +2360,23 @@
     "waitingClient": "En attente de la signature du client",
     "waitingAgency": "En attente de la signature de l'agence",
     "cinNumber": "N° de CIN",
-    "cinHint": "Obligatoire sur le contrat ; enregistré sur votre fiche."
+    "cinHint": "Obligatoire sur le contrat ; enregistré sur votre fiche.",
+    "paperBox": "Signature à la main sur le contrat imprimé",
+    "paperMark": "Le client signe sur papier",
+    "paperPrint": "Imprimer pour signature",
+    "paperUndo": "Annuler la signature papier",
+    "paperOn": "Noté : le client signe sur le contrat imprimé.",
+    "paperOff": "Signature papier annulée.",
+    "sigMode": {
+      "draw": "Dessiner",
+      "saved": "Ma signature",
+      "import": "Importer une image"
+    },
+    "sigDelete": "Supprimer ma signature enregistrée",
+    "sigDeleted": "Signature enregistrée supprimée.",
+    "sigImportHint": "Photo ou scan de votre signature, par exemple avec le tampon (PNG ou JPG).",
+    "sigImportPick": "Choisir une image",
+    "sigKeep": "Enregistrer comme ma signature pour les prochains contrats"
   },
   "AlertSettings": {
     "title": "Alertes",
@@ -2971,5 +2990,13 @@
       "5": "Sam",
       "6": "Dim"
     }
+  },
+  "Calendar": {
+    "add": "Ajouter au calendrier",
+    "google": "Google Agenda",
+    "ics": "Apple, Outlook (.ics)",
+    "title": "Location {car} · Dizy Cars",
+    "details": "Réservation {reference}\nDépart : {pickup}\nRetour : {back}\nPermis et pièce d'identité à présenter au départ.\n{link}",
+    "alarm": "Demain : départ de votre {car}"
   }
 }

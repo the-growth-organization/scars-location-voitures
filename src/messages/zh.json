@@ -1019,7 +1019,9 @@
     },
     "reopenStep": "返回此步骤",
     "backToCurrent": "返回第 {n} 步",
-    "sentMessages": "已发送给客户的消息"
+    "sentMessages": "已发送给客户的消息",
+    "paperMark": "客户纸质签名（打印）",
+    "paperDone": "纸质签名 ✓（撤销）"
   },
   "Status": {
     "pending": "待确认",
@@ -1159,7 +1161,8 @@
     "no_contact": "客户没有邮箱或电话。",
     "email_not_sent": "邮件未发送（未配置发送）。",
     "sms_not_configured": "短信 / WhatsApp 未配置（Twilio）。",
-    "sms_failed": "发送失败：请查看发送日志。"
+    "sms_failed": "发送失败：请查看发送日志。",
+    "no_saved_signature": "没有已保存的签名。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -2357,7 +2360,23 @@
     "waitingClient": "等待客户签名",
     "waitingAgency": "等待门店签名",
     "cinNumber": "身份证号",
-    "cinHint": "合同必填，将保存到您的资料。"
+    "cinHint": "合同必填，将保存到您的资料。",
+    "paperBox": "在打印合同上手写签名",
+    "paperMark": "客户纸质签名",
+    "paperPrint": "打印以供签名",
+    "paperUndo": "撤销纸质签名",
+    "paperOn": "已记录：客户在打印合同上签名。",
+    "paperOff": "已撤销纸质签名。",
+    "sigMode": {
+      "draw": "手写",
+      "saved": "我的签名",
+      "import": "导入图片"
+    },
+    "sigDelete": "删除已保存的签名",
+    "sigDeleted": "已删除保存的签名。",
+    "sigImportHint": "签名的照片或扫描件，例如带印章（PNG 或 JPG）。",
+    "sigImportPick": "选择图片",
+    "sigKeep": "保存为我的签名以便日后使用"
   },
   "AlertSettings": {
     "title": "提醒",
@@ -2971,5 +2990,13 @@
       "5": "周六",
       "6": "周日"
     }
+  },
+  "Calendar": {
+    "add": "添加到日历",
+    "google": "Google 日历",
+    "ics": "Apple、Outlook (.ics)",
+    "title": "{car} 租车 · Dizy Cars",
+    "details": "预订 {reference}\n取车：{pickup}\n还车：{back}\n取车时请出示驾照和身份证。\n{link}",
+    "alarm": "明天：取车 {car}"
   }
 }

@@ -156,7 +156,7 @@ body {
 .hello-swap { animation: hello-swap 0.35s var(--ease-road) both; }
 @keyframes hello-swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 /* Paysage qui défile (plus lent que la route : effet de profondeur) */
-.scenery-run { animation: scenery-run 22s linear infinite; }
+.scenery-run { animation: scenery-run 38s linear infinite; }
 @keyframes scenery-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 [dir="rtl"] .scenery-run { animation-name: scenery-run-rtl; animation-direction: normal; }
 @keyframes scenery-run-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }

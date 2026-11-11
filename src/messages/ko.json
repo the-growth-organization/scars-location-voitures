@@ -1019,7 +1019,9 @@
     },
     "reopenStep": "이 단계로 돌아가기",
     "backToCurrent": "{n}단계로 돌아가기",
-    "sentMessages": "고객에게 보낸 메시지"
+    "sentMessages": "고객에게 보낸 메시지",
+    "paperMark": "고객 종이 서명(인쇄)",
+    "paperDone": "종이 서명 ✓(취소)"
   },
   "Status": {
     "pending": "대기 중",
@@ -1159,7 +1161,8 @@
     "no_contact": "고객의 이메일과 전화번호가 없습니다.",
     "email_not_sent": "이메일이 발송되지 않았습니다(발송 미설정).",
     "sms_not_configured": "SMS / WhatsApp 미설정(Twilio).",
-    "sms_failed": "발송 실패. 발송 기록을 확인하세요."
+    "sms_failed": "발송 실패. 발송 기록을 확인하세요.",
+    "no_saved_signature": "저장된 서명이 없습니다."
   },
   "About": {
     "title": "잘 관리된 차량을 갖춘 모로코 렌터카",
@@ -2357,7 +2360,23 @@
     "waitingClient": "고객 서명 대기 중",
     "waitingAgency": "지점 서명 대기 중",
     "cinNumber": "신분증 번호",
-    "cinHint": "계약서 필수 항목이며 프로필에 저장됩니다."
+    "cinHint": "계약서 필수 항목이며 프로필에 저장됩니다.",
+    "paperBox": "인쇄된 계약서에 자필 서명",
+    "paperMark": "고객이 종이에 서명",
+    "paperPrint": "서명용 인쇄",
+    "paperUndo": "종이 서명 취소",
+    "paperOn": "기록됨: 고객이 인쇄된 계약서에 서명합니다.",
+    "paperOff": "종이 서명이 취소되었습니다.",
+    "sigMode": {
+      "draw": "그리기",
+      "saved": "내 서명",
+      "import": "이미지 가져오기"
+    },
+    "sigDelete": "저장된 서명 삭제",
+    "sigDeleted": "저장된 서명을 삭제했습니다.",
+    "sigImportHint": "서명 사진 또는 스캔(예: 도장 포함, PNG/JPG).",
+    "sigImportPick": "이미지 선택",
+    "sigKeep": "다음 계약을 위해 내 서명으로 저장"
   },
   "AlertSettings": {
     "title": "알림",
@@ -2971,5 +2990,13 @@
       "5": "토",
       "6": "일"
     }
+  },
+  "Calendar": {
+    "add": "캘린더에 추가",
+    "google": "Google 캘린더",
+    "ics": "Apple, Outlook (.ics)",
+    "title": "{car} 대여 · Dizy Cars",
+    "details": "예약 {reference}\n픽업: {pickup}\n반납: {back}\n픽업 시 면허증과 신분증을 지참하세요.\n{link}",
+    "alarm": "내일: {car} 픽업"
   }
 }

@@ -14,6 +14,8 @@ import { getBookingSettings } from "@/server/app-settings";
 import { latestClientDocuments } from "@/server/queries/client-documents";
 import { RecapActions, ClientDocuments } from "@/features/account/recap-actions";
 import { ReservationSteps } from "@/features/reservations/reservation-steps";
+import { AddToCalendar } from "@/features/account/add-to-calendar";
+import { APP_BASE_URL } from "@/server/email";
 import { CLIENT_DOC_KINDS } from "@/server/queries/client-documents";
 
 /** Récapitulatif d'une réservation côté client : détails, impression ou PDF, annulation, prolongation, pièces. */
@@ -76,9 +78,27 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
         <ReservationSteps
           side="client"
           locale={locale}
-          data={{ status: r.status, createdAt: r.createdAt, confirmedAt: r.confirmedAt, cancelledAt: r.cancelledAt, clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature), docsComplete: CLIENT_DOC_KINDS.every((k) => docs[k]), pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }}
+          data={{ status: r.status, createdAt: r.createdAt, confirmedAt: r.confirmedAt, cancelledAt: r.cancelledAt, clientSigned: Boolean(r.contractClientSignature || r.contractClientPaperAt), agencySigned: Boolean(r.contractAgencySignature), docsComplete: CLIENT_DOC_KINDS.every((k) => docs[k]), pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }}
         />
       </div>
+
+      {["pending", "confirmed", "ongoing"].includes(r.status) && (
+        <AddToCalendar
+          link={`${APP_BASE_URL}/${locale}/account/reservations/${r.id}`}
+          r={{
+            id: r.id,
+            reference: r.reference,
+            startDate: r.startDate,
+            endDate: r.endDate,
+            pickupTime: r.pickupTime,
+            returnTime: r.returnTime,
+            car: `${r.car.brand} ${r.car.model}`,
+            pickup: r.pickupPlace ?? `${r.pickupAgency.name}, ${r.pickupAgency.address}, ${r.pickupAgency.city}`,
+            back: r.returnPlace ?? `${r.returnAgency.name}, ${r.returnAgency.address}, ${r.returnAgency.city}`,
+            locale,
+          }}
+        />
+      )}
 
       <article id="recap" className="mt-5 overflow-hidden rounded-[22px] border border-mist bg-paper">
         <div className="grid gap-5 p-6 sm:grid-cols-[200px_1fr]">

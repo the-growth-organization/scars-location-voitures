@@ -2,6 +2,7 @@
 
 import { Ban, BellRing, CalendarPlus, Check, CheckCheck, CheckCircle2, RotateCcw, ClipboardCheck, Download, FileSignature, KeyRound, Mail, MessageSquare, Printer, ShieldAlert, Undo2, XCircle } from "lucide-react";
 import { remindClient, type ReminderKind } from "@/server/actions/client-reminders";
+import { markClientPaperSigned } from "@/server/actions/contract-signature";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { useLocale, useTranslations } from "next-intl";
@@ -37,6 +38,9 @@ export type ReservationExtras = {
   /** Nom proposé pour la signature de l'agence */
   agentName: string;
   clientSigned: boolean;
+  /** Signature du client sur le contrat imprimé */
+  paperSigned: boolean;
+  clientSignedOnline: boolean;
   docsComplete: boolean;
   /** Étape en cours (voir reservationSteps) */
   step: { done: boolean[]; current: number; stopped: boolean; finished: boolean };
@@ -127,6 +131,8 @@ export function ReservationActions({
 
   // Prévenir le client par son canal (email, sinon WhatsApp, sinon SMS).
   const [reminding, setReminding] = useState<ReminderKind | null>(null);
+  const [paperBusy, setPaperBusy] = useState(false);
+  const locale = useLocale();
   // Revenir à une étape précédente le temps de refaire une action, puis retourner à l'étape en cours.
   const [revisit, setRevisit] = useState<number | null>(null);
   const remind = async (kind: ReminderKind) => {
@@ -167,6 +173,25 @@ export function ReservationActions({
       actions: [
         { id: "sign", label: t(more.agencySigned ? "contractView" : "contractSign"), icon: FileSignature, variant: more.agencySigned ? "outline" : "primary", href: `/contract/${id}`, newTab: true },
         ...(!more.clientSigned || !more.docsComplete ? [remindAction("contract_reminder", t("remind.contract"))] : []),
+        // Le client ne signe pas en ligne : l'agence signe, imprime, et il signe à la main en agence.
+        ...(!more.clientSignedOnline
+          ? [
+              {
+                id: "paper",
+                label: t(more.paperSigned ? "paperDone" : "paperMark"),
+                icon: Printer,
+                busy: paperBusy,
+                onClick: async () => {
+                  setPaperBusy(true);
+                  const r = await markClientPaperSigned(id, !more.paperSigned);
+                  setPaperBusy(false);
+                  if (!r.ok) return void toast.error(te.has(r.error as "unknown") ? te(r.error as "unknown") : te("unknown"));
+                  if (!more.paperSigned) window.open(`/${locale}/contract/${id}`, "_blank", "noopener");
+                  router.refresh();
+                },
+              } satisfies StepAction,
+            ]
+          : []),
       ],
     },
     {
