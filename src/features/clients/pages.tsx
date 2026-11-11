@@ -1,4 +1,4 @@
-import { CalendarClock, Handshake, History, IdCard, Plus, ShieldBan, FileBadge } from "lucide-react";
+import { CalendarClock, Handshake, History, IdCard, MessagesSquare, Plus, ShieldBan, FileBadge } from "lucide-react";
 import { clientHistory } from "@/server/queries/client-space";
 import { ClientHistoryList } from "@/features/account/client-history";
 import { DeleteOneButton } from "@/components/delete-confirm";
@@ -131,6 +131,11 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <Badge tone={client.status === "active" ? "success" : "neutral"} dot>{client.status === "active" ? c("active") : c("deactivated")}</Badge>
             <Badge tone={segmentTone[segment]}>{t(`seg.${segment}`)}</Badge>
+            {/* Messagerie : écrire au client (administrateurs et responsables d'agence). */}
+            <Link href={`${base}/messages?client=${id}`} className="inline-flex items-center gap-1 rounded-full border border-majorelle/40 px-2.5 py-0.5 text-xs font-semibold text-majorelle hover:bg-majorelle-soft">
+              <MessagesSquare className="size-3.5" />
+              {t("chat")}
+            </Link>
           </div>
           <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-3">
             <div className="flex gap-1">

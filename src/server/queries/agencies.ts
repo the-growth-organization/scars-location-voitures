@@ -110,10 +110,10 @@ export async function agencyManagers(id: number) {
     FROM managers m
     JOIN users u ON u.id = m.user_id
     LEFT JOIN manager_car_rules r ON r.manager_id = m.id
-    WHERE u.role = 'admin'
+    WHERE m.deleted_at IS NULL AND (u.role = 'admin'
        OR EXISTS (SELECT 1 FROM manager_agencies ma WHERE ma.manager_id = m.id AND ma.agency_id = ${id})
        OR ${id} = ANY(coalesce(r.agencies, '{}'))
-       OR EXISTS (SELECT 1 FROM car_managers cm JOIN cars c ON c.id = cm.car_id WHERE cm.manager_id = m.id AND c.agency_id = ${id})
+       OR EXISTS (SELECT 1 FROM car_managers cm JOIN cars c ON c.id = cm.car_id WHERE cm.manager_id = m.id AND c.agency_id = ${id}))
     ORDER BY responsible DESC, is_admin DESC, m.last_name, m.first_name
   `);
   return res.rows.map((r) => ({
@@ -138,6 +138,8 @@ export async function managerChoices() {
   const res = await db.execute<{ id: string; first_name: string; last_name: string; civility: "male" | "female"; email: string | null; phone: string; photo_url: string | null; status: string; is_admin: boolean }>(sql`
     SELECT m.id, m.first_name, m.last_name, m.civility, u.email, m.phone, m.photo_url, m.status, (u.role = 'admin') AS is_admin
     FROM managers m JOIN users u ON u.id = m.user_id
+    -- Gestionnaires supprimés : jamais proposés ni affichés.
+    WHERE m.deleted_at IS NULL
     ORDER BY (u.role = 'admin') DESC, m.last_name, m.first_name
   `);
   return res.rows.map((r) => ({ id: r.id, firstName: r.first_name, lastName: r.last_name, civility: r.civility, email: r.email, phone: r.phone, photoUrl: r.photo_url, active: r.status === "active", isAdmin: r.is_admin }));

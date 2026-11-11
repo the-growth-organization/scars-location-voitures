@@ -112,7 +112,9 @@
     "searchPlaceholder": "Choose an agency",
     "searchStartTime": "Pick-up time",
     "searchEndTime": "Return time",
-    "searchRequired": "Choose the location and the pick-up and return dates."
+    "searchRequired": "Choose the location and the pick-up and return dates.",
+    "searchAllCities": "Other cities in Morocco (delivery)",
+    "searchDelivery": "Car delivered in this city"
   },
   "Cars": {
     "title": "Our cars",
@@ -440,7 +442,8 @@
     "extras": "Extras",
     "seo": "SEO",
     "allCars": "All cars",
-    "backup": "Backup"
+    "backup": "Backup",
+    "messages": "Messages"
   },
   "Managers": {
     "title": "Managers",
@@ -635,7 +638,8 @@
     "assigned": "Assigned",
     "unassigned": "Not assigned",
     "noAgencyMatch": "No agency matches the filters.",
-    "agenciesAssignedCount": "{on} of {total} agencies assigned"
+    "agenciesAssignedCount": "{on} of {total} agencies assigned",
+    "chat": "Chat"
   },
   "Documents": {
     "cin_front": "National ID card (CINE), front",
@@ -1102,7 +1106,9 @@
     "sign_not_yours": "Each party signs its own box: the customer for themselves, the team for the agency.",
     "invalid_status": "This action is not possible for this booking in its current state.",
     "car_has_bookings": "Not possible: {count, plural, one {a booking is} other {# bookings are}} pending, confirmed or ongoing on these cars.",
-    "reservation_ongoing": "Not possible: {count, plural, one {a rental is ongoing} other {# rentals are ongoing}}. Record the return first."
+    "reservation_ongoing": "Not possible: {count, plural, one {a rental is ongoing} other {# rentals are ongoing}}. Record the return first.",
+    "cin_required": "The ID card number is required to sign the contract.",
+    "docs_required": "Key handover not possible: the customer's ID card and driving licence (front and back) must be uploaded first."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -1734,7 +1740,7 @@
     "cancel": "Cancel",
     "createAndSelect": "Add and select",
     "seg": {
-      "renting": "Renting now",
+      "renting": "Rental in progress",
       "negotiating": "Negotiating",
       "rented": "Rented before",
       "never": "Never rented",
@@ -1764,7 +1770,8 @@
     "bulkDeactivateTitle": "{count, plural, one {Deactivate # customer} other {Deactivate # customers}}",
     "bulkDeactivateReason": "Reason for deactivation",
     "tabDocuments": "Travel documents",
-    "tabHistory": "History"
+    "tabHistory": "History",
+    "chat": "Chat"
   },
   "Appointments": {
     "title": "Planned appointments",
@@ -1885,7 +1892,8 @@
     "pickerAssigned": "Assigned ({count})",
     "roleColumn": "Role",
     "tabResponsiblesPlain": "People in charge",
-    "tiktokUrl": "TikTok page"
+    "tiktokUrl": "TikTok page",
+    "pickerNotAssigned": "Not assigned"
   },
   "Marketing": {
     "title": "Email Marketing",
@@ -1994,7 +2002,8 @@
     "seats": "{count, plural, one {# seat} other {# seats}}",
     "bags": "{count, plural, one {# bag} other {# bags}}",
     "bookThis": "Book this car",
-    "allDetails": "Show all details"
+    "allDetails": "Show all details",
+    "delivery": "delivery"
   },
   "Docs": {
     "title": "Documentation",
@@ -2272,7 +2281,9 @@
     "printOnly": "Print",
     "downloadPdf": "Download PDF",
     "waitingClient": "Awaiting the customer's signature",
-    "waitingAgency": "Awaiting the agency's signature"
+    "waitingAgency": "Awaiting the agency's signature",
+    "cinNumber": "ID card number",
+    "cinHint": "Required on the contract; saved to your profile."
   },
   "AlertSettings": {
     "title": "Alerts",
@@ -2333,7 +2344,8 @@
       "today": "today",
       "inDays": "{count, plural, one {in # day} other {in # days}}",
       "kmLeft": "{km} km left",
-      "kmOver": "{km} km overdue"
+      "kmOver": "{km} km overdue",
+      "reminder": "Reminder"
     },
     "markAllRead": "Mark all read",
     "clientsOnline": "Customers online",
@@ -2373,7 +2385,12 @@
     "translationsTitle": "Translations: {name}",
     "translationsHint": "Extra name shown to customers in each language. Left empty, the French name is shown.",
     "translationsDone": "Done",
-    "staffOnly": "Added by the team on a booking"
+    "staffOnly": "Added by the team on a booking",
+    "rulesTitle": "Booking rules",
+    "idsAtBooking": "ID card and licence numbers required when booking",
+    "idsAtBookingHint": "Otherwise they are optional when booking and the licence is checked at key handover.",
+    "docsBeforePickup": "ID card and licence (front and back) must be uploaded before key handover",
+    "docsBeforePickupHint": "The customer uploads them in their space (Travel documents) or the team adds them to their file."
   },
   "SeoAdmin": {
     "title": "SEO and sharing",
@@ -2646,5 +2663,54 @@
     "createdNoEmail": "Booking {reference} created. The customer has no email: send the access link via WhatsApp.",
     "pickupTime": "Pickup time",
     "returnTime": "Return time"
+  },
+  "Chat": {
+    "title": "Messages",
+    "subtitle": "Conversations with customers and between team members.",
+    "unreadCount": "{count, plural, =0 {Messages} one {# unread message} other {# unread messages}}",
+    "filterAll": "All",
+    "filterClients": "Customers",
+    "filterTeam": "Team",
+    "kindClient": "Customer conversation",
+    "kindTeam": "Team conversation",
+    "loading": "Loading…",
+    "inboxEmpty": "No conversation yet.",
+    "threadEmpty": "No messages: write the first one.",
+    "pickConversation": "Choose a conversation.",
+    "openClient": "Customer file",
+    "back": "Back",
+    "placeholder": "Your message…",
+    "send": "Send",
+    "sendFailed": "The message could not be sent.",
+    "clientTitle": "Chat with the agency",
+    "clientHint": "A question about a booking? We answer here.",
+    "clientEmpty": "Write to us: the agency team will answer in this window.",
+    "close": "Close"
+  },
+  "Reminders": {
+    "title": "Reminders",
+    "hint": "Anything you want to be reminded of: shown in alerts X days before the date, then removed automatically Y days after.",
+    "add": "New reminder",
+    "edit": "Edit reminder",
+    "delete": "Delete",
+    "none": "No reminders.",
+    "saved": "Reminder saved.",
+    "deleted": "Reminder deleted.",
+    "save": "Save",
+    "fieldTitle": "What",
+    "titlePlaceholder": "E.g. renew the fleet insurance",
+    "fieldDate": "Date",
+    "fieldAudience": "For",
+    "audienceAll": "Whole team",
+    "audienceAdmins": "Administrators",
+    "fieldBefore": "Remind X days before",
+    "fieldBeforeHint": "0 = on the day.",
+    "fieldAfter": "Remove automatically Y days after",
+    "fieldAfterHint": "0 = removed the day after the date.",
+    "fieldNote": "Note",
+    "summary": "reminder {before} d before · removed {after} d after",
+    "upcoming": "Shown from {date}",
+    "shown": "Shown in alerts",
+    "removedOn": "Removed on {date}"
   }
 }

@@ -112,7 +112,9 @@
     "searchPlaceholder": "اختر وكالة",
     "searchStartTime": "ساعة الاستلام",
     "searchEndTime": "ساعة الإرجاع",
-    "searchRequired": "اختر المكان وتاريخَي الاستلام والإرجاع."
+    "searchRequired": "اختر المكان وتاريخَي الاستلام والإرجاع.",
+    "searchAllCities": "مدن أخرى في المغرب (توصيل)",
+    "searchDelivery": "توصيل السيارة إلى هذه المدينة"
   },
   "Cars": {
     "title": "سياراتنا",
@@ -440,7 +442,8 @@
     "extras": "الإضافات",
     "seo": "تحسين محركات البحث",
     "allCars": "كل السيارات",
-    "backup": "النسخ الاحتياطي"
+    "backup": "النسخ الاحتياطي",
+    "messages": "الرسائل"
   },
   "Managers": {
     "title": "المسيّرون",
@@ -635,7 +638,8 @@
     "assigned": "معيّن",
     "unassigned": "غير معيّن",
     "noAgencyMatch": "لا توجد وكالة تطابق الفلاتر.",
-    "agenciesAssignedCount": "{on} من {total} وكالات معيّنة"
+    "agenciesAssignedCount": "{on} من {total} وكالات معيّنة",
+    "chat": "محادثة"
   },
   "Documents": {
     "cin_front": "البطاقة الوطنية (CINE) — الوجه",
@@ -1102,7 +1106,9 @@
     "sign_not_yours": "كل طرف يوقّع خانته: العميل لنفسه والفريق باسم الوكالة.",
     "invalid_status": "هذا الإجراء غير ممكن لهذا الحجز في حالته الحالية.",
     "car_has_bookings": "غير ممكن: توجد {count} حجوزات قيد الانتظار أو مؤكدة أو جارية على هذه السيارات.",
-    "reservation_ongoing": "غير ممكن: يوجد {count} إيجار جارٍ. سجّل الإرجاع أولًا."
+    "reservation_ongoing": "غير ممكن: يوجد {count} إيجار جارٍ. سجّل الإرجاع أولًا.",
+    "cin_required": "رقم البطاقة الوطنية إلزامي لتوقيع العقد.",
+    "docs_required": "تسليم المفاتيح غير ممكن: يجب أولًا رفع البطاقة الوطنية ورخصة السياقة (الوجهين)."
   },
   "About": {
     "title": "وكالة مغربية بسيارات في حالة جيدة",
@@ -1734,7 +1740,7 @@
     "cancel": "إلغاء",
     "createAndSelect": "إضافة واختيار",
     "seg": {
-      "renting": "يستأجر حاليًا",
+      "renting": "إيجار جارٍ",
       "negotiating": "في التفاوض",
       "rented": "سبق أن استأجر",
       "never": "لم يستأجر أبدًا",
@@ -1764,7 +1770,8 @@
     "bulkDeactivateTitle": "{count, plural, one {تعطيل عميل واحد} other {تعطيل # عملاء}}",
     "bulkDeactivateReason": "سبب التعطيل",
     "tabDocuments": "وثائق السفر",
-    "tabHistory": "السجل"
+    "tabHistory": "السجل",
+    "chat": "محادثة"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1885,7 +1892,8 @@
     "pickerAssigned": "المعيَّنون ({count})",
     "roleColumn": "الدور",
     "tabResponsiblesPlain": "المسؤولون",
-    "tiktokUrl": "صفحة تيك توك"
+    "tiktokUrl": "صفحة تيك توك",
+    "pickerNotAssigned": "غير معيّنين"
   },
   "Marketing": {
     "title": "التسويق بالبريد الإلكتروني",
@@ -1994,7 +2002,8 @@
     "seats": "{count, plural, one {مقعد واحد} other {# مقاعد}}",
     "bags": "{count, plural, one {حقيبة واحدة} other {# حقائب}}",
     "bookThis": "احجز هذه السيارة",
-    "allDetails": "عرض كل التفاصيل"
+    "allDetails": "عرض كل التفاصيل",
+    "delivery": "توصيل"
   },
   "Docs": {
     "title": "الدليل",
@@ -2272,7 +2281,9 @@
     "printOnly": "طباعة",
     "downloadPdf": "تنزيل PDF",
     "waitingClient": "في انتظار توقيع العميل",
-    "waitingAgency": "في انتظار توقيع الوكالة"
+    "waitingAgency": "في انتظار توقيع الوكالة",
+    "cinNumber": "رقم البطاقة الوطنية",
+    "cinHint": "إلزامي في العقد؛ يُحفظ في ملفك."
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2333,7 +2344,8 @@
       "today": "اليوم",
       "inDays": "{count, plural, one {خلال يوم واحد} other {خلال # أيام}}",
       "kmLeft": "تبقّى {km} كلم",
-      "kmOver": "تجاوز بـ {km} كلم"
+      "kmOver": "تجاوز بـ {km} كلم",
+      "reminder": "تذكير"
     },
     "markAllRead": "تعليم الكل كمقروء",
     "clientsOnline": "العملاء المتصلون",
@@ -2373,7 +2385,12 @@
     "translationsTitle": "الترجمات: {name}",
     "translationsHint": "اسم الإضافة كما يظهر للعميل بكل لغة. إذا تُرك فارغًا يظهر الاسم الفرنسي.",
     "translationsDone": "تم",
-    "staffOnly": "يضيفه الفريق إلى الحجز"
+    "staffOnly": "يضيفه الفريق إلى الحجز",
+    "rulesTitle": "قواعد الحجز",
+    "idsAtBooking": "رقم البطاقة والرخصة إلزاميان عند الحجز",
+    "idsAtBookingHint": "وإلا فهي اختيارية عند الحجز وتُتحقق الرخصة عند تسليم المفاتيح.",
+    "docsBeforePickup": "البطاقة والرخصة (الوجهان) إلزاميتان قبل تسليم المفاتيح",
+    "docsBeforePickupHint": "يرفعها العميل في فضائه (وثائق السفر) أو يضيفها الفريق في ملفه."
   },
   "SeoAdmin": {
     "title": "تحسين محركات البحث والمشاركة",
@@ -2646,5 +2663,54 @@
     "createdNoEmail": "تم إنشاء الحجز {reference}. لا يملك العميل بريدًا: أرسل له رابط الدخول عبر واتساب.",
     "pickupTime": "وقت الانطلاق",
     "returnTime": "وقت الإرجاع"
+  },
+  "Chat": {
+    "title": "الرسائل",
+    "subtitle": "المحادثات مع العملاء وبين أعضاء الفريق.",
+    "unreadCount": "{count, plural, =0 {الرسائل} other {# رسائل غير مقروءة}}",
+    "filterAll": "الكل",
+    "filterClients": "العملاء",
+    "filterTeam": "الفريق",
+    "kindClient": "محادثة عميل",
+    "kindTeam": "محادثة الفريق",
+    "loading": "جارٍ التحميل…",
+    "inboxEmpty": "لا توجد محادثات بعد.",
+    "threadEmpty": "لا توجد رسائل: اكتب الأولى.",
+    "pickConversation": "اختر محادثة.",
+    "openClient": "ملف العميل",
+    "back": "رجوع",
+    "placeholder": "رسالتك…",
+    "send": "إرسال",
+    "sendFailed": "تعذّر إرسال الرسالة.",
+    "clientTitle": "تحدّث مع الوكالة",
+    "clientHint": "سؤال حول حجز؟ نجيبك هنا.",
+    "clientEmpty": "اكتب لنا: سيجيبك فريق الوكالة في هذه النافذة.",
+    "close": "إغلاق"
+  },
+  "Reminders": {
+    "title": "التذكيرات",
+    "hint": "ما تريد تذكّره: يظهر في التنبيهات قبل X أيام من التاريخ ثم يُحذف تلقائيًا بعد Y أيام.",
+    "add": "تذكير جديد",
+    "edit": "تعديل التذكير",
+    "delete": "حذف",
+    "none": "لا توجد تذكيرات.",
+    "saved": "تم حفظ التذكير.",
+    "deleted": "تم حذف التذكير.",
+    "save": "حفظ",
+    "fieldTitle": "ماذا",
+    "titlePlaceholder": "مثال: تجديد تأمين الأسطول",
+    "fieldDate": "التاريخ",
+    "fieldAudience": "لمن",
+    "audienceAll": "كل الفريق",
+    "audienceAdmins": "المسؤولون",
+    "fieldBefore": "التذكير قبل X أيام",
+    "fieldBeforeHint": "0 = في نفس اليوم.",
+    "fieldAfter": "الحذف التلقائي بعد Y أيام",
+    "fieldAfterHint": "0 = يُحذف في اليوم التالي.",
+    "fieldNote": "ملاحظة",
+    "summary": "تذكير قبل {before} ي · حذف بعد {after} ي",
+    "upcoming": "يظهر ابتداءً من {date}",
+    "shown": "ظاهر في التنبيهات",
+    "removedOn": "يُحذف في {date}"
   }
 }

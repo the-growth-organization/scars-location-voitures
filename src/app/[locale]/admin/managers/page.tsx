@@ -42,7 +42,7 @@ export default async function ManagersPage({ params }: PageProps<"/[locale]/admi
         }
       />
       {/* Le tableau d'abord, les graphiques ensuite. */}
-      <ManagersTable rows={rows} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
+      <ManagersTable rows={rows} meUserId={admin.id} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
       <div className="mt-6">
         <ManagersCharts managers={rows} trend={trend} />
       </div>

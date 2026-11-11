@@ -20,7 +20,7 @@ export default async function Page({ params }: PageProps<"/[locale]/manager/mana
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("readOnlySubtitle")} />
-      <ManagersTable rows={rows} base="/manager" readOnly prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
+      <ManagersTable rows={rows} base="/manager" readOnly meUserId={me.id} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
     </>
   );
 }

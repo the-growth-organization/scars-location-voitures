@@ -112,7 +112,9 @@
     "searchPlaceholder": "选择门店",
     "searchStartTime": "取车时间",
     "searchEndTime": "还车时间",
-    "searchRequired": "请选择地点以及取车和还车日期。"
+    "searchRequired": "请选择地点以及取车和还车日期。",
+    "searchAllCities": "摩洛哥其他城市（送车）",
+    "searchDelivery": "送车至该城市"
   },
   "Cars": {
     "title": "我们的车辆",
@@ -440,7 +442,8 @@
     "extras": "附加服务",
     "seo": "SEO",
     "allCars": "全部车辆",
-    "backup": "备份"
+    "backup": "备份",
+    "messages": "消息"
   },
   "Managers": {
     "title": "经理",
@@ -635,7 +638,8 @@
     "assigned": "已分配",
     "unassigned": "未分配",
     "noAgencyMatch": "没有符合筛选条件的门店。",
-    "agenciesAssignedCount": "已分配 {on}/{total} 家门店"
+    "agenciesAssignedCount": "已分配 {on}/{total} 家门店",
+    "chat": "聊天"
   },
   "Documents": {
     "cin_front": "身份证（CINE）正面",
@@ -1102,7 +1106,9 @@
     "sign_not_yours": "各方签署自己的签名栏：客户签客户栏，团队签门店栏。",
     "invalid_status": "该预订当前状态下无法执行此操作。",
     "car_has_bookings": "无法删除：这些车辆有 {count} 个待确认、已确认或进行中的预订。",
-    "reservation_ongoing": "无法删除：有 {count} 个进行中的租赁，请先登记还车。"
+    "reservation_ongoing": "无法删除：有 {count} 个进行中的租赁，请先登记还车。",
+    "cin_required": "签署合同需要身份证号。",
+    "docs_required": "无法交车：请先上传客户的身份证和驾照（正反面）。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -1734,7 +1740,7 @@
     "cancel": "取消",
     "createAndSelect": "添加并选择",
     "seg": {
-      "renting": "正在租车",
+      "renting": "租赁进行中",
       "negotiating": "洽谈中",
       "rented": "曾经租过",
       "never": "从未租过",
@@ -1764,7 +1770,8 @@
     "bulkDeactivateTitle": "{count, plural, other {停用 # 位客户}}",
     "bulkDeactivateReason": "停用原因",
     "tabDocuments": "旅行证件",
-    "tabHistory": "历史记录"
+    "tabHistory": "历史记录",
+    "chat": "聊天"
   },
   "Appointments": {
     "title": "已安排的预约",
@@ -1885,7 +1892,8 @@
     "pickerAssigned": "已分配（{count}）",
     "roleColumn": "角色",
     "tabResponsiblesPlain": "负责人",
-    "tiktokUrl": "TikTok 页面"
+    "tiktokUrl": "TikTok 页面",
+    "pickerNotAssigned": "未分配"
   },
   "Marketing": {
     "title": "邮件营销",
@@ -1994,7 +2002,8 @@
     "seats": "{count, plural, other {# 座}}",
     "bags": "{count, plural, other {# 件行李}}",
     "bookThis": "预订这辆车",
-    "allDetails": "查看全部详情"
+    "allDetails": "查看全部详情",
+    "delivery": "送车"
   },
   "Docs": {
     "title": "文档",
@@ -2272,7 +2281,9 @@
     "printOnly": "打印",
     "downloadPdf": "下载 PDF",
     "waitingClient": "等待客户签名",
-    "waitingAgency": "等待门店签名"
+    "waitingAgency": "等待门店签名",
+    "cinNumber": "身份证号",
+    "cinHint": "合同必填，将保存到您的资料。"
   },
   "AlertSettings": {
     "title": "提醒",
@@ -2333,7 +2344,8 @@
       "today": "今天",
       "inDays": "{count} 天后",
       "kmLeft": "还剩 {km} 公里",
-      "kmOver": "已超 {km} 公里"
+      "kmOver": "已超 {km} 公里",
+      "reminder": "提醒"
     },
     "markAllRead": "全部已读",
     "clientsOnline": "在线客户",
@@ -2373,7 +2385,12 @@
     "translationsTitle": "翻译：{name}",
     "translationsHint": "各语言中向客户显示的附加服务名称。留空则显示法语名称。",
     "translationsDone": "完成",
-    "staffOnly": "由团队在预订中添加"
+    "staffOnly": "由团队在预订中添加",
+    "rulesTitle": "预订规则",
+    "idsAtBooking": "预订时必须填写身份证和驾照号",
+    "idsAtBookingHint": "否则预订时可不填，交车时再核验驾照。",
+    "docsBeforePickup": "交车前必须上传身份证和驾照（正反面）",
+    "docsBeforePickupHint": "客户可在个人空间（旅行证件）上传，或由团队在其档案中添加。"
   },
   "SeoAdmin": {
     "title": "SEO 与分享",
@@ -2646,5 +2663,54 @@
     "createdNoEmail": "预订 {reference} 已创建。客户没有邮箱：请通过 WhatsApp 发送访问链接。",
     "pickupTime": "取车时间",
     "returnTime": "还车时间"
+  },
+  "Chat": {
+    "title": "消息",
+    "subtitle": "与客户及团队成员之间的对话。",
+    "unreadCount": "{count, plural, =0 {消息} other {# 条未读消息}}",
+    "filterAll": "全部",
+    "filterClients": "客户",
+    "filterTeam": "团队",
+    "kindClient": "客户对话",
+    "kindTeam": "团队对话",
+    "loading": "加载中…",
+    "inboxEmpty": "暂无对话。",
+    "threadEmpty": "暂无消息，发送第一条吧。",
+    "pickConversation": "请选择一个对话。",
+    "openClient": "客户档案",
+    "back": "返回",
+    "placeholder": "输入消息…",
+    "send": "发送",
+    "sendFailed": "消息发送失败。",
+    "clientTitle": "联系门店",
+    "clientHint": "关于预订有疑问？我们在这里回复。",
+    "clientEmpty": "给我们留言：门店团队会在此窗口回复您。",
+    "close": "关闭"
+  },
+  "Reminders": {
+    "title": "提醒",
+    "hint": "任何想提醒的事项：在日期前 X 天显示于提醒中，之后 Y 天自动删除。",
+    "add": "新建提醒",
+    "edit": "编辑提醒",
+    "delete": "删除",
+    "none": "暂无提醒。",
+    "saved": "提醒已保存。",
+    "deleted": "提醒已删除。",
+    "save": "保存",
+    "fieldTitle": "内容",
+    "titlePlaceholder": "例如：续保车队保险",
+    "fieldDate": "日期",
+    "fieldAudience": "对象",
+    "audienceAll": "全体团队",
+    "audienceAdmins": "管理员",
+    "fieldBefore": "提前 X 天提醒",
+    "fieldBeforeHint": "0 = 当天。",
+    "fieldAfter": "Y 天后自动删除",
+    "fieldAfterHint": "0 = 次日删除。",
+    "fieldNote": "备注",
+    "summary": "提前 {before} 天提醒 · {after} 天后删除",
+    "upcoming": "{date} 起显示",
+    "shown": "显示在提醒中",
+    "removedOn": "{date} 删除"
   }
 }

@@ -26,6 +26,8 @@ import { SocialButtons } from "../../(auth)/social-buttons";
 type Extra = { id: number; name: string; price: number; pricing: "per_day" | "once" };
 type Profile = { civility: string; firstName: string; lastName: string; city: string; phone: string; whatsapp: string; idCardNumber: string; licenseNumber: string };
 type Props = {
+  /** N° de CIN et de permis obligatoires dès la réservation (réglage de l'administrateur) */
+  idsRequired?: boolean;
   car: {
     id: string;
     name: string;
@@ -47,6 +49,8 @@ type Props = {
   driverPricePerDay: number;
   booked: { start: string; end: string }[];
   initial: {
+    /** Ville de livraison venant de la recherche */
+    pickupPlace?: string;
     startDate: string;
     endDate: string;
     pickupTime: string;
@@ -65,7 +69,7 @@ type Props = {
   locale: string;
 };
 
-export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, initial, profile, suggestedPromo, socialEnabled, terms, locale }: Props) {
+export function BookingForm({ idsRequired = false, car, agencies, extras, driverPricePerDay, booked, initial, profile, suggestedPromo, socialEnabled, terms, locale }: Props) {
   const t = useTranslations("Booking");
   const te = useTranslations("Errors");
   const tc = useTranslations("Common");
@@ -74,7 +78,7 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
   const router = useRouter();
   const [pending, start] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [v, setV] = useState({ ...initial, withDriver: false, flightNumber: "", clientNote: "", pickupPlace: "", returnPlace: "" });
+  const [v, setV] = useState({ ...initial, withDriver: false, flightNumber: "", clientNote: "", pickupPlace: initial.pickupPlace ?? "", returnPlace: initial.pickupPlace ?? "" });
   // Case « lieu de retour différent » : sinon la voiture est rendue au lieu de départ.
   const [diffReturn, setDiffReturn] = useState(initial.returnAgencyId !== initial.pickupAgencyId);
   const [p, setP] = useState<Profile | null>(profile);
@@ -319,7 +323,7 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
           <fieldset id="profile" className={cn(section, "scroll-mt-24")}>
             <legend className="text-lg font-bold text-ink">{t("yourInfo")}</legend>
             <p className="mt-1 mb-5 text-sm text-ink-3">{t("yourInfoHint")}</p>
-            <ProfileFields value={p} onChange={setP} errors={errors} prefix="profile." withIds />
+            <ProfileFields value={p} onChange={setP} errors={errors} prefix="profile." withIds idsRequired={idsRequired} />
           </fieldset>
         )}
 
@@ -424,6 +428,7 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
         callbackUrl={callbackUrl()}
         onLoggedIn={() => send()}
         onGuest={(g) => send(g)}
+        idsRequired={idsRequired}
         ta={ta}
       />
     </div>
@@ -431,7 +436,7 @@ export function BookingForm({ car, agencies, extras, driverPricePerDay, booked, 
 }
 
 /** Champs d'identité du client (civilité, nom, ville, téléphone, WhatsApp, et pièces pour un client connecté). */
-function ProfileFields({ value, onChange, errors, prefix, withIds, hideWhatsapp = false }: { value: Profile; onChange: (p: Profile) => void; errors: Record<string, string>; prefix: string; withIds: boolean; hideWhatsapp?: boolean }) {
+function ProfileFields({ value, onChange, errors, prefix, withIds, idsRequired = true, hideWhatsapp = false }: { value: Profile; onChange: (p: Profile) => void; errors: Record<string, string>; prefix: string; withIds: boolean; idsRequired?: boolean; hideWhatsapp?: boolean }) {
   const t = useTranslations("Booking");
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
@@ -468,10 +473,10 @@ function ProfileFields({ value, onChange, errors, prefix, withIds, hideWhatsapp 
       )}
       {withIds && (
         <>
-          <Field label={t("idCardNumber")} required error={err("idCardNumber")}>
+          <Field label={t("idCardNumber")} required={idsRequired} optionalLabel={idsRequired ? undefined : tc("optional")} error={err("idCardNumber")}>
             {(f) => <Input {...f} dir="ltr" value={value.idCardNumber} onChange={(x) => set("idCardNumber", x.target.value)} />}
           </Field>
-          <Field label={t("licenseNumber")} required error={err("licenseNumber")}>
+          <Field label={t("licenseNumber")} required={idsRequired} optionalLabel={idsRequired ? undefined : tc("optional")} error={err("licenseNumber")}>
             {(f) => <Input {...f} dir="ltr" value={value.licenseNumber} onChange={(x) => set("licenseNumber", x.target.value)} />}
           </Field>
         </>
@@ -493,8 +498,10 @@ function IdentifyDialog({
   callbackUrl,
   onLoggedIn,
   onGuest,
+  idsRequired,
   ta,
 }: {
+  idsRequired: boolean;
   open: boolean;
   onOpenChange: (o: boolean) => void;
   pending: boolean;
@@ -564,7 +571,7 @@ function IdentifyDialog({
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                onGuest({ civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, phone: g.phone, whatsapp: g.whatsappSame || !g.whatsapp ? g.phone : g.whatsapp, email: g.email });
+                onGuest({ civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, phone: g.phone, whatsapp: g.whatsappSame || !g.whatsapp ? g.phone : g.whatsapp, email: g.email, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber });
               }}
             >
               <ProfileFields
@@ -572,7 +579,7 @@ function IdentifyDialog({
                 onChange={(x) => setG((s) => ({ ...s, ...x }))}
                 errors={guestErrors}
                 prefix="guest."
-                withIds={false}
+                withIds={idsRequired}
                 hideWhatsapp
               />
               {/* Case cochée seulement si le WhatsApp est un autre numéro : le champ WhatsApp apparaît alors. */}

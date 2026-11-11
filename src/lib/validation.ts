@@ -118,8 +118,9 @@ export const bookingProfileSchema = z.object({
   city: z.string().trim().min(2, "required").max(120),
   phone,
   whatsapp: z.preprocess(emptyToNullR, phone.nullable()).default(null),
-  idCardNumber: z.string().trim().min(4, "required").max(64),
-  licenseNumber: z.string().trim().min(4, "required").max(64),
+  // Obligatoires seulement si l'administrateur l'a choisi (Suppléments → règles de réservation).
+  idCardNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
+  licenseNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
 });
 export type ReservationInput = z.infer<typeof reservationSchema>;
 
@@ -136,6 +137,8 @@ export const guestClientSchema = z.object({
   email: z.preprocess(emptyToNullR, z.string().trim().toLowerCase().email("email").max(255).nullable()),
   phone,
   whatsapp: z.preprocess(emptyToNullR, phone.nullable()),
+  idCardNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
+  licenseNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
 });
 export type GuestClientInput = z.infer<typeof guestClientSchema>;
 

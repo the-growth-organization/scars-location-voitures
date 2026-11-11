@@ -43,7 +43,7 @@ La page Réservation affiche le **nombre de voitures disponibles** sur la pério
 ### Réserver une voiture
 La page de réservation reprend tous les détails de la voiture, puis :
 - le **lieu de départ** : par défaut l'agence de la voiture ; la liste propose aussi toutes les villes du Maroc, pour une **livraison** dans la ville choisie. La voiture est rendue au même endroit, sauf si le client coche **Lieu de retour différent**, qui affiche le lieu de retour ;
-- seules les voitures **disponibles** sont présentées sur la page d'accueil ;
+- seules les voitures **disponibles** sont présentées sur la page d'accueil ; la recherche propose les agences et **toutes les villes du Maroc** (livraison de la voiture dans la ville choisie) ;
 - les dates et les heures (facultatives) ;
 - les **suppléments** (« Vous avez besoin d'un chauffeur ? », GPS, siège enfant, siège bébé, assistance…), facturés par jour ou une seule fois ;
 - le récapitulatif : location, suppléments, code promo, **dépôt de garantie** et **somme totale** ;
@@ -256,6 +256,11 @@ Le client reçoit le motif par email, avec un bouton vers les autres voitures di
 ### Remise des clés
 Avant de remettre les clés, l'équipe **vérifie le permis** : numéro, date de validité (elle doit couvrir toute la location) et original présenté. Sans cette vérification, la location ne peut pas démarrer. La fiche de la réservation affiche « Permis vérifié ». Dans la même fenêtre, la personne qui remet les clés **signe le contrat au nom de l'agence** (si ce n'est pas déjà fait).
 
+### Pièces d'identité : quand sont-elles obligatoires ?
+- **À la réservation** : le n° de CIN et le n° de permis sont facultatifs, sauf si l'administrateur coche « N° de CIN et de permis obligatoires dès la réservation » (Suppléments → Règles de réservation).
+- **À la remise des clés** : le permis est toujours vérifié (numéro et date de validité). Si l'administrateur coche « CIN et permis déposés obligatoires avant la remise des clés », les quatre photos (CIN et permis, recto et verso) doivent être sur la fiche du client.
+- **Sur le contrat** : le n° de CIN est obligatoire ; le client le saisit au moment de signer s'il manque.
+
 ### Contrat co-signé
 Dès la **confirmation**, le client est invité (email de confirmation, ou message WhatsApp **Contrat à signer**) à signer son contrat en ligne depuis son espace. L'agence signe de son côté, au plus tard à la remise des clés. À la deuxième signature, le **contrat co-signé final** part par email au client et à l'équipe (administrateurs, responsables et gestionnaires de l'agence ou de la voiture), et le bouton **Contrat co-signé final** apparaît sur la réservation. Les **états des lieux** de départ et de retour (kilométrage, carburant, dégâts, photos, signature) y figurent en **annexe**.
 
@@ -300,7 +305,7 @@ Les rendez-vous se planifient avec les clients ; les réalisations récapitulent
   {
     id: "header",
     title: "En haut à droite : alertes, notifications, équipe",
-    body: `- **Alertes** (triangle) : voitures à nouveau disponibles, voitures en réparation, et échéances proches ou dépassées pour l'assurance, la vidange (en jours ou en kilomètres), la vignette et la visite technique. Un clic sur une alerte ouvre la fiche concernée et la marque comme lue (le compteur baisse) ; **Tout lu** les marque toutes. Une nouvelle échéance redevient non lue. L'administrateur règle les délais avec **Régler**.
+    body: `- **Alertes** (triangle) : voitures à nouveau disponibles, voitures en réparation, et échéances proches ou dépassées pour l'assurance, la vidange (en jours ou en kilomètres), la vignette et la visite technique. Les **rappels** créés dans Administration → Alertes (une date, « rappeler X jours avant », « supprimer seul Y jours après », pour toute l'équipe ou les administrateurs) s'y ajoutent. Un clic sur une alerte ouvre la fiche concernée et la marque comme lue (le compteur baisse) ; **Tout lu** les marque toutes. Une nouvelle échéance redevient non lue. L'administrateur règle les délais avec **Régler**.
 - **Notifications** (cloche) : les événements récents (nouvelle réservation, location démarrée, voiture à nouveau disponible, prolongation, nouveau gestionnaire, nouveau client en négociation, nouvelle voiture). Le chiffre rouge compte les non lues : un clic sur une notification la marque comme lue (le chiffre baisse) et **Tout lu** les marque toutes, y compris après un retour sur la page.
 - **Gestionnaires** : toute l'équipe avec son état de connexion, point vert pour les personnes en ligne, gris pour les autres.
 - **Clients connectés** : uniquement les clients en ligne (actifs depuis moins de 5 minutes), avec un lien vers leur fiche.
@@ -381,6 +386,19 @@ Les emails de confirmation, de refus et d'annulation de réservation, de mot de 
 - Les comptes de l'équipe se connectent uniquement par email et mot de passe.
 - Les pièces d'identité ne sont jamais publiques : elles s'ouvrent par un lien temporaire.
 - Chaque action importante est enregistrée dans l'historique, avec son auteur.`,
+  },
+  {
+    id: "messages",
+    title: "Messagerie",
+    body: `**Messages** (menu de gauche, et l'icône de bulle en haut avec le nombre de messages non lus).
+
+### Avec les clients
+Le client connecté a une bulle de discussion en bas à droite du site. Ses messages arrivent dans la messagerie de l'équipe : **les administrateurs et tous les responsables d'agence** peuvent lire et répondre. Depuis la fiche d'un client, **Discuter** ouvre sa conversation (on peut lui écrire en premier).
+
+### Dans l'équipe
+Dans la liste des gestionnaires, la bulle de chaque ligne ouvre une conversation privée avec cette personne.
+
+Les messages s'actualisent tout seuls toutes les quelques secondes ; Entrée envoie, Maj+Entrée passe à la ligne.`,
   },
   {
     id: "backup",

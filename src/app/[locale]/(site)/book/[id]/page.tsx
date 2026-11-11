@@ -118,6 +118,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
         agencies={agencyRows.map((a) => ({ id: a.id, label: `${a.city} · ${a.name}`, address: a.address }))}
         extras={extraRows.map((x) => ({ id: x.id, name: extraName(x, tx, locale), price: x.pricePerDay, pricing: x.pricing }))}
         driverPricePerDay={booking.driverPricePerDay}
+        idsRequired={booking.idsAtBooking}
         booked={booked}
         initial={{
           startDate: start,
@@ -126,6 +127,8 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
           returnTime: isTime(one(sp.endTime)) ? one(sp.endTime)! : "",
           pickupAgencyId: pickup,
           returnAgencyId: pickup,
+          // Ville de livraison choisie dans la recherche (toutes les villes du Maroc).
+          pickupPlace: (one(sp.place) ?? "").slice(0, 80),
           extras: chosenExtras,
           withDriver: one(sp.driver) === "1",
           acceptTerms: one(sp.terms) === "1",

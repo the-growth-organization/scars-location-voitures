@@ -48,6 +48,7 @@ export async function renderContract(reservationId: string, locale: string) {
     client_email: r.client.email ?? "",
     client_city: profile?.city ?? "",
     client_birth_date: r.driverBirthDate ? formatDate(r.driverBirthDate, locale) : profile?.birthDate ? formatDate(profile.birthDate, locale) : "",
+    client_id_number: profile?.idCardNumber ?? "",
     client_license_number: r.driverLicenseNumber ?? profile?.licenseNumber ?? "",
     client_license_expires_on: r.driverLicenseExpiresOn ? formatDate(r.driverLicenseExpiresOn, locale) : profile?.licenseExpiresOn ? formatDate(profile.licenseExpiresOn, locale) : "",
     car_brand: r.car.brand,
@@ -79,7 +80,10 @@ export async function renderContract(reservationId: string, locale: string) {
     return_damages: ret?.damages ?? (ret ? "—" : ""),
     client_signature_img: sig ? `<img src="${esc(sig)}" alt="" style="height:70px">` : "",
     today: formatDate(new Date(), locale),
-    company_logo_img: settings.logoUrl ? `<img src="${esc(settings.logoUrl)}" alt="" style="max-height:64px">` : "",
+    // Logo choisi dans Administration → Contrat, sinon celui du site (toujours visible, y compris dans le PDF).
+    company_logo_img: `<img src="${esc(settings.logoUrl || "/brand/dizy-cars-logo.png")}" alt="" crossorigin="anonymous" style="max-height:64px">`,
   };
-  return { reference: r.reference, header: fillContract(settings.headerHtml, v), body: fillContract(settings.bodyHtml, v) };
+  // Un en-tête personnalisé sans {company_logo_img} affiche quand même le logo en tête.
+  const header = settings.headerHtml.includes("{company_logo_img}") ? settings.headerHtml : `<div style="margin-bottom:8px">{company_logo_img}</div>${settings.headerHtml}`;
+  return { reference: r.reference, header: fillContract(header, v), body: fillContract(settings.bodyHtml, v) };
 }

@@ -99,7 +99,7 @@ async function guestClient(input: unknown, locale: string): Promise<{ ok: true; 
     if (existing.role !== "client" || existing.status !== "active" || existing.passwordHash || (await protectedAccount(existing.id)))
       return { ok: false, error: "account_exists" };
     // Fiche existante : elle n'est pas modifiée (le conducteur saisi figure sur la réservation).
-    await db.insert(clientProfiles).values({ userId: existing.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp }).onConflictDoNothing();
+    await db.insert(clientProfiles).values({ userId: existing.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber }).onConflictDoNothing();
     return { ok: true, id: existing.id, created: false, email: existing.email };
   }
   const id = await db.transaction(async (tx) => {
@@ -107,7 +107,7 @@ async function guestClient(input: unknown, locale: string): Promise<{ ok: true; 
       .insert(users)
       .values({ role: "client", name: `${g.firstName} ${g.lastName}`, email: g.email, phone: g.phone, preferredLocale: isLocale(locale) ? locale : "fr" })
       .returning({ id: users.id });
-    await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp });
+    await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber });
     await tx.insert(auditLogs).values({ actorId: u.id, entity: "client", entityId: u.id, action: "create", changes: { source: "booking", city: g.city } });
     return u.id;
   });
@@ -193,7 +193,16 @@ async function persistReservation(
         await tx
           .insert(clientProfiles)
           .values({ userId: clientId, ...prof })
-          .onConflictDoUpdate({ target: clientProfiles.userId, set: { ...prof, updatedAt: new Date() } });
+          // N° vides : on garde ceux déjà enregistrés.
+          .onConflictDoUpdate({
+            target: clientProfiles.userId,
+            set: {
+              ...prof,
+              idCardNumber: prof.idCardNumber ?? sql`${clientProfiles.idCardNumber}`,
+              licenseNumber: prof.licenseNumber ?? sql`${clientProfiles.licenseNumber}`,
+              updatedAt: new Date(),
+            },
+          });
         await tx.update(users).set({ phone: prof.phone, name: `${prof.firstName} ${prof.lastName}` }).where(eq(users.id, clientId));
       }
       // Code attribué par une campagne : il est consommé par cette réservation.
@@ -245,6 +254,22 @@ export async function createReservation(
       const pp = bookingProfileSchema.safeParse(profile);
       if (!pp.success) return { ok: false, error: "validation", fieldErrors: Object.fromEntries(Object.entries(fieldErrors(pp.error.issues)).map(([k, v]) => [`profile.${k}`, v])) };
       prof = pp.data;
+    }
+    // Règle de l'administrateur : n° de CIN et de permis obligatoires dès la réservation.
+    const rules = await getBookingSettings();
+    if (rules.idsAtBooking) {
+      const ids = signedIn ? prof : (guest as { idCardNumber?: string; licenseNumber?: string } | undefined);
+      const missingIds: Record<string, string> = {};
+      const prefix = signedIn ? "profile." : "guest.";
+      if (!String(ids?.idCardNumber ?? "").trim()) missingIds[`${prefix}idCardNumber`] = "required";
+      if (!String(ids?.licenseNumber ?? "").trim()) missingIds[`${prefix}licenseNumber`] = "required";
+      // Client connecté sans saisie : ses numéros déjà enregistrés suffisent.
+      if (signedIn && Object.keys(missingIds).length) {
+        const [have] = await db.select({ cin: clientProfiles.idCardNumber, lic: clientProfiles.licenseNumber }).from(clientProfiles).where(eq(clientProfiles.userId, signedIn.id)).limit(1);
+        if (have?.cin) delete missingIds["profile.idCardNumber"];
+        if (have?.lic) delete missingIds["profile.licenseNumber"];
+      }
+      if (Object.keys(missingIds).length) return { ok: false, error: "validation", fieldErrors: missingIds };
     }
     // Identification : client connecté, ou nouveau client (fiche créée ou retrouvée).
     let clientId: string;
@@ -353,6 +378,11 @@ export async function transitionReservation(
     if (!cur) return { ok: false, error: "not_found" };
     // Client sur liste noire : pas de confirmation ni de remise des clés.
     if ((action === "confirm" || action === "pickup") && (await isBlacklisted(cur.clientId))) return { ok: false, error: "client_blacklisted" };
+    // Règle de l'administrateur : CIN et permis (recto et verso) déposés avant la remise des clés.
+    if (action === "pickup" && (await getBookingSettings()).docsBeforePickup) {
+      const docs = await latestClientDocuments(cur.clientId);
+      if (CLIENT_DOC_KINDS.some((k) => !docs[k])) return { ok: false, error: "docs_required" };
+    }
     // Remise des clés : le permis doit avoir été vérifié, et rester valable jusqu'au retour.
     if (action === "pickup") {
       const lic = licenseSchema.safeParse(opts.license);

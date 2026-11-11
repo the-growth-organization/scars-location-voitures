@@ -2,7 +2,7 @@
 
 import { ExternalLink, Lock, Mail, Phone, Save, Search, UserPlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState, useTransition } from "react";
+import { Fragment, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/misc";
@@ -83,7 +83,9 @@ export function ManagerPicker({
       if (view === "selected" && !isOn(p.id)) return false;
       if (!needle) return true;
       return norm(`${p.firstName} ${p.lastName} ${p.phone} ${p.email ?? ""}`).includes(needle);
-    });
+    })
+      // Affectés d'abord (selon l'enregistrement), les autres en bas.
+      .sort((a, b) => Number(lockedSet.has(b.id) || initial.includes(b.id)) - Number(lockedSet.has(a.id) || initial.includes(a.id)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [people, q, view, chosen, lockedSet]);
 
@@ -165,11 +167,17 @@ export function ManagerPicker({
         <p className="px-4 py-12 text-center text-sm text-ink-3">{view === "selected" ? (kind === "responsible" ? t("noResponsible") : t("noManagers")) : t("noManagerFound")}</p>
       ) : (
         <ul className="divide-y divide-mist">
-          {list.map((p) => {
+          {list.map((p, i) => {
             const isLocked = lockedSet.has(p.id);
             const on = isOn(p.id);
+            const assigned = isLocked || initial.includes(p.id);
+            const prevAssigned = i > 0 && (lockedSet.has(list[i - 1].id) || initial.includes(list[i - 1].id));
             return (
-              <li key={p.id} className={cn("flex items-center gap-3 px-4 py-3", on && "bg-majorelle-soft/30", !p.active && "opacity-60")}>
+              <Fragment key={p.id}>
+              {!assigned && (i === 0 || prevAssigned) && view === "all" && (
+                <li className="bg-chalk px-4 py-2 text-xs font-semibold text-ink-3">{t("pickerNotAssigned")}</li>
+              )}
+              <li className={cn("flex items-center gap-3 px-4 py-3", on && "bg-majorelle-soft/30", !p.active && "opacity-60")}>
                 <input
                   type="checkbox"
                   checked={on}
@@ -196,6 +204,7 @@ export function ManagerPicker({
                   <ExternalLink className="size-4 shrink-0 text-ink-3 opacity-0 transition-opacity group-hover:opacity-100" />
                 </Link>
               </li>
+              </Fragment>
             );
           })}
         </ul>

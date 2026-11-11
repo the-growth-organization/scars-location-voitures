@@ -54,9 +54,13 @@ export const saveAlertSettings = (v: AlertSettings, userId: string) => write("al
 export const bookingSettingsSchema = z.object({
   driverPricePerDay: z.coerce.number().min(0, "number").max(100000, "number"),
   responseHours: z.coerce.number().int().min(1, "number").max(72, "number"),
+  /** N° de CIN et de permis obligatoires dès la réservation (sinon demandés à la remise des clés) */
+  idsAtBooking: z.boolean().default(false),
+  /** CIN et permis (recto et verso) déposés obligatoires avant la remise des clés */
+  docsBeforePickup: z.boolean().default(false),
 });
 export type BookingSettings = z.infer<typeof bookingSettingsSchema>;
-export const DEFAULT_BOOKING: BookingSettings = { driverPricePerDay: 0, responseHours: 1 };
+export const DEFAULT_BOOKING: BookingSettings = { driverPricePerDay: 0, responseHours: 1, idsAtBooking: false, docsBeforePickup: false };
 export const getBookingSettings = () => read("booking", bookingSettingsSchema, DEFAULT_BOOKING);
 export const saveBookingSettings = (v: BookingSettings, userId: string) => write("booking", v, userId);
 

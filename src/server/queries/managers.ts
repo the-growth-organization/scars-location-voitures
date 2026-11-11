@@ -70,6 +70,8 @@ export async function listManagersWithStats() {
   `);
   return rows.rows.map((r) => ({
     id: r.id,
+    /** Compte de connexion (messagerie) */
+    userId: r.user_id,
     civility: r.civility,
     lastName: r.last_name,
     firstName: r.first_name,

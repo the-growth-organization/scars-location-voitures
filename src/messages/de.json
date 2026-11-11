@@ -112,7 +112,9 @@
     "searchPlaceholder": "Filiale wählen",
     "searchStartTime": "Abholzeit",
     "searchEndTime": "Rückgabezeit",
-    "searchRequired": "Wählen Sie den Ort sowie Abhol- und Rückgabedatum."
+    "searchRequired": "Wählen Sie den Ort sowie Abhol- und Rückgabedatum.",
+    "searchAllCities": "Weitere Städte in Marokko (Lieferung)",
+    "searchDelivery": "Lieferung des Autos in diese Stadt"
   },
   "Cars": {
     "title": "Unsere Autos",
@@ -440,7 +442,8 @@
     "extras": "Zusatzleistungen",
     "seo": "SEO",
     "allCars": "Alle Autos",
-    "backup": "Sicherung"
+    "backup": "Sicherung",
+    "messages": "Nachrichten"
   },
   "Managers": {
     "title": "Disponenten",
@@ -635,7 +638,8 @@
     "assigned": "Zugeordnet",
     "unassigned": "Nicht zugeordnet",
     "noAgencyMatch": "Keine Agentur entspricht den Filtern.",
-    "agenciesAssignedCount": "{on} von {total} Agenturen zugeordnet"
+    "agenciesAssignedCount": "{on} von {total} Agenturen zugeordnet",
+    "chat": "Chatten"
   },
   "Documents": {
     "cin_front": "Personalausweis (CINE), Vorderseite",
@@ -1102,7 +1106,9 @@
     "sign_not_yours": "Jede Seite unterschreibt ihr eigenes Feld: der Kunde für sich, das Team für die Agentur.",
     "invalid_status": "Diese Aktion ist für die Buchung im aktuellen Status nicht möglich.",
     "car_has_bookings": "Nicht möglich: {count, plural, one {Eine Buchung ist} other {# Buchungen sind}} für diese Autos ausstehend, bestätigt oder laufend.",
-    "reservation_ongoing": "Nicht möglich: {count, plural, one {Eine Miete läuft} other {# Mieten laufen}}. Erfassen Sie zuerst die Rückgabe."
+    "reservation_ongoing": "Nicht möglich: {count, plural, one {Eine Miete läuft} other {# Mieten laufen}}. Erfassen Sie zuerst die Rückgabe.",
+    "cin_required": "Die Ausweisnummer ist zum Unterschreiben erforderlich.",
+    "docs_required": "Schlüsselübergabe nicht möglich: Ausweis und Führerschein des Kunden (Vorder- und Rückseite) müssen zuerst hochgeladen werden."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -1734,7 +1740,7 @@
     "cancel": "Abbrechen",
     "createAndSelect": "Anlegen und auswählen",
     "seg": {
-      "renting": "Mietet gerade",
+      "renting": "Laufende Miete",
       "negotiating": "In Verhandlung",
       "rented": "Hat schon gemietet",
       "never": "Noch nie gemietet",
@@ -1764,7 +1770,8 @@
     "bulkDeactivateTitle": "{count, plural, one {# Kunden deaktivieren} other {# Kunden deaktivieren}}",
     "bulkDeactivateReason": "Grund der Deaktivierung",
     "tabDocuments": "Reisedokumente",
-    "tabHistory": "Verlauf"
+    "tabHistory": "Verlauf",
+    "chat": "Chatten"
   },
   "Appointments": {
     "title": "Geplante Termine",
@@ -1885,7 +1892,8 @@
     "pickerAssigned": "Zugewiesen ({count})",
     "roleColumn": "Rolle",
     "tabResponsiblesPlain": "Verantwortliche",
-    "tiktokUrl": "TikTok-Seite"
+    "tiktokUrl": "TikTok-Seite",
+    "pickerNotAssigned": "Nicht zugeordnet"
   },
   "Marketing": {
     "title": "E-Mail-Marketing",
@@ -1994,7 +2002,8 @@
     "seats": "{count, plural, one {# Sitz} other {# Sitze}}",
     "bags": "{count, plural, one {# Koffer} other {# Koffer}}",
     "bookThis": "Dieses Auto buchen",
-    "allDetails": "Alle Details anzeigen"
+    "allDetails": "Alle Details anzeigen",
+    "delivery": "Lieferung"
   },
   "Docs": {
     "title": "Dokumentation",
@@ -2272,7 +2281,9 @@
     "printOnly": "Drucken",
     "downloadPdf": "Als PDF herunterladen",
     "waitingClient": "Wartet auf die Unterschrift des Kunden",
-    "waitingAgency": "Wartet auf die Unterschrift der Agentur"
+    "waitingAgency": "Wartet auf die Unterschrift der Agentur",
+    "cinNumber": "Ausweisnummer",
+    "cinHint": "Pflichtangabe im Vertrag; wird in Ihrem Profil gespeichert."
   },
   "AlertSettings": {
     "title": "Warnungen",
@@ -2333,7 +2344,8 @@
       "today": "heute",
       "inDays": "{count, plural, one {in # Tag} other {in # Tagen}}",
       "kmLeft": "noch {km} km",
-      "kmOver": "{km} km überschritten"
+      "kmOver": "{km} km überschritten",
+      "reminder": "Erinnerung"
     },
     "markAllRead": "Alle gelesen",
     "clientsOnline": "Kunden online",
@@ -2373,7 +2385,12 @@
     "translationsTitle": "Übersetzungen: {name}",
     "translationsHint": "Name der Zusatzleistung, der Kunden in jeder Sprache angezeigt wird. Leer gelassen, wird der französische Name angezeigt.",
     "translationsDone": "Fertig",
-    "staffOnly": "Vom Team zu einer Buchung hinzugefügt"
+    "staffOnly": "Vom Team zu einer Buchung hinzugefügt",
+    "rulesTitle": "Buchungsregeln",
+    "idsAtBooking": "Ausweis- und Führerscheinnummer bei der Buchung erforderlich",
+    "idsAtBookingHint": "Sonst optional bei der Buchung; der Führerschein wird bei der Schlüsselübergabe geprüft.",
+    "docsBeforePickup": "Ausweis und Führerschein (beidseitig) vor der Schlüsselübergabe erforderlich",
+    "docsBeforePickupHint": "Der Kunde lädt sie in seinem Bereich hoch (Reisedokumente) oder das Team ergänzt sie."
   },
   "SeoAdmin": {
     "title": "SEO und Teilen",
@@ -2646,5 +2663,54 @@
     "createdNoEmail": "Buchung {reference} angelegt. Der Kunde hat keine E-Mail: Senden Sie den Zugangslink per WhatsApp.",
     "pickupTime": "Abholzeit",
     "returnTime": "Rückgabezeit"
+  },
+  "Chat": {
+    "title": "Nachrichten",
+    "subtitle": "Gespräche mit Kunden und im Team.",
+    "unreadCount": "{count, plural, =0 {Nachrichten} one {# ungelesene Nachricht} other {# ungelesene Nachrichten}}",
+    "filterAll": "Alle",
+    "filterClients": "Kunden",
+    "filterTeam": "Team",
+    "kindClient": "Kundengespräch",
+    "kindTeam": "Teamgespräch",
+    "loading": "Wird geladen…",
+    "inboxEmpty": "Noch keine Gespräche.",
+    "threadEmpty": "Keine Nachrichten: Schreiben Sie die erste.",
+    "pickConversation": "Wählen Sie ein Gespräch.",
+    "openClient": "Kundenakte",
+    "back": "Zurück",
+    "placeholder": "Ihre Nachricht…",
+    "send": "Senden",
+    "sendFailed": "Die Nachricht konnte nicht gesendet werden.",
+    "clientTitle": "Mit der Agentur chatten",
+    "clientHint": "Eine Frage zu einer Buchung? Wir antworten hier.",
+    "clientEmpty": "Schreiben Sie uns: Das Team antwortet in diesem Fenster.",
+    "close": "Schließen"
+  },
+  "Reminders": {
+    "title": "Erinnerungen",
+    "hint": "Woran Sie erinnert werden möchten: X Tage vorher in den Hinweisen, Y Tage danach automatisch entfernt.",
+    "add": "Neue Erinnerung",
+    "edit": "Erinnerung bearbeiten",
+    "delete": "Löschen",
+    "none": "Keine Erinnerungen.",
+    "saved": "Erinnerung gespeichert.",
+    "deleted": "Erinnerung gelöscht.",
+    "save": "Speichern",
+    "fieldTitle": "Was",
+    "titlePlaceholder": "Z. B. Flottenversicherung erneuern",
+    "fieldDate": "Datum",
+    "fieldAudience": "Für",
+    "audienceAll": "Ganzes Team",
+    "audienceAdmins": "Administratoren",
+    "fieldBefore": "X Tage vorher erinnern",
+    "fieldBeforeHint": "0 = am selben Tag.",
+    "fieldAfter": "Y Tage danach automatisch entfernen",
+    "fieldAfterHint": "0 = am Tag danach entfernt.",
+    "fieldNote": "Notiz",
+    "summary": "Erinnerung {before} T vorher · entfernt {after} T danach",
+    "upcoming": "Sichtbar ab {date}",
+    "shown": "In den Hinweisen sichtbar",
+    "removedOn": "Entfernt am {date}"
   }
 }

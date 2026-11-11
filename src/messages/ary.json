@@ -112,7 +112,9 @@
     "searchPlaceholder": "ختار وكالة",
     "searchStartTime": "ساعة الخروج",
     "searchEndTime": "ساعة الرجوع",
-    "searchRequired": "ختار البلاصة وتاريخ الخروج والرجوع."
+    "searchRequired": "ختار البلاصة وتاريخ الخروج والرجوع.",
+    "searchAllCities": "مدن خرين فالمغرب (توصيل)",
+    "searchDelivery": "توصيل الطوموبيل لهاد المدينة"
   },
   "Cars": {
     "title": "الطوموبيلات ديالنا",
@@ -440,7 +442,8 @@
     "extras": "الإضافات",
     "seo": "تحسين محركات البحث",
     "allCars": "كاع الطوموبيلات",
-    "backup": "النسخة الاحتياطية"
+    "backup": "النسخة الاحتياطية",
+    "messages": "الميساجات"
   },
   "Managers": {
     "title": "المسيّرين",
@@ -635,7 +638,8 @@
     "assigned": "معين",
     "unassigned": "ما معينش",
     "noAgencyMatch": "حتى وكالة ما كتوافق الفيلترات.",
-    "agenciesAssignedCount": "{on} من {total} وكالات معينين"
+    "agenciesAssignedCount": "{on} من {total} وكالات معينين",
+    "chat": "هضر"
   },
   "Documents": {
     "cin_front": "لاكارط ناسيونال (CINE) — القدّام",
@@ -1102,7 +1106,9 @@
     "sign_not_yours": "كل واحد كيسني الخانة ديالو: الكليان ديالو، والفريق ديال الوكالة.",
     "invalid_status": "ما يمكنش دير هاد العملية فهاد الحجز دابا.",
     "car_has_bookings": "ما يمكنش: كاينين {count} حجوزات فالانتظار ولا متأكدين ولا جاريين على هاد الطوموبيلات.",
-    "reservation_ongoing": "ما يمكنش: كاين {count} كرا جاري. سجل الرجوع الأول."
+    "reservation_ongoing": "ما يمكنش: كاين {count} كرا جاري. سجل الرجوع الأول.",
+    "cin_required": "نمرة لاكارط ضرورية باش تسني الكونترا.",
+    "docs_required": "ما يمكنش تسليم الساروت: خاص لاكارط والپيرمي (الوجهين) يتزادو الأول."
   },
   "About": {
     "title": "وكالة مغربية، وطوموبيلات مقادّين",
@@ -1734,7 +1740,7 @@
     "cancel": "إلغاء",
     "createAndSelect": "زيد وختار",
     "seg": {
-      "renting": "كيكري دابا",
+      "renting": "كرا جاري",
       "negotiating": "فالمفاوضة",
       "rented": "سبق ليه كرا",
       "never": "عمرو ما كرا",
@@ -1764,7 +1770,8 @@
     "bulkDeactivateTitle": "{count, plural, one {تعطيل عميل واحد} other {تعطيل # عملاء}}",
     "bulkDeactivateReason": "سبب التعطيل",
     "tabDocuments": "وثائق السفر",
-    "tabHistory": "التاريخ"
+    "tabHistory": "التاريخ",
+    "chat": "هضر"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1885,7 +1892,8 @@
     "pickerAssigned": "المعينين ({count})",
     "roleColumn": "الدور",
     "tabResponsiblesPlain": "المسؤولين",
-    "tiktokUrl": "صفحة تيك توك"
+    "tiktokUrl": "صفحة تيك توك",
+    "pickerNotAssigned": "ما معينينش"
   },
   "Marketing": {
     "title": "الماركتينگ بالإيميل",
@@ -1994,7 +2002,8 @@
     "seats": "{count, plural, one {مقعد واحد} other {# مقاعد}}",
     "bags": "{count, plural, one {حقيبة واحدة} other {# حقائب}}",
     "bookThis": "حجز هاد الطوموبيل",
-    "allDetails": "شوف كاع التفاصيل"
+    "allDetails": "شوف كاع التفاصيل",
+    "delivery": "توصيل"
   },
   "Docs": {
     "title": "الدليل",
@@ -2272,7 +2281,9 @@
     "printOnly": "طبع",
     "downloadPdf": "حمّل PDF",
     "waitingClient": "كنتسناو السينياتور ديال الكليان",
-    "waitingAgency": "كنتسناو السينياتور ديال الوكالة"
+    "waitingAgency": "كنتسناو السينياتور ديال الوكالة",
+    "cinNumber": "نمرة لاكارط",
+    "cinHint": "ضروري فالكونترا؛ كيتسجل فالفيش ديالك."
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2333,7 +2344,8 @@
       "today": "اليوم",
       "inDays": "{count, plural, one {خلال يوم واحد} other {خلال # أيام}}",
       "kmLeft": "تبقّى {km} كلم",
-      "kmOver": "تجاوز بـ {km} كلم"
+      "kmOver": "تجاوز بـ {km} كلم",
+      "reminder": "تفكير"
     },
     "markAllRead": "كلشي مقري",
     "clientsOnline": "الكليان المتصلين",
@@ -2373,7 +2385,12 @@
     "translationsTitle": "الترجمات: {name}",
     "translationsHint": "سمية الإضافة اللي كيشوفها الكليان بكل لغة. إلا خليتيها خاوية كتبان السمية بالفرنسية.",
     "translationsDone": "صافي",
-    "staffOnly": "كيزيدو الفريق فالحجز"
+    "staffOnly": "كيزيدو الفريق فالحجز",
+    "rulesTitle": "قواعد الحجز",
+    "idsAtBooking": "نمرة لاكارط والپيرمي ضروريين فالحجز",
+    "idsAtBookingHint": "وإلا كيكونو اختياريين فالحجز والپيرمي كيتشاف فتسليم الساروت.",
+    "docsBeforePickup": "لاكارط والپيرمي (الوجهين) ضروريين قبل تسليم الساروت",
+    "docsBeforePickupHint": "الكليان كيزيدهم فالفضاء ديالو (وثائق السفر) ولا الفريق كيزيدهم فالفيش."
   },
   "SeoAdmin": {
     "title": "تحسين محركات البحث والمشاركة",
@@ -2646,5 +2663,54 @@
     "createdNoEmail": "الحجز {reference} تصاوب. الكليان ما عندوش إيميل: صيفط ليه رابط الدخول فالواتساب.",
     "pickupTime": "ساعة الخروج",
     "returnTime": "ساعة الرجوع"
+  },
+  "Chat": {
+    "title": "الميساجات",
+    "subtitle": "المحادثات مع الكليان وبين أعضاء الفريق.",
+    "unreadCount": "{count, plural, =0 {الميساجات} other {# ميساجات ما تقراوش}}",
+    "filterAll": "كلشي",
+    "filterClients": "الكليان",
+    "filterTeam": "الفريق",
+    "kindClient": "محادثة كليان",
+    "kindTeam": "محادثة الفريق",
+    "loading": "كيتحمل…",
+    "inboxEmpty": "مازال ما كاين حتى محادثة.",
+    "threadEmpty": "ما كاين حتى ميساج: كتب الأول.",
+    "pickConversation": "ختار محادثة.",
+    "openClient": "الفيش ديال الكليان",
+    "back": "رجوع",
+    "placeholder": "الميساج ديالك…",
+    "send": "صيفط",
+    "sendFailed": "الميساج ما تصيفطش.",
+    "clientTitle": "هضر مع الوكالة",
+    "clientHint": "عندك سؤال على شي حجز؟ كنجاوبوك هنا.",
+    "clientEmpty": "كتب لينا: فريق الوكالة غادي يجاوبك هنا.",
+    "close": "سدّ"
+  },
+  "Reminders": {
+    "title": "التفكيرات",
+    "hint": "اللي بغيتي تفكرو: كيبان فالتنبيهات X أيام قبل التاريخ ومن بعد كيتمسح بوحدو Y أيام من بعد.",
+    "add": "تفكير جديد",
+    "edit": "بدّل التفكير",
+    "delete": "مسح",
+    "none": "ما كاين حتى تفكير.",
+    "saved": "التفكير تسجل.",
+    "deleted": "التفكير تمسح.",
+    "save": "سجّل",
+    "fieldTitle": "شنو",
+    "titlePlaceholder": "مثلا: تجديد لاسورانس ديال الطوموبيلات",
+    "fieldDate": "التاريخ",
+    "fieldAudience": "لمن",
+    "audienceAll": "الفريق كامل",
+    "audienceAdmins": "المسؤولين",
+    "fieldBefore": "فكّر X أيام قبل",
+    "fieldBeforeHint": "0 = نفس النهار.",
+    "fieldAfter": "يتمسح بوحدو Y أيام من بعد",
+    "fieldAfterHint": "0 = كيتمسح النهار اللي من موراه.",
+    "fieldNote": "ملاحظة",
+    "summary": "تفكير {before} ي قبل · مسح {after} ي من بعد",
+    "upcoming": "كيبان من {date}",
+    "shown": "باين فالتنبيهات",
+    "removedOn": "كيتمسح ف {date}"
   }
 }

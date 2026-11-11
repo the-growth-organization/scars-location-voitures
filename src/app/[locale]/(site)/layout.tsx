@@ -5,6 +5,7 @@ import { TopBar } from "@/components/layout/top-bar";
 import { PasswordGate } from "@/components/password-gate";
 import { auth } from "@/auth";
 import { needsPassword } from "@/server/queries/password-gate";
+import { ClientChatWidget } from "@/features/chat/client-chat-widget";
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -19,6 +20,8 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
       <main id="main">{children}</main>
       <SiteFooter />
       {gate?.need && <PasswordGate name={gate.name ?? ""} />}
+      {/* Discussion avec l'agence, pour le client connecté. */}
+      {session?.user?.role === "client" && !gate?.need && <ClientChatWidget />}
     </>
   );
 }

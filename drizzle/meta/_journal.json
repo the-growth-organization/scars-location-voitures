@@ -176,6 +176,13 @@
       "when": 1794330383112,
       "tag": "0024_soft_delete_cars_reservations",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1794399301926,
+      "tag": "0025_reminders_chat",
+      "breakpoints": true
     }
   ]
 }

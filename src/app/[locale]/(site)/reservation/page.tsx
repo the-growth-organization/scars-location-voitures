@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/reservat
 }
 
 const searchSchema = z.object({
-  agency: z.coerce.number().int().positive(),
+  // Une agence, ou une ville du Maroc (livraison) : toutes les voitures disponibles sont alors proposées.
+  agency: z.coerce.number().int().positive().optional().catch(undefined),
+  city: z.string().trim().min(2).max(80).optional().catch(undefined),
   start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   startTime: z.string().regex(/^\d{2}:\d{2}$/).optional().catch(undefined),
@@ -33,12 +35,15 @@ export default async function ReservationPage({ params, searchParams }: PageProp
   setRequestLocale(locale);
   const raw = Object.fromEntries(Object.entries(await searchParams).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
   const parsed = searchSchema.safeParse(raw);
-  const q = parsed.success && parsed.data.start >= todayISO() && parsed.data.end > parsed.data.start ? parsed.data : null;
+  const q = parsed.success && parsed.data.start >= todayISO() && parsed.data.end > parsed.data.start && (parsed.data.agency || parsed.data.city) ? parsed.data : null;
   const [t, { agencies, contact }, session] = await Promise.all([getTranslations("ReservationPage"), publicSite(), auth()]);
-  const agency = q ? agencies.find((a) => a.id === q.agency) : undefined;
-  const cars = q && agency ? await listPublicCars({ agencyId: q.agency, start: q.start, end: q.end, limit: 300 }) : null;
+  const agency = q?.agency ? agencies.find((a) => a.id === q.agency) : undefined;
+  const city = q && !agency ? q.city : undefined;
+  const cars = q && (agency || city) ? await listPublicCars({ agencyId: agency?.id, start: q.start, end: q.end, limit: 300 }) : null;
   const days = q ? rentalDays(q.start, q.end) : 0;
-  const query = q ? new URLSearchParams(Object.entries({ agency: String(q.agency), start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime }).filter(([, v]) => v) as [string, string][]).toString() : "";
+  const query = q
+    ? new URLSearchParams(Object.entries({ agency: agency ? String(agency.id) : undefined, place: city, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime }).filter(([, v]) => v) as [string, string][]).toString()
+    : "";
   const steps = [
     { Icon: CalendarCheck, title: t("step1"), body: t("step1Body") },
     { Icon: CarFront, title: t("step2"), body: t("step2Body") },
@@ -53,7 +58,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
         <HeroSearch
           agencies={agencies.map((a) => ({ id: a.id, city: a.city, name: a.name, address: a.address }))}
           locale={locale}
-          initial={q ? { agency: q.agency, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime } : {}}
+          initial={q ? { agency: agency?.id, city, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime } : {}}
         />
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
@@ -68,13 +73,13 @@ export default async function ReservationPage({ params, searchParams }: PageProp
         )}
       </div>
 
-      {cars && agency && q ? (
+      {cars && q && (agency || city) ? (
         <section id="results" className="mt-12 scroll-mt-24" aria-label={t("resultsTitle")}>
           <AvailableCars
             locale={locale}
             days={days}
             query={query}
-            place={`${agency.city} · ${agency.name}`}
+            place={agency ? `${agency.city} · ${agency.name}` : `${city} · ${t("delivery")}`}
             cars={cars.map((c) => {
               const promo = activePromoPercent(c, q.start);
               const perDay = promoPrice(c.dailyPrice, promo);

@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, MailPlus, Pencil, Power, PowerOff } from "lucide-react";
+import { Eye, MailPlus, MessagesSquare, Pencil, Power, PowerOff } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -95,7 +95,10 @@ export function ManagersTable({
   prefs,
   base = "/admin",
   readOnly = false,
+  meUserId = "",
 }: {
+  /** Compte connecté : pas de bouton « discuter » sur sa propre ligne */
+  meUserId?: string;
   rows: ManagerRow[];
   prefs: { visibleColumns: string[]; pageSize: number } | null;
   base?: string;
@@ -202,6 +205,12 @@ export function ManagersTable({
         cell: (m) => (
           <div className="flex items-center justify-end gap-1">
             <ManagerCardExport manager={m} />
+            {/* Discuter avec ce membre de l'équipe (messagerie). */}
+            {m.userId !== meUserId && (
+              <Link href={`${base}/messages?to=${m.userId}`} onClick={(e) => e.stopPropagation()} className="grid size-8 place-items-center rounded-lg text-majorelle hover:bg-majorelle-soft" aria-label={t("chat")} title={t("chat")}>
+                <MessagesSquare className="size-4" />
+              </Link>
+            )}
             <Link href={profileHref(m)} className="grid size-8 place-items-center rounded-lg text-ink-3 hover:bg-mist hover:text-ink" aria-label={c("view")} title={c("view")}>
               <Eye className="size-4" />
             </Link>

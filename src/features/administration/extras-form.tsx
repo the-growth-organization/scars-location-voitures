@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Select } from "@/components/ui/field";
+import { Field, Input, Select, Checkbox } from "@/components/ui/field";
 import { Badge, Panel } from "@/components/ui/misc";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { routing } from "@/i18n/routing";
@@ -18,13 +18,13 @@ type Row = { id?: number; name: string; price: number | string; pricing: "per_da
 const LANG_NAMES: Record<string, string> = { en: "English", es: "Español", de: "Deutsch", ar: "العربية", ary: "الدارجة", ja: "日本語", zh: "中文", ko: "한국어" };
 
 /** Suppléments proposés à la réservation, et prix du chauffeur. */
-export function ExtrasForm({ initial, booking }: { initial: Row[]; booking: { driverPricePerDay: number; responseHours: number }; locale?: string }) {
+export function ExtrasForm({ initial, booking }: { initial: Row[]; booking: { driverPricePerDay: number; responseHours: number; idsAtBooking: boolean; docsBeforePickup: boolean }; locale?: string }) {
   const t = useTranslations("ExtrasAdmin");
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
   const router = useRouter();
   const [rows, setRows] = useState<Row[]>(initial);
-  const [b, setB] = useState({ driverPricePerDay: String(booking.driverPricePerDay), responseHours: String(booking.responseHours) });
+  const [b, setB] = useState({ driverPricePerDay: String(booking.driverPricePerDay), responseHours: String(booking.responseHours), idsAtBooking: booking.idsAtBooking, docsBeforePickup: booking.docsBeforePickup });
   const [pending, start] = useTransition();
   const [translating, setTranslating] = useState<number | null>(null);
   const set = (i: number, patch: Partial<Row>) => setRows((r) => r.map((x, j) => (j === i ? { ...x, ...patch } : x)));
@@ -125,6 +125,14 @@ export function ExtrasForm({ initial, booking }: { initial: Row[]; booking: { dr
           <Field label={t("responseHours")} hint={t("responseHoursHint")}>
             {(p) => <Input {...p} type="number" min={1} max={72} value={b.responseHours} onChange={(e) => setB((s) => ({ ...s, responseHours: e.target.value }))} />}
           </Field>
+          {/* Règles de réservation : quand demander les pièces d'identité. */}
+          <div className="space-y-2 border-t border-mist pt-4">
+            <p className="text-sm font-semibold text-ink">{t("rulesTitle")}</p>
+            <Checkbox checked={b.idsAtBooking} onChange={(e) => setB((s) => ({ ...s, idsAtBooking: e.target.checked }))} label={t("idsAtBooking")} />
+            <p className="ps-6 text-xs text-ink-3">{t("idsAtBookingHint")}</p>
+            <Checkbox checked={b.docsBeforePickup} onChange={(e) => setB((s) => ({ ...s, docsBeforePickup: e.target.checked }))} label={t("docsBeforePickup")} />
+            <p className="ps-6 text-xs text-ink-3">{t("docsBeforePickupHint")}</p>
+          </div>
         </Panel>
         <Button
           className="w-full"

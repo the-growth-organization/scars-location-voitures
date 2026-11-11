@@ -5,9 +5,10 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { cn, todayISO } from "@/lib/utils";
+import { MOROCCO_CITIES } from "@/lib/morocco-cities";
 
 export type SearchAgency = { id: number; city: string; name: string; address: string };
-export type SearchValues = { agency?: number; start?: string; startTime?: string; end?: string; endTime?: string };
+export type SearchValues = { agency?: number; city?: string; start?: string; startTime?: string; end?: string; endTime?: string };
 
 /**
  * Recherche d'une voiture : lieu de prise en charge (agence, avec son adresse), date et heure de départ, date et heure
@@ -16,7 +17,8 @@ export type SearchValues = { agency?: number; start?: string; startTime?: string
 export function HeroSearch({ agencies, locale, initial = {}, compact = false }: { agencies: SearchAgency[]; locale: string; initial?: SearchValues; compact?: boolean }) {
   const t = useTranslations("Home");
   const router = useRouter();
-  const [agency, setAgency] = useState(initial.agency ? String(initial.agency) : agencies.length === 1 ? String(agencies[0].id) : "");
+  // Valeur du lieu : une agence (son id) ou n'importe quelle ville du Maroc (« c:Ville », livraison sur place).
+  const [agency, setAgency] = useState(initial.city ? `c:${initial.city}` : initial.agency ? String(initial.agency) : agencies.length === 1 ? String(agencies[0].id) : "");
   const [start, setStart] = useState(initial.start ?? todayISO(1));
   const [startTime, setStartTime] = useState(initial.startTime ?? "");
   const [end, setEnd] = useState(initial.end ?? todayISO(4));
@@ -38,7 +40,7 @@ export function HeroSearch({ agencies, locale, initial = {}, compact = false }: 
       onSubmit={(e) => {
         e.preventDefault();
         if (!agency || !start || !end) return setMissing(true);
-        const qs = new URLSearchParams({ agency, start, end });
+        const qs = new URLSearchParams(agency.startsWith("c:") ? { city: agency.slice(2), start, end } : { agency, start, end });
         if (startTime) qs.set("startTime", startTime);
         if (endTime) qs.set("endTime", endTime);
         router.push(`/reservation?${qs.toString()}#results`);
@@ -63,8 +65,13 @@ export function HeroSearch({ agencies, locale, initial = {}, compact = false }: 
                 ))}
               </optgroup>
             ))}
+            <optgroup label={t("searchAllCities")}>
+              {MOROCCO_CITIES.map((c) => (
+                <option key={c} value={`c:${c}`}>{c}</option>
+              ))}
+            </optgroup>
           </select>
-          {chosen && <span className="truncate text-xs text-ink-3">{chosen.address}</span>}
+          {chosen ? <span className="truncate text-xs text-ink-3">{chosen.address}</span> : agency.startsWith("c:") ? <span className="truncate text-xs text-ink-3">{t("searchDelivery")}</span> : null}
         </span>
       </label>
       <div className={cell}>

@@ -14,6 +14,7 @@ export const CONTRACT_VARIABLES = {
     "client_email",
     "client_city",
     "client_birth_date",
+    "client_id_number",
     "client_license_number",
     "client_license_expires_on",
   ],
@@ -77,6 +78,7 @@ export const SAMPLE_VALUES: Partial<Record<ContractVariable, string>> = {
   client_email: "youssef@example.com",
   client_city: "Rabat",
   client_birth_date: "12/04/1990",
+  client_id_number: "AB123456",
   client_license_number: "AB123456",
   client_license_expires_on: "30/06/2031",
   car_brand: "Dacia",
@@ -127,6 +129,7 @@ export const DEFAULT_CONTRACT_BODY = `<h2>1. Le locataire</h2>
   <tr><th>Nom et prénom</th><td>{client_civility} {client_last_name} {client_first_name}</td><th>Téléphone</th><td>{client_phone}</td></tr>
   <tr><th>Email</th><td>{client_email}</td><th>Ville</th><td>{client_city}</td></tr>
   <tr><th>Date de naissance</th><td>{client_birth_date}</td><th>Permis n°</th><td>{client_license_number} (valable jusqu'au {client_license_expires_on})</td></tr>
+  <tr><th>CIN n°</th><td colspan="3">{client_id_number}</td></tr>
 </table>
 
 <h2>2. Le véhicule</h2>

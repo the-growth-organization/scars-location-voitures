@@ -256,9 +256,12 @@ export async function sendTemplate(key: TemplateKey, recipients: { to: string | 
     // Chaque destinataire reçoit le modèle de sa langue.
     const locale: Locale = isLocale(r.locale ?? "") ? (r.locale as Locale) : "fr";
     const tpl = await getTemplate(key, locale);
-    const vars = { site: "Dizy Cars", ...r.vars };
+    const vars: Record<string, string> = { site: "Dizy Cars", ...r.vars };
     const kind: EmailKind = key === "marketing_promotion" ? "marketing" : key;
-    const res = await deliver(kind, r.to, fillTemplate(tpl.subject, vars, { html: false }), brandedEmail(fillTemplate(tpl.html, vars, { html: true }), locale)).catch((e) => {
+    let body = fillTemplate(tpl.html, vars, { html: true });
+    // Modèle personnalisé sans le lien de la réservation : le bouton est ajouté à la fin (toujours un accès direct).
+    if (vars.bouton_reservation && !tpl.html.includes("{bouton_reservation}") && !tpl.html.includes("{lien_reservation}")) body += `<p style="margin:20px 0 0">${vars.bouton_reservation}</p>`;
+    const res = await deliver(kind, r.to, fillTemplate(tpl.subject, vars, { html: false }), brandedEmail(body, locale)).catch((e) => {
       console.error(`[email] modèle ${key} vers ${r.to}`, e);
       return { skipped: false as const, error: e };
     });

@@ -1,12 +1,13 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, UserRoundCheck } from "lucide-react";
+import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, UserRoundCheck, BellRing, MessagesSquare } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { intlLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
+import { chatInbox } from "@/server/actions/chat";
 import { alerts, markAlertsSeen, markNotificationsSeen, notifications, teamPresence, onlineClients, type AlertItem, type NotificationItem, type OnlineClient, type TeamMember } from "@/server/actions/header";
 
 /** Recharge les données toutes les minutes, et au retour sur l'onglet. */
@@ -52,6 +53,22 @@ function ago(iso: string, locale: string) {
 }
 
 /** Équipe : administrateur et gestionnaires, point vert = connecté, gris = déconnecté. */
+/** Messagerie : lien vers les conversations, avec le nombre de messages non lus. */
+function MessagesLink({ base }: { base: string }) {
+  const t = useTranslations("Chat");
+  const load = useCallback(async () => {
+    const r = await chatInbox();
+    return r.ok ? r.data!.unread : null;
+  }, []);
+  const [unread] = usePolling(load, 20_000);
+  return (
+    <Link href={`${base}/messages`} className={trigger} aria-label={t("unreadCount", { count: unread ?? 0 })} title={t("title")}>
+      <MessagesSquare />
+      <Count n={unread ?? 0} tone="danger" />
+    </Link>
+  );
+}
+
 function TeamMenu({ base }: { base: string }) {
   const t = useTranslations("HeaderPanels");
   const locale = useLocale();
@@ -246,6 +263,7 @@ const A_ICON: Record<AlertItem["kind"], React.ReactNode> = {
   oil_change: <Droplets className="text-danger" />,
   vignette: <Stamp className="text-danger" />,
   technical_inspection: <ClipboardList className="text-danger" />,
+  reminder: <BellRing className="text-majorelle" />,
 };
 
 /** Alertes : voitures disponibles, en réparation, et échéances (assurance, vidange, vignette, visite technique). */
@@ -314,7 +332,7 @@ function AlertsMenu({ base }: { base: string }) {
                 <Link href={a.href} onClick={() => markRead([a.key])} className={cn("flex items-start gap-3 rounded-xl px-2.5 py-2.5 outline-none data-[highlighted]:bg-chalk", a.unread && "bg-majorelle-soft/40")}>
                   <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-mist [&_svg]:size-4">{A_ICON[a.kind]}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-ink">{a.car} <span className="font-normal text-ink-3" dir="ltr">· {a.plate}</span></span>
+                    <span className="block truncate text-[13px] font-semibold text-ink">{a.car}{a.plate ? <span className="font-normal text-ink-3" dir={a.kind === "reminder" ? undefined : "ltr"}> · {a.plate}</span> : null}</span>
                     <span className={cn("block text-xs", (a.days ?? 1) < 0 || (a.km ?? 1) < 0 ? "font-semibold text-danger" : "text-ink-3")}>{detail(a)}</span>
                   </span>
                 </Link>
@@ -334,6 +352,7 @@ export function HeaderPanels({ base }: { base: "/admin" | "/manager" }) {
     <>
       <AlertsMenu base={base} />
       <NotificationsMenu />
+      <MessagesLink base={base} />
       <TeamMenu base={base} />
       <ClientsMenu base={base} />
     </>

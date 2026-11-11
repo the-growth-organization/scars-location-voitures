@@ -1166,3 +1166,78 @@ export type AppointmentKind = (typeof appointmentKindEnum.enumValues)[number];
 export type AppointmentStatus = (typeof appointmentStatusEnum.enumValues)[number];
 export type DealSource = (typeof dealSourceEnum.enumValues)[number];
 export type Promotion = typeof promotions.$inferSelect;
+
+/**
+ * Rappels personnalisés (Administration → Alertes) : un titre, une date, un rappel X jours avant,
+ * et une suppression automatique Y jours après la date. Ils s'affichent dans la cloche des alertes.
+ */
+export const reminders = pgTable(
+  "reminders",
+  {
+    id: serial("id").primaryKey(),
+    title: varchar("title", { length: 160 }).notNull(),
+    note: text("note"),
+    dueDate: date("due_date", { mode: "string" }).notNull(),
+    /** Affiché à partir de X jours avant la date */
+    remindDays: integer("remind_days").notNull().default(7),
+    /** Retiré automatiquement Y jours après la date */
+    autoDeleteDays: integer("auto_delete_days").notNull().default(7),
+    /** all = toute l'équipe ; admins = administrateurs seulement */
+    audience: varchar("audience", { length: 10 }).notNull().default("all"),
+    createdBy: uuid("created_by").references(() => users.id),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
+  },
+  (t) => [index("reminders_due_idx").on(t.dueDate)],
+);
+
+/**
+ * Messagerie : une conversation par client (le client et toute l'équipe habilitée : administrateurs
+ * et responsables d'agence) et des conversations privées entre membres de l'équipe.
+ */
+export const chatConversations = pgTable(
+  "chat_conversations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** client = conversation d'un client avec l'agence ; staff = conversation entre membres de l'équipe */
+    kind: varchar("kind", { length: 10 }).notNull(),
+    /** Conversation client : le client (une seule conversation par client) */
+    clientId: uuid("client_id").references(() => users.id),
+    /** Conversation équipe : clé « idA:idB » (ids triés) pour retrouver la conversation de deux personnes */
+    pairKey: varchar("pair_key", { length: 80 }),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("chat_conv_client_uq").on(t.clientId), uniqueIndex("chat_conv_pair_uq").on(t.pairKey), index("chat_conv_last_idx").on(t.lastMessageAt)],
+);
+
+export const chatMessages = pgTable(
+  "chat_messages",
+  {
+    id: serial("id").primaryKey(),
+    conversationId: uuid("conversation_id")
+      .notNull()
+      .references(() => chatConversations.id),
+    senderId: uuid("sender_id")
+      .notNull()
+      .references(() => users.id),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("chat_msg_conv_idx").on(t.conversationId, t.id)],
+);
+
+/** Dernière lecture de chaque personne dans chaque conversation (messages non lus). */
+export const chatReads = pgTable(
+  "chat_reads",
+  {
+    conversationId: uuid("conversation_id")
+      .notNull()
+      .references(() => chatConversations.id),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id),
+    lastReadId: integer("last_read_id").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.conversationId, t.userId] })],
+);

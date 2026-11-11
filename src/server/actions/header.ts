@@ -159,7 +159,7 @@ export async function markAlertsSeen(keys: string[]): Promise<ActionResult> {
   }
 }
 
-export type AlertKind = "available" | "repair" | "insurance" | "oil_change" | "vignette" | "technical_inspection";
+export type AlertKind = "available" | "repair" | "insurance" | "oil_change" | "vignette" | "technical_inspection" | "reminder";
 export type AlertItem = { unread: boolean; key: string; kind: AlertKind; car: string; plate: string; href: string; date: string | null; days: number | null; km: number | null };
 
 /**
@@ -197,7 +197,14 @@ export async function alerts(): Promise<ActionResult<{ items: AlertItem[]; setti
            OR (l.kind = 'vignette' AND l.valid_until <= current_date + ${cfg.vignetteDays}::int)
            OR (l.kind = 'technical_inspection' AND l.valid_until <= current_date + ${cfg.inspectionDays}::int)
            OR (l.kind = 'oil_change' AND (l.valid_until <= current_date + ${cfg.oilDays}::int OR (l.next_mileage IS NOT NULL AND l.next_mileage - c.mileage <= ${cfg.oilKm}::int)))`);
-    const tabFor: Record<AlertKind, string> = { available: "calendar", repair: "infos", insurance: "insurance", oil_change: "oil_change", vignette: "vignette", technical_inspection: "technical_inspection" };
+    const tabFor: Record<AlertKind, string> = { available: "calendar", repair: "infos", insurance: "insurance", oil_change: "oil_change", vignette: "vignette", technical_inspection: "technical_inspection", reminder: "" };
+    // Rappels personnalisés : visibles X jours avant leur date, retirés Y jours après.
+    const rem = await db.execute<{ id: number; title: string; note: string | null; due: string }>(sql`
+      SELECT id, title, note, due_date::text AS due FROM reminders
+      WHERE deleted_at IS NULL
+        AND current_date >= due_date - remind_days
+        AND current_date <= due_date + auto_delete_days
+        AND (audience = 'all' OR ${user.role} = 'admin')`);
     const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
     const items = res.rows
       .map((r) => ({
@@ -210,6 +217,18 @@ export async function alerts(): Promise<ActionResult<{ items: AlertItem[]; setti
         days: r.date && !["repair", "available"].includes(r.kind) ? Math.round((new Date(r.date).getTime() - today) / 86_400_000) : null,
         km: r.km == null ? null : Number(r.km),
       }))
+      .concat(
+        rem.rows.map((r) => ({
+          key: `reminder-${r.id}-${r.due}`,
+          kind: "reminder" as const,
+          car: r.title,
+          plate: r.note ?? "",
+          href: user.role === "admin" ? `/admin/alerts#reminders` : `${base}`,
+          date: r.due,
+          days: Math.round((new Date(r.due).getTime() - today) / 86_400_000),
+          km: null,
+        })),
+      )
       .map((a) => ({ ...a, unread: !seen.has(a.key) }))
       // Les plus urgentes d'abord : échéances dépassées, puis les plus proches.
       .sort((a, b) => (a.days ?? 9999) - (b.days ?? 9999));

@@ -9,7 +9,7 @@ import { ContractSignatures } from "@/features/reservations/contract-signatures"
 import { InspectionsAnnex } from "@/features/reservations/inspections-annex";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { reservations } from "@/db/schema";
+import { clientProfiles, reservations } from "@/db/schema";
 import { documentViewUrl } from "@/server/uploads";
 
 /** Contrat de location d'une réservation, prêt à imprimer ou à enregistrer en PDF. */
@@ -40,6 +40,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
     .select({
       status: reservations.status,
       first: reservations.driverFirstName,
+      clientId: reservations.clientId,
       last: reservations.driverLastName,
       contractClientSignature: reservations.contractClientSignature,
       contractClientSignedName: reservations.contractClientSignedName,
@@ -77,6 +78,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
           reservationId={id}
           canSign={sig.canSign}
           signer={isClient ? "client" : "agency"}
+          cin={r ? ((await db.select({ cin: clientProfiles.idCardNumber }).from(clientProfiles).where(eq(clientProfiles.userId, r.clientId)).limit(1))[0]?.cin ?? "") : ""}
           defaults={{ client: sig.clientName, agency: user.name ?? "" }}
           client={{ url: sig.clientUrl, name: sig.r?.contractClientSignedName ?? null, at: sig.r?.contractClientSignedAt?.toISOString() ?? null }}
           agency={{ url: sig.agencyUrl, name: sig.r?.contractAgencySignedName ?? null, at: sig.r?.contractAgencySignedAt?.toISOString() ?? null }}

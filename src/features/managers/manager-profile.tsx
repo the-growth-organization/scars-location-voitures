@@ -261,6 +261,7 @@ async function exportRow(m: ManagerDetail) {
   const [counts, fleet] = await Promise.all([managerRentalCounts(m.userId), listFleet()]);
   return {
     id: m.id,
+    userId: m.userId,
     civility: m.civility,
     lastName: m.lastName,
     firstName: m.firstName,

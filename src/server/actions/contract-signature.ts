@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
-import { auditLogs, reservations } from "@/db/schema";
+import { auditLogs, clientProfiles, reservations } from "@/db/schema";
 import { assertReservationInScope } from "@/server/agency-scope";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { verifyUpload } from "@/server/uploads";
@@ -15,6 +15,8 @@ const inputSchema = z.object({
   who: z.enum(["client", "agency"]),
   name: z.string().trim().min(2, "required").max(160),
   publicId: z.string().min(1).max(300),
+  /** N° de CIN du client (obligatoire sur le contrat) : saisi au moment de signer s'il manque */
+  idCardNumber: z.string().trim().min(4, "required").max(64).optional(),
 });
 
 /**
@@ -40,6 +42,12 @@ export async function signContract(input: unknown): Promise<ActionResult> {
     if (staff.role === "client" && (r.clientId !== staff.id || p.data.who !== "client" || !["confirmed", "ongoing", "completed"].includes(r.status))) return { ok: false, error: "forbidden" };
     if (r.status === "rejected" || r.status === "cancelled") return { ok: false, error: "invalid_status" };
     if ((p.data.who === "client" ? r.client : r.agency) !== null) return { ok: false, error: "already_signed" };
+    // N° de CIN obligatoire sur le contrat : enregistré sur la fiche du client avant sa signature.
+    if (p.data.who === "client") {
+      const [prof] = await db.select({ cin: clientProfiles.idCardNumber }).from(clientProfiles).where(eq(clientProfiles.userId, r.clientId)).limit(1);
+      if (p.data.idCardNumber) await db.update(clientProfiles).set({ idCardNumber: p.data.idCardNumber, updatedAt: new Date() }).where(eq(clientProfiles.userId, r.clientId));
+      else if (!prof?.cin) return { ok: false, error: "cin_required" };
+    }
     let file: Awaited<ReturnType<typeof verifyUpload>>;
     try {
       file = await verifyUpload(p.data.publicId, "document", "image");
