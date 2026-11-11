@@ -3,8 +3,10 @@
 import { and, desc, eq, gt, isNull, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { chatConversations, chatMessages, chatReads, managerAgencies, managers, users } from "@/db/schema";
+import { chatConversations, chatMessages, chatReads, users } from "@/db/schema";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
+import { canAccessConversation, isClientDesk, type ChatMe } from "@/server/chat-access";
+import { verifyUpload } from "@/server/uploads";
 
 /**
  * Messagerie.
@@ -13,41 +15,37 @@ import { assertRole, toActionError, type ActionResult } from "@/server/guards";
  * - Conversation d'équipe : deux membres de l'équipe (ouverte depuis la liste des gestionnaires).
  * Rafraîchissement par interrogation régulière (quelques secondes), lecture suivie par personne.
  */
-type Me = { id: string; role: "admin" | "manager" | "client" };
-
-async function isClientDesk(me: Me) {
-  if (me.role === "admin") return true;
-  if (me.role !== "manager") return false;
-  const [r] = await db
-    .select({ n: sql<number>`count(*)::int` })
-    .from(managerAgencies)
-    .innerJoin(managers, eq(managers.id, managerAgencies.managerId))
-    .where(and(eq(managers.userId, me.id), eq(managerAgencies.isResponsible, true)));
-  return (r?.n ?? 0) > 0;
-}
-
-async function canAccess(me: Me, conv: typeof chatConversations.$inferSelect) {
-  if (conv.kind === "client") return me.role === "client" ? conv.clientId === me.id : await isClientDesk(me);
-  return me.role !== "client" && Boolean(conv.pairKey?.split(":").includes(me.id));
-}
+type Me = ChatMe;
 
 async function loadConv(me: Me, id: string) {
   const [conv] = await db.select().from(chatConversations).where(eq(chatConversations.id, id)).limit(1);
-  if (!conv || !(await canAccess(me, conv))) throw Object.assign(new Error("forbidden"), { code: "forbidden" });
+  if (!conv || !(await canAccessConversation(me, conv))) throw Object.assign(new Error("forbidden"), { code: "forbidden" });
   return conv;
 }
 
-export type ChatMessage = { id: number; mine: boolean; sender: string; staff: boolean; body: string; at: string };
+/** file : pièce jointe, téléchargée par /api/chat-file/<id> (accès vérifié). */
+export type ChatMessage = { id: number; mine: boolean; sender: string; staff: boolean; body: string; at: string; file: { name: string; size: number | null; url: string } | null };
 
 async function messagesOf(me: Me, convId: string, afterId: number) {
+  // Historique effacé par cette personne : seuls les messages suivants s'affichent pour elle.
+  const [read] = await db.select({ cleared: chatReads.clearedId }).from(chatReads).where(and(eq(chatReads.conversationId, convId), eq(chatReads.userId, me.id))).limit(1);
+  const from = Math.max(afterId, read?.cleared ?? 0);
   const rows = await db
-    .select({ id: chatMessages.id, senderId: chatMessages.senderId, body: chatMessages.body, at: chatMessages.createdAt, name: users.name, role: users.role })
+    .select({ id: chatMessages.id, senderId: chatMessages.senderId, body: chatMessages.body, at: chatMessages.createdAt, name: users.name, role: users.role, fileId: chatMessages.fileId, fileName: chatMessages.fileName, fileSize: chatMessages.fileSize })
     .from(chatMessages)
     .innerJoin(users, eq(users.id, chatMessages.senderId))
-    .where(and(eq(chatMessages.conversationId, convId), gt(chatMessages.id, afterId)))
+    .where(and(eq(chatMessages.conversationId, convId), gt(chatMessages.id, from)))
     .orderBy(desc(chatMessages.id))
     .limit(200);
-  const list = rows.reverse().map((m) => ({ id: m.id, mine: m.senderId === me.id, sender: m.name ?? "", staff: m.role !== "client", body: m.body, at: m.at.toISOString() }));
+  const list: ChatMessage[] = rows.reverse().map((m) => ({
+    id: m.id,
+    mine: m.senderId === me.id,
+    sender: m.name ?? "",
+    staff: m.role !== "client",
+    body: m.body,
+    at: m.at.toISOString(),
+    file: m.fileId ? { name: m.fileName ?? "document", size: m.fileSize, url: `/api/chat-file/${m.id}` } : null,
+  }));
   // Lu jusqu'au dernier message affiché.
   const last = list.at(-1)?.id;
   if (last)
@@ -70,21 +68,37 @@ export async function myClientChat(afterId = 0): Promise<ActionResult<{ id: stri
   }
 }
 
-const bodySchema = z.string().trim().min(1).max(4000);
+const bodySchema = z.string().trim().max(4000);
+const fileSchema = z.object({ publicId: z.string().min(1).max(300), name: z.string().trim().min(1).max(255), resourceType: z.enum(["image", "raw"]) }).optional();
+export type ChatAttachment = z.infer<typeof fileSchema>;
 
-/** Envoi d'un message. Le client sans conversation en crée une ; l'équipe écrit dans une conversation existante. */
-export async function sendChat(conversationId: string | null, body: string): Promise<ActionResult<{ id: string }>> {
+/**
+ * Envoi d'un message, avec ou sans document joint (image ou PDF déjà envoyé en privé).
+ * Le client sans conversation en crée une ; l'équipe écrit dans une conversation existante.
+ */
+export async function sendChat(conversationId: string | null, body: string, attachment?: ChatAttachment): Promise<ActionResult<{ id: string }>> {
   try {
     const me = (await assertRole(["client", "admin", "manager"])) as Me;
     const text = bodySchema.safeParse(body);
-    if (!text.success) return { ok: false, error: "validation" };
+    const att = fileSchema.safeParse(attachment);
+    if (!text.success || !att.success || (!text.data && !att.data)) return { ok: false, error: "validation" };
+    let file: { fileId: string; fileName: string; fileSize: number; fileType: string; fileFormat: string | null } | null = null;
+    if (att.data) {
+      try {
+        const v = await verifyUpload(att.data.publicId, "document", att.data.resourceType);
+        file = { fileId: v.publicId, fileName: att.data.name.replace(/[\\/\r\n]/g, "_"), fileSize: v.bytes, fileType: att.data.resourceType, fileFormat: v.format };
+      } catch (e) {
+        console.error("[chat] pièce jointe introuvable", e);
+        return { ok: false, error: "upload_failed" };
+      }
+    }
     let convId = conversationId;
     if (!convId) {
       if (me.role !== "client") return { ok: false, error: "validation" };
       const [c] = await db.insert(chatConversations).values({ kind: "client", clientId: me.id }).onConflictDoNothing().returning({ id: chatConversations.id });
       convId = c?.id ?? (await db.select({ id: chatConversations.id }).from(chatConversations).where(eq(chatConversations.clientId, me.id)).limit(1))[0].id;
     } else await loadConv(me, convId);
-    const [m] = await db.insert(chatMessages).values({ conversationId: convId, senderId: me.id, body: text.data }).returning({ id: chatMessages.id });
+    const [m] = await db.insert(chatMessages).values({ conversationId: convId, senderId: me.id, body: text.data, ...(file ?? {}) }).returning({ id: chatMessages.id });
     await db.update(chatConversations).set({ lastMessageAt: new Date() }).where(eq(chatConversations.id, convId));
     await db
       .insert(chatReads)
@@ -118,7 +132,7 @@ export async function chatInbox(): Promise<ActionResult<{ items: InboxItem[]; un
       SELECT c.id, c.kind, c.client_id, c.pair_key, c.last_message_at AS last_at,
              CASE WHEN c.kind = 'client' THEN coalesce(nullif(trim(coalesce(cp.first_name,'') || ' ' || coalesce(cp.last_name,'')), ''), cu.name) ELSE ou.name END AS title,
              CASE WHEN c.kind = 'client' THEN cu.phone ELSE ou.email END AS phone,
-             (SELECT m.body FROM chat_messages m WHERE m.conversation_id = c.id ORDER BY m.id DESC LIMIT 1) AS last,
+             (SELECT coalesce(nullif(m.body, ''), '📎 ' || m.file_name) FROM chat_messages m WHERE m.conversation_id = c.id ORDER BY m.id DESC LIMIT 1) AS last,
              (SELECT count(*)::int FROM chat_messages m WHERE m.conversation_id = c.id AND m.sender_id <> ${me.id}
                 AND m.id > coalesce((SELECT r.last_read_id FROM chat_reads r WHERE r.conversation_id = c.id AND r.user_id = ${me.id}), 0)) AS unread,
              CASE WHEN c.kind = 'staff' THEN ou.id END AS other_id
@@ -179,14 +193,36 @@ export async function openClientChat(clientId: string): Promise<ActionResult<{ i
 }
 
 /** Nombre de messages non lus du client connecté (bulle du site). */
-export async function myClientUnread(): Promise<ActionResult<{ unread: number }>> {
+export async function myClientUnread(): Promise<ActionResult<{ unread: number; lastId: number; last: string }>> {
   try {
     const me = (await assertRole(["client"])) as Me;
-    const [r] = await db.execute<{ n: number }>(sql`
-      SELECT count(*)::int AS n FROM chat_messages m JOIN chat_conversations c ON c.id = m.conversation_id
+    const [r] = await db.execute<{ n: number; last_id: number | null; last: string | null }>(sql`
+      SELECT count(*)::int AS n, max(m.id) AS last_id,
+             (array_agg(coalesce(nullif(m.body, ''), '📎 ' || m.file_name) ORDER BY m.id DESC))[1] AS last
+      FROM chat_messages m JOIN chat_conversations c ON c.id = m.conversation_id
       WHERE c.client_id = ${me.id} AND m.sender_id <> ${me.id}
         AND m.id > coalesce((SELECT r.last_read_id FROM chat_reads r WHERE r.conversation_id = c.id AND r.user_id = ${me.id}), 0)`).then((x) => x.rows);
-    return { ok: true, data: { unread: Number(r?.n ?? 0) } };
+    return { ok: true, data: { unread: Number(r?.n ?? 0), lastId: Number(r?.last_id ?? 0), last: r?.last ?? "" } };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/** Efface l'historique d'une conversation pour soi (les autres participants gardent le leur). */
+export async function clearChat(conversationId: string | null): Promise<ActionResult> {
+  try {
+    const me = (await assertRole(["client", "admin", "manager"])) as Me;
+    let convId = conversationId;
+    if (!convId && me.role === "client") convId = (await db.select({ id: chatConversations.id }).from(chatConversations).where(eq(chatConversations.clientId, me.id)).limit(1))[0]?.id ?? null;
+    if (!convId) return { ok: true };
+    await loadConv(me, convId);
+    const [last] = await db.select({ id: sql<number>`coalesce(max(${chatMessages.id}), 0)::int` }).from(chatMessages).where(eq(chatMessages.conversationId, convId));
+    const upTo = last?.id ?? 0;
+    await db
+      .insert(chatReads)
+      .values({ conversationId: convId, userId: me.id, lastReadId: upTo, clearedId: upTo })
+      .onConflictDoUpdate({ target: [chatReads.conversationId, chatReads.userId], set: { clearedId: upTo, lastReadId: sql`GREATEST(${chatReads.lastReadId}, ${upTo})` } });
+    return { ok: true };
   } catch (err) {
     return toActionError(err);
   }

@@ -210,10 +210,16 @@ Dans **Parc automobile**, **Calendrier** montre l'état des voitures jour par jo
     title: "Les réservations",
     body: `Une réservation passe par les étapes **en attente → confirmée → en cours → terminée**. Elle peut aussi être **refusée** ou **annulée**.
 
+### Étapes numérotées
+En haut de chaque réservation, les étapes s'affichent à l'horizontale, avec ce qu'il reste à faire :
+- Équipe : **1 Demande reçue → 2 Validation → 3 Contrat et documents → 4 Remise des clés → 5 Retour et clôture**.
+- Client : **1 Demande envoyée → 2 Confirmation de l'agence → 3 Contrat et documents → 4 Prise de la voiture → 5 Restitution**.
+Une étape sautée (par exemple clés remises sans contrat signé) est signalée en orange.
+
 ### Créer une réservation pour un client
 **Nouvelle réservation** (en haut de la liste) : un client existant (recherche par nom, téléphone ou email) ou un nouveau client (civilité, nom, prénom, ville, téléphone, WhatsApp s'il est différent, email facultatif), la voiture, l'agence de départ (celle de la voiture par défaut) ou une ville de livraison, le lieu de retour s'il est différent, les dates et heures, les suppléments et, si besoin, un autre conducteur. La réservation commence **en attente**, comme celles du site.
 - Client avec un **email** : il reçoit la réservation et, s'il n'a pas encore de mot de passe, le lien pour le choisir, qui ouvre ensuite sa réservation.
-- Client **sans email** : sur la fiche de la réservation, **Lien d'accès** ouvre WhatsApp avec son lien personnel ; après confirmation, **Contrat à signer** lui envoie le lien de son contrat.
+- Client **sans email** : s'il a WhatsApp, il reçoit automatiquement chaque étape par WhatsApp, sinon par SMS (Twilio configuré). Les boutons **Lien d'accès** et **Contrat à signer** de la fiche restent disponibles pour un envoi manuel.
 
 ### Lien d'accès WhatsApp
 Pour un client sans email (ou qui a oublié son mot de passe) : **Lien d'accès** prépare un message WhatsApp avec un lien personnel, **valable 48 heures et une seule fois**. Le client choisit son mot de passe, est connecté et arrive sur sa réservation (ou sur son contrat). Il se connecte ensuite avec son téléphone et ce mot de passe.
@@ -398,7 +404,36 @@ Le client connecté a une bulle de discussion en bas à droite du site. Ses mess
 ### Dans l'équipe
 Dans la liste des gestionnaires, la bulle de chaque ligne ouvre une conversation privée avec cette personne.
 
-Les messages s'actualisent tout seuls toutes les quelques secondes ; Entrée envoie, Maj+Entrée passe à la ligne.`,
+Les messages s'actualisent tout seuls toutes les quelques secondes ; Entrée envoie, Maj+Entrée passe à la ligne.
+
+### Onglet Discussion
+La fiche d'un gestionnaire, d'un client et votre propre profil ont un onglet **Discussion** : l'historique est gardé. **Effacer l'historique** l'efface pour vous seulement (l'autre personne garde le sien). Le client retrouve la même conversation dans son espace, onglet **Messages**.
+
+### Documents
+Le trombone joint une photo ou un PDF (10 Mo au plus). Le document apparaît comme un lien : un clic le télécharge. Seuls les participants de la conversation peuvent l'ouvrir.
+
+### Notifications du navigateur
+Dans le panneau des notifications ou des alertes, **Activer** demande une seule fois l'autorisation du navigateur. Ensuite, chaque nouvelle notification, alerte ou nouveau message s'affiche aussi dans le système, même si l'onglet est en arrière-plan. Le client peut faire de même depuis sa bulle de discussion.`,
+  },
+  {
+    id: "emails-menu",
+    title: "Emails : communication, journal, modèles",
+    body: `Le menu **Emails** a trois sous-menus.
+
+### Communication par emails
+Choisissez les destinataires par filtres (clients : ville, jours loués, recherche ; gestionnaires pour l'administrateur), décochez ceux à exclure, puis :
+- **Email** : un objet et un message libres ; {prenom} et {nom} sont remplacés pour chaque destinataire.
+- **Promotion** (clients) : un code de réduction, comme avant.
+Les **Emails envoyés** et les **Campagnes envoyées** sont listés en dessous.
+
+### Journal des envois (administrateur)
+Tous les emails, SMS et WhatsApp envoyés, avec la raison d'un échec.
+
+### Modèles d'emails (administrateur)
+Configuration d'envoi, emails automatiques activés et texte de chaque modèle.
+
+### SMS et WhatsApp automatiques
+Un client **sans email** reçoit les étapes de sa réservation (demande reçue, confirmation avec lien de signature, refus, annulation, contrat co-signé) **sans que personne clique** : par WhatsApp s'il a un numéro WhatsApp, sinon par SMS. Il faut configurer Twilio (voir le Journal des envois). Les liens envoyés par email, WhatsApp et SMS sont raccourcis par TinyURL, sauf les liens personnels (mot de passe, accès), qui restent entiers pour rester secrets.`,
   },
   {
     id: "backup",

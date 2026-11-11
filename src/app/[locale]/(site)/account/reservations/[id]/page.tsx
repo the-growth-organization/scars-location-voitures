@@ -13,6 +13,8 @@ import { formatDate, formatDateTime, formatMoney, todayISO } from "@/lib/utils";
 import { getBookingSettings } from "@/server/app-settings";
 import { latestClientDocuments } from "@/server/queries/client-documents";
 import { RecapActions, ClientDocuments } from "@/features/account/recap-actions";
+import { ReservationSteps } from "@/features/reservations/reservation-steps";
+import { CLIENT_DOC_KINDS } from "@/server/queries/client-documents";
 
 /** Récapitulatif d'une réservation côté client : détails, impression ou PDF, annulation, prolongation, pièces. */
 export default async function ClientReservationPage({ params, searchParams }: PageProps<"/[locale]/account/reservations/[id]">) {
@@ -69,6 +71,14 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
           <p>{t("extensionPending", { date: formatDate(pendingExt.requestedEndDate, locale), hours: booking.responseHours })}</p>
         </div>
       )}
+
+      <div className="mt-5">
+        <ReservationSteps
+          side="client"
+          locale={locale}
+          data={{ status: r.status, createdAt: r.createdAt, confirmedAt: r.confirmedAt, cancelledAt: r.cancelledAt, clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature), docsComplete: CLIENT_DOC_KINDS.every((k) => docs[k]), pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }}
+        />
+      </div>
 
       <article id="recap" className="mt-5 overflow-hidden rounded-[22px] border border-mist bg-paper">
         <div className="grid gap-5 p-6 sm:grid-cols-[200px_1fr]">

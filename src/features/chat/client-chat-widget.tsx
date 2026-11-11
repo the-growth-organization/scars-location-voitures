@@ -1,25 +1,37 @@
 "use client";
 
 import { MessageCircle, X } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { myClientChat, myClientUnread, sendChat } from "@/server/actions/chat";
+import { useLocale, useTranslations } from "next-intl";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useBrowserNotify, useNotifyPermission, type BrowserNote } from "@/lib/browser-notify";
+import { clearChat, myClientChat, myClientUnread, sendChat, type ChatAttachment } from "@/server/actions/chat";
 import { ChatThread } from "./chat-thread";
 
 /** Bulle de discussion du client connecté : il écrit à l'agence, l'équipe lui répond ici. */
 export function ClientChatWidget() {
   const t = useTranslations("Chat");
   const [open, setOpen] = useState(false);
+  const locale = useLocale();
   const [unread, setUnread] = useState(0);
+  const [latest, setLatest] = useState<{ id: number; text: string } | null>(null);
+  const [perm, ask] = useNotifyPermission();
   const conv = useRef<string | null>(null);
 
   useEffect(() => {
     if (open) return;
-    const tick = () => myClientUnread().then((r) => r.ok && setUnread(r.data!.unread));
+    const tick = () =>
+      myClientUnread().then((r) => {
+        if (!r.ok) return;
+        setUnread(r.data!.unread);
+        setLatest(r.data!.unread ? { id: r.data!.lastId, text: r.data!.last } : null);
+      });
     tick();
-    const id = setInterval(() => document.visibilityState === "visible" && tick(), 30_000);
+    // Continue en arrière-plan : la réponse de l'agence s'affiche en notification du navigateur.
+    const id = setInterval(tick, 30_000);
     return () => clearInterval(id);
   }, [open]);
+  const notes = useMemo<BrowserNote[] | null>(() => (latest ? [{ key: `cc-${latest.id}`, title: t("clientTitle"), body: latest.text, href: "/account?tab=messages" }] : []), [latest, t]);
+  useBrowserNotify(notes, "client-chat", locale);
 
   const load = useCallback(async (afterId: number) => {
     const r = await myClientChat(afterId);
@@ -28,8 +40,8 @@ export function ClientChatWidget() {
     setUnread(0);
     return r.data!.messages;
   }, []);
-  const send = useCallback(async (body: string) => {
-    const r = await sendChat(conv.current, body);
+  const send = useCallback(async (body: string, file?: ChatAttachment) => {
+    const r = await sendChat(conv.current, body, file);
     if (r.ok) conv.current = r.data!.id;
     return r.ok;
   }, []);
@@ -47,7 +59,12 @@ export function ClientChatWidget() {
               <X className="size-4" />
             </button>
           </div>
-          <ChatThread className="flex-1" load={load} send={send} emptyLabel={t("clientEmpty")} />
+          {perm === "default" && (
+            <button type="button" onClick={() => void ask()} className="border-b border-mist bg-majorelle-soft/50 px-4 py-2 text-start text-xs font-semibold text-majorelle hover:bg-majorelle-soft">
+              {t("enablePush")}
+            </button>
+          )}
+          <ChatThread className="flex-1" load={load} send={send} clear={async () => (await clearChat(conv.current)).ok} emptyLabel={t("clientEmpty")} />
         </div>
       )}
       <button

@@ -183,6 +183,13 @@
       "when": 1794399301926,
       "tag": "0025_reminders_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1794400852913,
+      "tag": "0026_chat_files_messaging",
+      "breakpoints": true
     }
   ]
 }

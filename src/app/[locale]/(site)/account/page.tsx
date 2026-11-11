@@ -1,5 +1,6 @@
 import { desc, eq } from "drizzle-orm";
-import { CalendarDays, ChevronRight, FileBadge, History, IdCard, MapPin } from "lucide-react";
+import { CalendarDays, ChevronRight, FileBadge, History, IdCard, MapPin, MessagesSquare } from "lucide-react";
+import { ChatPanel } from "@/features/chat/chat-panel";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db } from "@/db";
 import { reservations, users } from "@/db/schema";
@@ -14,14 +15,14 @@ import { SelfProfilePage } from "@/features/profile/self-profile-page";
 import { ClientDocuments } from "@/features/account/recap-actions";
 import { latestClientDocuments } from "@/server/queries/client-documents";
 
-type Tab = "infos" | "reservations" | "documents" | "history";
+type Tab = "infos" | "reservations" | "documents" | "history" | "messages";
 
 /** Espace client, comme la fiche d'un gestionnaire : Informations, Réservations (toutes ses locations) et Historique. */
 export default async function AccountPage({ params, searchParams }: PageProps<"/[locale]/account">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
-  const tab: Tab = sp.tab === "infos" || sp.tab === "history" || sp.tab === "documents" ? sp.tab : "reservations";
+  const tab: Tab = sp.tab === "infos" || sp.tab === "history" || sp.tab === "documents" || sp.tab === "messages" ? sp.tab : "reservations";
   const user = await requireRole(["client"], "/account");
   const [t, ts, [me]] = await Promise.all([
     getTranslations("Account"),
@@ -33,10 +34,14 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
     { id: "reservations", label: t("tabReservations"), Icon: CalendarDays },
     { id: "documents", label: t("tabDocuments"), Icon: FileBadge },
     { id: "history", label: t("tabHistory"), Icon: History },
+    { id: "messages", label: t("tabMessages"), Icon: MessagesSquare },
   ];
 
   let body: React.ReactNode;
-  if (tab === "infos") {
+  if (tab === "messages") {
+    // Discussion avec l'agence (même conversation que la bulle du site), documents joints et historique.
+    body = <ChatPanel target={{ kind: "me" }} />;
+  } else if (tab === "infos") {
     body = <SelfProfilePage me={user} welcome={sp.welcome === "1"} header={false} />;
   } else if (tab === "documents") {
     // Documents de voyage : permis et carte d'identité, recto et verso (valables pour toutes ses réservations).

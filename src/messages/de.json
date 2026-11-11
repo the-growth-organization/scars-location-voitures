@@ -354,7 +354,8 @@
     "contractPdf": "Vertrag (PDF)",
     "contractToSign": "Ihre Buchung ist bestätigt: Unterschreiben Sie Ihren Mietvertrag online.",
     "signContract": "Vertrag unterschreiben",
-    "contractFinal": "Unterschriebener Vertrag (PDF)"
+    "contractFinal": "Unterschriebener Vertrag (PDF)",
+    "tabMessages": "Nachrichten"
   },
   "Auth": {
     "loginTitle": "Anmelden",
@@ -435,7 +436,7 @@
     "administration": "E-Mail-Vorlagen",
     "clients": "Kunden",
     "agencies": "Meine Filialen",
-    "marketing": "E-Mail-Marketing",
+    "marketing": "E-Mail-Kommunikation",
     "site": "Öffentliche Website",
     "documentation": "Dokumentation",
     "contract": "Vertrag",
@@ -443,7 +444,11 @@
     "seo": "SEO",
     "allCars": "Alle Autos",
     "backup": "Sicherung",
-    "messages": "Nachrichten"
+    "messages": "Nachrichten",
+    "emails": "E-Mails",
+    "emailCommunication": "E-Mail-Kommunikation",
+    "emailLogs": "Versandprotokoll",
+    "emailTemplates": "E-Mail-Vorlagen"
   },
   "Managers": {
     "title": "Disponenten",
@@ -639,7 +644,8 @@
     "unassigned": "Nicht zugeordnet",
     "noAgencyMatch": "Keine Agentur entspricht den Filtern.",
     "agenciesAssignedCount": "{on} von {total} Agenturen zugeordnet",
-    "chat": "Chatten"
+    "chat": "Chatten",
+    "tabChat": "Chat"
   },
   "Documents": {
     "cin_front": "Personalausweis (CINE), Vorderseite",
@@ -1682,7 +1688,11 @@
     },
     "language": "Sprache",
     "languageHint": "Vorlage auf {language}: Jede Sprache hat ihre eigene Vorlage. Empfänger erhalten die Vorlage ihrer Sprache.",
-    "templatesTitle": "E-Mail-Vorlagen"
+    "templatesTitle": "E-Mail-Vorlagen",
+    "templatesPageTitle": "E-Mail-Vorlagen",
+    "templatesPageSubtitle": "Versandeinstellungen, aktivierte automatische E-Mails und Vorlagen.",
+    "logsPageTitle": "Versandprotokoll",
+    "logsPageSubtitle": "Alle von der App gesendeten E-Mails, SMS und WhatsApp – und warum ein Versand fehlschlug."
   },
   "Phone": {
     "country": "Land: {country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "Grund der Deaktivierung",
     "tabDocuments": "Reisedokumente",
     "tabHistory": "Verlauf",
-    "chat": "Chatten"
+    "chat": "Chatten",
+    "tabChat": "Chat"
   },
   "Appointments": {
     "title": "Geplante Termine",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "Nicht zugeordnet"
   },
   "Marketing": {
-    "title": "E-Mail-Marketing",
-    "subtitle": "Senden Sie einen Rabattcode an Kunden, ausgewählt nach Stadt und Anzahl gemieteter Tage.",
+    "title": "E-Mail-Kommunikation",
+    "subtitle": "Schreiben Sie gefilterten Kunden oder Verwaltern oder senden Sie Kunden eine Aktion.",
     "audienceTitle": "Zielkunden",
     "audienceHint": "Aktive Kunden mit E-Mail-Adresse. Entfernen Sie das Häkchen, um einen Kunden auszuschließen.",
     "cities": "Städte",
@@ -1937,7 +1948,25 @@
     "colSent": "Gesendet",
     "colClicked": "Aktivierte Codes",
     "colUsed": "Genutzt",
-    "colAuthor": "Gesendet von"
+    "colAuthor": "Gesendet von",
+    "audienceManagersHint": "Aktive Verwalter mit E-Mail-Adresse. Abwählen zum Ausschließen.",
+    "toClients": "Kunden",
+    "toManagers": "Verwalter",
+    "modeMessage": "E-Mail",
+    "modePromo": "Aktion",
+    "mailTitle": "Ihre E-Mail",
+    "mailHint": "Jeder Empfänger erhält die E-Mail persönlich, ohne die anderen zu sehen.",
+    "subject": "Betreff",
+    "mailMessage": "Nachricht",
+    "mailMessageHint": "'{prenom}' und '{nom}' werden durch Vor- und Nachnamen ersetzt.",
+    "mailSent": "{count, plural, one {# E-Mail gesendet} other {# E-Mails gesendet}}",
+    "confirmMailBody": "Betreff: „{subject}“. Die E-Mail wird sofort gesendet.",
+    "sentMailsTitle": "Gesendete E-Mails",
+    "noMail": "Keine E-Mail gesendet",
+    "noMailBody": "Hier gesendete E-Mails erscheinen in dieser Liste.",
+    "colAudience": "Empfänger",
+    "sendManagers": "{count, plural, one {An # Verwalter senden} other {An # Verwalter senden}}",
+    "confirmMailTitle": "{count, plural, one {Diese E-Mail an # Empfänger senden?} other {Diese E-Mail an # Empfänger senden?}}"
   },
   "Site": {
     "title": "Öffentliche Website",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "Kunden online",
     "clientsOnlineCount": "{count, plural, =0 {keiner} other {# online}}",
     "noClientsOnline": "Gerade ist kein Kunde online.",
-    "activeAgo": "aktiv {when}"
+    "activeAgo": "aktiv {when}",
+    "pushHint": "Erhalten Sie Benachrichtigungen und Warnungen auch im Hintergrund-Tab.",
+    "pushEnable": "Aktivieren",
+    "pushDenied": "Browser-Benachrichtigungen blockiert: in den Website-Einstellungen erlauben (Symbol links neben der Adresse)."
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHallo {name}, Ihre Buchung {reference} ist bestätigt.\nAuto: {car}\nVom {start} bis {end}\nAbholung: {agency}\nRückgabe: {returnAgency}\nGesamt: {total}\n\n{docs}\n\nIhre Buchung: {link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\nHallo {name}, wir haben Ihre Buchungsanfrage {reference} für den {car} vom {start} bis {end} erhalten.\nAbholung: {agency}\nRückgabe: {returnAgency}\nGesamt: {total}\n\nSie wartet auf Bestätigung: Wir melden uns sehr bald.\nIhre Buchung: {link}",
     "accessLink": "Hallo {name}, hier ist Ihr persönlicher Link zu Ihrer Buchung {reference} ({car}, {start} bis {end}).\nWählen Sie Ihr Passwort, danach sehen Sie Ihre Buchung.\n{link}\n\nDer Link ist 48 Stunden und nur einmal gültig: bitte nicht weiterleiten.",
     "contractLink": "Hallo {name}, Ihre Buchung {reference} ({car}, {start} bis {end}) ist bestätigt.\nBitte unterschreiben Sie Ihren Mietvertrag online (danach als PDF herunterladbar):\n{link}\n\nDer Link ist 48 Stunden und nur einmal gültig: bitte nicht weiterleiten.",
-    "rejected": "Hallo {name}, es tut uns leid: Ihre Buchungsanfrage {reference} ({car}, {start} bis {end}) konnte nicht angenommen werden.\nGrund: {reason}\n\nAndere Autos sind zu denselben Daten verfügbar:\n{alternatives}"
+    "rejected": "Hallo {name}, es tut uns leid: Ihre Buchungsanfrage {reference} ({car}, {start} bis {end}) konnte nicht angenommen werden.\nGrund: {reason}\n\nAndere Autos sind zu denselben Daten verfügbar:\n{alternatives}",
+    "cancelled": "Hallo {name}, Ihre Buchung {reference} ({car}, {start} bis {end}) wurde storniert.\nGrund: {reason}\n\nWeitere verfügbare Autos:\n{alternatives}",
+    "contractSigned": "Hallo {name}, Ihr Mietvertrag {reference} ({car}) ist von Ihnen und der Agentur unterschrieben. Als PDF herunterladen:\n{link}"
   },
   "ExtrasAdmin": {
     "title": "Zusatzleistungen",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "Unterschriebener Vertrag",
         "to": "Kunde, Admins und Agenturteam"
+      },
+      "communication": {
+        "label": "E-Mail-Kommunikation",
+        "to": "Auf Anfrage gesendet"
       }
-    }
+    },
+    "colChannel": "Kanal",
+    "colMessage": "Nachricht",
+    "logEmails": "E-Mails ({count})",
+    "logPhones": "SMS und WhatsApp ({count})",
+    "phoneSetupTitle": "Automatische SMS und WhatsApp (Twilio)",
+    "phoneSetupHint": "Kunden ohne E-Mail erhalten die Buchungsschritte per WhatsApp (falls vorhanden), sonst per SMS. Links werden mit TinyURL gekürzt.",
+    "phoneAccount": "Twilio-Konto (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
+    "phoneSms": "SMS-Versand (TWILIO_SMS_FROM)",
+    "phoneWhatsapp": "WhatsApp-Versand (TWILIO_WHATSAPP_FROM)",
+    "phoneTemplate": "Genehmigte WhatsApp-Vorlage (TWILIO_WA_CONTENT_SID)"
   },
   "PasswordGate": {
     "title": "Hallo {name}, wählen Sie Ihr Passwort",
@@ -2685,7 +2733,20 @@
     "clientTitle": "Mit der Agentur chatten",
     "clientHint": "Eine Frage zu einer Buchung? Wir antworten hier.",
     "clientEmpty": "Schreiben Sie uns: Das Team antwortet in diesem Fenster.",
-    "close": "Schließen"
+    "close": "Schließen",
+    "newMessageFrom": "Neue Nachricht von {name}",
+    "attachment": "Angehängtes Dokument",
+    "attach": "Dokument anhängen",
+    "attachHint": "Dokument anhängen (Foto oder PDF, max. 10 MB)",
+    "download": "Herunterladen",
+    "clear": "Verlauf löschen",
+    "clearConfirm": "Verlauf für Sie löschen? (andere behalten ihren)",
+    "clearYes": "Löschen",
+    "clearNo": "Abbrechen",
+    "cleared": "Verlauf gelöscht.",
+    "enablePush": "Über Antworten benachrichtigt werden (Browser-Benachrichtigungen)",
+    "noAccess": "Nur Administratoren und Agenturleiter können mit Kunden chatten.",
+    "loadFailed": "Die Unterhaltung konnte nicht geöffnet werden."
   },
   "Reminders": {
     "title": "Erinnerungen",
@@ -2712,5 +2773,50 @@
     "upcoming": "Sichtbar ab {date}",
     "shown": "In den Hinweisen sichtbar",
     "removedOn": "Entfernt am {date}"
+  },
+  "Steps": {
+    "title": "Schritte der Buchung",
+    "signClient": "Unterschrift Kunde",
+    "signAgency": "Unterschrift Agentur",
+    "docs": "Ausweis und Führerschein",
+    "done": "Erledigt",
+    "missed": "Nicht erledigt",
+    "inProgress": "Läuft",
+    "upcoming": "Ausstehend",
+    "rejected": "Abgelehnt",
+    "cancelled": "Storniert",
+    "stoppedRejected": "Die Buchung wurde abgelehnt: Die weiteren Schritte entfallen.",
+    "stoppedCancelled": "Die Buchung wurde storniert: Die weiteren Schritte entfallen.",
+    "stepOf": "Schritt {n} von {total}",
+    "staff": {
+      "request": "Anfrage erhalten",
+      "validation": "Bestätigung",
+      "contract": "Vertrag und Dokumente",
+      "pickup": "Schlüsselübergabe",
+      "return": "Rückgabe und Abschluss",
+      "finished": "Alle Schritte erledigt: Die Miete ist abgeschlossen.",
+      "todo": {
+        "request": "Prüfen Sie die Anfrage.",
+        "validation": "Bestätigen oder lehnen Sie die Anfrage ab (der Kunde wird benachrichtigt).",
+        "contract": "Lassen Sie den Vertrag unterschreiben (Kunde, dann Agentur) und prüfen Sie Ausweis und Führerschein.",
+        "pickup": "Übergabeprotokoll erstellen, dann Schlüssel übergeben.",
+        "return": "Bei Rückgabe: Rücknahmeprotokoll, Tankstand, dann Kaution zurückgeben."
+      }
+    },
+    "client": {
+      "request": "Anfrage gesendet",
+      "validation": "Bestätigung der Agentur",
+      "contract": "Vertrag und Dokumente",
+      "pickup": "Fahrzeugabholung",
+      "return": "Rückgabe",
+      "finished": "Ihre Miete ist beendet. Danke und bis bald!",
+      "todo": {
+        "request": "Ihre Anfrage ist gespeichert.",
+        "validation": "Die Agentur prüft die Verfügbarkeit und antwortet Ihnen sehr bald.",
+        "contract": "Unterschreiben Sie den Vertrag online und laden Sie Ausweis und Führerschein hoch (Vorder- und Rückseite).",
+        "pickup": "Am Abholtag zeigen Sie Führerschein und Ausweis in der Agentur vor.",
+        "return": "Geben Sie das Auto zum geplanten Datum mit gleichem Tankstand zurück."
+      }
+    }
   }
 }

@@ -354,7 +354,8 @@
     "contractPdf": "الكونترا (PDF)",
     "contractToSign": "الحجز ديالك تأكد: سني الكونترا ديال الكرا أونلاين.",
     "signContract": "سني الكونترا",
-    "contractFinal": "الكونترا مسنية من الجوج (PDF)"
+    "contractFinal": "الكونترا مسنية من الجوج (PDF)",
+    "tabMessages": "الميساجات"
   },
   "Auth": {
     "loginTitle": "الدخول",
@@ -435,7 +436,7 @@
     "administration": "قوالب الإيميلات",
     "clients": "الكليان",
     "agencies": "الوكالات ديالي",
-    "marketing": "الماركتينگ بالإيميل",
+    "marketing": "التواصل بالإيميل",
     "site": "السيت العمومي",
     "documentation": "الدليل",
     "contract": "العقد",
@@ -443,7 +444,11 @@
     "seo": "تحسين محركات البحث",
     "allCars": "كاع الطوموبيلات",
     "backup": "النسخة الاحتياطية",
-    "messages": "الميساجات"
+    "messages": "الميساجات",
+    "emails": "الإيميلات",
+    "emailCommunication": "التواصل بالإيميل",
+    "emailLogs": "سجل الإرسال",
+    "emailTemplates": "نماذج الإيميلات"
   },
   "Managers": {
     "title": "المسيّرين",
@@ -639,7 +644,8 @@
     "unassigned": "ما معينش",
     "noAgencyMatch": "حتى وكالة ما كتوافق الفيلترات.",
     "agenciesAssignedCount": "{on} من {total} وكالات معينين",
-    "chat": "هضر"
+    "chat": "هضر",
+    "tabChat": "الدردشة"
   },
   "Documents": {
     "cin_front": "لاكارط ناسيونال (CINE) — القدّام",
@@ -1682,7 +1688,11 @@
     },
     "language": "اللغة",
     "languageHint": "قالب بـ{language}: كل لغة عندها القالب ديالها. كل واحد كيوصلو القالب بلغتو.",
-    "templatesTitle": "قوالب البريد الإلكتروني"
+    "templatesTitle": "قوالب البريد الإلكتروني",
+    "templatesPageTitle": "نماذج الإيميلات",
+    "templatesPageSubtitle": "إعداد الإرسال، الإيميلات الأوتوماتيكية المفعلة والنموذج ديال كل واحد.",
+    "logsPageTitle": "سجل الإرسال",
+    "logsPageSubtitle": "كاع الإيميلات والـSMS والواتساب اللي تصيفطو، وعلاش شي واحد ما مشاش."
   },
   "Phone": {
     "country": "البلاد: {country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "سبب التعطيل",
     "tabDocuments": "وثائق السفر",
     "tabHistory": "التاريخ",
-    "chat": "هضر"
+    "chat": "هضر",
+    "tabChat": "الدردشة"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "ما معينينش"
   },
   "Marketing": {
-    "title": "الماركتينگ بالإيميل",
-    "subtitle": "صيفط كود ديال التخفيض للكليان اللي ختاريتي على حساب المدينة وشحال من نهار كراو.",
+    "title": "التواصل بالإيميل",
+    "subtitle": "صيفط للكليان ولا للمسيرين اللي ختاريتي بالفلاتر، ولا صيفط برومو للكليان.",
     "audienceTitle": "الكليان المستهدفين",
     "audienceHint": "كليان نشيطين عندهم إيميل. حيد الكوشي على شي كليان باش تخرجو.",
     "cities": "المدن",
@@ -1937,7 +1948,25 @@
     "colSent": "تصيفطو",
     "colClicked": "الكودات المفعّلين",
     "colUsed": "تستعملو",
-    "colAuthor": "صيفطها"
+    "colAuthor": "صيفطها",
+    "audienceManagersHint": "المسيرين النشيطين اللي عندهم إيميل. حيد العلامة باش تستثني شي واحد.",
+    "toClients": "الكليان",
+    "toManagers": "المسيرين",
+    "modeMessage": "إيميل",
+    "modePromo": "برومو",
+    "mailTitle": "الإيميل ديالك",
+    "mailHint": "كل واحد كيوصلو الإيميل بسميتو، وما كيشوفش الآخرين.",
+    "subject": "الموضوع",
+    "mailMessage": "الميساج",
+    "mailMessageHint": "'{prenom}' و'{nom}' كيتبدلو بالسمية ديال كل واحد.",
+    "mailSent": "{count, plural, one {تصيفط إيميل واحد} other {تصيفطو # إيميلات}}",
+    "confirmMailBody": "الموضوع: «{subject}». الإيميل غادي يتصيفط دابا.",
+    "sentMailsTitle": "الإيميلات اللي تصيفطو",
+    "noMail": "حتى إيميل ما تصيفط",
+    "noMailBody": "الإيميلات اللي غادي تصيفط غادي يبانو هنا.",
+    "colAudience": "المرسل ليهم",
+    "sendManagers": "{count, plural, one {صيفط لمسير واحد} other {صيفط لـ # مسيرين}}",
+    "confirmMailTitle": "{count, plural, one {نصيفط هاد الإيميل لواحد؟} other {نصيفط هاد الإيميل لـ # ناس؟}}"
   },
   "Site": {
     "title": "السيت العمومي",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "الكليان المتصلين",
     "clientsOnlineCount": "{count, plural, =0 {حتى واحد} other {# متصلين}}",
     "noClientsOnline": "حتى كليان ما متصل دابا.",
-    "activeAgo": "نشيط {when}"
+    "activeAgo": "نشيط {when}",
+    "pushHint": "توصلك الإشعارات والتنبيهات حتى إلا كانت الصفحة لور.",
+    "pushEnable": "فعّل",
+    "pushDenied": "الإشعارات ديال المتصفح مبلوكيين: سمح ليهم من إعدادات الموقع (الأيقونة حدا العنوان)."
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nالسلام {name}، الحجز ديالك {reference} تأكّد.\nالطوموبيل: {car}\nمن {start} حتى {end}\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\n{docs}\n\nالحجز ديالك: {link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\nالسلام {name}، وصلنا الطلب ديال الحجز {reference} ديال {car}، من {start} حتى {end}.\nالخروج: {agency}\nالرجوع: {returnAgency}\nالمجموع: {total}\n\nكيتسنّى التأكيد، غادي نرجعو ليك قريب بزاف.\nالحجز ديالك: {link}",
     "accessLink": "السلام {name}، هادا الرابط الشخصي ديالك باش تدخل للحجز {reference} ({car}، من {start} حتى {end}).\nختار كلمة السر ومن بعد غادي تلقى الحجز ديالك.\n{link}\n\nالرابط صالح 48 ساعة ومرة وحدة: ما تبارطاجيهش.",
     "contractLink": "السلام {name}، الحجز ديالك {reference} ({car}، من {start} حتى {end}) تأكد.\nعافاك سني الكونترا ديال الكرا أونلاين (من بعد تقدر تحملها PDF):\n{link}\n\nالرابط صالح 48 ساعة ومرة وحدة: ما تبارطاجيهش.",
-    "rejected": "السلام {name}، سمح لينا: طلب الحجز {reference} ({car}، من {start} حتى {end}) ما تقبلش.\nالسبب: {reason}\n\nكاينين طوموبيلات خرين متوفرين فنفس التواريخ:\n{alternatives}"
+    "rejected": "السلام {name}، سمح لينا: طلب الحجز {reference} ({car}، من {start} حتى {end}) ما تقبلش.\nالسبب: {reason}\n\nكاينين طوموبيلات خرين متوفرين فنفس التواريخ:\n{alternatives}",
+    "cancelled": "السلام {name}، الحجز ديالك {reference} ({car}، من {start} حتى {end}) تلغى.\nالسبب: {reason}\n\nكاينين طوموبيلات خرين:\n{alternatives}",
+    "contractSigned": "السلام {name}، الكونترا ديالك {reference} ({car}) مسيني منك ومن الوكالة. حملو PDF:\n{link}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "الكونترا مسنية من الجوج",
         "to": "الكليان والمسؤولين وفريق الوكالة"
+      },
+      "communication": {
+        "label": "التواصل بالإيميل",
+        "to": "كيتصيفطو ملي تبغي"
       }
-    }
+    },
+    "colChannel": "القناة",
+    "colMessage": "الميساج",
+    "logEmails": "الإيميلات ({count})",
+    "logPhones": "SMS وواتساب ({count})",
+    "phoneSetupTitle": "SMS وواتساب أوتوماتيك (Twilio)",
+    "phoneSetupHint": "الكليان بلا إيميل كيوصلو المراحل ديال الحجز فالواتساب إلا عندو، وإلا بالـSMS. الروابط كيتقصرو بـTinyURL.",
+    "phoneAccount": "حساب Twilio (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
+    "phoneSms": "إرسال SMS (TWILIO_SMS_FROM)",
+    "phoneWhatsapp": "إرسال واتساب (TWILIO_WHATSAPP_FROM)",
+    "phoneTemplate": "نموذج واتساب مقبول (TWILIO_WA_CONTENT_SID)"
   },
   "PasswordGate": {
     "title": "السلام {name}، ختار كلمة السر ديالك",
@@ -2685,7 +2733,20 @@
     "clientTitle": "هضر مع الوكالة",
     "clientHint": "عندك سؤال على شي حجز؟ كنجاوبوك هنا.",
     "clientEmpty": "كتب لينا: فريق الوكالة غادي يجاوبك هنا.",
-    "close": "سدّ"
+    "close": "سدّ",
+    "newMessageFrom": "ميساج جديد من {name}",
+    "attachment": "وثيقة مرفقة",
+    "attach": "زيد وثيقة",
+    "attachHint": "زيد وثيقة (تصويرة ولا PDF، 10 ميغا ماكس)",
+    "download": "تيليشارجي",
+    "clear": "مسح السجل",
+    "clearConfirm": "تمسح السجل عندك؟ (الآخرين كيبقى عندهم)",
+    "clearYes": "امسح",
+    "clearNo": "لغي",
+    "cleared": "السجل تمسح.",
+    "enablePush": "توصلك نوتيفيكاسيون ملي يجاوبوك",
+    "noAccess": "غير الأدمين والمسؤولين ديال الوكالات اللي يقدرو يهضرو مع الكليان.",
+    "loadFailed": "ما قدرناش نحلو المحادثة."
   },
   "Reminders": {
     "title": "التفكيرات",
@@ -2712,5 +2773,50 @@
     "upcoming": "كيبان من {date}",
     "shown": "باين فالتنبيهات",
     "removedOn": "كيتمسح ف {date}"
+  },
+  "Steps": {
+    "title": "مراحل الحجز",
+    "signClient": "توقيع الكليان",
+    "signAgency": "توقيع الوكالة",
+    "docs": "لاكارط والبيرمي",
+    "done": "تدار",
+    "missed": "ما تدارش",
+    "inProgress": "دابا",
+    "upcoming": "من بعد",
+    "rejected": "ترفضات",
+    "cancelled": "تلغات",
+    "stoppedRejected": "الحجز ترفض: المراحل الجاية ما غاديش تكون.",
+    "stoppedCancelled": "الحجز تلغى: المراحل الجاية ما غاديش تكون.",
+    "stepOf": "المرحلة {n} من {total}",
+    "staff": {
+      "request": "الطلب وصل",
+      "validation": "التأكيد",
+      "contract": "الكونترا والوراق",
+      "pickup": "تسليم السوارت",
+      "return": "الرجوع والسدان",
+      "finished": "المراحل كاملين تدارو: الكرا تسد.",
+      "todo": {
+        "request": "شوف الطلب.",
+        "validation": "أكد ولا رفض الطلب (الكليان غادي يتعلم).",
+        "contract": "خلي الكليان يسني الكونترا ومن بعد الوكالة، وشوف لاكارط والبيرمي.",
+        "pickup": "دير حالة السيارة فالخروج ومن بعد عطي السوارت.",
+        "return": "فالرجوع: حالة السيارة، ليصانص، ومن بعد رد الضمانة."
+      }
+    },
+    "client": {
+      "request": "الطلب تصيفط",
+      "validation": "تأكيد الوكالة",
+      "contract": "الكونترا والوراق",
+      "pickup": "خدا الطوموبيل",
+      "return": "رجوع الطوموبيل",
+      "finished": "الكرا ديالك سالا. شكرا وحتى لمرة جاية!",
+      "todo": {
+        "request": "الطلب ديالك تسجل.",
+        "validation": "الوكالة كتشوف واش الطوموبيل كاينة وغادي تجاوبك دغيا.",
+        "contract": "سني الكونترا ديالك أونلاين وحط لاكارط والبيرمي (القدام واللور).",
+        "pickup": "نهار الخروج، جيب البيرمي ولاكارط للوكالة.",
+        "return": "رجع الطوموبيل فالتاريخ المتفق عليه بنفس ليصانص."
+      }
+    }
   }
 }

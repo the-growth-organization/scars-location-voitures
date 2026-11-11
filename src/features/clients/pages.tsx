@@ -1,4 +1,5 @@
 import { CalendarClock, Handshake, History, IdCard, MessagesSquare, Plus, ShieldBan, FileBadge } from "lucide-react";
+import { ChatPanel } from "@/features/chat/chat-panel";
 import { clientHistory } from "@/server/queries/client-space";
 import { ClientHistoryList } from "@/features/account/client-history";
 import { DeleteOneButton } from "@/components/delete-confirm";
@@ -20,7 +21,7 @@ import { BlacklistActions } from "./blacklist";
 import { ClientsTable, segmentTone } from "./clients-table";
 
 type Base = "/admin" | "/manager";
-const TABS = ["infos", "rentals", "deals", "documents", "history"] as const;
+const TABS = ["infos", "rentals", "deals", "documents", "history", "chat"] as const;
 type Tab = (typeof TABS)[number];
 export const parseClientTab = (v: unknown): Tab => (TABS.includes(v as Tab) ? (v as Tab) : "infos");
 
@@ -61,7 +62,9 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
   const path = `${base}/clients/${id}`;
 
   let body: React.ReactNode;
-  if (tab === "history") {
+  if (tab === "chat") {
+    body = <ChatPanel target={{ kind: "client", clientId: id }} title={name} />;
+  } else if (tab === "history") {
     body = <ClientHistoryList events={await clientHistory(id)} locale={locale} reservationsBase={`${base}/reservations`} />;
   } else if (tab === "documents") {
     body = <StaffClientDocuments docs={await latestClientDocuments(id)} />;
@@ -114,6 +117,7 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
     { id: "deals" as const, label: t("tabDeals"), Icon: Handshake },
     { id: "documents" as const, label: t("tabDocuments"), Icon: FileBadge },
     { id: "history" as const, label: t("tabHistory"), Icon: History },
+    { id: "chat" as const, label: t("tabChat"), Icon: MessagesSquare },
   ];
 
   return (
@@ -132,7 +136,7 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
             <Badge tone={client.status === "active" ? "success" : "neutral"} dot>{client.status === "active" ? c("active") : c("deactivated")}</Badge>
             <Badge tone={segmentTone[segment]}>{t(`seg.${segment}`)}</Badge>
             {/* Messagerie : écrire au client (administrateurs et responsables d'agence). */}
-            <Link href={`${base}/messages?client=${id}`} className="inline-flex items-center gap-1 rounded-full border border-majorelle/40 px-2.5 py-0.5 text-xs font-semibold text-majorelle hover:bg-majorelle-soft">
+            <Link href={`${path}?tab=chat`} className="inline-flex items-center gap-1 rounded-full border border-majorelle/40 px-2.5 py-0.5 text-xs font-semibold text-majorelle hover:bg-majorelle-soft">
               <MessagesSquare className="size-3.5" />
               {t("chat")}
             </Link>

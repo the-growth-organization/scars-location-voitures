@@ -354,7 +354,8 @@
     "contractPdf": "Contract (PDF)",
     "contractToSign": "Your booking is confirmed: sign your rental contract online.",
     "signContract": "Sign the contract",
-    "contractFinal": "Co-signed contract (PDF)"
+    "contractFinal": "Co-signed contract (PDF)",
+    "tabMessages": "Messages"
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -435,7 +436,7 @@
     "administration": "Email templates",
     "clients": "Customers",
     "agencies": "My branches",
-    "marketing": "Email Marketing",
+    "marketing": "Email communication",
     "site": "Public website",
     "documentation": "Documentation",
     "contract": "Contract",
@@ -443,7 +444,11 @@
     "seo": "SEO",
     "allCars": "All cars",
     "backup": "Backup",
-    "messages": "Messages"
+    "messages": "Messages",
+    "emails": "Emails",
+    "emailCommunication": "Email communication",
+    "emailLogs": "Sending log",
+    "emailTemplates": "Email templates"
   },
   "Managers": {
     "title": "Managers",
@@ -639,7 +644,8 @@
     "unassigned": "Not assigned",
     "noAgencyMatch": "No agency matches the filters.",
     "agenciesAssignedCount": "{on} of {total} agencies assigned",
-    "chat": "Chat"
+    "chat": "Chat",
+    "tabChat": "Chat"
   },
   "Documents": {
     "cin_front": "National ID card (CINE), front",
@@ -1682,7 +1688,11 @@
     },
     "language": "Language",
     "languageHint": "{language} template: each language has its own template. Recipients get the one in their language.",
-    "templatesTitle": "Email templates"
+    "templatesTitle": "Email templates",
+    "templatesPageTitle": "Email templates",
+    "templatesPageSubtitle": "Sending setup, enabled automatic emails and the template of each email.",
+    "logsPageTitle": "Sending log",
+    "logsPageSubtitle": "Every email, SMS and WhatsApp sent by the app, and why a message was not sent."
   },
   "Phone": {
     "country": "Country: {country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "Reason for deactivation",
     "tabDocuments": "Travel documents",
     "tabHistory": "History",
-    "chat": "Chat"
+    "chat": "Chat",
+    "tabChat": "Chat"
   },
   "Appointments": {
     "title": "Planned appointments",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "Not assigned"
   },
   "Marketing": {
-    "title": "Email Marketing",
-    "subtitle": "Send a discount code to clients chosen by city and number of days rented.",
+    "title": "Email communication",
+    "subtitle": "Write to clients or managers chosen with filters, or send clients a promotion.",
     "audienceTitle": "Target clients",
     "audienceHint": "Active clients with an email address. Untick a client to exclude them.",
     "cities": "Cities",
@@ -1937,7 +1948,25 @@
     "colSent": "Sent",
     "colClicked": "Codes activated",
     "colUsed": "Used",
-    "colAuthor": "Sent by"
+    "colAuthor": "Sent by",
+    "audienceManagersHint": "Active managers with an email address. Untick a manager to exclude them.",
+    "toClients": "Clients",
+    "toManagers": "Managers",
+    "modeMessage": "Email",
+    "modePromo": "Promotion",
+    "mailTitle": "Your email",
+    "mailHint": "Each recipient gets the email in their own name, without seeing the others.",
+    "subject": "Subject",
+    "mailMessage": "Message",
+    "mailMessageHint": "'{prenom}' and '{nom}' are replaced by each recipient's first and last name.",
+    "mailSent": "{count, plural, one {# email sent} other {# emails sent}}",
+    "confirmMailBody": "Subject: “{subject}”. The email is sent right away.",
+    "sentMailsTitle": "Sent emails",
+    "noMail": "No email sent",
+    "noMailBody": "Emails you send here will appear in this list.",
+    "colAudience": "Recipients",
+    "sendManagers": "{count, plural, one {Send to # manager} other {Send to # managers}}",
+    "confirmMailTitle": "{count, plural, one {Send this email to # recipient?} other {Send this email to # recipients?}}"
   },
   "Site": {
     "title": "Public website",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "Customers online",
     "clientsOnlineCount": "{count, plural, =0 {none} other {# online}}",
     "noClientsOnline": "No customer online right now.",
-    "activeAgo": "active {when}"
+    "activeAgo": "active {when}",
+    "pushHint": "Get notifications and alerts even when the tab is in the background.",
+    "pushEnable": "Enable",
+    "pushDenied": "Browser notifications are blocked: allow them in the site settings (icon left of the address)."
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nHello {name}, your booking {reference} is confirmed.\nCar: {car}\nFrom {start} to {end}\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\n{docs}\n\nYour booking: {link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\nHello {name}, we have received your booking request {reference} for the {car}, from {start} to {end}.\nPick-up: {agency}\nReturn: {returnAgency}\nTotal: {total}\n\nIt is awaiting confirmation: we will get back to you very soon.\nYour booking: {link}",
     "accessLink": "Hello {name}, here is your personal link to access your booking {reference} ({car}, {start} to {end}).\nChoose your password, then you will see your booking.\n{link}\n\nThis link is valid for 48 hours and can be used once: please do not forward it.",
     "contractLink": "Hello {name}, your booking {reference} ({car}, {start} to {end}) is confirmed.\nPlease sign your rental contract online (you can then download it as a PDF):\n{link}\n\nThis link is valid for 48 hours and can be used once: please do not forward it.",
-    "rejected": "Hello {name}, we are sorry: your booking request {reference} ({car}, {start} to {end}) could not be accepted.\nReason: {reason}\n\nOther cars are available on the same dates:\n{alternatives}"
+    "rejected": "Hello {name}, we are sorry: your booking request {reference} ({car}, {start} to {end}) could not be accepted.\nReason: {reason}\n\nOther cars are available on the same dates:\n{alternatives}",
+    "cancelled": "Hello {name}, your booking {reference} ({car}, {start} to {end}) has been cancelled.\nReason: {reason}\n\nOther cars are available:\n{alternatives}",
+    "contractSigned": "Hello {name}, your rental contract {reference} ({car}) is signed by you and the agency. Download it as a PDF:\n{link}"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "Co-signed contract",
         "to": "Customer, admins and agency team"
+      },
+      "communication": {
+        "label": "Email communication",
+        "to": "Sent on demand"
       }
-    }
+    },
+    "colChannel": "Channel",
+    "colMessage": "Message",
+    "logEmails": "Emails ({count})",
+    "logPhones": "SMS and WhatsApp ({count})",
+    "phoneSetupTitle": "Automatic SMS and WhatsApp (Twilio)",
+    "phoneSetupHint": "A client without email gets the booking steps by WhatsApp if they have a WhatsApp number, otherwise by SMS. Links are shortened with TinyURL.",
+    "phoneAccount": "Twilio account (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
+    "phoneSms": "SMS sending (TWILIO_SMS_FROM)",
+    "phoneWhatsapp": "WhatsApp sending (TWILIO_WHATSAPP_FROM)",
+    "phoneTemplate": "Approved WhatsApp template (TWILIO_WA_CONTENT_SID)"
   },
   "PasswordGate": {
     "title": "Hello {name}, choose your password",
@@ -2685,7 +2733,20 @@
     "clientTitle": "Chat with the agency",
     "clientHint": "A question about a booking? We answer here.",
     "clientEmpty": "Write to us: the agency team will answer in this window.",
-    "close": "Close"
+    "close": "Close",
+    "newMessageFrom": "New message from {name}",
+    "attachment": "Attached document",
+    "attach": "Attach a document",
+    "attachHint": "Attach a document (photo or PDF, up to 10 MB)",
+    "download": "Download",
+    "clear": "Clear history",
+    "clearConfirm": "Clear the history for you? (others keep theirs)",
+    "clearYes": "Clear",
+    "clearNo": "Cancel",
+    "cleared": "History cleared.",
+    "enablePush": "Get notified of replies (browser notifications)",
+    "noAccess": "Only administrators and agency heads can chat with clients.",
+    "loadFailed": "The conversation could not be opened."
   },
   "Reminders": {
     "title": "Reminders",
@@ -2712,5 +2773,50 @@
     "upcoming": "Shown from {date}",
     "shown": "Shown in alerts",
     "removedOn": "Removed on {date}"
+  },
+  "Steps": {
+    "title": "Booking steps",
+    "signClient": "Client signature",
+    "signAgency": "Agency signature",
+    "docs": "ID and licence",
+    "done": "Done",
+    "missed": "Skipped",
+    "inProgress": "In progress",
+    "upcoming": "Upcoming",
+    "rejected": "Declined",
+    "cancelled": "Cancelled",
+    "stoppedRejected": "The booking was declined: the next steps will not take place.",
+    "stoppedCancelled": "The booking was cancelled: the next steps will not take place.",
+    "stepOf": "Step {n} of {total}",
+    "staff": {
+      "request": "Request received",
+      "validation": "Approval",
+      "contract": "Contract and documents",
+      "pickup": "Key handover",
+      "return": "Return and closing",
+      "finished": "All steps are done: the rental is closed.",
+      "todo": {
+        "request": "Check the request.",
+        "validation": "Confirm or decline the request (the client is notified).",
+        "contract": "Have the contract signed (client, then agency) and check the ID and licence.",
+        "pickup": "Do the departure inspection, then hand over the keys.",
+        "return": "On return: return inspection, fuel check, then refund the deposit."
+      }
+    },
+    "client": {
+      "request": "Request sent",
+      "validation": "Agency confirmation",
+      "contract": "Contract and documents",
+      "pickup": "Car pickup",
+      "return": "Return",
+      "finished": "Your rental is complete. Thank you and see you soon!",
+      "todo": {
+        "request": "Your request is recorded.",
+        "validation": "The agency is checking availability and will reply very soon.",
+        "contract": "Sign your contract online and upload your ID and licence (front and back).",
+        "pickup": "On pickup day, show your licence and ID at the agency.",
+        "return": "Return the car on the planned date, with the same fuel level."
+      }
+    }
   }
 }

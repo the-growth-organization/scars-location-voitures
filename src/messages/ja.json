@@ -354,7 +354,8 @@
     "contractPdf": "契約書（PDF）",
     "contractToSign": "予約が確定しました。オンラインで賃貸契約書に署名してください。",
     "signContract": "契約書に署名",
-    "contractFinal": "双方署名済み契約書（PDF）"
+    "contractFinal": "双方署名済み契約書（PDF）",
+    "tabMessages": "メッセージ"
   },
   "Auth": {
     "loginTitle": "ログイン",
@@ -435,7 +436,7 @@
     "administration": "メールテンプレート",
     "clients": "顧客",
     "agencies": "店舗一覧",
-    "marketing": "メールマーケティング",
+    "marketing": "メール配信",
     "site": "公開サイト",
     "documentation": "ドキュメント",
     "contract": "契約書",
@@ -443,7 +444,11 @@
     "seo": "SEO",
     "allCars": "すべての車",
     "backup": "バックアップ",
-    "messages": "メッセージ"
+    "messages": "メッセージ",
+    "emails": "メール",
+    "emailCommunication": "メール配信",
+    "emailLogs": "送信ログ",
+    "emailTemplates": "メールテンプレート"
   },
   "Managers": {
     "title": "マネージャー",
@@ -639,7 +644,8 @@
     "unassigned": "未割り当て",
     "noAgencyMatch": "条件に一致する店舗はありません。",
     "agenciesAssignedCount": "{total}店舗中 {on}店舗を割り当て",
-    "chat": "チャット"
+    "chat": "チャット",
+    "tabChat": "チャット"
   },
   "Documents": {
     "cin_front": "身分証明書（CINE）表面",
@@ -1682,7 +1688,11 @@
     },
     "language": "言語",
     "languageHint": "{language} のテンプレート：言語ごとにテンプレートがあり、受信者には自分の言語のものが届きます。",
-    "templatesTitle": "メールテンプレート"
+    "templatesTitle": "メールテンプレート",
+    "templatesPageTitle": "メールテンプレート",
+    "templatesPageSubtitle": "送信設定、有効な自動メール、各メールのテンプレート。",
+    "logsPageTitle": "送信ログ",
+    "logsPageSubtitle": "アプリが送信したすべてのメール・SMS・WhatsApp と、送信されなかった理由。"
   },
   "Phone": {
     "country": "国：{country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "無効化の理由",
     "tabDocuments": "旅行書類",
     "tabHistory": "履歴",
-    "chat": "チャット"
+    "chat": "チャット",
+    "tabChat": "チャット"
   },
   "Appointments": {
     "title": "予定",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "未割り当て"
   },
   "Marketing": {
-    "title": "メールマーケティング",
-    "subtitle": "都市とレンタル日数で選んだ顧客に割引コードを送信します。",
+    "title": "メール配信",
+    "subtitle": "フィルターで選んだお客様や担当者にメールを送るか、お客様にプロモーションを送ります。",
     "audienceTitle": "対象顧客",
     "audienceHint": "メールアドレスのある有効な顧客。チェックを外すと除外されます。",
     "cities": "都市",
@@ -1937,7 +1948,25 @@
     "colSent": "送信",
     "colClicked": "有効化されたコード",
     "colUsed": "使用済み",
-    "colAuthor": "送信者"
+    "colAuthor": "送信者",
+    "audienceManagersHint": "メールアドレスのある有効な担当者。チェックを外すと除外します。",
+    "toClients": "お客様",
+    "toManagers": "担当者",
+    "modeMessage": "メール",
+    "modePromo": "プロモーション",
+    "mailTitle": "メール本文",
+    "mailHint": "各受信者には個別に届き、ほかの受信者は表示されません。",
+    "subject": "件名",
+    "mailMessage": "本文",
+    "mailMessageHint": "'{prenom}' と '{nom}' は各受信者の名と姓に置き換わります。",
+    "mailSent": "{count} 件のメールを送信しました",
+    "confirmMailBody": "件名：「{subject}」。すぐに送信されます。",
+    "sentMailsTitle": "送信済みメール",
+    "noMail": "送信済みメールはありません",
+    "noMailBody": "ここから送ったメールがこの一覧に表示されます。",
+    "colAudience": "宛先",
+    "sendManagers": "{count} 人の担当者に送信",
+    "confirmMailTitle": "このメールを {count} 人に送信しますか？"
   },
   "Site": {
     "title": "公開サイト",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "オンラインの顧客",
     "clientsOnlineCount": "{count, plural, other {#人がオンライン}}",
     "noClientsOnline": "現在オンラインの顧客はいません。",
-    "activeAgo": "{when}に操作"
+    "activeAgo": "{when}に操作",
+    "pushHint": "タブがバックグラウンドでも通知とアラートを受け取れます。",
+    "pushEnable": "有効にする",
+    "pushDenied": "ブラウザ通知がブロックされています。サイト設定（アドレス左のアイコン）で許可してください。"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 様、ご予約 {reference} が確定しました。\n車：{car}\n{start} 〜 {end}\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n{docs}\n\nご予約：{link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\n{name} 様、{car}（{start}〜{end}）のご予約リクエスト {reference} を受け付けました。\n受取：{agency}\n返却：{returnAgency}\n合計：{total}\n\n現在確認待ちです。まもなくご連絡します。\nご予約：{link}",
     "accessLink": "{name}様、ご予約 {reference}（{car}、{start}〜{end}）にアクセスするための個人用リンクです。\nパスワードを設定すると予約ページが開きます。\n{link}\n\nこのリンクは48時間・1回のみ有効です。転送しないでください。",
     "contractLink": "{name}様、ご予約 {reference}（{car}、{start}〜{end}）が確定しました。\nオンラインで賃貸契約書に署名してください（署名後PDFでダウンロードできます）：\n{link}\n\nこのリンクは48時間・1回のみ有効です。転送しないでください。",
-    "rejected": "{name}様、申し訳ございません。ご予約リクエスト {reference}（{car}、{start}〜{end}）はお受けできませんでした。\n理由：{reason}\n\n同じ日程で利用できる他の車両：\n{alternatives}"
+    "rejected": "{name}様、申し訳ございません。ご予約リクエスト {reference}（{car}、{start}〜{end}）はお受けできませんでした。\n理由：{reason}\n\n同じ日程で利用できる他の車両：\n{alternatives}",
+    "cancelled": "{name} 様、ご予約 {reference}（{car}、{start}〜{end}）はキャンセルされました。\n理由：{reason}\n\nほかの空き車両：\n{alternatives}",
+    "contractSigned": "{name} 様、レンタル契約 {reference}（{car}）はお客様と代理店の署名が完了しました。PDF でダウンロード：\n{link}"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "双方署名済み契約書",
         "to": "顧客・管理者・店舗チーム"
+      },
+      "communication": {
+        "label": "メール配信",
+        "to": "必要に応じて送信"
       }
-    }
+    },
+    "colChannel": "チャネル",
+    "colMessage": "メッセージ",
+    "logEmails": "メール（{count}）",
+    "logPhones": "SMS・WhatsApp（{count}）",
+    "phoneSetupTitle": "自動 SMS・WhatsApp（Twilio）",
+    "phoneSetupHint": "メールのないお客様には、WhatsApp 番号があれば WhatsApp で、なければ SMS で予約の各ステップを送ります。リンクは TinyURL で短縮されます。",
+    "phoneAccount": "Twilio アカウント（TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN）",
+    "phoneSms": "SMS 送信（TWILIO_SMS_FROM）",
+    "phoneWhatsapp": "WhatsApp 送信（TWILIO_WHATSAPP_FROM）",
+    "phoneTemplate": "承認済み WhatsApp テンプレート（TWILIO_WA_CONTENT_SID）"
   },
   "PasswordGate": {
     "title": "{name} 様、パスワードを設定してください",
@@ -2685,7 +2733,20 @@
     "clientTitle": "店舗とチャット",
     "clientHint": "予約についてのご質問はこちらへ。",
     "clientEmpty": "メッセージをどうぞ。店舗スタッフがこの画面で返信します。",
-    "close": "閉じる"
+    "close": "閉じる",
+    "newMessageFrom": "{name} から新着メッセージ",
+    "attachment": "添付書類",
+    "attach": "書類を添付",
+    "attachHint": "書類を添付（写真または PDF、最大 10 MB）",
+    "download": "ダウンロード",
+    "clear": "履歴を消去",
+    "clearConfirm": "あなたの履歴を消去しますか？（相手の履歴は残ります）",
+    "clearYes": "消去",
+    "clearNo": "キャンセル",
+    "cleared": "履歴を消去しました。",
+    "enablePush": "返信を通知で受け取る（ブラウザ通知）",
+    "noAccess": "お客様とチャットできるのは管理者と代理店責任者のみです。",
+    "loadFailed": "会話を開けませんでした。"
   },
   "Reminders": {
     "title": "リマインダー",
@@ -2712,5 +2773,50 @@
     "upcoming": "{date}から表示",
     "shown": "アラートに表示中",
     "removedOn": "{date}に削除"
+  },
+  "Steps": {
+    "title": "予約のステップ",
+    "signClient": "お客様の署名",
+    "signAgency": "代理店の署名",
+    "docs": "身分証と免許証",
+    "done": "完了",
+    "missed": "未実施",
+    "inProgress": "進行中",
+    "upcoming": "これから",
+    "rejected": "不承認",
+    "cancelled": "キャンセル",
+    "stoppedRejected": "予約は承認されませんでした。以降のステップは行われません。",
+    "stoppedCancelled": "予約はキャンセルされました。以降のステップは行われません。",
+    "stepOf": "ステップ {n} / {total}",
+    "staff": {
+      "request": "申込受付",
+      "validation": "承認",
+      "contract": "契約と書類",
+      "pickup": "鍵の引き渡し",
+      "return": "返却と完了",
+      "finished": "すべてのステップが完了し、レンタルは終了しました。",
+      "todo": {
+        "request": "申込内容を確認してください。",
+        "validation": "申込を承認または不承認にしてください（お客様に通知されます）。",
+        "contract": "契約に署名してもらい（お客様、次に代理店）、身分証と免許証を確認してください。",
+        "pickup": "出発時の車両点検を行い、鍵を引き渡してください。",
+        "return": "返却時：返却点検、燃料確認の後、保証金を返金してください。"
+      }
+    },
+    "client": {
+      "request": "申込送信",
+      "validation": "代理店の承認",
+      "contract": "契約と書類",
+      "pickup": "車の受け取り",
+      "return": "返却",
+      "finished": "レンタルは終了しました。ありがとうございました！",
+      "todo": {
+        "request": "お申込みを受け付けました。",
+        "validation": "代理店が空き状況を確認し、まもなくご連絡します。",
+        "contract": "オンラインで契約に署名し、身分証と免許証（表裏）をアップロードしてください。",
+        "pickup": "受け取り日に代理店で免許証と身分証をご提示ください。",
+        "return": "予定日に同じ燃料量で車を返却してください。"
+      }
+    }
   }
 }

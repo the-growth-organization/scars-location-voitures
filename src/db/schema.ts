@@ -1222,6 +1222,13 @@ export const chatMessages = pgTable(
       .notNull()
       .references(() => users.id),
     body: text("body").notNull(),
+    /** Pièce jointe (document privé, téléchargé par un lien protégé) */
+    fileId: varchar("file_id", { length: 300 }),
+    fileName: varchar("file_name", { length: 255 }),
+    fileSize: integer("file_size"),
+    /** image ou raw (PDF) chez Cloudinary */
+    fileType: varchar("file_type", { length: 10 }),
+    fileFormat: varchar("file_format", { length: 20 }),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (t) => [index("chat_msg_conv_idx").on(t.conversationId, t.id)],
@@ -1238,6 +1245,42 @@ export const chatReads = pgTable(
       .notNull()
       .references(() => users.id),
     lastReadId: integer("last_read_id").notNull().default(0),
+    /** Historique effacé par cette personne jusqu'à ce message (les autres gardent le leur) */
+    clearedId: integer("cleared_id").notNull().default(0),
   },
   (t) => [primaryKey({ columns: [t.conversationId, t.userId] })],
 );
+
+/** Journal des SMS et WhatsApp envoyés automatiquement (Twilio). */
+export const messageLogs = pgTable(
+  "message_logs",
+  {
+    id: serial("id").primaryKey(),
+    /** sms ou whatsapp */
+    channel: varchar("channel", { length: 10 }).notNull(),
+    kind: varchar("kind", { length: 40 }).notNull(),
+    toPhone: varchar("to_phone", { length: 32 }).notNull(),
+    body: text("body").notNull(),
+    /** sent, failed, skipped */
+    status: varchar("status", { length: 12 }).notNull(),
+    error: text("error"),
+    providerId: varchar("provider_id", { length: 64 }),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("message_logs_created_idx").on(t.createdAt)],
+);
+
+/** Emails libres envoyés depuis « Communication par emails » (clients ou gestionnaires). */
+export const emailCommunications = pgTable("email_communications", {
+  id: serial("id").primaryKey(),
+  subject: varchar("subject", { length: 200 }).notNull(),
+  message: text("message").notNull(),
+  /** clients ou managers */
+  audience: varchar("audience", { length: 10 }).notNull(),
+  filters: jsonb("filters").$type<Record<string, unknown>>(),
+  recipientCount: integer("recipient_count").notNull().default(0),
+  sentCount: integer("sent_count").notNull().default(0),
+  failedCount: integer("failed_count").notNull().default(0),
+  createdBy: uuid("created_by").references(() => users.id),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+});

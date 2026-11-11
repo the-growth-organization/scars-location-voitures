@@ -1,27 +1,25 @@
 "use client";
 
 import { AlertTriangle, CheckCircle2, Lock, Send } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
-import { Badge, Panel } from "@/components/ui/misc";
+import { Panel } from "@/components/ui/misc";
 import { useRouter } from "@/i18n/navigation";
 import { EMAIL_GROUPS, EMAIL_KINDS } from "@/lib/email-kinds";
-import { cn, formatDateTime } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { saveEmailSwitches, sendEmailTest } from "@/server/actions/admin-settings";
 
-export type EmailLogRow = { id: number; kind: string; to: string; subject: string; status: string; error: string | null; at: string };
 
 /**
  * Administration → Emails : chaque email automatique s'active ou se désactive, un email de test vérifie
  * la configuration d'envoi, et le journal montre ce qui est parti (ou pourquoi rien n'est parti).
  */
-export function EmailSettings({ disabled, setup, logs, adminEmail }: { disabled: string[]; setup: { hasKey: boolean; from: string; testSender: boolean }; logs: EmailLogRow[]; adminEmail: string }) {
+export function EmailSettings({ disabled, setup, adminEmail }: { disabled: string[]; setup: { hasKey: boolean; from: string; testSender: boolean }; adminEmail: string }) {
   const t = useTranslations("EmailSettings");
   const te = useTranslations("Errors");
-  const locale = useLocale();
   const router = useRouter();
   const [off, setOff] = useState<string[]>(disabled);
   const [to, setTo] = useState(adminEmail);
@@ -117,43 +115,6 @@ export function EmailSettings({ disabled, setup, logs, adminEmail }: { disabled:
         </div>
       </Panel>
 
-      {/* Journal */}
-      <Panel className="p-6">
-        <h2 className="font-bold text-ink">{t("logTitle")}</h2>
-        <p className="mb-4 text-sm text-ink-3">{t("logHint")}</p>
-        {logs.length === 0 ? (
-          <p className="text-sm text-ink-3">{t("logEmpty")}</p>
-        ) : (
-          <div className="scroll-thin max-h-[28rem] overflow-auto">
-            <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-paper text-start text-xs text-ink-3">
-                <tr>
-                  <th className="py-2 pe-3 text-start font-semibold">{t("colDate")}</th>
-                  <th className="py-2 pe-3 text-start font-semibold">{t("colKind")}</th>
-                  <th className="py-2 pe-3 text-start font-semibold">{t("colTo")}</th>
-                  <th className="py-2 pe-3 text-start font-semibold">{t("colStatus")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {logs.map((l) => (
-                  <tr key={l.id} className="border-t border-mist align-top">
-                    <td className="py-2 pe-3 whitespace-nowrap text-ink-3 tabular">{formatDateTime(l.at, locale)}</td>
-                    <td className="py-2 pe-3">
-                      <span className="block font-medium text-ink">{t.has(`kind.${l.kind}.label` as "kind.test.label") ? t(`kind.${l.kind}.label` as "kind.test.label") : l.kind}</span>
-                      <span className="block max-w-xs truncate text-xs text-ink-3">{l.subject}</span>
-                    </td>
-                    <td className="py-2 pe-3 text-ink-2" dir="ltr">{l.to}</td>
-                    <td className="py-2 pe-3">
-                      <Badge tone={l.status === "sent" ? "success" : l.status === "failed" ? "danger" : "neutral"} dot>{t(`status.${l.status}` as "status.sent")}</Badge>
-                      {l.error && <span className="mt-1 block max-w-xs text-xs break-words text-danger">{l.error}</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Panel>
     </div>
   );
 }

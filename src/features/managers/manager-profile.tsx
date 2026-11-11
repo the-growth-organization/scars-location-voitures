@@ -1,4 +1,6 @@
-import { CalendarClock, Handshake, History, IdCard, KeyRound, MailWarning, Building2 } from "lucide-react";
+import { CalendarClock, Handshake, History, IdCard, KeyRound, MailWarning, Building2, MessagesSquare } from "lucide-react";
+import { ChatPanel } from "@/features/chat/chat-panel";
+import { StaffInbox } from "@/features/chat/staff-inbox";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/misc";
@@ -26,7 +28,7 @@ import { AppointmentsSection } from "@/features/my/pages";
 import { listFleet } from "@/server/queries/fleet";
 import { managerDisplayStatus } from "@/lib/manager-status";
 
-export const PROFILE_TABS = ["infos", "agencies", "password", "cars", "rentals", "deals", "history"] as const;
+export const PROFILE_TABS = ["infos", "agencies", "password", "cars", "rentals", "deals", "history", "chat"] as const;
 export type ProfileTab = (typeof PROFILE_TABS)[number];
 
 export function parseTab(v: string | string[] | undefined): ProfileTab {
@@ -76,9 +78,11 @@ export async function ManagerProfile({
           { id: "deals" as const, label: t("tabDeals"), Icon: Handshake },
           { id: "history" as const, label: t("tabHistory"), Icon: History },
         ]),
+    // Discussion : avec ce gestionnaire ; sur sa propre fiche, toutes ses conversations.
+    { id: "chat" as const, label: t("tabChat"), Icon: MessagesSquare },
   ];
   const asked: ProfileTab = requestedTab === "agencies" ? "cars" : requestedTab;
-  const tab: ProfileTab = peer && !["infos", "cars"].includes(asked) ? "infos" : asked;
+  const tab: ProfileTab = peer && !["infos", "cars", "chat"].includes(asked) ? "infos" : asked;
 
   const formInitial = {
     civility: m.civility,
@@ -99,7 +103,9 @@ export async function ManagerProfile({
   };
 
   let body: React.ReactNode;
-  if (tab === "password" && (isAdmin || isSelf)) {
+  if (tab === "chat") {
+    body = isSelf ? <StaffInbox base={isAdmin ? "/admin" : "/manager"} initial={null} embedded /> : <ChatPanel target={{ kind: "staff", userId: m.userId }} title={name} />;
+  } else if (tab === "password" && (isAdmin || isSelf)) {
     body = isSelf ? <PasswordForm hasPassword={m.user.hasPassword} /> : <AdminSetPasswordForm managerId={m.id} name={name} />;
   } else if (tab === "cars") {
     const [fleet, links] = await Promise.all([listFleet(), managerAgencyLinks(m.id)]);

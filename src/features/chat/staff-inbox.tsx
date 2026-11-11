@@ -5,11 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn, formatDateTime } from "@/lib/utils";
-import { chatInbox, chatThread, sendChat, type InboxItem } from "@/server/actions/chat";
+import { chatInbox, chatThread, clearChat, sendChat, type ChatAttachment, type InboxItem } from "@/server/actions/chat";
 import { ChatThread } from "./chat-thread";
 
 /** Messagerie de l'équipe : conversations des clients et conversations privées, fil à droite. */
-export function StaffInbox({ base, initial }: { base: string; initial: string | null }) {
+export function StaffInbox({ base, initial, embedded = false }: { base: string; initial: string | null; embedded?: boolean }) {
   const t = useTranslations("Chat");
   const locale = useLocale();
   const router = useRouter();
@@ -34,14 +34,15 @@ export function StaffInbox({ base, initial }: { base: string; initial: string | 
   const select = (id: string) => {
     setCurrent(id);
     setItems((l) => l?.map((i) => (i.id === id ? { ...i, unread: 0 } : i)) ?? l);
-    router.replace(`${base}/messages?c=${id}`, { scroll: false });
+    if (!embedded) router.replace(`${base}/messages?c=${id}`, { scroll: false });
   };
   const load = useCallback(async (afterId: number) => {
     if (!current) return [];
     const r = await chatThread(current, afterId);
     return r.ok ? r.data!.messages : null;
   }, [current]);
-  const send = useCallback(async (body: string) => (current ? (await sendChat(current, body)).ok : false), [current]);
+  const send = useCallback(async (body: string, file?: ChatAttachment) => (current ? (await sendChat(current, body, file)).ok : false), [current]);
+  const clear = useCallback(async () => (current ? (await clearChat(current)).ok : false), [current]);
 
   const shown = (items ?? []).filter((i) => filter === "all" || i.kind === filter);
   const active = items?.find((i) => i.id === current);
@@ -99,7 +100,7 @@ export function StaffInbox({ base, initial }: { base: string; initial: string | 
                 </Link>
               )}
             </div>
-            <ChatThread key={current} className="flex-1" load={load} send={send} onSent={reload} emptyLabel={t("threadEmpty")} />
+            <ChatThread key={current} className="flex-1" load={load} send={send} clear={clear} onSent={reload} emptyLabel={t("threadEmpty")} />
           </>
         ) : (
           <div className="grid flex-1 place-items-center p-8 text-center text-sm text-ink-3">

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS = { dashboard: LayoutGrid, managers: UsersRound, fleet: CarFront, reservations: CalendarRange, profile: CircleUserRound, security: ShieldCheck, administration: Mails, clients: Contact, agencies: Building2, marketing: Megaphone, site: Globe, documentation: BookOpen, contract: FileSignature, extras: PackagePlus, seo: SearchCheck, backup: DatabaseBackup, messages: MessagesSquare };
 export type NavChild = { href: string; label: string; exactQuery?: boolean };
-export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean; children?: NavChild[] };
+export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean; children?: NavChild[]; /** Autres adresses qui activent l'entrée */ also?: string[] };
 
 export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean }) {
   const pathname = usePathname();
@@ -20,7 +20,8 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
     const want = new URLSearchParams(qs ?? "").get("agency");
     return (search.get("agency") ?? null) === want;
   };
-  const isActive = (i: NavItem) => (i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(`${i.href}/`));
+  const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (i: NavItem) => (i.exact ? pathname === i.href : under(i.href) || Boolean(i.also?.some(under)));
 
   if (mobile) {
     return (
@@ -57,7 +58,8 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
   }
 
   return (
-    <nav className="mt-8 flex flex-col gap-0.5" aria-label="Navigation">
+    // Menu plus haut que l'écran : il défile seul (molette, pavé, doigt), sans faire défiler la page.
+    <nav className="scroll-thin -mx-2 mt-8 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2" aria-label="Navigation">
       {items.map((i) => {
         const Icon = ICONS[i.icon];
         const active = isActive(i);

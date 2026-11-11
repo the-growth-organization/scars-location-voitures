@@ -48,6 +48,17 @@ export function privateDocumentUrl(publicId: string, resourceType = "image", for
   });
 }
 
+/** Lien temporaire (10 min) qui télécharge un document privé (pièce jointe de la messagerie). */
+export function privateAttachmentUrl(publicId: string, resourceType: string, format: string | null) {
+  if (!cloudinaryConfigured) return null;
+  return cloudinary.utils.private_download_url(publicId, format ?? (resourceType === "raw" ? "pdf" : "jpg"), {
+    resource_type: resourceType,
+    type: "authenticated",
+    attachment: true,
+    expires_at: Math.round(Date.now() / 1000) + 600,
+  });
+}
+
 /** Vérifie qu'un public_id annoncé par le navigateur existe bien chez Cloudinary. */
 export async function assertUploaded(publicId: string, purpose: UploadPurpose, resourceType = "image") {
   if (!cloudinaryConfigured) throw new Error("cloudinary_not_configured");

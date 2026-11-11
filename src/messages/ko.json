@@ -354,7 +354,8 @@
     "contractPdf": "계약서 (PDF)",
     "contractToSign": "예약이 확정되었습니다. 온라인으로 렌트 계약서에 서명하세요.",
     "signContract": "계약서 서명",
-    "contractFinal": "공동 서명 계약서 (PDF)"
+    "contractFinal": "공동 서명 계약서 (PDF)",
+    "tabMessages": "메시지"
   },
   "Auth": {
     "loginTitle": "로그인",
@@ -435,7 +436,7 @@
     "administration": "이메일 템플릿",
     "clients": "고객",
     "agencies": "내 지점",
-    "marketing": "이메일 마케팅",
+    "marketing": "이메일 발송",
     "site": "공개 사이트",
     "documentation": "문서",
     "contract": "계약서",
@@ -443,7 +444,11 @@
     "seo": "SEO",
     "allCars": "전체 차량",
     "backup": "백업",
-    "messages": "메시지"
+    "messages": "메시지",
+    "emails": "이메일",
+    "emailCommunication": "이메일 발송",
+    "emailLogs": "발송 기록",
+    "emailTemplates": "이메일 템플릿"
   },
   "Managers": {
     "title": "매니저",
@@ -639,7 +644,8 @@
     "unassigned": "미배정",
     "noAgencyMatch": "필터에 맞는 지점이 없습니다.",
     "agenciesAssignedCount": "{total}개 지점 중 {on}개 배정",
-    "chat": "채팅"
+    "chat": "채팅",
+    "tabChat": "채팅"
   },
   "Documents": {
     "cin_front": "신분증(CINE) 앞면",
@@ -1682,7 +1688,11 @@
     },
     "language": "언어",
     "languageHint": "{language} 템플릿: 언어마다 템플릿이 따로 있으며, 받는 사람은 자신의 언어로 받습니다.",
-    "templatesTitle": "이메일 템플릿"
+    "templatesTitle": "이메일 템플릿",
+    "templatesPageTitle": "이메일 템플릿",
+    "templatesPageSubtitle": "발송 설정, 활성화된 자동 이메일과 각 이메일의 템플릿.",
+    "logsPageTitle": "발송 기록",
+    "logsPageSubtitle": "앱이 보낸 모든 이메일, SMS, WhatsApp과 발송 실패 사유."
   },
   "Phone": {
     "country": "국가: {country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "비활성화 사유",
     "tabDocuments": "여행 서류",
     "tabHistory": "기록",
-    "chat": "채팅"
+    "chat": "채팅",
+    "tabChat": "채팅"
   },
   "Appointments": {
     "title": "예정된 약속",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "미배정"
   },
   "Marketing": {
-    "title": "이메일 마케팅",
-    "subtitle": "도시와 렌트 일수로 고른 고객에게 할인 코드를 보냅니다.",
+    "title": "이메일 발송",
+    "subtitle": "필터로 고른 고객이나 관리자에게 메일을 보내거나 고객에게 프로모션을 보냅니다.",
     "audienceTitle": "대상 고객",
     "audienceHint": "이메일이 있는 활성 고객입니다. 체크를 해제하면 제외됩니다.",
     "cities": "도시",
@@ -1937,7 +1948,25 @@
     "colSent": "발송",
     "colClicked": "활성화된 코드",
     "colUsed": "사용됨",
-    "colAuthor": "발송자"
+    "colAuthor": "발송자",
+    "audienceManagersHint": "이메일이 있는 활성 관리자. 체크를 해제하면 제외됩니다.",
+    "toClients": "고객",
+    "toManagers": "관리자",
+    "modeMessage": "이메일",
+    "modePromo": "프로모션",
+    "mailTitle": "이메일 내용",
+    "mailHint": "각 수신자는 다른 사람을 보지 않고 개별로 받습니다.",
+    "subject": "제목",
+    "mailMessage": "메시지",
+    "mailMessageHint": "'{prenom}', '{nom}'은 각 수신자의 이름과 성으로 바뀝니다.",
+    "mailSent": "이메일 {count}통을 보냈습니다",
+    "confirmMailBody": "제목: “{subject}”. 바로 발송됩니다.",
+    "sentMailsTitle": "보낸 이메일",
+    "noMail": "보낸 이메일 없음",
+    "noMailBody": "여기서 보낸 이메일이 이 목록에 표시됩니다.",
+    "colAudience": "수신자",
+    "sendManagers": "관리자 {count}명에게 보내기",
+    "confirmMailTitle": "이 이메일을 {count}명에게 보낼까요?"
   },
   "Site": {
     "title": "공개 사이트",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "접속 중인 고객",
     "clientsOnlineCount": "{count, plural, other {#명 접속 중}}",
     "noClientsOnline": "현재 접속 중인 고객이 없습니다.",
-    "activeAgo": "{when} 활동"
+    "activeAgo": "{when} 활동",
+    "pushHint": "탭이 백그라운드에 있어도 알림과 경고를 받습니다.",
+    "pushEnable": "켜기",
+    "pushDenied": "브라우저 알림이 차단되었습니다. 사이트 설정(주소 왼쪽 아이콘)에서 허용하세요."
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 님, 예약 {reference}이(가) 확정되었습니다.\n차량: {car}\n{start} ~ {end}\n인수: {agency}\n반납: {returnAgency}\n합계: {total}\n\n{docs}\n\n예약: {link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\n{name} 님, {car} 예약 요청 {reference}({start} ~ {end})을 접수했습니다.\n인수: {agency}\n반납: {returnAgency}\n합계: {total}\n\n확인 대기 중이며 곧 연락드리겠습니다.\n예약: {link}",
     "accessLink": "{name}님, 예약 {reference}({car}, {start}~{end})에 접속하는 개인 링크입니다.\n비밀번호를 설정하면 예약 페이지로 이동합니다.\n{link}\n\n이 링크는 48시간 동안 한 번만 유효합니다. 전달하지 마세요.",
     "contractLink": "{name}님, 예약 {reference}({car}, {start}~{end})이 확정되었습니다.\n온라인으로 렌트 계약서에 서명해 주세요(서명 후 PDF로 다운로드 가능):\n{link}\n\n이 링크는 48시간 동안 한 번만 유효합니다. 전달하지 마세요.",
-    "rejected": "{name}님, 죄송합니다. 예약 요청 {reference}({car}, {start}~{end})을 수락할 수 없었습니다.\n사유: {reason}\n\n같은 날짜에 이용 가능한 다른 차량:\n{alternatives}"
+    "rejected": "{name}님, 죄송합니다. 예약 요청 {reference}({car}, {start}~{end})을 수락할 수 없었습니다.\n사유: {reason}\n\n같은 날짜에 이용 가능한 다른 차량:\n{alternatives}",
+    "cancelled": "{name}님, 예약 {reference}({car}, {start}~{end})이(가) 취소되었습니다.\n사유: {reason}\n\n다른 이용 가능 차량:\n{alternatives}",
+    "contractSigned": "{name}님, 렌터카 계약 {reference}({car})에 고객님과 지점의 서명이 완료되었습니다. PDF 다운로드:\n{link}"
   },
   "ExtrasAdmin": {
     "title": "추가 옵션",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "공동 서명 계약서",
         "to": "고객, 관리자, 지점 팀"
+      },
+      "communication": {
+        "label": "이메일 발송",
+        "to": "요청 시 발송"
       }
-    }
+    },
+    "colChannel": "채널",
+    "colMessage": "메시지",
+    "logEmails": "이메일({count})",
+    "logPhones": "SMS·WhatsApp({count})",
+    "phoneSetupTitle": "자동 SMS·WhatsApp(Twilio)",
+    "phoneSetupHint": "이메일이 없는 고객은 WhatsApp 번호가 있으면 WhatsApp으로, 없으면 SMS로 예약 단계를 받습니다. 링크는 TinyURL로 단축됩니다.",
+    "phoneAccount": "Twilio 계정(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
+    "phoneSms": "SMS 발송(TWILIO_SMS_FROM)",
+    "phoneWhatsapp": "WhatsApp 발송(TWILIO_WHATSAPP_FROM)",
+    "phoneTemplate": "승인된 WhatsApp 템플릿(TWILIO_WA_CONTENT_SID)"
   },
   "PasswordGate": {
     "title": "{name} 님, 비밀번호를 설정하세요",
@@ -2685,7 +2733,20 @@
     "clientTitle": "지점과 채팅",
     "clientHint": "예약 문의는 여기에서 답변드립니다.",
     "clientEmpty": "메시지를 남겨 주세요. 지점 직원이 이 창에서 답변합니다.",
-    "close": "닫기"
+    "close": "닫기",
+    "newMessageFrom": "{name}님의 새 메시지",
+    "attachment": "첨부 문서",
+    "attach": "문서 첨부",
+    "attachHint": "문서 첨부(사진 또는 PDF, 최대 10MB)",
+    "download": "다운로드",
+    "clear": "기록 지우기",
+    "clearConfirm": "내 기록을 지울까요? (상대방 기록은 유지)",
+    "clearYes": "지우기",
+    "clearNo": "취소",
+    "cleared": "기록을 지웠습니다.",
+    "enablePush": "답장 알림 받기(브라우저 알림)",
+    "noAccess": "관리자와 지점 책임자만 고객과 채팅할 수 있습니다.",
+    "loadFailed": "대화를 열 수 없습니다."
   },
   "Reminders": {
     "title": "알림",
@@ -2712,5 +2773,50 @@
     "upcoming": "{date}부터 표시",
     "shown": "알림에 표시 중",
     "removedOn": "{date}에 삭제"
+  },
+  "Steps": {
+    "title": "예약 단계",
+    "signClient": "고객 서명",
+    "signAgency": "지점 서명",
+    "docs": "신분증 및 면허증",
+    "done": "완료",
+    "missed": "미완료",
+    "inProgress": "진행 중",
+    "upcoming": "예정",
+    "rejected": "거절됨",
+    "cancelled": "취소됨",
+    "stoppedRejected": "예약이 거절되어 다음 단계는 진행되지 않습니다.",
+    "stoppedCancelled": "예약이 취소되어 다음 단계는 진행되지 않습니다.",
+    "stepOf": "{total}단계 중 {n}단계",
+    "staff": {
+      "request": "요청 접수",
+      "validation": "승인",
+      "contract": "계약 및 서류",
+      "pickup": "차량 인도",
+      "return": "반납 및 종료",
+      "finished": "모든 단계가 완료되어 대여가 종료되었습니다.",
+      "todo": {
+        "request": "요청을 확인하세요.",
+        "validation": "요청을 승인하거나 거절하세요(고객에게 알림이 갑니다).",
+        "contract": "계약서에 서명받고(고객, 지점) 신분증과 면허증을 확인하세요.",
+        "pickup": "출발 점검을 한 후 키를 전달하세요.",
+        "return": "반납 시: 반납 점검, 연료 확인 후 보증금을 반환하세요."
+      }
+    },
+    "client": {
+      "request": "요청 전송",
+      "validation": "지점 확인",
+      "contract": "계약 및 서류",
+      "pickup": "차량 픽업",
+      "return": "반납",
+      "finished": "대여가 완료되었습니다. 감사합니다!",
+      "todo": {
+        "request": "요청이 등록되었습니다.",
+        "validation": "지점이 이용 가능 여부를 확인 중이며 곧 답변드립니다.",
+        "contract": "온라인으로 계약서에 서명하고 신분증과 면허증(앞뒤)을 올려 주세요.",
+        "pickup": "픽업 당일 지점에서 면허증과 신분증을 제시하세요.",
+        "return": "예정일에 같은 연료량으로 차량을 반납하세요."
+      }
+    }
   }
 }

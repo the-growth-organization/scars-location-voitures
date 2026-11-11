@@ -20,6 +20,7 @@ import { formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { assertCarsInScope, assertReservationInScope } from "@/server/agency-scope";
 import { APP_BASE_URL, sendReservationEmail } from "@/server/email";
+import { phoneNotifySafe } from "@/server/phone-notify";
 import { notifyClientInvite, notifyClientRegistered, notifyExtensionDecision, notifyExtensionRequest, notifyReservationCreated } from "@/server/notifications";
 import { isLocale } from "@/i18n/config";
 import { computeDiscount, findApplicablePromotion, promotionLabel } from "@/server/promotions";
@@ -75,6 +76,8 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
     missingDocs: missing,
     replyTo: r.pickupAgency.managerEmail || site.contact.email || null,
   }).catch((e) => console.error("[email]", e));
+  // Client sans email : WhatsApp (ou SMS) automatique.
+  if (!r.client.email) await phoneNotifySafe(r.id, kind, reason);
 }
 
 /* ───────────────────────── Côté client ───────────────────────── */
@@ -183,7 +186,7 @@ async function persistReservation(
           locale: isLocale(locale) ? locale : "fr",
           createdBy,
         })
-        .returning({ id: reservations.id, reference: reservations.reference });
+        .returning({ id: reservations.id, reference: reservations.reference, status: reservations.status });
       if (chosen.length)
         await tx.insert(reservationExtras).values(chosen.map((x) => ({ reservationId: row.id, extraId: x.id, unitPricePerDay: x.pricePerDay, pricing: x.pricing })));
       await tx.update(users).set({ phone: r.driverPhone }).where(and(eq(users.id, clientId), sql`${users.phone} IS NULL`));
@@ -293,6 +296,7 @@ export async function createReservation(
 
     // Modèle "Réservation" (Administration) : client, administrateur et gestionnaires de la voiture.
     await notifyReservationCreated(createdRow.id).catch((e) => console.error("[email] réservation", e));
+    await phoneNotifySafe(createdRow.id, "received");
     if (created) await notifyClientRegistered(clientId, "booking").catch((e) => console.error("[email] inscription", e));
     // Nouveau client avec un email : lien pour choisir son mot de passe et suivre sa réservation.
     let invited = false;
@@ -653,6 +657,7 @@ export async function createStaffReservation(input: unknown, clientInput: unknow
 
     // Emails : équipe et client (s'il a un email) ; invitation à choisir un mot de passe si besoin.
     await notifyReservationCreated(saved.row.id).catch((e) => console.error("[email] réservation", e));
+    await phoneNotifySafe(saved.row.id, saved.row.status === "confirmed" ? "confirmed" : "received");
     if (created) await notifyClientRegistered(clientId, "booking").catch((e) => console.error("[email] inscription", e));
     let emailed = false;
     if (p?.email) {

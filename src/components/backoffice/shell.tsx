@@ -30,9 +30,21 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
     { href: `${base}/clients`, label: t("clients"), icon: "clients" },
     { href: `${base}/reservations`, label: t("reservations"), icon: "reservations" },
     { href: `${base}/messages`, label: t("messages"), icon: "messages" },
-    { href: `${base}/marketing`, label: t("marketing"), icon: "marketing" },
+    // Emails : communication (emails libres et promotions), journal des envois et modèles (administrateur).
+    base === "/admin"
+      ? {
+          href: `${base}/marketing`,
+          label: t("emails"),
+          icon: "administration",
+          also: [`${base}/administration`],
+          children: [
+            { href: `${base}/marketing`, label: t("emailCommunication") },
+            { href: `${base}/administration/logs`, label: t("emailLogs") },
+            { href: `${base}/administration`, label: t("emailTemplates") },
+          ],
+        }
+      : { href: `${base}/marketing`, label: t("emailCommunication"), icon: "marketing" },
     ...(base === "/admin" ? [{ href: `${base}/site`, label: t("site"), icon: "site" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/administration`, label: t("administration"), icon: "administration" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/contract`, label: t("contract"), icon: "contract" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/extras`, label: t("extras"), icon: "extras" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/seo`, label: t("seo"), icon: "seo" as const }] : []),
@@ -48,13 +60,13 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
     {/* Même bandeau que le site public (horaires, livraison, contacts) */}
     <TopBar wide />
     <div className="min-h-dvh bg-chalk lg:grid lg:grid-cols-[248px_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col border-e border-mist bg-paper px-4 py-5 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh min-h-0 flex-col self-start overflow-hidden border-e border-mist bg-paper px-4 py-5 lg:flex">
         <Link href="/" className="px-2" title={t("viewSite")}><Logo /></Link>
         <p className="mt-1 px-2 text-xs font-medium text-ink-3">{base === "/admin" ? n("adminSpace") : n("managerSpace")}</p>
         <SideNav items={items} />
-        <Link href="/" className="mt-auto rounded-lg px-3 py-2 text-sm font-medium text-ink-3 hover:bg-chalk hover:text-ink">{t("viewSite")}</Link>
+        <Link href="/" className="mt-2 shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-ink-3 hover:bg-chalk hover:text-ink">{t("viewSite")}</Link>
         {/* Version en ligne (commit du déploiement) : permet de vérifier qu'une mise à jour est bien publiée. */}
-        <p className="px-3 text-[11px] text-ink-3" dir="ltr">v {process.env.APP_BUILD_COMMIT || "dev"}</p>
+        <p className="shrink-0 px-3 text-[11px] text-ink-3" dir="ltr">v {process.env.APP_BUILD_COMMIT || "dev"}</p>
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-mist bg-chalk/85 px-4 backdrop-blur-md sm:px-6">

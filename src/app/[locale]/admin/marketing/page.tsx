@@ -6,5 +6,5 @@ export default async function Page({ params }: PageProps<"/[locale]/admin/market
   const { locale } = await params;
   setRequestLocale(locale);
   await requireRole(["admin"], "/admin/marketing");
-  return <MarketingPage />;
+  return <MarketingPage admin />;
 }

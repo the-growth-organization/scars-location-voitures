@@ -3,29 +3,33 @@
 import { DropdownMenu } from "radix-ui";
 import { Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, UserRoundCheck, BellRing, MessagesSquare } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { useBrowserNotify, useNotifyPermission, type BrowserNote } from "@/lib/browser-notify";
 import { intlLocale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import { chatInbox } from "@/server/actions/chat";
 import { alerts, markAlertsSeen, markNotificationsSeen, notifications, teamPresence, onlineClients, type AlertItem, type NotificationItem, type OnlineClient, type TeamMember } from "@/server/actions/header";
 
-/** Recharge les données toutes les minutes, et au retour sur l'onglet. */
-function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000) {
+/**
+ * Recharge les données toutes les minutes, et au retour sur l'onglet. background : continue aussi
+ * onglet caché (notifications du navigateur pour ce qui arrive pendant qu'on travaille ailleurs).
+ */
+function usePolling<T>(load: () => Promise<T | null>, everyMs = 60_000, background = false) {
   const [data, setData] = useState<T | null>(null);
   const refresh = useCallback(() => {
     load().then((d) => d !== null && setData(d));
   }, [load]);
   useEffect(() => {
     refresh();
-    const id = setInterval(() => document.visibilityState === "visible" && refresh(), everyMs);
+    const id = setInterval(() => (background || document.visibilityState === "visible") && refresh(), everyMs);
     const onVis = () => document.visibilityState === "visible" && refresh();
     document.addEventListener("visibilitychange", onVis);
     return () => {
       clearInterval(id);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [refresh, everyMs]);
+  }, [refresh, everyMs, background]);
   return [data, refresh, setData] as const;
 }
 
@@ -56,11 +60,19 @@ function ago(iso: string, locale: string) {
 /** Messagerie : lien vers les conversations, avec le nombre de messages non lus. */
 function MessagesLink({ base }: { base: string }) {
   const t = useTranslations("Chat");
+  const locale = useLocale();
   const load = useCallback(async () => {
     const r = await chatInbox();
-    return r.ok ? r.data!.unread : null;
+    return r.ok ? r.data! : null;
   }, []);
-  const [unread] = usePolling(load, 20_000);
+  const [inbox] = usePolling(load, 20_000, true);
+  const unread = inbox?.unread ?? null;
+  // Nouveau message reçu : notification du navigateur (une par conversation et par message).
+  const notes = useMemo<BrowserNote[] | null>(
+    () => inbox?.items.filter((i) => i.unread > 0).map((i) => ({ key: `chat-${i.id}-${i.lastAt}`, title: t("newMessageFrom", { name: i.title }), body: i.last || t("attachment"), href: `${base}/messages?c=${i.id}` })) ?? null,
+    [inbox, t, base],
+  );
+  useBrowserNotify(notes, "chat", locale);
   return (
     <Link href={`${base}/messages`} className={trigger} aria-label={t("unreadCount", { count: unread ?? 0 })} title={t("title")}>
       <MessagesSquare />
@@ -195,8 +207,13 @@ function NotificationsMenu() {
     const r = await notifications();
     return r.ok ? r.data! : null;
   }, []);
-  const [data, , setData] = usePolling(load);
+  const [data, , setData] = usePolling(load, 30_000, true);
   const unread = data?.unread ?? 0;
+  const notes = useMemo<BrowserNote[] | null>(
+    () => data?.items.filter((n) => n.unread).map((n) => ({ key: `n-${n.key}`, title: t("notifications"), body: t(`n.${n.kind}`, { who: n.who, what: n.what }), href: n.href })) ?? null,
+    [data, t],
+  );
+  useBrowserNotify(notes, "notifications", locale);
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className={trigger} aria-label={t("notificationsCount", { count: unread })} title={t("notifications")}>
@@ -226,6 +243,7 @@ function NotificationsMenu() {
               )}
             </span>
           </div>
+          <NotifyPrompt />
           <div className="scroll-thin max-h-[65vh] overflow-y-auto p-1.5">
             {(data?.items ?? []).map((n) => (
               <DropdownMenu.Item key={n.key} asChild>
@@ -274,7 +292,7 @@ function AlertsMenu({ base }: { base: string }) {
     const r = await alerts();
     return r.ok ? r.data! : null;
   }, []);
-  const [data, , setData] = usePolling(load);
+  const [data, , setData] = usePolling(load, 60_000, true);
   const items = data?.items ?? [];
   const unread = items.filter((a) => a.unread);
   const urgent = unread.filter((a) => !["available", "repair"].includes(a.kind)).length;
@@ -292,6 +310,12 @@ function AlertsMenu({ base }: { base: string }) {
     if (a.km != null) parts.push(a.km < 0 ? t("a.kmOver", { km: (-a.km).toLocaleString(locale) }) : t("a.kmLeft", { km: a.km.toLocaleString(locale) }));
     return `${t(`a.${a.kind}`)} · ${parts.join(" · ")}`;
   };
+  const notes = useMemo<BrowserNote[] | null>(
+    () => data?.items.filter((a) => a.unread).map((a) => ({ key: `a-${a.key}`, title: `${t("alerts")} · ${a.car}`, body: detail(a), href: a.href })) ?? null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, t],
+  );
+  useBrowserNotify(notes, "alerts", locale);
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className={trigger} aria-label={t("alertsCount", { count: unread.length })} title={t("alerts")}>
@@ -326,6 +350,7 @@ function AlertsMenu({ base }: { base: string }) {
               )}
             </span>
           </div>
+          <NotifyPrompt />
           <div className="scroll-thin max-h-[65vh] overflow-y-auto p-1.5">
             {items.map((a) => (
               <DropdownMenu.Item key={a.key} asChild>
@@ -343,6 +368,28 @@ function AlertsMenu({ base }: { base: string }) {
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
+  );
+}
+
+/** Autorisation des notifications du navigateur : un seul clic, puis tout s'affiche dans le système. */
+function NotifyPrompt() {
+  const t = useTranslations("HeaderPanels");
+  const [perm, ask] = useNotifyPermission();
+  if (perm === "granted" || perm === "unsupported") return null;
+  return (
+    <div className="flex items-center gap-2 border-b border-mist bg-majorelle-soft/50 px-4 py-2.5 text-xs text-ink-2">
+      <BellRing className="size-4 shrink-0 text-majorelle" />
+      {perm === "denied" ? (
+        <span>{t("pushDenied")}</span>
+      ) : (
+        <>
+          <span className="flex-1">{t("pushHint")}</span>
+          <button type="button" onClick={(e) => { e.preventDefault(); void ask(); }} className="shrink-0 rounded-lg bg-majorelle px-2.5 py-1 font-semibold text-white dark:text-[#0f1322]">
+            {t("pushEnable")}
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 

@@ -81,3 +81,49 @@ export async function listCampaigns() {
   }));
 }
 export type CampaignRow = Awaited<ReturnType<typeof listCampaigns>>[number];
+
+/** Gestionnaires joignables par email (actifs, non supprimés), avec leur ville et leurs agences. */
+export async function managerAudience() {
+  const res = await db.execute<{ id: string; first_name: string; last_name: string; email: string; city: string | null; locale: string | null; agencies: string | null }>(sql`
+    SELECT u.id, m.first_name, m.last_name, u.email, m.city, u.preferred_locale AS locale,
+           (SELECT string_agg(a.city || ' · ' || a.name, ', ' ORDER BY a.city) FROM manager_agencies ma JOIN agencies a ON a.id = ma.agency_id
+             WHERE ma.manager_id = m.id AND a.deleted_at IS NULL) AS agencies
+    FROM managers m JOIN users u ON u.id = m.user_id
+    WHERE m.deleted_at IS NULL AND m.status = 'active' AND u.status = 'active' AND u.email IS NOT NULL
+    ORDER BY m.last_name, m.first_name
+  `);
+  return res.rows.map((r) => ({
+    id: r.id,
+    name: `${r.first_name} ${r.last_name}`.trim() || r.email,
+    email: r.email,
+    city: r.city,
+    locale: r.locale,
+    rentals: 0,
+    days: 0,
+    lastRental: null as string | null,
+    agencies: r.agencies,
+  }));
+}
+
+/** Emails libres envoyés (Communication par emails). */
+export async function listCommunications() {
+  const res = await db.execute<{ id: number; subject: string; message: string; audience: string; recipient_count: number; sent_count: number; failed_count: number; created_at: string; author: string | null }>(sql`
+    SELECT c.id, c.subject, c.message, c.audience, c.recipient_count, c.sent_count, c.failed_count, c.created_at,
+           (SELECT COALESCE(NULLIF(trim(m.first_name || ' ' || m.last_name), ''), u.name, u.email) FROM users u LEFT JOIN managers m ON m.user_id = u.id WHERE u.id = c.created_by) AS author
+    FROM email_communications c
+    ORDER BY c.created_at DESC
+    LIMIT 300
+  `);
+  return res.rows.map((r) => ({
+    id: String(r.id),
+    subject: r.subject,
+    message: r.message,
+    audience: r.audience === "managers" ? ("managers" as const) : ("clients" as const),
+    recipients: r.recipient_count,
+    sent: r.sent_count,
+    failed: r.failed_count,
+    createdAt: new Date(r.created_at).toISOString(),
+    author: r.author,
+  }));
+}
+export type CommunicationRow = Awaited<ReturnType<typeof listCommunications>>[number];

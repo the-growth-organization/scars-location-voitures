@@ -9,6 +9,7 @@ import { sql } from "drizzle-orm";
 import { emailLogs } from "@/db/schema";
 import { getEmailSettings } from "@/server/app-settings";
 import { SWITCHABLE_KINDS, type EmailKind } from "@/lib/email-kinds";
+import { shortenHtmlLinks } from "@/server/short-links";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const FROM = process.env.EMAIL_FROM ?? "Dizy Cars <onboarding@resend.dev>";
@@ -72,6 +73,8 @@ async function deliver(kind: EmailKind, to: string | null | undefined, subject: 
     return { skipped: true as const };
   }
   try {
+    // Liens courts TinyURL (sauf liens secrets) ; SHORT_LINKS_EMAIL=off les garde entiers dans les emails.
+    if ((process.env.SHORT_LINKS_EMAIL ?? "on").toLowerCase() !== "off") html = await shortenHtmlLinks(html);
     const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...(replyTo ? { replyTo } : {}) });
     if (error) console.error("[email] échec Resend", error);
     await logEmail(kind, to, subject, error ? "failed" : "sent", error ? `${error.name}: ${error.message}` : null);
@@ -219,13 +222,18 @@ export async function sendReservationEmail(kind: "received" | "confirmed" | "rej
 
 /** Email simple : titre, texte (sauts de ligne conservés) et boutons. */
 export async function sendSimpleEmail(kind: EmailKind, to: string, locale: string, subject: string, title: string, text: string, buttons: { label: string; href: string }[] = []) {
+  return deliver(kind, to, subject, simpleEmailHtml(locale, title, text, buttons));
+}
+
+/** HTML d'un email simple (aperçu et envoi). */
+export function simpleEmailHtml(locale: string, title: string, text: string, buttons: { label: string; href: string }[] = []) {
   const l: Locale = isLocale(locale) ? locale : "fr";
   const body =
     escapeHtml(text).replace(/\n/g, "<br>") +
     (buttons.length
       ? `<p style="margin:24px 0 0">${buttons.map((b, i) => `<a href="${b.href}" style="display:inline-block;margin:0 8px 8px 0;background:${i ? "#ffffff" : "#4b3fd8"};color:${i ? "#4b3fd8" : "#ffffff"};border:1px solid #4b3fd8;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:700">${escapeHtml(b.label)}</a>`).join("")}</p>`
       : "");
-  return deliver(kind, to, subject, layout(l, title, body));
+  return layout(l, title, body);
 }
 
 /** Habillage Dizy Cars autour du contenu d'un modèle (en-tête, liseré, carte blanche). */

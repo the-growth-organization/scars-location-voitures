@@ -1,3 +1,4 @@
+import { phoneNotifySafe } from "@/server/phone-notify";
 import "server-only";
 import { extraName } from "@/lib/pricing";
 import { and, eq, inArray, sql } from "drizzle-orm";
@@ -558,6 +559,8 @@ export async function notifyContractSigned(reservationId: string) {
       { label: m("contractSignedCta"), href: `${APP_BASE_URL}/${l}/contract/${r.id}?download=1` },
     ]).catch((e) => console.error("[email] contrat co-signé", e));
   }
+  // Client sans email : contrat co-signé envoyé par WhatsApp ou SMS.
+  else await phoneNotifySafe(reservationId, "contract_signed");
   for (const s of await reservationTeam(reservationId)) {
     const { m, locale: l } = await tr(s.locale);
     await sendSimpleEmail("contract_signed", s.email, l, m("contractSignedSubject", vars), m("contractSignedTitle"), m("contractSignedStaffBody", vars), [

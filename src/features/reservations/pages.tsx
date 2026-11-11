@@ -1,3 +1,4 @@
+import { ReservationSteps } from "./reservation-steps";
 import { notFound } from "next/navigation";
 import { CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -141,6 +142,13 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
         title={<span dir="ltr" className="font-mono">{r.reference}</span>}
         subtitle={<Badge tone={reservationTone[r.status]} dot>{ts(r.status)}</Badge>}
       />
+      <div className="mb-4">
+        <ReservationSteps
+          side="staff"
+          locale={locale}
+          data={{ status: r.status, createdAt: r.createdAt, confirmedAt: r.confirmedAt, cancelledAt: r.cancelledAt, clientSigned: Boolean(r.contractClientSignature), agencySigned: Boolean(r.contractAgencySignature), docsComplete: missingDocs.length === 0, pickedUpAt: r.pickedUpAt, returnedAt: r.returnedAt }}
+        />
+      </div>
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <div id="reservation-sheet" className="space-y-4">
           <Panel className="grid gap-6 p-6 sm:grid-cols-[200px_1fr]">

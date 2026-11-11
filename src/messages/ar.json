@@ -354,7 +354,8 @@
     "contractPdf": "العقد (PDF)",
     "contractToSign": "تم تأكيد حجزك: وقّع عقد الإيجار عبر الإنترنت.",
     "signContract": "توقيع العقد",
-    "contractFinal": "العقد الموقّع من الطرفين (PDF)"
+    "contractFinal": "العقد الموقّع من الطرفين (PDF)",
+    "tabMessages": "الرسائل"
   },
   "Auth": {
     "loginTitle": "تسجيل الدخول",
@@ -435,7 +436,7 @@
     "administration": "قوالب البريد الإلكتروني",
     "clients": "العملاء",
     "agencies": "وكالاتي",
-    "marketing": "التسويق بالبريد",
+    "marketing": "التواصل عبر البريد",
     "site": "الموقع العام",
     "documentation": "الدليل",
     "contract": "العقد",
@@ -443,7 +444,11 @@
     "seo": "تحسين محركات البحث",
     "allCars": "كل السيارات",
     "backup": "النسخ الاحتياطي",
-    "messages": "الرسائل"
+    "messages": "الرسائل",
+    "emails": "البريد الإلكتروني",
+    "emailCommunication": "التواصل عبر البريد",
+    "emailLogs": "سجل الإرسال",
+    "emailTemplates": "نماذج البريد"
   },
   "Managers": {
     "title": "المسيّرون",
@@ -639,7 +644,8 @@
     "unassigned": "غير معيّن",
     "noAgencyMatch": "لا توجد وكالة تطابق الفلاتر.",
     "agenciesAssignedCount": "{on} من {total} وكالات معيّنة",
-    "chat": "محادثة"
+    "chat": "محادثة",
+    "tabChat": "محادثة"
   },
   "Documents": {
     "cin_front": "البطاقة الوطنية (CINE) — الوجه",
@@ -1682,7 +1688,11 @@
     },
     "language": "اللغة",
     "languageHint": "قالب بـ{language}: لكل لغة قالبها. يتلقى المستلم القالب بلغته.",
-    "templatesTitle": "قوالب البريد الإلكتروني"
+    "templatesTitle": "قوالب البريد الإلكتروني",
+    "templatesPageTitle": "نماذج البريد",
+    "templatesPageSubtitle": "إعداد الإرسال، الرسائل التلقائية المفعّلة ونموذج كل رسالة.",
+    "logsPageTitle": "سجل الإرسال",
+    "logsPageSubtitle": "كل الرسائل الإلكترونية والقصيرة وواتساب المرسلة، وسبب عدم إرسال أي رسالة."
   },
   "Phone": {
     "country": "البلد: {country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "سبب التعطيل",
     "tabDocuments": "وثائق السفر",
     "tabHistory": "السجل",
-    "chat": "محادثة"
+    "chat": "محادثة",
+    "tabChat": "محادثة"
   },
   "Appointments": {
     "title": "المواعيد المبرمجة",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "غير معيّنين"
   },
   "Marketing": {
-    "title": "التسويق بالبريد الإلكتروني",
-    "subtitle": "أرسل رمز تخفيض إلى العملاء المختارين حسب المدينة وعدد أيام الكراء.",
+    "title": "التواصل عبر البريد",
+    "subtitle": "راسل الزبائن أو المسيرين المختارين بالتصفية، أو أرسل عرضًا ترويجيًا للزبائن.",
     "audienceTitle": "العملاء المستهدفون",
     "audienceHint": "عملاء نشطون لديهم بريد إلكتروني. ألغِ تحديد عميل لاستبعاده.",
     "cities": "المدن",
@@ -1937,7 +1948,25 @@
     "colSent": "المرسلة",
     "colClicked": "الرموز المفعّلة",
     "colUsed": "المستعملة",
-    "colAuthor": "أرسلها"
+    "colAuthor": "أرسلها",
+    "audienceManagersHint": "المسيرون النشطون الذين لديهم بريد. ألغِ التحديد للاستبعاد.",
+    "toClients": "الزبائن",
+    "toManagers": "المسيرون",
+    "modeMessage": "رسالة",
+    "modePromo": "عرض ترويجي",
+    "mailTitle": "رسالتك",
+    "mailHint": "يتلقى كل مستلم الرسالة باسمه دون رؤية الآخرين.",
+    "subject": "الموضوع",
+    "mailMessage": "الرسالة",
+    "mailMessageHint": "يُستبدل '{prenom}' و'{nom}' بالاسم واللقب لكل مستلم.",
+    "mailSent": "{count, plural, one {تم إرسال رسالة واحدة} other {تم إرسال # رسالة}}",
+    "confirmMailBody": "الموضوع: «{subject}». تُرسل الرسالة فورًا.",
+    "sentMailsTitle": "الرسائل المرسلة",
+    "noMail": "لا توجد رسائل مرسلة",
+    "noMailBody": "ستظهر هنا الرسائل التي ترسلها.",
+    "colAudience": "المستلمون",
+    "sendManagers": "{count, plural, one {إرسال إلى مسير واحد} other {إرسال إلى # مسيرين}}",
+    "confirmMailTitle": "{count, plural, one {إرسال هذه الرسالة إلى مستلم واحد؟} other {إرسال هذه الرسالة إلى # مستلمين؟}}"
   },
   "Site": {
     "title": "الموقع العام",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "العملاء المتصلون",
     "clientsOnlineCount": "{count, plural, =0 {لا أحد} one {متصل واحد} other {# متصلون}}",
     "noClientsOnline": "لا يوجد عميل متصل الآن.",
-    "activeAgo": "نشط {when}"
+    "activeAgo": "نشط {when}",
+    "pushHint": "استقبل الإشعارات والتنبيهات حتى عندما تكون الصفحة في الخلفية.",
+    "pushEnable": "تفعيل",
+    "pushDenied": "إشعارات المتصفح محظورة: اسمح بها من إعدادات الموقع (الأيقونة يسار العنوان)."
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\nمرحبًا {name}، تم تأكيد حجزك {reference}.\nالسيارة: {car}\nمن {start} إلى {end}\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\n{docs}\n\nحجزك: {link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\nمرحبًا {name}، توصلنا بطلب حجزك {reference} لسيارة {car} من {start} إلى {end}.\nالاستلام: {agency}\nالإرجاع: {returnAgency}\nالمجموع: {total}\n\nالطلب في انتظار التأكيد، وسنعود إليك قريبًا جدًا.\nحجزك: {link}",
     "accessLink": "مرحبًا {name}، هذا رابطك الشخصي للدخول إلى حجزك {reference} ({car}، من {start} إلى {end}).\nاختر كلمة المرور ثم ستصل إلى حجزك.\n{link}\n\nالرابط صالح لمدة 48 ساعة ولمرة واحدة: لا تشاركه.",
     "contractLink": "مرحبًا {name}، تم تأكيد حجزك {reference} ({car}، من {start} إلى {end}).\nيرجى توقيع عقد الإيجار عبر الإنترنت (يمكنك بعدها تنزيله PDF):\n{link}\n\nالرابط صالح لمدة 48 ساعة ولمرة واحدة: لا تشاركه.",
-    "rejected": "مرحبًا {name}، نأسف: لم نتمكن من قبول طلب الحجز {reference} ({car}، من {start} إلى {end}).\nالسبب: {reason}\n\nتتوفر سيارات أخرى في نفس التواريخ:\n{alternatives}"
+    "rejected": "مرحبًا {name}، نأسف: لم نتمكن من قبول طلب الحجز {reference} ({car}، من {start} إلى {end}).\nالسبب: {reason}\n\nتتوفر سيارات أخرى في نفس التواريخ:\n{alternatives}",
+    "cancelled": "مرحبًا {name}، تم إلغاء حجزك {reference} ({car}، من {start} إلى {end}).\nالسبب: {reason}\n\nسيارات أخرى متاحة:\n{alternatives}",
+    "contractSigned": "مرحبًا {name}، عقد الكراء {reference} ({car}) موقّع منك ومن الوكالة. حمّله بصيغة PDF:\n{link}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "عقد موقّع من الطرفين",
         "to": "العميل والمسؤولون وفريق الوكالة"
+      },
+      "communication": {
+        "label": "التواصل عبر البريد",
+        "to": "ترسل عند الطلب"
       }
-    }
+    },
+    "colChannel": "القناة",
+    "colMessage": "الرسالة",
+    "logEmails": "البريد ({count})",
+    "logPhones": "SMS وواتساب ({count})",
+    "phoneSetupTitle": "SMS وواتساب تلقائيًا (Twilio)",
+    "phoneSetupHint": "الزبون بدون بريد إلكتروني يتلقى مراحل حجزه عبر واتساب إن كان له رقم واتساب، وإلا عبر SMS. الروابط تُختصر بـ TinyURL.",
+    "phoneAccount": "حساب Twilio (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)",
+    "phoneSms": "إرسال SMS (TWILIO_SMS_FROM)",
+    "phoneWhatsapp": "إرسال واتساب (TWILIO_WHATSAPP_FROM)",
+    "phoneTemplate": "نموذج واتساب معتمد (TWILIO_WA_CONTENT_SID)"
   },
   "PasswordGate": {
     "title": "مرحبًا {name}، اختر كلمة المرور",
@@ -2685,7 +2733,20 @@
     "clientTitle": "تحدّث مع الوكالة",
     "clientHint": "سؤال حول حجز؟ نجيبك هنا.",
     "clientEmpty": "اكتب لنا: سيجيبك فريق الوكالة في هذه النافذة.",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "newMessageFrom": "رسالة جديدة من {name}",
+    "attachment": "وثيقة مرفقة",
+    "attach": "إرفاق وثيقة",
+    "attachHint": "إرفاق وثيقة (صورة أو PDF، 10 ميغا كحد أقصى)",
+    "download": "تحميل",
+    "clear": "مسح السجل",
+    "clearConfirm": "مسح السجل عندك؟ (الآخرون يحتفظون بسجلهم)",
+    "clearYes": "مسح",
+    "clearNo": "إلغاء",
+    "cleared": "تم مسح السجل.",
+    "enablePush": "توصل بإشعار عند الرد (إشعارات المتصفح)",
+    "noAccess": "فقط المسؤولون ورؤساء الوكالات يمكنهم مراسلة الزبائن.",
+    "loadFailed": "تعذر فتح المحادثة."
   },
   "Reminders": {
     "title": "التذكيرات",
@@ -2712,5 +2773,50 @@
     "upcoming": "يظهر ابتداءً من {date}",
     "shown": "ظاهر في التنبيهات",
     "removedOn": "يُحذف في {date}"
+  },
+  "Steps": {
+    "title": "مراحل الحجز",
+    "signClient": "توقيع الزبون",
+    "signAgency": "توقيع الوكالة",
+    "docs": "البطاقة الوطنية والرخصة",
+    "done": "تم",
+    "missed": "لم يتم",
+    "inProgress": "جارٍ",
+    "upcoming": "قادم",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى",
+    "stoppedRejected": "تم رفض الحجز: لن تتم المراحل التالية.",
+    "stoppedCancelled": "تم إلغاء الحجز: لن تتم المراحل التالية.",
+    "stepOf": "المرحلة {n} من {total}",
+    "staff": {
+      "request": "تم استلام الطلب",
+      "validation": "المصادقة",
+      "contract": "العقد والوثائق",
+      "pickup": "تسليم المفاتيح",
+      "return": "الإرجاع والإغلاق",
+      "finished": "اكتملت كل المراحل: تم إغلاق الكراء.",
+      "todo": {
+        "request": "تحقق من الطلب.",
+        "validation": "أكّد الطلب أو ارفضه (يتم إشعار الزبون).",
+        "contract": "اجعل الزبون يوقع العقد ثم الوكالة، وتحقق من البطاقة الوطنية والرخصة.",
+        "pickup": "أنجز محضر حالة الانطلاق ثم سلّم المفاتيح.",
+        "return": "عند الإرجاع: محضر الحالة، الوقود، ثم إرجاع الضمانة."
+      }
+    },
+    "client": {
+      "request": "تم إرسال الطلب",
+      "validation": "تأكيد الوكالة",
+      "contract": "العقد والوثائق",
+      "pickup": "استلام السيارة",
+      "return": "إرجاع السيارة",
+      "finished": "انتهى كراؤك. شكرًا وإلى اللقاء!",
+      "todo": {
+        "request": "تم تسجيل طلبك.",
+        "validation": "الوكالة تتحقق من التوفر وستجيبك قريبًا جدًا.",
+        "contract": "وقّع عقدك عبر الإنترنت وأرسل بطاقتك الوطنية ورخصتك (الوجه والظهر).",
+        "pickup": "يوم الانطلاق، قدّم رخصتك وبطاقتك في الوكالة.",
+        "return": "أرجع السيارة في التاريخ المحدد بنفس مستوى الوقود."
+      }
+    }
   }
 }

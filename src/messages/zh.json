@@ -354,7 +354,8 @@
     "contractPdf": "合同（PDF）",
     "contractToSign": "您的预订已确认：请在线签署租赁合同。",
     "signContract": "签署合同",
-    "contractFinal": "双方签署的合同（PDF）"
+    "contractFinal": "双方签署的合同（PDF）",
+    "tabMessages": "消息"
   },
   "Auth": {
     "loginTitle": "登录",
@@ -435,7 +436,7 @@
     "administration": "邮件模板",
     "clients": "客户",
     "agencies": "我的门店",
-    "marketing": "邮件营销",
+    "marketing": "邮件沟通",
     "site": "公开网站",
     "documentation": "文档",
     "contract": "合同",
@@ -443,7 +444,11 @@
     "seo": "SEO",
     "allCars": "全部车辆",
     "backup": "备份",
-    "messages": "消息"
+    "messages": "消息",
+    "emails": "邮件",
+    "emailCommunication": "邮件沟通",
+    "emailLogs": "发送日志",
+    "emailTemplates": "邮件模板"
   },
   "Managers": {
     "title": "经理",
@@ -639,7 +644,8 @@
     "unassigned": "未分配",
     "noAgencyMatch": "没有符合筛选条件的门店。",
     "agenciesAssignedCount": "已分配 {on}/{total} 家门店",
-    "chat": "聊天"
+    "chat": "聊天",
+    "tabChat": "聊天"
   },
   "Documents": {
     "cin_front": "身份证（CINE）正面",
@@ -1682,7 +1688,11 @@
     },
     "language": "语言",
     "languageHint": "{language}模板：每种语言都有自己的模板，收件人会收到其语言的版本。",
-    "templatesTitle": "邮件模板"
+    "templatesTitle": "邮件模板",
+    "templatesPageTitle": "邮件模板",
+    "templatesPageSubtitle": "发送设置、已启用的自动邮件及各邮件模板。",
+    "logsPageTitle": "发送日志",
+    "logsPageSubtitle": "应用发送的所有邮件、短信和 WhatsApp，以及发送失败的原因。"
   },
   "Phone": {
     "country": "国家：{country}",
@@ -1771,7 +1781,8 @@
     "bulkDeactivateReason": "停用原因",
     "tabDocuments": "旅行证件",
     "tabHistory": "历史记录",
-    "chat": "聊天"
+    "chat": "聊天",
+    "tabChat": "聊天"
   },
   "Appointments": {
     "title": "已安排的预约",
@@ -1896,8 +1907,8 @@
     "pickerNotAssigned": "未分配"
   },
   "Marketing": {
-    "title": "邮件营销",
-    "subtitle": "按城市和租车天数选择客户，发送优惠码。",
+    "title": "邮件沟通",
+    "subtitle": "按筛选条件给客户或管理员写信，或向客户发送优惠。",
     "audienceTitle": "目标客户",
     "audienceHint": "有邮箱的活跃客户。取消勾选即可排除。",
     "cities": "城市",
@@ -1937,7 +1948,25 @@
     "colSent": "已发送",
     "colClicked": "已激活",
     "colUsed": "已使用",
-    "colAuthor": "发送人"
+    "colAuthor": "发送人",
+    "audienceManagersHint": "有邮箱的在职管理员。取消勾选即可排除。",
+    "toClients": "客户",
+    "toManagers": "管理员",
+    "modeMessage": "邮件",
+    "modePromo": "优惠",
+    "mailTitle": "您的邮件",
+    "mailHint": "每位收件人单独收到邮件，看不到其他人。",
+    "subject": "主题",
+    "mailMessage": "正文",
+    "mailMessageHint": "'{prenom}' 和 '{nom}' 会替换为每位收件人的名和姓。",
+    "mailSent": "已发送 {count} 封邮件",
+    "confirmMailBody": "主题：“{subject}”。邮件将立即发送。",
+    "sentMailsTitle": "已发送邮件",
+    "noMail": "尚未发送邮件",
+    "noMailBody": "您在此发送的邮件将显示在此列表中。",
+    "colAudience": "收件人",
+    "sendManagers": "发送给 {count} 位管理员",
+    "confirmMailTitle": "将此邮件发送给 {count} 位收件人？"
   },
   "Site": {
     "title": "公开网站",
@@ -2351,7 +2380,10 @@
     "clientsOnline": "在线客户",
     "clientsOnlineCount": "{count, plural, other {# 人在线}}",
     "noClientsOnline": "目前没有在线客户。",
-    "activeAgo": "{when}活跃"
+    "activeAgo": "{when}活跃",
+    "pushHint": "即使标签页在后台也能收到通知和提醒。",
+    "pushEnable": "开启",
+    "pushDenied": "浏览器通知已被阻止：请在网站设置中允许（地址栏左侧图标）。"
   },
   "WhatsApp": {
     "confirm": "{carLink}\n\n{name} 您好，您的预订 {reference} 已确认。\n车辆：{car}\n{start} 至 {end}\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n{docs}\n\n您的预订：{link}",
@@ -2362,7 +2394,9 @@
     "received": "{carLink}\n\n{name} 您好，我们已收到您对 {car} 的预订申请 {reference}（{start} 至 {end}）。\n取车：{agency}\n还车：{returnAgency}\n总计：{total}\n\n目前等待确认，我们会尽快回复您。\n您的预订：{link}",
     "accessLink": "{name}您好，这是您访问预订 {reference}（{car}，{start} 至 {end}）的个人链接。\n设置密码后即可查看您的预订。\n{link}\n\n此链接 48 小时内有效且仅能使用一次，请勿转发。",
     "contractLink": "{name}您好，您的预订 {reference}（{car}，{start} 至 {end}）已确认。\n请在线签署租赁合同（签署后可下载 PDF）：\n{link}\n\n此链接 48 小时内有效且仅能使用一次，请勿转发。",
-    "rejected": "{name}您好，很抱歉：您的预订申请 {reference}（{car}，{start} 至 {end}）未能通过。\n原因：{reason}\n\n相同日期还有其他可用车辆：\n{alternatives}"
+    "rejected": "{name}您好，很抱歉：您的预订申请 {reference}（{car}，{start} 至 {end}）未能通过。\n原因：{reason}\n\n相同日期还有其他可用车辆：\n{alternatives}",
+    "cancelled": "{name} 您好，您的预订 {reference}（{car}，{start} 至 {end}）已取消。\n原因：{reason}\n\n其他可用车辆：\n{alternatives}",
+    "contractSigned": "{name} 您好，您的租车合同 {reference}（{car}）已由您和门店签署。下载 PDF：\n{link}"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -2575,8 +2609,22 @@
       "contract_signed": {
         "label": "双方签署的合同",
         "to": "客户、管理员和门店团队"
+      },
+      "communication": {
+        "label": "邮件沟通",
+        "to": "按需发送"
       }
-    }
+    },
+    "colChannel": "渠道",
+    "colMessage": "内容",
+    "logEmails": "邮件（{count}）",
+    "logPhones": "短信和 WhatsApp（{count}）",
+    "phoneSetupTitle": "自动短信和 WhatsApp（Twilio）",
+    "phoneSetupHint": "没有邮箱的客户会通过 WhatsApp（如有）或短信收到预订各步骤通知。链接通过 TinyURL 缩短。",
+    "phoneAccount": "Twilio 账户（TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN）",
+    "phoneSms": "短信发送（TWILIO_SMS_FROM）",
+    "phoneWhatsapp": "WhatsApp 发送（TWILIO_WHATSAPP_FROM）",
+    "phoneTemplate": "已批准的 WhatsApp 模板（TWILIO_WA_CONTENT_SID）"
   },
   "PasswordGate": {
     "title": "{name}，请设置密码",
@@ -2685,7 +2733,20 @@
     "clientTitle": "联系门店",
     "clientHint": "关于预订有疑问？我们在这里回复。",
     "clientEmpty": "给我们留言：门店团队会在此窗口回复您。",
-    "close": "关闭"
+    "close": "关闭",
+    "newMessageFrom": "来自 {name} 的新消息",
+    "attachment": "附件",
+    "attach": "添加附件",
+    "attachHint": "添加附件（照片或 PDF，最大 10 MB）",
+    "download": "下载",
+    "clear": "清除记录",
+    "clearConfirm": "清除您的记录？（对方的记录保留）",
+    "clearYes": "清除",
+    "clearNo": "取消",
+    "cleared": "记录已清除。",
+    "enablePush": "收到回复时通知我（浏览器通知）",
+    "noAccess": "只有管理员和门店负责人可以与客户聊天。",
+    "loadFailed": "无法打开对话。"
   },
   "Reminders": {
     "title": "提醒",
@@ -2712,5 +2773,50 @@
     "upcoming": "{date} 起显示",
     "shown": "显示在提醒中",
     "removedOn": "{date} 删除"
+  },
+  "Steps": {
+    "title": "预订步骤",
+    "signClient": "客户签名",
+    "signAgency": "门店签名",
+    "docs": "身份证和驾照",
+    "done": "已完成",
+    "missed": "未完成",
+    "inProgress": "进行中",
+    "upcoming": "待进行",
+    "rejected": "已拒绝",
+    "cancelled": "已取消",
+    "stoppedRejected": "预订已被拒绝：后续步骤不再进行。",
+    "stoppedCancelled": "预订已取消：后续步骤不再进行。",
+    "stepOf": "第 {n} 步，共 {total} 步",
+    "staff": {
+      "request": "已收到申请",
+      "validation": "审核确认",
+      "contract": "合同与证件",
+      "pickup": "交车",
+      "return": "还车与结单",
+      "finished": "所有步骤已完成：租赁已结单。",
+      "todo": {
+        "request": "请核对申请。",
+        "validation": "确认或拒绝申请（会通知客户）。",
+        "contract": "请完成合同签署（客户与门店）并核对身份证和驾照。",
+        "pickup": "完成出车检查后交付钥匙。",
+        "return": "还车时：还车检查、核对油量，然后退还押金。"
+      }
+    },
+    "client": {
+      "request": "已提交申请",
+      "validation": "门店确认",
+      "contract": "合同与证件",
+      "pickup": "取车",
+      "return": "还车",
+      "finished": "您的租赁已结束。感谢您，期待再会！",
+      "todo": {
+        "request": "您的申请已记录。",
+        "validation": "门店正在确认车辆可用性，很快回复您。",
+        "contract": "请在线签署合同并上传身份证和驾照（正反面）。",
+        "pickup": "取车当天请在门店出示驾照和身份证。",
+        "return": "请在约定日期以相同油量还车。"
+      }
+    }
   }
 }
