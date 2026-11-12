@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { auditLogs, extras } from "@/db/schema";
-import { alertSettingsSchema, bookingSettingsSchema, contractSettingsSchema, saveAlertSettings, saveBookingSettings, saveContractSettings, saveEmailSettings } from "@/server/app-settings";
+import { heroPhotoSchema, saveHeroPhoto, alertSettingsSchema, bookingSettingsSchema, contractSettingsSchema, saveAlertSettings, saveBookingSettings, saveContractSettings, saveEmailSettings } from "@/server/app-settings";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { getLocale } from "next-intl/server";
 import { SWITCHABLE_KINDS } from "@/lib/email-kinds";
@@ -108,6 +108,21 @@ export async function sendEmailTest(to?: string): Promise<ActionResult<{ status:
     const status = r.skipped ? "skipped" : r.error ? "failed" : "sent";
     const err = r.skipped ? null : r.error ? String((r.error as { message?: string }).message ?? r.error) : null;
     return { ok: true, data: { status, error: err } };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/** Site public → photo du décor de l'accueil (tour Mohammed VI et Grand Théâtre, par exemple). */
+export async function updateHeroPhoto(input: unknown): Promise<ActionResult> {
+  try {
+    const admin = await assertRole(["admin"]);
+    const p = heroPhotoSchema.safeParse(input);
+    if (!p.success) return { ok: false, error: "validation" };
+    await saveHeroPhoto(p.data, admin.id);
+    await db.insert(auditLogs).values({ actorId: admin.id, entity: "site", entityId: "hero_photo", action: "update", changes: { note: p.data.url ? "photo" : "dessin" } });
+    revalidatePath("/", "layout");
+    return { ok: true };
   } catch (err) {
     return toActionError(err);
   }

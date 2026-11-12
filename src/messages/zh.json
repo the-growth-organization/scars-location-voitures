@@ -2998,5 +2998,19 @@
     "title": "{car} 租车 · Dizy Cars",
     "details": "预订 {reference}\n取车：{pickup}\n还车：{back}\n取车时请出示驾照和身份证。\n{link}",
     "alarm": "明天：取车 {car}"
+  },
+  "HeroPhoto": {
+    "title": "首页背景照片",
+    "hint": "行驶汽车背后的拉巴特实景照片，例如同一画面中的穆罕默德六世塔和大剧院（横向，宽 2000 像素以上）。没有照片时显示插画。",
+    "none": "无照片：显示插画。",
+    "upload": "选择照片",
+    "change": "更换照片",
+    "remove": "恢复插画",
+    "credit": "照片署名",
+    "creditHint": "作者和许可，低调显示在照片下方（知识共享照片必填）。",
+    "focus": "取景",
+    "focusHint": "移动以使塔和剧院居中。",
+    "save": "保存",
+    "saved": "背景照片已保存。"
   }
 }

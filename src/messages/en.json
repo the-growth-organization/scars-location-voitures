@@ -2998,5 +2998,19 @@
     "title": "{car} rental · Dizy Cars",
     "details": "Booking {reference}\nPickup: {pickup}\nReturn: {back}\nBring your licence and ID at pickup.\n{link}",
     "alarm": "Tomorrow: your {car} pickup"
+  },
+  "HeroPhoto": {
+    "title": "Homepage backdrop photo",
+    "hint": "A real photo of Rabat behind the driving car, for example the Mohammed VI Tower and the Grand Theatre in the same view (landscape, 2000 px wide or more). Without a photo, the drawn scenery is shown.",
+    "none": "No photo: the drawn scenery is shown.",
+    "upload": "Choose a photo",
+    "change": "Change photo",
+    "remove": "Back to drawn scenery",
+    "credit": "Photo credit",
+    "creditHint": "Author and licence, shown discreetly under the photo (required for a Creative Commons photo).",
+    "focus": "Framing",
+    "focusHint": "Move to center the tower and the theatre.",
+    "save": "Save",
+    "saved": "Backdrop photo saved."
   }
 }

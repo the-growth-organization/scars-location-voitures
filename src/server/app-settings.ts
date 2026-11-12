@@ -74,3 +74,19 @@ export const emailSettingsSchema = z.object({ disabled: z.array(z.string().max(4
 export type EmailSettings = z.infer<typeof emailSettingsSchema>;
 export const getEmailSettings = () => read("emails", emailSettingsSchema, { disabled: [] });
 export const saveEmailSettings = (v: EmailSettings, userId: string) => write("emails", v, userId);
+
+/**
+ * Photo du décor de l'accueil (derrière la voiture qui roule) : une vraie photo de Rabat, par exemple la tour
+ * Mohammed VI et le Grand Théâtre au bord du Bouregreg. Vide : le décor dessiné est affiché.
+ * credit : auteur et licence de la photo (obligatoire pour une photo Creative Commons).
+ */
+export const heroPhotoSchema = z.object({
+  url: z.union([z.literal(""), z.string().max(500).regex(/^(https:\/\/|\/)/)]).default(""),
+  credit: z.string().trim().max(200).default(""),
+  /** Position horizontale de départ (0 à 100 %) pour cadrer la tour et le théâtre */
+  focus: z.coerce.number().min(0).max(100).default(50),
+});
+export type HeroPhoto = z.infer<typeof heroPhotoSchema>;
+export const DEFAULT_HERO_PHOTO: HeroPhoto = { url: "", credit: "", focus: 50 };
+export const getHeroPhoto = () => read("hero_photo", heroPhotoSchema, DEFAULT_HERO_PHOTO);
+export const saveHeroPhoto = (v: HeroPhoto, userId: string) => write("hero_photo", v, userId);

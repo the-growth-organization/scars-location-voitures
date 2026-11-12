@@ -56,7 +56,20 @@ function Tile({ className }: { className?: string }) {
   );
 }
 
-export function Scenery({ className }: { className?: string }) {
+/**
+ * photo : vraie photo de Rabat (Site public → Photo du décor) ; elle défile lentement de gauche à droite
+ * puis revient, en partant du cadrage choisi. Sans photo : le décor dessiné.
+ */
+export function Scenery({ className, photo }: { className?: string; photo?: { url: string; focus: number } | null }) {
+  if (photo?.url)
+    return (
+      <div className={cn("pointer-events-none overflow-hidden", className)} aria-hidden>
+        <div
+          className="scenery-photo h-full w-full bg-cover"
+          style={{ backgroundImage: `url("${photo.url}")`, ["--focus" as string]: `${photo.focus}%` }}
+        />
+      </div>
+    );
   return (
     <div className={cn("pointer-events-none overflow-hidden text-mist-2", className)} aria-hidden>
       <div className="scenery-run flex h-full w-max">

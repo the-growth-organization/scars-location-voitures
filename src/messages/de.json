@@ -2998,5 +2998,19 @@
     "title": "Miete {car} · Dizy Cars",
     "details": "Buchung {reference}\nAbholung: {pickup}\nRückgabe: {back}\nFührerschein und Ausweis bei Abholung mitbringen.\n{link}",
     "alarm": "Morgen: Abholung Ihres {car}"
+  },
+  "HeroPhoto": {
+    "title": "Hintergrundfoto der Startseite",
+    "hint": "Ein echtes Foto von Rabat hinter dem fahrenden Auto, z. B. Mohammed-VI-Turm und Großes Theater in einer Ansicht (Querformat, ab 2000 px). Ohne Foto wird die gezeichnete Kulisse gezeigt.",
+    "none": "Kein Foto: Die gezeichnete Kulisse wird gezeigt.",
+    "upload": "Foto wählen",
+    "change": "Foto ändern",
+    "remove": "Zur gezeichneten Kulisse",
+    "credit": "Bildnachweis",
+    "creditHint": "Autor und Lizenz, dezent unter dem Foto (Pflicht bei Creative-Commons-Fotos).",
+    "focus": "Ausschnitt",
+    "focusHint": "Verschieben, um Turm und Theater zu zentrieren.",
+    "save": "Speichern",
+    "saved": "Hintergrundfoto gespeichert."
   }
 }

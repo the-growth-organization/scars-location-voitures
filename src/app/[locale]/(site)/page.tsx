@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CarArt, DrivingCar } from "@/components/car-art";
 import { Scenery } from "@/components/scenery";
+import { getHeroPhoto } from "@/server/app-settings";
 import { CarCard } from "@/components/car-card";
 import { HeroSearch } from "@/components/hero-search";
 import { listAgencies, listPublicCars } from "@/server/queries/cars";
@@ -26,7 +27,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
   const t = await getTranslations("Home");
   const e = await getTranslations("Enums");
   const tc = await getTranslations("Common");
-  const [agencies, all, site] = await Promise.all([listAgencies(), listPublicCars({ sort: "newest", limit: 300, availableNow: true }), publicSite()]);
+  const [agencies, all, site, hero] = await Promise.all([listAgencies(), listPublicCars({ sort: "newest", limit: 300, availableNow: true }), publicSite(), getHeroPhoto()]);
   const cities = Array.from(new Map(agencies.map((a) => [a.city, a])).values());
   const multiAgency = agencies.length > 1;
   // Une seule agence : seul le classement par carrosserie a du sens.
@@ -89,9 +90,15 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
             <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink-2">{t("heroSubtitle")}</p>
           </div>
           <div className="relative z-10 -mb-[4.6%] hidden w-full max-w-[400px] justify-self-end lg:block" aria-hidden>
-            <Scenery className="absolute -inset-x-[45%] bottom-[7%] h-[88%] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" />
+            {hero.url ? (
+              // Vraie photo de Rabat (tour Mohammed VI et Grand Théâtre) : fondue dans la page, la voiture roule devant.
+              <Scenery photo={hero} className="scenery-photo-mask absolute -start-[85%] -end-[60%] bottom-[7%] h-[160%]" />
+            ) : (
+              <Scenery className="absolute -inset-x-[45%] bottom-[7%] h-[88%] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" />
+            )}
             <DrivingCar category="suv_4x4" color="#4b3fd8" messages={[tc("hello"), tc("welcome"), tc("mission")]} className="car-arrive" />
           </div>
+          {hero.url && hero.credit && <p className="absolute end-4 bottom-1 z-10 hidden max-w-[40ch] truncate text-[10px] text-ink-3/80 lg:block">{hero.credit}</p>}
         </div>
 
         {/* La route : la voiture y est posée, la ligne se trace au chargement, la recherche y prend place */}

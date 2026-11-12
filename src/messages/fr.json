@@ -2998,5 +2998,19 @@
     "title": "Location {car} · Dizy Cars",
     "details": "Réservation {reference}\nDépart : {pickup}\nRetour : {back}\nPermis et pièce d'identité à présenter au départ.\n{link}",
     "alarm": "Demain : départ de votre {car}"
+  },
+  "HeroPhoto": {
+    "title": "Photo du décor de l'accueil",
+    "hint": "Une vraie photo de Rabat derrière la voiture qui roule, par exemple la tour Mohammed VI et le Grand Théâtre dans la même vue (format paysage, 2000 px de large ou plus). Sans photo, le décor dessiné s'affiche.",
+    "none": "Aucune photo : le décor dessiné est affiché.",
+    "upload": "Choisir une photo",
+    "change": "Changer la photo",
+    "remove": "Revenir au décor dessiné",
+    "credit": "Crédit de la photo",
+    "creditHint": "Auteur et licence, affichés discrètement sous la photo (obligatoire pour une photo Creative Commons).",
+    "focus": "Cadrage",
+    "focusHint": "Déplacez pour centrer la tour et le théâtre.",
+    "save": "Enregistrer",
+    "saved": "Photo du décor enregistrée."
   }
 }
