@@ -6,8 +6,8 @@ import { revalidatePath } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db";
-import { agencies, auditLogs, cars, clientProfiles, clientPromotions, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus, carInspections } from "@/db/schema";
-import { bookingProfileSchema, guestClientSchema, reservationSchema } from "@/lib/validation";
+import { agencies, auditLogs, cars, clientProfiles, clientPromotions, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus, type SecondDriver, carInspections } from "@/db/schema";
+import { bookingProfileSchema, guestClientSchema, reservationSchema, secondDriverSchema } from "@/lib/validation";
 import { auth, signIn } from "@/auth";
 import { mintBookingToken } from "@/server/booking-token";
 import { getBookingSettings } from "@/server/app-settings";
@@ -106,7 +106,7 @@ async function guestClient(input: unknown, locale: string): Promise<{ ok: true; 
     if (existing.role !== "client" || existing.status !== "active" || existing.passwordHash || (await protectedAccount(existing.id)))
       return { ok: false, error: "account_exists" };
     // Fiche existante : elle n'est pas modifiée (le conducteur saisi figure sur la réservation).
-    await db.insert(clientProfiles).values({ userId: existing.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber }).onConflictDoNothing();
+    await db.insert(clientProfiles).values({ userId: existing.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber, licenseIssuedOn: g.licenseIssuedOn, idCardIssuedOn: g.idCardIssuedOn }).onConflictDoNothing();
     return { ok: true, id: existing.id, created: false, email: existing.email };
   }
   const id = await db.transaction(async (tx) => {
@@ -114,7 +114,7 @@ async function guestClient(input: unknown, locale: string): Promise<{ ok: true; 
       .insert(users)
       .values({ role: "client", name: `${g.firstName} ${g.lastName}`, email: g.email, phone: g.phone, preferredLocale: isLocale(locale) ? locale : "fr" })
       .returning({ id: users.id });
-    await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber });
+    await tx.insert(clientProfiles).values({ userId: u.id, civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, whatsapp: g.whatsapp, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber, licenseIssuedOn: g.licenseIssuedOn, idCardIssuedOn: g.idCardIssuedOn });
     await tx.insert(auditLogs).values({ actorId: u.id, entity: "client", entityId: u.id, action: "create", changes: { source: "booking", city: g.city } });
     return u.id;
   });
@@ -225,6 +225,8 @@ async function persistReservation(
               ...prof,
               idCardNumber: prof.idCardNumber ?? sql`${clientProfiles.idCardNumber}`,
               licenseNumber: prof.licenseNumber ?? sql`${clientProfiles.licenseNumber}`,
+              licenseIssuedOn: prof.licenseIssuedOn ?? sql`${clientProfiles.licenseIssuedOn}`,
+              idCardIssuedOn: prof.idCardIssuedOn ?? sql`${clientProfiles.idCardIssuedOn}`,
               updatedAt: new Date(),
             },
           });
@@ -460,6 +462,25 @@ export async function saveInternalNote(id: string, note: string): Promise<Action
   try {
     await assertRole(["admin", "manager"]);
     await db.update(reservations).set({ internalNote: note.trim() || null }).where(eq(reservations.id, id));
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (err) {
+    return toActionError(err);
+  }
+}
+
+/** Deuxième conducteur inscrit au contrat (null pour le retirer). */
+export async function saveSecondDriver(id: string, input: unknown | null): Promise<ActionResult> {
+  try {
+    const staff = await assertRole(["admin", "manager"]);
+    let value: SecondDriver | null = null;
+    if (input !== null) {
+      const p = secondDriverSchema.safeParse(input);
+      if (!p.success) return { ok: false, error: "validation", fieldErrors: Object.fromEntries(p.error.issues.map((i) => [String(i.path[0]), i.message])) };
+      value = p.data;
+    }
+    await db.update(reservations).set({ secondDriver: value, updatedAt: new Date() }).where(eq(reservations.id, id));
+    await db.insert(auditLogs).values({ actorId: staff.id, entity: "reservation", entityId: id, action: "second_driver", changes: value ?? {} });
     revalidatePath("/", "layout");
     return { ok: true };
   } catch (err) {

@@ -16,6 +16,7 @@ import { dealFormOptions, listDeals } from "@/server/queries/manager-profile";
 import { RentalsTab } from "@/features/managers/rentals-tab";
 import { DealsTab } from "@/features/managers/deals-tab";
 import { ClientForm } from "./client-form";
+import { identityDocsFrom } from "@/lib/identity-docs";
 import { ClientInviteButton, ClientStatusButton } from "./client-status";
 import { BlacklistActions } from "./blacklist";
 import { ClientsTable, segmentTone } from "./clients-table";
@@ -106,6 +107,8 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
           licenseNumber: client.licenseNumber ?? "",
           preferredLocale: client.preferredLocale ?? "fr",
           notes: client.notes ?? "",
+          idCardNumber: client.idCardNumber ?? "",
+          ...identityDocsFrom(client),
         }}
       />
     );

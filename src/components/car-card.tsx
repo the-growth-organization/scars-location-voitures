@@ -8,8 +8,10 @@ import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import type { PublicCar } from "@/server/queries/cars";
 import { maxTierPercent, pricingGroupOf, tieredDailyPrice } from "@/lib/rental-pricing";
 import { getPricingTiers } from "@/server/app-settings";
+import { WhatsAppLink } from "@/components/whatsapp-link";
+import { absoluteUrl, siteWhatsApp } from "@/server/whatsapp";
 
-export async function CarCard({ car, locale, query }: { car: PublicCar; locale: string; query?: string }) {
+export async function CarCard({ car, locale, query, deliveredTo }: { car: PublicCar; locale: string; query?: string; /** Page ville : voiture d'une autre ville, livrée dans celle-ci */ deliveredTo?: string }) {
   const t = await getTranslations("Cars");
   const e = await getTranslations("Enums");
   const tp = await getTranslations("Pricing");
@@ -17,6 +19,11 @@ export async function CarCard({ car, locale, query }: { car: PublicCar; locale: 
   const c = await getTranslations("Common");
   const href = `/cars/${car.id}${query ? `?${query}` : ""}`;
   const promo = activePromoPercent(car, todayISO());
+  const [wa, tw] = await Promise.all([siteWhatsApp().catch(() => ""), getTranslations("WhatsApp")]);
+  const q = new URLSearchParams(query ?? "");
+  const waText = q.get("start") && q.get("end")
+    ? tw("carDatesMessage", { car: `${car.brand} ${car.model}`, start: formatDate(q.get("start")!, locale), end: formatDate(q.get("end")!, locale), url: absoluteUrl(locale, href) })
+    : tw("carMessage", { car: `${car.brand} ${car.model}`, url: absoluteUrl(locale, href) });
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[22px] border border-mist bg-paper transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-mist-2">
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-chalk to-mist/60">
@@ -44,7 +51,7 @@ export async function CarCard({ car, locale, query }: { car: PublicCar; locale: 
         </h3>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-3">
           <MapPin className="size-3.5" aria-hidden />
-          <span className="truncate">{car.city} · {car.isAirport ? "✈ " : ""}{car.agencyName}</span>
+          <span className="truncate">{deliveredTo ? t("deliveredTo", { city: deliveredTo }) : <>{car.city} · {car.isAirport ? "✈ " : ""}{car.agencyName}</>}</span>
           <span className="ms-auto tabular">{car.year}</span>
         </p>
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-ink-2">
@@ -61,7 +68,10 @@ export async function CarCard({ car, locale, query }: { car: PublicCar; locale: 
               <span className="block text-xs text-palm">{tp("fromPrice", { price: formatMoney(tieredDailyPrice(promoPrice(car.dailyPrice, promo), bestTier), locale) })}</span>
             )}
           </p>
-          <span className="rounded-full bg-saffron px-3 py-1.5 text-xs font-bold text-[#141a2e] transition-transform group-hover:scale-105">{t("book")}</span>
+          <span className="flex items-center gap-2">
+            <WhatsAppLink number={wa} text={waText} label={tw("button")} compact />
+            <span className="rounded-full bg-saffron px-3 py-1.5 text-xs font-bold text-[#141a2e] transition-transform group-hover:scale-105">{t("book")}</span>
+          </span>
         </div>
       </div>
     </article>

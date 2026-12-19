@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { auditLogs, clientProfiles, users } from "@/db/schema";
-import { clientSchema } from "@/lib/validation";
+import { clientSchema, pickIdentityDocs } from "@/lib/validation";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { searchClientsQuery, staffName, type ClientOption } from "@/server/queries/clients";
 import { notifyClientInvite, notifyClientStatus } from "@/server/notifications";
@@ -61,6 +61,8 @@ export async function createClient(input: unknown): Promise<ActionResult<{ id: s
         birthDate: d.birthDate,
         licenseNumber: d.licenseNumber,
         notes: d.notes,
+        idCardNumber: d.idCardNumber,
+        ...pickIdentityDocs(d),
         createdBy: staff.id,
         updatedBy: staff.id,
       });
@@ -100,6 +102,8 @@ export async function updateClient(id: string, input: unknown): Promise<ActionRe
       birthDate: d.birthDate,
       licenseNumber: d.licenseNumber,
       notes: d.notes,
+      idCardNumber: d.idCardNumber,
+      ...pickIdentityDocs(d),
       updatedBy: staff.id,
     };
     await db.transaction(async (tx) => {

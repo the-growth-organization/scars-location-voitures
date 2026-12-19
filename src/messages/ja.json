@@ -115,7 +115,13 @@
     "searchEndTime": "返却時刻",
     "searchRequired": "場所と受取日・返却日を選択してください。",
     "searchAllCities": "モロッコのその他の都市（配車）",
-    "searchDelivery": "この都市へ車両を配車"
+    "searchDelivery": "この都市へ車両を配車",
+    "searchOurCities": "対応都市",
+    "searchOtherReturn": "別の都市で返却",
+    "searchReturnPlace": "返却場所",
+    "searchAllCitiesShort": "モロッコ全都市（配車）",
+    "couponMinDays": "{days}日以上",
+    "couponAuto": "予約時に自動適用"
   },
   "Cars": {
     "title": "車両一覧",
@@ -157,7 +163,8 @@
     "promoUntil": "{date}まで",
     "anyAgency": "すべての店舗",
     "availableNowFilter": "本日空車",
-    "promoActivated": "割引コードが有効になりました。予約に自動で適用されます。"
+    "promoActivated": "割引コードが有効になりました。予約に自動で適用されます。",
+    "deliveredTo": "{city}へ配車"
   },
   "Booking": {
     "title": "{car}を予約",
@@ -464,7 +471,8 @@
     "allClients": "すべての顧客",
     "clientGroups": "顧客グループ",
     "promotions": "プロモーション",
-    "pricing": "料金"
+    "pricing": "料金",
+    "cities": "都市"
   },
   "Managers": {
     "title": "マネージャー",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "都市を検索…",
     "choose": "都市を選択",
-    "noResult": "都市が見つかりません。"
+    "noResult": "都市が見つかりません。",
+    "title": "都市",
+    "subtitle": "「対応都市」と検索での順序、座標（返却手数料）、空港と空港営業所。",
+    "add": "都市を追加",
+    "edit": "都市を編集",
+    "formHint": "空欄の場合、座標と空港は当社のリストから取得します。",
+    "importAgencies": "営業所の都市を取り込む",
+    "imported": "{count}都市を追加しました",
+    "createAirports": "空港営業所を作成（{count}）",
+    "airportsDone": "空港のある有効な都市にはすべて空港営業所があります。",
+    "airportsConfirm": "次の都市の空港駐車場に「空港」営業所を作成しますか：{cities}",
+    "airportsCreated": "空港営業所を{count}件作成しました",
+    "empty": "都市が未設定です",
+    "emptyHint": "未設定の場合、「対応都市」には有効な営業所の都市が表示されます。",
+    "order": "順序",
+    "city": "都市",
+    "coordinates": "座標",
+    "airport": "空港",
+    "airportAgency": "空港営業所",
+    "ourCities": "対応都市",
+    "up": "上へ",
+    "down": "下へ",
+    "deleteConfirm": "{city}をリストから削除しますか？",
+    "footHint": "「対応都市」の都市は、検索で営業所とモロッコ全都市の間にこの順序で表示されます。座標は乗り捨て手数料の計算に使われます。",
+    "lat": "緯度",
+    "lng": "経度",
+    "airportCode": "空港コード（IATA）",
+    "airportCodeHint": "3文字（例：RBA、CMN、RAK）",
+    "featured": "「対応都市」に表示",
+    "duplicate": "この都市はすでにリストにあります。"
   },
   "Agencies": {
     "title": "店舗一覧",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, other {スーツケース#個}}",
     "bookThis": "この車を予約",
     "allDetails": "詳細をすべて表示",
-    "delivery": "配車"
+    "delivery": "配車",
+    "returnFeeIncluded": "{city}で返却（{km} km）：+{fee}（料金に含む）",
+    "deliveredTo": "{city}へ配車"
   },
   "Docs": {
     "title": "ドキュメント",
@@ -2316,7 +2355,8 @@
       "car": "車両",
       "rental": "レンタル",
       "inspection": "車両チェック",
-      "other": "その他"
+      "other": "その他",
+      "driver2": "第2ドライバー"
     },
     "var": {
       "company_address": "住所",
@@ -2365,7 +2405,47 @@
       "return_damages": "返却時の損傷",
       "client_signature_img": "顧客の署名",
       "today": "今日の日付",
-      "company_logo_img": "ロゴ"
+      "company_logo_img": "ロゴ",
+      "client_nationality": "国籍",
+      "client_address": "本籍住所",
+      "client_license_issued_on": "免許交付日",
+      "client_license_issued_by": "免許交付地",
+      "client_passport_number": "旅券番号",
+      "client_passport_issued_on": "旅券発行日",
+      "client_passport_issued_by": "旅券発行地",
+      "client_id_issued_on": "ID交付日",
+      "client_id_issued_by": "ID交付地",
+      "driver2_last_name": "姓",
+      "driver2_first_name": "名",
+      "driver2_nationality": "国籍",
+      "driver2_birth_date": "生年月日",
+      "driver2_address": "本籍住所",
+      "driver2_phone": "電話",
+      "driver2_license_number": "免許証番号",
+      "driver2_license_issued_on": "免許交付日",
+      "driver2_license_issued_by": "免許交付地",
+      "driver2_passport_number": "旅券番号",
+      "driver2_passport_issued_on": "旅券発行日",
+      "driver2_passport_issued_by": "旅券発行地",
+      "driver2_id_number": "ID番号",
+      "driver2_id_issued_on": "ID交付日",
+      "driver2_id_issued_by": "ID交付地",
+      "start_day": "出発日",
+      "start_time": "出発時刻",
+      "end_day": "返却日",
+      "end_time": "返却時刻",
+      "extension": "延長",
+      "returned_at": "返却日時",
+      "return_fee": "乗り捨て手数料",
+      "protection": "補償プラン",
+      "franchise": "免責額",
+      "young_driver_fee": "若年ドライバー料金",
+      "departure_fuel_gauge": "出発時の燃料計",
+      "return_fuel_gauge": "返却時の燃料計",
+      "fuel_petrol_box": "「無鉛ガソリン」欄",
+      "fuel_diesel_box": "「軽油」欄",
+      "agency_signature_img": "営業所の署名（承認）",
+      "client_id_number": "ID番号"
     },
     "signClient": "お客様の署名",
     "signAgency": "店舗の署名",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "保存済み署名を削除しました。",
     "sigImportHint": "署名の写真またはスキャン（社印付きなど、PNG / JPG）。",
     "sigImportPick": "画像を選択",
-    "sigKeep": "今後の契約用に自分の署名として保存"
+    "sigKeep": "今後の契約用に自分の署名として保存",
+    "scarsTemplate": "S.CARSテンプレート",
+    "scarsHint": "S.CARSの紙の契約書：第1・第2ドライバー、車両、署名、約款（第1条〜第9条）。",
+    "scarsConfirm": "現在のヘッダーと本文をS.CARSテンプレートに置き換えますか？「保存」するまで保存されません。"
   },
   "AlertSettings": {
     "title": "アラート",
@@ -2488,7 +2571,13 @@
     "rejected": "{name}様、申し訳ございません。ご予約リクエスト {reference}（{car}、{start}〜{end}）はお受けできませんでした。\n理由：{reason}\n\n同じ日程で利用できる他の車両：\n{alternatives}",
     "cancelled": "{name} 様、ご予約 {reference}（{car}、{start}〜{end}）はキャンセルされました。\n理由：{reason}\n\nほかの空き車両：\n{alternatives}",
     "contractSigned": "{name} 様、レンタル契約 {reference}（{car}）はお客様と代理店の署名が完了しました。PDF でダウンロード：\n{link}",
-    "contractReminder": "{name} 様、ご予約 {reference}（{car}、{start}〜{end}）のご案内です。出発前にオンラインで契約にご署名ください。\n{docs}\n{link}"
+    "contractReminder": "{name} 様、ご予約 {reference}（{car}、{start}〜{end}）のご案内です。出発前にオンラインで契約にご署名ください。\n{docs}\n{link}",
+    "floatLabel": "WhatsAppで問い合わせ",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "WhatsAppで質問",
+    "pageMessage": "こんにちは。「{title}」のページから連絡しています：{url}",
+    "carMessage": "こんにちは。{car}に興味があります。{url}",
+    "carDatesMessage": "こんにちは。{car}を{start}から{end}まで借りたいです。{url}"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -3155,5 +3244,42 @@
     "added": "{name}をグループに追加しました",
     "removeMember": "グループから外す",
     "deleteConfirm": "グループ「{name}」を削除しますか？"
+  },
+  "CityPage": {
+    "metaTitle": "{city}のレンタカー",
+    "metaDescription": "{city}でレンタカー：営業所、ご希望の住所への配車、期間に応じた割引料金。",
+    "title": "{city}のレンタカー",
+    "subtitleAgencies": "{city}に{count}つの営業所。全車両を配車できます。",
+    "subtitleDelivery": "全車両を{city}のご希望の住所へ配車します。",
+    "fleetTitle": "{city}の車両",
+    "fleetCount": "{count}台"
+  },
+  "Identity": {
+    "title": "本人確認書類",
+    "idCardNumber": "IDカード番号",
+    "nationality": "国籍",
+    "address": "本籍住所",
+    "licenseIssuedOn": "免許証の交付日",
+    "licenseIssuedBy": "免許証の交付地",
+    "passportNumber": "旅券番号",
+    "passportIssuedOn": "旅券の発行日",
+    "passportIssuedBy": "旅券の発行地",
+    "idCardIssuedOn": "IDカードの交付日",
+    "idCardIssuedBy": "IDカードの交付地",
+    "secondDriver": "第2ドライバー",
+    "addSecondDriver": "第2ドライバーを追加",
+    "noSecondDriver": "契約に第2ドライバーはいません。",
+    "secondDriverHint": "この情報は賃貸契約書に記載されます。",
+    "fullName": "氏名",
+    "firstName": "名",
+    "lastName": "姓",
+    "birthDate": "生年月日",
+    "phone": "電話",
+    "licenseNumber": "免許証番号",
+    "license": "運転免許証",
+    "passport": "旅券",
+    "idCard": "IDカード",
+    "issuedOnShort": "{date}交付",
+    "issuedByShort": "{place}で"
   }
 }

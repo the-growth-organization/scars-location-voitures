@@ -25,11 +25,15 @@ type Car = {
   perDay: number;
   promo: number | null;
   total: number;
+  /** Déjà garée dans la ville de départ (sinon livrée) */
+  inCity: boolean;
+  location: string;
+  query: string;
 };
 type Sort = "price_asc" | "price_desc" | "name_asc" | "name_desc";
 
 /** Voitures libres sur la période, au lieu choisi : nombre en haut, tri par nom ou par prix, détails ou réserver. */
-export function AvailableCars({ cars, days, query, place, locale }: { cars: Car[]; days: number; query: string; place: string; locale: string }) {
+export function AvailableCars({ cars, days, place, locale, returnNote }: { cars: Car[]; days: number; query: string; place: string; locale: string; returnNote?: string | null }) {
   const t = useTranslations("ReservationPage");
   const e = useTranslations("Enums");
   const tc = useTranslations("Common");
@@ -42,7 +46,8 @@ export function AvailableCars({ cars, days, query, place, locale }: { cars: Car[
       name_asc: (a: Car, b: Car) => a.name.localeCompare(b.name, locale),
       name_desc: (a: Car, b: Car) => b.name.localeCompare(a.name, locale),
     }[sort];
-    return list.sort(by);
+    // Voitures déjà dans la ville de départ en premier, puis le tri choisi.
+    return list.sort((a, b) => Number(b.inCity) - Number(a.inCity) || by(a, b));
   }, [cars, sort, locale]);
 
   return (
@@ -51,6 +56,7 @@ export function AvailableCars({ cars, days, query, place, locale }: { cars: Car[
         <div>
           <h2 className="display-md text-3xl text-ink" aria-live="polite">{t("resultsCount", { count: cars.length })}</h2>
           <p className="mt-1 text-sm text-ink-3">{t("resultsFor", { place, days })}</p>
+          {returnNote && <p className="mt-1 text-sm font-medium text-majorelle">{returnNote}</p>}
         </div>
         <label className="flex items-center gap-2 text-sm font-semibold text-ink-2">
           <ArrowDownUp className="size-4" />
@@ -84,6 +90,7 @@ export function AvailableCars({ cars, days, query, place, locale }: { cars: Car[
               <div className="p-5">
                 <p className="text-xs font-semibold text-ink-3">{e(`category.${c.category}`)}</p>
                 <h3 className="mt-1 text-xl font-extrabold text-ink">{c.name} <span className="font-semibold text-ink-3">{c.year}</span></h3>
+                <p className={`mt-1 text-sm font-medium ${c.inCity ? "text-palm" : "text-ink-3"}`}>{c.location}</p>
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-2">
                   <li className="inline-flex items-center gap-1.5"><Users className="size-4 text-ink-3" />{t("seats", { count: c.seats })}</li>
                   <li className="inline-flex items-center gap-1.5"><Gauge className="size-4 text-ink-3" />{e(`transmission.${c.transmission}`)}</li>
@@ -101,10 +108,10 @@ export function AvailableCars({ cars, days, query, place, locale }: { cars: Car[
                 </div>
                 <div className="grid gap-2">
                   <Button asChild>
-                    <Link href={`/book/${c.id}?${query}`}>{t("bookThis")}</Link>
+                    <Link href={`/book/${c.id}?${c.query}`}>{t("bookThis")}</Link>
                   </Button>
                   <Button asChild variant="outline">
-                    <Link href={`/cars/${c.id}?${query}`}><Eye />{t("allDetails")}</Link>
+                    <Link href={`/cars/${c.id}?${c.query}`}><Eye />{t("allDetails")}</Link>
                   </Button>
                 </div>
               </div>

@@ -21,6 +21,7 @@ import { ReservationsTable } from "./reservations-table";
 import { StaffSupplements } from "./staff-supplements";
 import { ReservationActions } from "./reservation-actions";
 import { ExtensionRequests, StaffClientDocuments } from "./extension-requests";
+import { SecondDriverPanel } from "./second-driver";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 import { APP_BASE_URL } from "@/server/email";
 import { waNumber } from "@/lib/wa";
@@ -80,7 +81,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
     getTranslations("Errors"),
     getTranslations("Fleet"),
   ]);
-  const [tcl, tenum] = await Promise.all([getTranslations("Clients"), getTranslations("Enums")]);
+  const [tcl, tenum, tid] = await Promise.all([getTranslations("Clients"), getTranslations("Enums"), getTranslations("Identity")]);
   // Client : liste noire, permis connu, numéro WhatsApp pour les messages pré-remplis (dans la langue de la réservation).
   const profile = await db.query.clientProfiles.findFirst({ where: eq(clientProfiles.userId, r.clientId) });
   const tw = await getTranslations({ locale: r.locale, namespace: "WhatsApp" });
@@ -205,6 +206,9 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
                 { label: tcl("whatsapp"), value: profile?.whatsapp ? <a href={`https://wa.me/${waNumber(profile.whatsapp)}`} target="_blank" rel="noopener noreferrer" dir="ltr" className="hover:text-majorelle">{profile.whatsapp}</a> : "—" },
                 { label: tcl("city"), value: profile?.city ?? "—" },
                 { label: tcl("birthDate"), value: profile?.birthDate ? formatDate(profile.birthDate, locale) : "—" },
+                { label: tid("nationality"), value: profile?.nationality ?? "—" },
+                { label: tid("address"), value: profile?.address ?? "—" },
+                { label: tid("passport"), value: profile?.passportNumber ? <span dir="ltr">{profile.passportNumber}</span> : "—" },
                 { label: t("idCardNumber"), value: profile?.idCardNumber ? <span dir="ltr">{profile.idCardNumber}</span> : "—" },
                 { label: tcl("licenseNumber"), value: profile?.licenseNumber ? <span dir="ltr">{profile.licenseNumber}{profile.licenseExpiresOn ? ` · ${t("validUntil", { date: formatDate(profile.licenseExpiresOn, locale) })}` : ""}</span> : "—" },
                 { label: t("clientSince"), value: formatDate(r.client.createdAt.toISOString().slice(0, 10), locale) },
@@ -238,6 +242,9 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
                 <p className="mt-1 text-sm text-ink-2">{r.clientNote}</p>
               </div>
             )}
+          </Panel>
+          <Panel className="p-6">
+            <SecondDriverPanel reservationId={r.id} driver={r.secondDriver ?? null} locale={locale} />
           </Panel>
         </div>
         <div className="space-y-4">

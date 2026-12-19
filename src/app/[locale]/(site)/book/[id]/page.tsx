@@ -67,6 +67,8 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
             whatsapp: clientProfiles.whatsapp,
             idCard: clientProfiles.idCardNumber,
             license: clientProfiles.licenseNumber,
+            idCardIssuedOn: clientProfiles.idCardIssuedOn,
+            licenseIssuedOn: clientProfiles.licenseIssuedOn,
             phone: users.phone,
             name: users.name,
           })
@@ -147,6 +149,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
           returnAgencyId: pickup,
           // Ville de livraison choisie dans la recherche (toutes les villes du Maroc).
           pickupPlace: (one(sp.place) ?? "").slice(0, 80),
+          returnPlace: (one(sp.returnPlace) ?? "").slice(0, 80),
           extras: chosenExtras,
           withDriver: one(sp.driver) === "1",
           acceptTerms: one(sp.terms) === "1",
@@ -162,6 +165,8 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
                 whatsapp: profile?.whatsapp ?? "",
                 idCardNumber: profile?.idCard ?? "",
                 licenseNumber: profile?.license ?? "",
+                idCardIssuedOn: profile?.idCardIssuedOn ?? "",
+                licenseIssuedOn: profile?.licenseIssuedOn ?? "",
               }
             : null
         }

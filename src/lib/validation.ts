@@ -83,6 +83,9 @@ export const carDeactivationSchema = z.object({
 });
 
 const emptyToNullR = (v: unknown) => (v === undefined || (typeof v === "string" && v.trim() === "") ? null : v);
+const optText = (max: number) => z.preprocess(emptyToNullR, z.string().trim().max(max).nullable()).default(null);
+/** Date passée facultative (date de délivrance d'une pièce, naissance). */
+const pastDate = z.preprocess(emptyToNullR, isoDate.refine((d) => new Date(d) <= new Date(), "date").nullable()).default(null);
 
 export const reservationSchema = z
   .object({
@@ -127,6 +130,9 @@ export const bookingProfileSchema = z.object({
   // Obligatoires seulement si l'administrateur l'a choisi (Suppléments → règles de réservation).
   idCardNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
   licenseNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
+  // Date de délivrance (pas d'expiration) du permis et de la CIN / du passeport.
+  licenseIssuedOn: pastDate,
+  idCardIssuedOn: pastDate,
 });
 export type ReservationInput = z.infer<typeof reservationSchema>;
 
@@ -145,10 +151,43 @@ export const guestClientSchema = z.object({
   whatsapp: z.preprocess(emptyToNullR, phone.nullable()),
   idCardNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
   licenseNumber: z.preprocess(emptyToNullR, z.string().trim().min(4, "required").max(64).nullable()).default(null),
+  // Date de délivrance (pas d'expiration) du permis et de la CIN / du passeport.
+  licenseIssuedOn: pastDate,
+  idCardIssuedOn: pastDate,
 });
 export type GuestClientInput = z.infer<typeof guestClientSchema>;
 
 const emptyToNull = (v: unknown) => (v === undefined || (typeof v === "string" && v.trim() === "") ? null : v);
+
+
+/** Pièces d'identité demandées par le contrat : nationalité, adresse, permis, passeport et CIN avec date et lieu de délivrance. */
+export const identityDocsSchema = z.object({
+  nationality: optText(80),
+  address: optText(300),
+  licenseIssuedOn: pastDate,
+  licenseIssuedBy: optText(120),
+  passportNumber: optText(64),
+  passportIssuedOn: pastDate,
+  passportIssuedBy: optText(120),
+  idCardIssuedOn: pastDate,
+  idCardIssuedBy: optText(120),
+});
+export type IdentityDocsInput = z.infer<typeof identityDocsSchema>;
+export const IDENTITY_DOC_KEYS = Object.keys(identityDocsSchema.shape) as (keyof IdentityDocsInput)[];
+/** Ne garde que les champs des pièces d'identité (pour une écriture dans client_profiles). */
+export function pickIdentityDocs(d: Partial<IdentityDocsInput>): IdentityDocsInput {
+  return Object.fromEntries(IDENTITY_DOC_KEYS.map((k) => [k, d[k] ?? null])) as IdentityDocsInput;
+}
+
+/** Deuxième conducteur du contrat. */
+export const secondDriverSchema = identityDocsSchema.extend({
+  firstName: z.string().trim().min(2, "required").max(120),
+  lastName: z.string().trim().min(2, "required").max(120),
+  birthDate: pastDate,
+  phone: optText(32),
+  licenseNumber: optText(64),
+  idCardNumber: optText(64),
+});
 
 /** Fiche client (créée ou modifiée par l'équipe). */
 export const clientSchema = z.object({
@@ -163,7 +202,8 @@ export const clientSchema = z.object({
   licenseNumber: z.preprocess(emptyToNull, z.string().trim().max(64).nullable()),
   preferredLocale: z.enum(LOCALE_CODES).default("fr"),
   notes: z.preprocess(emptyToNull, z.string().trim().max(4000).nullable()),
-});
+  idCardNumber: z.preprocess(emptyToNull, z.string().trim().max(64).nullable()).default(null),
+}).extend(identityDocsSchema.shape);
 export type ClientInput = z.infer<typeof clientSchema>;
 
 /** Agence : toutes les informations sont obligatoires (nom, ville, adresse, téléphones, responsable). */

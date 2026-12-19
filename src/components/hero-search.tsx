@@ -7,14 +7,14 @@ import { useRouter } from "@/i18n/navigation";
 import { cn, todayISO } from "@/lib/utils";
 import { MOROCCO_CITIES } from "@/lib/morocco-cities";
 
-export type SearchAgency = { id: number; city: string; name: string; address: string };
-export type SearchValues = { agency?: number; city?: string; start?: string; startTime?: string; end?: string; endTime?: string };
+export type SearchAgency = { id: number; city: string; name: string; address: string; isAirport?: boolean };
+export type SearchValues = { agency?: number; city?: string; returnCity?: string; start?: string; startTime?: string; end?: string; endTime?: string };
 
 /**
  * Recherche d'une voiture : lieu de prise en charge (agence, avec son adresse), date et heure de départ, date et heure
  * de retour. Le lieu et les dates sont obligatoires, les heures facultatives. Mène à la liste des voitures disponibles.
  */
-export function HeroSearch({ agencies, locale, initial = {}, compact = false }: { agencies: SearchAgency[]; locale: string; initial?: SearchValues; compact?: boolean }) {
+export function HeroSearch({ agencies, ourCities = [], locale, initial = {}, compact = false }: { agencies: SearchAgency[]; ourCities?: string[]; locale: string; initial?: SearchValues; compact?: boolean }) {
   const t = useTranslations("Home");
   const router = useRouter();
   // Valeur du lieu : une agence (son id) ou n'importe quelle ville du Maroc (« c:Ville », livraison sur place).
@@ -24,6 +24,10 @@ export function HeroSearch({ agencies, locale, initial = {}, compact = false }: 
   const [end, setEnd] = useState(initial.end ?? todayISO(4));
   const [endTime, setEndTime] = useState(initial.endTime ?? "");
   const [missing, setMissing] = useState(false);
+  // Case « Retour dans une autre ville » : affiche le champ « Lieu de retour ».
+  const [otherReturn, setOtherReturn] = useState(Boolean(initial.returnCity));
+  const [returnCity, setReturnCity] = useState(initial.returnCity ?? "");
+  const otherCities = MOROCCO_CITIES.filter((c) => !ourCities.includes(c));
   const byCity = Array.from(
     agencies.reduce((m, a) => m.set(a.city, [...(m.get(a.city) ?? []), a]), new Map<string, SearchAgency[]>()),
   ).sort(([x], [y]) => x.localeCompare(y, locale));
@@ -39,10 +43,11 @@ export function HeroSearch({ agencies, locale, initial = {}, compact = false }: 
       method="get"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!agency || !start || !end) return setMissing(true);
+        if (!agency || !start || !end || (otherReturn && !returnCity)) return setMissing(true);
         const qs = new URLSearchParams(agency.startsWith("c:") ? { city: agency.slice(2), start, end } : { agency, start, end });
         if (startTime) qs.set("startTime", startTime);
         if (endTime) qs.set("endTime", endTime);
+        if (otherReturn && returnCity) qs.set("returnCity", returnCity);
         router.push(`/reservation?${qs.toString()}#results`);
       }}
       className={cn(
@@ -61,12 +66,19 @@ export function HeroSearch({ agencies, locale, initial = {}, compact = false }: 
             {byCity.map(([city, list]) => (
               <optgroup key={city} label={city}>
                 {list.map((a) => (
-                  <option key={a.id} value={a.id}>{a.city} · {a.name}</option>
+                  <option key={a.id} value={a.id}>{a.isAirport ? "✈ " : ""}{a.city} · {a.name}</option>
                 ))}
               </optgroup>
             ))}
+            {ourCities.length > 0 && (
+              <optgroup label={t("searchOurCities")}>
+                {ourCities.map((c) => (
+                  <option key={`o-${c}`} value={`c:${c}`}>{c}</option>
+                ))}
+              </optgroup>
+            )}
             <optgroup label={t("searchAllCities")}>
-              {MOROCCO_CITIES.map((c) => (
+              {otherCities.map((c) => (
                 <option key={c} value={`c:${c}`}>{c}</option>
               ))}
             </optgroup>
@@ -108,7 +120,30 @@ export function HeroSearch({ agencies, locale, initial = {}, compact = false }: 
         <Search className="size-5" aria-hidden />
         {t("searchSubmit")}
       </button>
-      {missing && (!agency || !start || !end) && <p className="px-4 pb-2 text-sm font-medium text-danger md:col-span-2 lg:col-span-4" role="alert">{t("searchRequired")}</p>}
+      <div className={cn("flex flex-wrap items-center gap-3 px-4 pb-2 text-sm", compact ? "lg:col-span-4" : "md:col-span-2 lg:col-span-4")}>
+        <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink-2">
+          <input type="checkbox" className="size-4 accent-[var(--majorelle)]" checked={otherReturn} onChange={(e) => setOtherReturn(e.target.checked)} />
+          {t("searchOtherReturn")}
+        </label>
+        {otherReturn && (
+          <label className={cn("flex min-w-56 items-center gap-2 rounded-xl border border-mist-2 px-3 py-1.5", missing && !returnCity && "ring-2 ring-danger/60")}>
+            <MapPin className="size-4 shrink-0 text-majorelle" aria-hidden />
+            <span className="sr-only">{t("searchReturnPlace")}</span>
+            <select aria-label={t("searchReturnPlace")} value={returnCity} onChange={(e) => setReturnCity(e.target.value)} className="w-full bg-transparent font-semibold text-ink outline-none">
+              <option value="" disabled>{t("searchReturnPlace")}</option>
+              {ourCities.length > 0 && (
+                <optgroup label={t("searchOurCities")}>
+                  {ourCities.map((c) => <option key={`r-${c}`} value={c}>{c}</option>)}
+                </optgroup>
+              )}
+              <optgroup label={t("searchAllCitiesShort")}>
+                {otherCities.map((c) => <option key={`ra-${c}`} value={c}>{c}</option>)}
+              </optgroup>
+            </select>
+          </label>
+        )}
+      </div>
+      {missing && (!agency || !start || !end || (otherReturn && !returnCity)) && <p className="px-4 pb-2 text-sm font-medium text-danger md:col-span-2 lg:col-span-4" role="alert">{t("searchRequired")}</p>}
     </form>
   );
 }

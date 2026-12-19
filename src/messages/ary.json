@@ -115,7 +115,13 @@
     "searchEndTime": "ساعة الرجوع",
     "searchRequired": "ختار البلاصة وتاريخ الخروج والرجوع.",
     "searchAllCities": "مدن خرين فالمغرب (توصيل)",
-    "searchDelivery": "توصيل الطوموبيل لهاد المدينة"
+    "searchDelivery": "توصيل الطوموبيل لهاد المدينة",
+    "searchOurCities": "المدن ديالنا",
+    "searchOtherReturn": "نرجعها فمدينة أخرى",
+    "searchReturnPlace": "فين غادي ترجعها",
+    "searchAllCitiesShort": "كاع المدن ديال المغرب (توصيل)",
+    "couponMinDays": "من {days} أيام لفوق",
+    "couponAuto": "كتطبّق بوحدها ملي كتحجز"
   },
   "Cars": {
     "title": "الطوموبيلات ديالنا",
@@ -157,7 +163,8 @@
     "promoUntil": "حتى لـ {date}",
     "anyAgency": "جميع الوكالات",
     "availableNowFilter": "الموجودين اليوم",
-    "promoActivated": "الكود ديال التخفيض تفعّل: غادي يتطبق بوحدو على الحجز ديالك."
+    "promoActivated": "الكود ديال التخفيض تفعّل: غادي يتطبق بوحدو على الحجز ديالك.",
+    "deliveredTo": "كتوصلك ل{city}"
   },
   "Booking": {
     "title": "حجز {car}",
@@ -464,7 +471,8 @@
     "allClients": "كاع الكليان",
     "clientGroups": "مجموعات الكليان",
     "promotions": "البروموسيونات",
-    "pricing": "الأثمنة"
+    "pricing": "الأثمنة",
+    "cities": "المدن"
   },
   "Managers": {
     "title": "المسيّرين",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "قلّب على شي مدينة…",
     "choose": "ختار المدينة",
-    "noResult": "ما لقينا حتى مدينة."
+    "noResult": "ما لقينا حتى مدينة.",
+    "title": "المدن",
+    "subtitle": "«المدن ديالنا» والترتيب ديالها فالبحث، الإحداثيات (مصاريف الرجوع)، المطارات ووكالات المطار.",
+    "add": "زيد مدينة",
+    "edit": "بدّل المدينة",
+    "formHint": "إلا خليتيهم خاويين، كناخدو الإحداثيات والمطار من اللائحة ديالنا.",
+    "importAgencies": "جيب المدن ديال الوكالات",
+    "imported": "{count, plural, =0 {ما كاين حتى مدينة تزاد} one {تزادت مدينة وحدة} other {تزادو # د المدن}}",
+    "createAirports": "صايب وكالات المطار ({count})",
+    "airportsDone": "كل مدينة خدامة فيها مطار عندها ديجا وكالة المطار.",
+    "airportsConfirm": "نصايبو وكالة «المطار» فپاركينغ المطار ل: {cities}؟",
+    "airportsCreated": "{count, plural, =0 {ما تصايبات حتى وكالة} one {تصايبات وكالة مطار وحدة} other {تصايبو # د وكالات المطار}}",
+    "empty": "ما كاينة حتى مدينة",
+    "emptyHint": "بلا ضبط، «المدن ديالنا» كتاخد المدن ديال الوكالات الخدامة.",
+    "order": "الترتيب",
+    "city": "المدينة",
+    "coordinates": "الإحداثيات",
+    "airport": "المطار",
+    "airportAgency": "وكالة المطار",
+    "ourCities": "المدن ديالنا",
+    "up": "طلّع",
+    "down": "هبّط",
+    "deleteConfirm": "نحيدو {city} من اللائحة؟",
+    "footHint": "المدن لي معلمين «المدن ديالنا» كيبانو بهاد الترتيب فالبحث، بين الوكالات وكاع المدن ديال المغرب. الإحداثيات كتستعمل باش نحسبو مصاريف الرجوع فمدينة أخرى.",
+    "lat": "خط العرض",
+    "lng": "خط الطول",
+    "airportCode": "كود المطار (IATA)",
+    "airportCodeHint": "3 د الحروف، بحال RBA، CMN، RAK.",
+    "featured": "بيّن ف«المدن ديالنا»",
+    "duplicate": "هاد المدينة ديجا فاللائحة."
   },
   "Agencies": {
     "title": "الوكالات ديالي",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, one {حقيبة واحدة} other {# حقائب}}",
     "bookThis": "حجز هاد الطوموبيل",
     "allDetails": "شوف كاع التفاصيل",
-    "delivery": "توصيل"
+    "delivery": "توصيل",
+    "returnFeeIncluded": "الرجوع ل{city} ({km} كلم): +{fee}، داخل فالثمن",
+    "deliveredTo": "كتوصلك ل{city}"
   },
   "Docs": {
     "title": "الدليل",
@@ -2316,7 +2355,8 @@
       "car": "الطوموبيل",
       "rental": "الكرا",
       "inspection": "حالة الطوموبيل",
-      "other": "متفرقات"
+      "other": "متفرقات",
+      "driver2": "السائق التاني"
     },
     "var": {
       "company_address": "العنوان",
@@ -2365,7 +2405,47 @@
       "return_damages": "الأضرار عند الإرجاع",
       "client_signature_img": "توقيع الكليان",
       "today": "تاريخ اليوم",
-      "company_logo_img": "الشعار"
+      "company_logo_img": "الشعار",
+      "client_nationality": "الجنسية",
+      "client_address": "العنوان الدائم",
+      "client_license_issued_on": "البيرمي تعطى نهار",
+      "client_license_issued_by": "البيرمي تعطى ف",
+      "client_passport_number": "رقم الباسبور",
+      "client_passport_issued_on": "الباسبور تعطى نهار",
+      "client_passport_issued_by": "الباسبور تعطى ف",
+      "client_id_issued_on": "لاكارط تعطات نهار",
+      "client_id_issued_by": "لاكارط تعطات ف",
+      "driver2_last_name": "الكنية",
+      "driver2_first_name": "السمية",
+      "driver2_nationality": "الجنسية",
+      "driver2_birth_date": "تاريخ الزيادة",
+      "driver2_address": "العنوان الدائم",
+      "driver2_phone": "التيليفون",
+      "driver2_license_number": "رقم البيرمي",
+      "driver2_license_issued_on": "البيرمي تعطى نهار",
+      "driver2_license_issued_by": "البيرمي تعطى ف",
+      "driver2_passport_number": "رقم الباسبور",
+      "driver2_passport_issued_on": "الباسبور تعطى نهار",
+      "driver2_passport_issued_by": "الباسبور تعطى ف",
+      "driver2_id_number": "رقم لاكارط",
+      "driver2_id_issued_on": "لاكارط تعطات نهار",
+      "driver2_id_issued_by": "لاكارط تعطات ف",
+      "start_day": "نهار الخروج",
+      "start_time": "ساعة الخروج",
+      "end_day": "نهار الرجوع",
+      "end_time": "ساعة الرجوع",
+      "extension": "التمديد",
+      "returned_at": "الطوموبيل رجعات نهار",
+      "return_fee": "مصاريف الرجوع",
+      "protection": "عرض الحماية",
+      "franchise": "الفرانشيز",
+      "young_driver_fee": "مصاريف السائق الجديد",
+      "departure_fuel_gauge": "جوج ديال الليصانص فالخروج",
+      "return_fuel_gauge": "جوج ديال الليصانص فالرجوع",
+      "fuel_petrol_box": "الخانة «ليصانص»",
+      "fuel_diesel_box": "الخانة «گازوال»",
+      "agency_signature_img": "توقيع الوكالة (الفيزا)",
+      "client_id_number": "رقم لاكارط"
     },
     "signClient": "توقيع العميل",
     "signAgency": "توقيع الوكالة",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "التوقيع المسجل تمسح.",
     "sigImportHint": "تصويرة ولا سكان ديال التوقيع، مثلا مع الطابع (PNG ولا JPG).",
     "sigImportPick": "ختار تصويرة",
-    "sigKeep": "سجلو كتوقيع ديالي للكونترات الجايين"
+    "sigKeep": "سجلو كتوقيع ديالي للكونترات الجايين",
+    "scarsTemplate": "نموذج S.CARS",
+    "scarsHint": "عقد S.CARS ديال الورق: السائق الأول والتاني، الطوموبيل، التوقيعات والشروط العامة (البنود 1 حتى 9).",
+    "scarsConfirm": "نبدلو الراس والمتن ديال دابا بنموذج S.CARS؟ والو ما كيتسجل قبل «سجّل»."
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2488,7 +2571,13 @@
     "rejected": "السلام {name}، سمح لينا: طلب الحجز {reference} ({car}، من {start} حتى {end}) ما تقبلش.\nالسبب: {reason}\n\nكاينين طوموبيلات خرين متوفرين فنفس التواريخ:\n{alternatives}",
     "cancelled": "السلام {name}، الحجز ديالك {reference} ({car}، من {start} حتى {end}) تلغى.\nالسبب: {reason}\n\nكاينين طوموبيلات خرين:\n{alternatives}",
     "contractSigned": "السلام {name}، الكونترا ديالك {reference} ({car}) مسيني منك ومن الوكالة. حملو PDF:\n{link}",
-    "contractReminder": "السلام {name}، تذكير بالحجز ديالك {reference} ({car}، من {start} حتى {end}): عافاك سني الكونترا أونلاين قبل الخروج.\n{docs}\n{link}"
+    "contractReminder": "السلام {name}، تذكير بالحجز ديالك {reference} ({car}، من {start} حتى {end}): عافاك سني الكونترا أونلاين قبل الخروج.\n{docs}\n{link}",
+    "floatLabel": "كتب لينا فالواتساب",
+    "button": "واتساب",
+    "askOnWhatsApp": "سول فالواتساب",
+    "pageMessage": "السلام، كنتواصل معاكم من الصفحة «{title}»: {url}",
+    "carMessage": "السلام، عجباتني {car}. {url}",
+    "carDatesMessage": "السلام، بغيت نكري {car} من {start} حتى {end}. {url}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -3155,5 +3244,42 @@
     "added": "تزاد {name} للمجموعة",
     "removeMember": "حيّد من المجموعة",
     "deleteConfirm": "نمسح المجموعة «{name}»؟"
+  },
+  "CityPage": {
+    "metaTitle": "كرا الطوموبيلات ف{city}",
+    "metaDescription": "كري طوموبيل ف{city}: وكالات، توصيل للعنوان لي بغيتي وأثمنة كتنقص على حساب المدة.",
+    "title": "كرا الطوموبيلات ف{city}",
+    "subtitleAgencies": "{count, plural, one {وكالة وحدة} other {# د الوكالات}} ف{city}، وكاع الطوموبيلات ديالنا نقدرو نوصلوها ليك تما.",
+    "subtitleDelivery": "كاع الطوموبيلات ديالنا كنوصلوهم ل{city}، للعنوان لي بغيتي.",
+    "fleetTitle": "الطوموبيلات ديالنا ف{city}",
+    "fleetCount": "{count, plural, one {طوموبيل وحدة} other {# د الطوموبيلات}}"
+  },
+  "Identity": {
+    "title": "وراق التعريف",
+    "idCardNumber": "رقم لاكارط",
+    "nationality": "الجنسية",
+    "address": "العنوان الدائم",
+    "licenseIssuedOn": "البيرمي تعطى نهار",
+    "licenseIssuedBy": "البيرمي تعطى ف (البلاصة)",
+    "passportNumber": "رقم الباسبور",
+    "passportIssuedOn": "الباسبور تعطى نهار",
+    "passportIssuedBy": "الباسبور تعطى ف (البلاصة)",
+    "idCardIssuedOn": "لاكارط تعطات نهار",
+    "idCardIssuedBy": "لاكارط تعطات ف (البلاصة)",
+    "secondDriver": "السائق التاني",
+    "addSecondDriver": "زيد سائق تاني",
+    "noSecondDriver": "ما كاينش سائق تاني فالعقد.",
+    "secondDriverHint": "هاد المعلومات كتكتب فعقد الكرا.",
+    "fullName": "السمية الكاملة",
+    "firstName": "السمية",
+    "lastName": "الكنية",
+    "birthDate": "تاريخ الزيادة",
+    "phone": "التيليفون",
+    "licenseNumber": "رقم البيرمي",
+    "license": "البيرمي",
+    "passport": "الباسبور",
+    "idCard": "لاكارط",
+    "issuedOnShort": "تعطى نهار {date}",
+    "issuedByShort": "ف{place}"
   }
 }

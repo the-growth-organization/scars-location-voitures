@@ -115,7 +115,13 @@
     "searchEndTime": "Heure de retour",
     "searchRequired": "Choisissez le lieu et les dates de départ et de retour.",
     "searchAllCities": "Autres villes du Maroc (livraison)",
-    "searchDelivery": "Livraison de la voiture dans cette ville"
+    "searchDelivery": "Livraison de la voiture dans cette ville",
+    "searchOurCities": "Nos villes",
+    "searchOtherReturn": "Retour dans une autre ville",
+    "searchReturnPlace": "Lieu de retour",
+    "searchAllCitiesShort": "Toutes les villes du Maroc (livraison)",
+    "couponMinDays": "dès {days} jours",
+    "couponAuto": "Appliquée automatiquement à la réservation"
   },
   "Cars": {
     "title": "Nos voitures",
@@ -157,7 +163,8 @@
     "promoUntil": "jusqu'au {date}",
     "anyAgency": "Toutes les agences",
     "availableNowFilter": "Disponibles aujourd'hui",
-    "promoActivated": "Votre code de réduction est activé : il sera appliqué automatiquement à votre réservation."
+    "promoActivated": "Votre code de réduction est activé : il sera appliqué automatiquement à votre réservation.",
+    "deliveredTo": "Livrée à {city}"
   },
   "Booking": {
     "title": "Réserver {car}",
@@ -464,7 +471,8 @@
     "allClients": "Tous les clients",
     "clientGroups": "Groupes de clients",
     "promotions": "Promotions",
-    "pricing": "Prix"
+    "pricing": "Prix",
+    "cities": "Villes"
   },
   "Managers": {
     "title": "Gestionnaires",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "Rechercher une ville…",
     "choose": "Choisir une ville",
-    "noResult": "Aucune ville trouvée."
+    "noResult": "Aucune ville trouvée.",
+    "title": "Villes",
+    "subtitle": "« Nos villes » et leur ordre dans la recherche, coordonnées (frais de retour), aéroports et agences aéroport.",
+    "add": "Ajouter une ville",
+    "edit": "Modifier la ville",
+    "formHint": "Coordonnées et aéroport sont repris de notre liste si vous les laissez vides.",
+    "importAgencies": "Reprendre les villes des agences",
+    "imported": "{count, plural, =0 {Aucune ville à ajouter} one {Une ville ajoutée} other {# villes ajoutées}}",
+    "createAirports": "Créer les agences aéroport ({count})",
+    "airportsDone": "Chaque ville active avec un aéroport a déjà son agence aéroport.",
+    "airportsConfirm": "Créer une agence « Aéroport » sur le parking de l'aéroport pour : {cities} ?",
+    "airportsCreated": "{count, plural, =0 {Aucune agence créée} one {Une agence aéroport créée} other {# agences aéroport créées}}",
+    "empty": "Aucune ville réglée",
+    "emptyHint": "Sans réglage, « Nos villes » reprend les villes des agences actives.",
+    "order": "Ordre",
+    "city": "Ville",
+    "coordinates": "Coordonnées",
+    "airport": "Aéroport",
+    "airportAgency": "Agence aéroport",
+    "ourCities": "Nos villes",
+    "up": "Monter",
+    "down": "Descendre",
+    "deleteConfirm": "Retirer {city} de la liste ?",
+    "footHint": "Les villes cochées « Nos villes » apparaissent dans cet ordre dans la recherche, entre les agences et toutes les villes du Maroc. Les coordonnées servent au calcul des frais de retour dans une autre ville.",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "airportCode": "Code de l'aéroport (IATA)",
+    "airportCodeHint": "3 lettres, ex. RBA, CMN, RAK.",
+    "featured": "Afficher dans « Nos villes »",
+    "duplicate": "Cette ville est déjà dans la liste."
   },
   "Agencies": {
     "title": "Mes agences",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, one {# valise} other {# valises}}",
     "bookThis": "Réserver cette voiture",
     "allDetails": "Afficher tous les détails",
-    "delivery": "livraison"
+    "delivery": "livraison",
+    "returnFeeIncluded": "Retour à {city} ({km} km) : +{fee}, inclus dans le prix",
+    "deliveredTo": "Livrée à {city}"
   },
   "Docs": {
     "title": "Documentation",
@@ -2316,7 +2355,8 @@
       "car": "Voiture",
       "rental": "Location",
       "inspection": "États des lieux",
-      "other": "Divers"
+      "other": "Divers",
+      "driver2": "2e conducteur"
     },
     "var": {
       "company_address": "Adresse",
@@ -2365,7 +2405,47 @@
       "return_damages": "Dégâts au retour",
       "client_signature_img": "Signature du client",
       "today": "Date du jour",
-      "company_logo_img": "Logo"
+      "company_logo_img": "Logo",
+      "client_nationality": "Nationalité",
+      "client_address": "Adresse permanente",
+      "client_license_issued_on": "Permis délivré le",
+      "client_license_issued_by": "Permis délivré par",
+      "client_passport_number": "N° de passeport",
+      "client_passport_issued_on": "Passeport délivré le",
+      "client_passport_issued_by": "Passeport délivré par",
+      "client_id_issued_on": "CIN délivrée le",
+      "client_id_issued_by": "CIN délivrée par",
+      "driver2_last_name": "Nom",
+      "driver2_first_name": "Prénom",
+      "driver2_nationality": "Nationalité",
+      "driver2_birth_date": "Date de naissance",
+      "driver2_address": "Adresse permanente",
+      "driver2_phone": "Téléphone",
+      "driver2_license_number": "N° de permis",
+      "driver2_license_issued_on": "Permis délivré le",
+      "driver2_license_issued_by": "Permis délivré par",
+      "driver2_passport_number": "N° de passeport",
+      "driver2_passport_issued_on": "Passeport délivré le",
+      "driver2_passport_issued_by": "Passeport délivré par",
+      "driver2_id_number": "N° de CIN",
+      "driver2_id_issued_on": "CIN délivrée le",
+      "driver2_id_issued_by": "CIN délivrée par",
+      "start_day": "Date de départ",
+      "start_time": "Heure de départ",
+      "end_day": "Date de retour",
+      "end_time": "Heure de retour",
+      "extension": "Prolongation",
+      "returned_at": "Véhicule rendu le",
+      "return_fee": "Frais de retour",
+      "protection": "Offre de protection",
+      "franchise": "Franchise",
+      "young_driver_fee": "Frais jeune conducteur",
+      "departure_fuel_gauge": "Jauge carburant au départ",
+      "return_fuel_gauge": "Jauge carburant au retour",
+      "fuel_petrol_box": "Case « Super sans plomb »",
+      "fuel_diesel_box": "Case « Gasoil »",
+      "agency_signature_img": "Signature de l'agence (visa)",
+      "client_id_number": "N° de CIN"
     },
     "signClient": "Signature du client",
     "signAgency": "Signature de l'agence",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "Signature enregistrée supprimée.",
     "sigImportHint": "Photo ou scan de votre signature, par exemple avec le tampon (PNG ou JPG).",
     "sigImportPick": "Choisir une image",
-    "sigKeep": "Enregistrer comme ma signature pour les prochains contrats"
+    "sigKeep": "Enregistrer comme ma signature pour les prochains contrats",
+    "scarsTemplate": "Modèle S.CARS",
+    "scarsHint": "Contrat papier S.CARS : 1er et 2e conducteur, véhicule, signatures et conditions générales (articles 1 à 9).",
+    "scarsConfirm": "Remplacer l'en-tête et le corps actuels par le modèle S.CARS ? Rien n'est enregistré avant « Enregistrer »."
   },
   "AlertSettings": {
     "title": "Alertes",
@@ -2488,7 +2571,13 @@
     "rejected": "Bonjour {name}, nous sommes désolés : votre demande de réservation {reference} ({car}, du {start} au {end}) n'a pas pu être acceptée.\nMotif : {reason}\n\nD'autres voitures sont disponibles aux mêmes dates :\n{alternatives}",
     "cancelled": "Bonjour {name}, votre réservation {reference} ({car}, du {start} au {end}) est annulée.\nMotif : {reason}\n\nD'autres voitures sont disponibles :\n{alternatives}",
     "contractSigned": "Bonjour {name}, votre contrat de location {reference} ({car}) est signé par vous et par l'agence. Téléchargez-le en PDF :\n{link}",
-    "contractReminder": "Bonjour {name}, petit rappel pour votre réservation {reference} ({car}, du {start} au {end}) : merci de signer votre contrat en ligne avant le départ.\n{docs}\n{link}"
+    "contractReminder": "Bonjour {name}, petit rappel pour votre réservation {reference} ({car}, du {start} au {end}) : merci de signer votre contrat en ligne avant le départ.\n{docs}\n{link}",
+    "floatLabel": "Écrire sur WhatsApp",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "Demander sur WhatsApp",
+    "pageMessage": "Bonjour, je vous contacte depuis la page « {title} » : {url}",
+    "carMessage": "Bonjour, je suis intéressé(e) par la {car}. {url}",
+    "carDatesMessage": "Bonjour, je souhaite louer la {car} du {start} au {end}. {url}"
   },
   "ExtrasAdmin": {
     "title": "Suppléments",
@@ -3155,5 +3244,42 @@
     "added": "{name} ajouté au groupe",
     "removeMember": "Retirer du groupe",
     "deleteConfirm": "Supprimer le groupe « {name} » ?"
+  },
+  "CityPage": {
+    "metaTitle": "Location de voiture à {city}",
+    "metaDescription": "Louez une voiture à {city} : agences, livraison à l'adresse de votre choix et prix dégressifs selon la durée.",
+    "title": "Location de voiture à {city}",
+    "subtitleAgencies": "{count, plural, one {Une agence} other {# agences}} à {city}, et tout notre parc livrable sur place.",
+    "subtitleDelivery": "Tout notre parc est livrable à {city}, à l'adresse de votre choix.",
+    "fleetTitle": "Nos voitures à {city}",
+    "fleetCount": "{count, plural, one {# voiture} other {# voitures}}"
+  },
+  "Identity": {
+    "title": "Pièces d'identité",
+    "idCardNumber": "N° de CIN",
+    "nationality": "Nationalité",
+    "address": "Adresse permanente",
+    "licenseIssuedOn": "Permis délivré le",
+    "licenseIssuedBy": "Permis délivré par (lieu)",
+    "passportNumber": "N° de passeport",
+    "passportIssuedOn": "Passeport délivré le",
+    "passportIssuedBy": "Passeport délivré par (lieu)",
+    "idCardIssuedOn": "CIN délivrée le",
+    "idCardIssuedBy": "CIN délivrée par (lieu)",
+    "secondDriver": "2e conducteur",
+    "addSecondDriver": "Ajouter un 2e conducteur",
+    "noSecondDriver": "Aucun deuxième conducteur inscrit au contrat.",
+    "secondDriverHint": "Ses informations sont reportées sur le contrat de location.",
+    "fullName": "Nom et prénom",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "birthDate": "Date de naissance",
+    "phone": "Téléphone",
+    "licenseNumber": "N° de permis",
+    "license": "Permis de conduire",
+    "passport": "Passeport",
+    "idCard": "CIN",
+    "issuedOnShort": "délivré le {date}",
+    "issuedByShort": "à {place}"
   }
 }

@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { identityDocsFrom } from "@/lib/identity-docs";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/ui/misc";
 import { db } from "@/db";
@@ -35,6 +36,7 @@ export async function SelfProfilePage({ me, welcome = false, header = true }: { 
           birthDate: cp?.birthDate ?? "",
           licenseNumber: cp?.licenseNumber ?? "",
           idCardNumber: cp?.idCardNumber ?? "",
+          ...identityDocsFrom(cp),
         }}
       />
     </>

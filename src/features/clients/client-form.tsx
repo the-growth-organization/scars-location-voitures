@@ -7,6 +7,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { CityCombobox } from "@/components/ui/city-combobox";
+import { IdentityDocsFields } from "@/components/identity-docs-fields";
+import { EMPTY_IDENTITY_DOCS, type IdentityDocsValues } from "@/lib/identity-docs";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { localeMeta, locales } from "@/i18n/config";
@@ -25,8 +27,9 @@ export type ClientFormValues = {
   licenseNumber: string;
   preferredLocale: string;
   notes: string;
-};
-const EMPTY: ClientFormValues = { civility: "", firstName: "", lastName: "", email: "", phone: "", whatsapp: "", city: "", birthDate: "", licenseNumber: "", preferredLocale: "fr", notes: "" };
+  idCardNumber: string;
+} & IdentityDocsValues;
+const EMPTY: ClientFormValues = { civility: "", firstName: "", lastName: "", email: "", phone: "", whatsapp: "", city: "", birthDate: "", licenseNumber: "", preferredLocale: "fr", notes: "", idCardNumber: "", ...EMPTY_IDENTITY_DOCS };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -43,6 +46,7 @@ export function ClientForm({ base, clientId, initial, statusActions }: { base: s
   const tm = useTranslations("Managers");
   const te = useTranslations("Errors");
   const tc = useTranslations("Common");
+  const ti = useTranslations("Identity");
   const e = useTranslations("Enums");
   const router = useRouter();
   const pathname = usePathname();
@@ -119,6 +123,11 @@ export function ClientForm({ base, clientId, initial, statusActions }: { base: s
         <Field label={t("firstName")} required={!locked} error={err("firstName")}>{(p) => <Input {...p} disabled={locked} value={v.firstName} onChange={(x) => set("firstName", x.target.value)} />}</Field>
         <Field label={t("birthDate")} optionalLabel={locked ? undefined : tc("optional")} error={err("birthDate")}>{(p) => <Input {...p} disabled={locked} type="date" value={v.birthDate} onChange={(x) => set("birthDate", x.target.value)} />}</Field>
         <Field label={t("licenseNumber")} optionalLabel={locked ? undefined : tc("optional")} error={err("licenseNumber")}>{(p) => <Input {...p} disabled={locked} dir="ltr" value={v.licenseNumber} onChange={(x) => set("licenseNumber", x.target.value)} />}</Field>
+      </Section>
+
+      <Section title={ti("title")}>
+        <Field label={ti("idCardNumber")} optionalLabel={locked ? undefined : tc("optional")} error={err("idCardNumber")}>{(p) => <Input {...p} disabled={locked} dir="ltr" value={v.idCardNumber} onChange={(x) => set("idCardNumber", x.target.value)} />}</Field>
+        <IdentityDocsFields value={v} onChange={(k, x) => set(k, x)} disabled={locked} errors={errors} optionalLabel={locked ? undefined : tc("optional")} />
       </Section>
 
       <Section title={t("contact")}>

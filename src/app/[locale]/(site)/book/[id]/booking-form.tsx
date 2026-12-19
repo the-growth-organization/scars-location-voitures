@@ -26,7 +26,7 @@ import { getRecaptchaToken, RecaptchaScript } from "@/components/recaptcha/recap
 import { SocialButtons } from "../../(auth)/social-buttons";
 
 type Extra = { id: number; name: string; price: number; pricing: "per_day" | "once" };
-type Profile = { civility: string; firstName: string; lastName: string; city: string; phone: string; whatsapp: string; idCardNumber: string; licenseNumber: string };
+type Profile = { civility: string; firstName: string; lastName: string; city: string; phone: string; whatsapp: string; idCardNumber: string; licenseNumber: string; idCardIssuedOn: string; licenseIssuedOn: string };
 type Props = {
   /** N° de CIN et de permis obligatoires dès la réservation (réglage de l'administrateur) */
   idsRequired?: boolean;
@@ -64,6 +64,8 @@ type Props = {
   initial: {
     /** Ville de livraison venant de la recherche */
     pickupPlace?: string;
+    /** Ville de retour venant de la recherche (retour dans une autre ville) */
+    returnPlace?: string;
     startDate: string;
     endDate: string;
     pickupTime: string;
@@ -91,9 +93,9 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
   const router = useRouter();
   const [pending, start] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [v, setV] = useState({ ...initial, withDriver: false, flightNumber: "", clientNote: "", pickupPlace: initial.pickupPlace ?? "", returnPlace: initial.pickupPlace ?? "" });
+  const [v, setV] = useState({ ...initial, withDriver: false, flightNumber: "", clientNote: "", pickupPlace: initial.pickupPlace ?? "", returnPlace: initial.returnPlace || initial.pickupPlace || "" });
   // Case « lieu de retour différent » : sinon la voiture est rendue au lieu de départ.
-  const [diffReturn, setDiffReturn] = useState(initial.returnAgencyId !== initial.pickupAgencyId);
+  const [diffReturn, setDiffReturn] = useState(initial.returnAgencyId !== initial.pickupAgencyId || Boolean(initial.returnPlace && initial.returnPlace !== initial.pickupPlace));
   const [p, setP] = useState<Profile | null>(profile);
   const [identify, setIdentify] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
@@ -522,6 +524,7 @@ function ProfileFields({ value, onChange, errors, prefix, withIds, idsRequired =
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
   const e = useTranslations("Enums");
+  const ti = useTranslations("Identity");
   const set = (k: keyof Profile, x: string) => onChange({ ...value, [k]: x });
   const err = (k: string) => (errors[`${prefix}${k}`] ? te(errors[`${prefix}${k}`] as "required") : undefined);
   return (
@@ -560,6 +563,12 @@ function ProfileFields({ value, onChange, errors, prefix, withIds, idsRequired =
           <Field label={t("licenseNumber")} required={idsRequired} optionalLabel={idsRequired ? undefined : tc("optional")} error={err("licenseNumber")}>
             {(f) => <Input {...f} dir="ltr" value={value.licenseNumber} onChange={(x) => set("licenseNumber", x.target.value)} />}
           </Field>
+          <Field label={ti("idCardIssuedOn")} optionalLabel={tc("optional")} error={err("idCardIssuedOn")}>
+            {(f) => <Input {...f} type="date" max={new Date().toISOString().slice(0, 10)} value={value.idCardIssuedOn} onChange={(x) => set("idCardIssuedOn", x.target.value)} />}
+          </Field>
+          <Field label={ti("licenseIssuedOn")} optionalLabel={tc("optional")} error={err("licenseIssuedOn")}>
+            {(f) => <Input {...f} type="date" max={new Date().toISOString().slice(0, 10)} value={value.licenseIssuedOn} onChange={(x) => set("licenseIssuedOn", x.target.value)} />}
+          </Field>
         </>
       )}
     </div>
@@ -597,7 +606,7 @@ function IdentifyDialog({
   const tc = useTranslations("Common");
   const te = useTranslations("Errors");
   const [tab, setTab] = useState<"new" | "login">("new");
-  const [g, setG] = useState<Profile & { email: string; whatsappSame: boolean }>({ civility: "", firstName: "", lastName: "", city: "", phone: "", whatsapp: "", idCardNumber: "", licenseNumber: "", email: "", whatsappSame: true });
+  const [g, setG] = useState<Profile & { email: string; whatsappSame: boolean }>({ civility: "", firstName: "", lastName: "", city: "", phone: "", whatsapp: "", idCardNumber: "", licenseNumber: "", idCardIssuedOn: "", licenseIssuedOn: "", email: "", whatsappSame: true });
   const [login, setLogin] = useState({ email: "", password: "" });
   const [loginError, setLoginError] = useState("");
   const [logging, startLogin] = useTransition();
@@ -652,7 +661,7 @@ function IdentifyDialog({
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                onGuest({ civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, phone: g.phone, whatsapp: g.whatsappSame || !g.whatsapp ? g.phone : g.whatsapp, email: g.email, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber });
+                onGuest({ civility: g.civility, firstName: g.firstName, lastName: g.lastName, city: g.city, phone: g.phone, whatsapp: g.whatsappSame || !g.whatsapp ? g.phone : g.whatsapp, email: g.email, idCardNumber: g.idCardNumber, licenseNumber: g.licenseNumber, idCardIssuedOn: g.idCardIssuedOn, licenseIssuedOn: g.licenseIssuedOn });
               }}
             >
               <ProfileFields

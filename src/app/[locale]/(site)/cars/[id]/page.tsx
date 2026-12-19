@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { WhatsAppLink } from "@/components/whatsapp-link";
+import { absoluteUrl, siteWhatsApp } from "@/server/whatsapp";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_URL, shareImage } from "@/server/seo";
@@ -61,6 +63,7 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
     Object.entries({ agency: sp.agency, start: sp.start, end: sp.end, startTime: sp.startTime, endTime: sp.endTime }).filter(([, v]) => typeof v === "string" && v) as [string, string][],
   ).toString();
   const bookHref = `/book/${car.id}${carry ? `?${carry}` : ""}`;
+  const [wa, tw] = await Promise.all([siteWhatsApp().catch(() => ""), getTranslations("WhatsApp")]);
 
   const specs = [
     { icon: Users, label: t("seatsN", { count: car.seats }) },
@@ -188,6 +191,16 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
           <Link href={bookHref} className="mt-6 flex h-13 items-center justify-center rounded-xl bg-majorelle py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-majorelle-deep dark:text-[#0f1322]">
             {t("book")}
           </Link>
+          <WhatsAppLink
+            number={wa}
+            label={tw("askOnWhatsApp")}
+            className="mt-3 flex w-full rounded-xl py-3"
+            text={
+              start && end
+                ? tw("carDatesMessage", { car: `${car.brand} ${car.model}`, start: formatDate(start, locale), end: formatDate(end, locale), url: absoluteUrl(locale, `/cars/${car.id}`) })
+                : tw("carMessage", { car: `${car.brand} ${car.model}`, url: absoluteUrl(locale, `/cars/${car.id}`) })
+            }
+          />
         </aside>
       </div>
     </div>

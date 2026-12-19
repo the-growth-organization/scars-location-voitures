@@ -115,7 +115,13 @@
     "searchEndTime": "Rückgabezeit",
     "searchRequired": "Wählen Sie den Ort sowie Abhol- und Rückgabedatum.",
     "searchAllCities": "Weitere Städte in Marokko (Lieferung)",
-    "searchDelivery": "Lieferung des Autos in diese Stadt"
+    "searchDelivery": "Lieferung des Autos in diese Stadt",
+    "searchOurCities": "Unsere Städte",
+    "searchOtherReturn": "Rückgabe in einer anderen Stadt",
+    "searchReturnPlace": "Rückgabeort",
+    "searchAllCitiesShort": "Alle Städte Marokkos (Lieferung)",
+    "couponMinDays": "ab {days} Tagen",
+    "couponAuto": "Wird bei der Buchung automatisch angewendet"
   },
   "Cars": {
     "title": "Unsere Autos",
@@ -157,7 +163,8 @@
     "promoUntil": "bis {date}",
     "anyAgency": "Alle Filialen",
     "availableNowFilter": "Heute verfügbar",
-    "promoActivated": "Ihr Rabattcode ist aktiviert: Er wird automatisch auf Ihre Buchung angewendet."
+    "promoActivated": "Ihr Rabattcode ist aktiviert: Er wird automatisch auf Ihre Buchung angewendet.",
+    "deliveredTo": "Lieferung nach {city}"
   },
   "Booking": {
     "title": "{car} buchen",
@@ -464,7 +471,8 @@
     "allClients": "Alle Kunden",
     "clientGroups": "Kundengruppen",
     "promotions": "Aktionen",
-    "pricing": "Preise"
+    "pricing": "Preise",
+    "cities": "Städte"
   },
   "Managers": {
     "title": "Disponenten",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "Stadt suchen…",
     "choose": "Stadt wählen",
-    "noResult": "Keine Stadt gefunden."
+    "noResult": "Keine Stadt gefunden.",
+    "title": "Städte",
+    "subtitle": "„Unsere Städte“ und ihre Reihenfolge in der Suche, Koordinaten (Rückgabegebühr), Flughäfen und Flughafenfilialen.",
+    "add": "Stadt hinzufügen",
+    "edit": "Stadt bearbeiten",
+    "formHint": "Leer gelassene Koordinaten und Flughafen werden aus unserer Liste übernommen.",
+    "importAgencies": "Städte der Filialen übernehmen",
+    "imported": "{count, plural, =0 {Keine Stadt hinzuzufügen} one {Eine Stadt hinzugefügt} other {# Städte hinzugefügt}}",
+    "createAirports": "Flughafenfilialen anlegen ({count})",
+    "airportsDone": "Jede aktive Stadt mit Flughafen hat bereits ihre Flughafenfiliale.",
+    "airportsConfirm": "Eine „Flughafen“-Filiale auf dem Flughafenparkplatz anlegen für: {cities}?",
+    "airportsCreated": "{count, plural, =0 {Keine Filiale angelegt} one {Eine Flughafenfiliale angelegt} other {# Flughafenfilialen angelegt}}",
+    "empty": "Keine Stadt eingerichtet",
+    "emptyHint": "Ohne Einstellung zeigt „Unsere Städte“ die Städte der aktiven Filialen.",
+    "order": "Reihenfolge",
+    "city": "Stadt",
+    "coordinates": "Koordinaten",
+    "airport": "Flughafen",
+    "airportAgency": "Flughafenfiliale",
+    "ourCities": "Unsere Städte",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "deleteConfirm": "{city} aus der Liste entfernen?",
+    "footHint": "Als „Unsere Städte“ markierte Städte erscheinen in dieser Reihenfolge in der Suche, zwischen den Filialen und allen Städten Marokkos. Die Koordinaten dienen zur Berechnung der Rückgabegebühr in einer anderen Stadt.",
+    "lat": "Breitengrad",
+    "lng": "Längengrad",
+    "airportCode": "Flughafencode (IATA)",
+    "airportCodeHint": "3 Buchstaben, z. B. RBA, CMN, RAK.",
+    "featured": "In „Unsere Städte“ anzeigen",
+    "duplicate": "Diese Stadt ist bereits in der Liste."
   },
   "Agencies": {
     "title": "Meine Filialen",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, one {# Koffer} other {# Koffer}}",
     "bookThis": "Dieses Auto buchen",
     "allDetails": "Alle Details anzeigen",
-    "delivery": "Lieferung"
+    "delivery": "Lieferung",
+    "returnFeeIncluded": "Rückgabe in {city} ({km} km): +{fee}, im Preis enthalten",
+    "deliveredTo": "Lieferung nach {city}"
   },
   "Docs": {
     "title": "Dokumentation",
@@ -2316,7 +2355,8 @@
       "car": "Auto",
       "rental": "Miete",
       "inspection": "Übergabeprotokolle",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "driver2": "Zweiter Fahrer"
     },
     "var": {
       "company_address": "Adresse",
@@ -2365,7 +2405,47 @@
       "return_damages": "Schäden bei Rückgabe",
       "client_signature_img": "Unterschrift des Kunden",
       "today": "Heutiges Datum",
-      "company_logo_img": "Logo"
+      "company_logo_img": "Logo",
+      "client_nationality": "Staatsangehörigkeit",
+      "client_address": "Ständige Adresse",
+      "client_license_issued_on": "Führerschein ausgestellt am",
+      "client_license_issued_by": "Führerschein ausgestellt von",
+      "client_passport_number": "Reisepass-Nr.",
+      "client_passport_issued_on": "Reisepass ausgestellt am",
+      "client_passport_issued_by": "Reisepass ausgestellt von",
+      "client_id_issued_on": "Ausweis ausgestellt am",
+      "client_id_issued_by": "Ausweis ausgestellt von",
+      "driver2_last_name": "Nachname",
+      "driver2_first_name": "Vorname",
+      "driver2_nationality": "Staatsangehörigkeit",
+      "driver2_birth_date": "Geburtsdatum",
+      "driver2_address": "Ständige Adresse",
+      "driver2_phone": "Telefon",
+      "driver2_license_number": "Führerschein-Nr.",
+      "driver2_license_issued_on": "Führerschein ausgestellt am",
+      "driver2_license_issued_by": "Führerschein ausgestellt von",
+      "driver2_passport_number": "Reisepass-Nr.",
+      "driver2_passport_issued_on": "Reisepass ausgestellt am",
+      "driver2_passport_issued_by": "Reisepass ausgestellt von",
+      "driver2_id_number": "Ausweis-Nr.",
+      "driver2_id_issued_on": "Ausweis ausgestellt am",
+      "driver2_id_issued_by": "Ausweis ausgestellt von",
+      "start_day": "Abholdatum",
+      "start_time": "Abholzeit",
+      "end_day": "Rückgabedatum",
+      "end_time": "Rückgabezeit",
+      "extension": "Verlängerung",
+      "returned_at": "Fahrzeug zurückgegeben am",
+      "return_fee": "Rückgabegebühr",
+      "protection": "Schutzpaket",
+      "franchise": "Selbstbeteiligung",
+      "young_driver_fee": "Junge-Fahrer-Gebühr",
+      "departure_fuel_gauge": "Tankanzeige bei Abholung",
+      "return_fuel_gauge": "Tankanzeige bei Rückgabe",
+      "fuel_petrol_box": "Feld „Bleifrei“",
+      "fuel_diesel_box": "Feld „Diesel“",
+      "agency_signature_img": "Unterschrift der Agentur (Visum)",
+      "client_id_number": "Ausweis-Nr."
     },
     "signClient": "Unterschrift des Kunden",
     "signAgency": "Unterschrift der Filiale",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "Gespeicherte Unterschrift gelöscht.",
     "sigImportHint": "Foto oder Scan Ihrer Unterschrift, z. B. mit Stempel (PNG oder JPG).",
     "sigImportPick": "Bild wählen",
-    "sigKeep": "Als meine Unterschrift für künftige Verträge speichern"
+    "sigKeep": "Als meine Unterschrift für künftige Verträge speichern",
+    "scarsTemplate": "Vorlage S.CARS",
+    "scarsHint": "S.CARS-Papiervertrag: 1. und 2. Fahrer, Fahrzeug, Unterschriften und AGB (Artikel 1 bis 9).",
+    "scarsConfirm": "Kopf und Text durch die Vorlage S.CARS ersetzen? Gespeichert wird erst mit „Speichern“."
   },
   "AlertSettings": {
     "title": "Warnungen",
@@ -2488,7 +2571,13 @@
     "rejected": "Hallo {name}, es tut uns leid: Ihre Buchungsanfrage {reference} ({car}, {start} bis {end}) konnte nicht angenommen werden.\nGrund: {reason}\n\nAndere Autos sind zu denselben Daten verfügbar:\n{alternatives}",
     "cancelled": "Hallo {name}, Ihre Buchung {reference} ({car}, {start} bis {end}) wurde storniert.\nGrund: {reason}\n\nWeitere verfügbare Autos:\n{alternatives}",
     "contractSigned": "Hallo {name}, Ihr Mietvertrag {reference} ({car}) ist von Ihnen und der Agentur unterschrieben. Als PDF herunterladen:\n{link}",
-    "contractReminder": "Hallo {name}, kurze Erinnerung zu Ihrer Buchung {reference} ({car}, {start} bis {end}): Bitte unterschreiben Sie Ihren Vertrag vor der Abholung online.\n{docs}\n{link}"
+    "contractReminder": "Hallo {name}, kurze Erinnerung zu Ihrer Buchung {reference} ({car}, {start} bis {end}): Bitte unterschreiben Sie Ihren Vertrag vor der Abholung online.\n{docs}\n{link}",
+    "floatLabel": "Per WhatsApp schreiben",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "Per WhatsApp fragen",
+    "pageMessage": "Hallo, ich schreibe Ihnen von der Seite „{title}“: {url}",
+    "carMessage": "Hallo, ich interessiere mich für den {car}. {url}",
+    "carDatesMessage": "Hallo, ich möchte den {car} vom {start} bis {end} mieten. {url}"
   },
   "ExtrasAdmin": {
     "title": "Zusatzleistungen",
@@ -3155,5 +3244,42 @@
     "added": "{name} zur Gruppe hinzugefügt",
     "removeMember": "Aus Gruppe entfernen",
     "deleteConfirm": "Gruppe „{name}“ löschen?"
+  },
+  "CityPage": {
+    "metaTitle": "Autovermietung in {city}",
+    "metaDescription": "Mieten Sie ein Auto in {city}: Filialen, Lieferung an die Adresse Ihrer Wahl und günstigere Tagespreise bei längerer Miete.",
+    "title": "Autovermietung in {city}",
+    "subtitleAgencies": "{count, plural, one {Eine Filiale} other {# Filialen}} in {city} – unsere gesamte Flotte wird dorthin geliefert.",
+    "subtitleDelivery": "Unsere gesamte Flotte wird nach {city} an die Adresse Ihrer Wahl geliefert.",
+    "fleetTitle": "Unsere Autos in {city}",
+    "fleetCount": "{count, plural, one {# Auto} other {# Autos}}"
+  },
+  "Identity": {
+    "title": "Ausweisdokumente",
+    "idCardNumber": "Personalausweis-Nr.",
+    "nationality": "Staatsangehörigkeit",
+    "address": "Ständige Adresse",
+    "licenseIssuedOn": "Führerschein ausgestellt am",
+    "licenseIssuedBy": "Führerschein ausgestellt von (Ort)",
+    "passportNumber": "Reisepass-Nr.",
+    "passportIssuedOn": "Reisepass ausgestellt am",
+    "passportIssuedBy": "Reisepass ausgestellt von (Ort)",
+    "idCardIssuedOn": "Ausweis ausgestellt am",
+    "idCardIssuedBy": "Ausweis ausgestellt von (Ort)",
+    "secondDriver": "Zweiter Fahrer",
+    "addSecondDriver": "Zweiten Fahrer hinzufügen",
+    "noSecondDriver": "Kein zweiter Fahrer im Vertrag.",
+    "secondDriverHint": "Die Angaben werden in den Mietvertrag übernommen.",
+    "fullName": "Vor- und Nachname",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "birthDate": "Geburtsdatum",
+    "phone": "Telefon",
+    "licenseNumber": "Führerschein-Nr.",
+    "license": "Führerschein",
+    "passport": "Reisepass",
+    "idCard": "Personalausweis",
+    "issuedOnShort": "ausgestellt am {date}",
+    "issuedByShort": "in {place}"
   }
 }

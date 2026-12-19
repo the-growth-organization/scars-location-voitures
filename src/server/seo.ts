@@ -1,4 +1,6 @@
 import "server-only";
+import { citySlug } from "@/lib/morocco-geo";
+import { ourCities } from "@/server/cities";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { agencies, cars } from "@/db/schema";
@@ -34,6 +36,12 @@ export async function buildSitemapEntries() {
   const pages = [
     ...PUBLIC_PAGES.filter((p) => p.path !== "/agencies" || agencyCount > 0).map((p) => ({ ...p, lastModified: undefined as string | undefined })),
     ...carRows.map((c) => ({ path: `/cars/${c.id}`, priority: 0.8, lastModified: c.updatedAt?.toISOString() })),
+    // Pages ville : villes des agences et « Nos villes ».
+    ...Array.from(new Set([...(await db.selectDistinct({ city: agencies.city }).from(agencies).where(eq(agencies.isActive, true))).map((a) => a.city), ...(await ourCities())])).map((c) => ({
+      path: `/city/${citySlug(c)}`,
+      priority: 0.7,
+      lastModified: undefined as string | undefined,
+    })),
   ];
   return pages.flatMap((p) => {
     const languages = Object.fromEntries(routing.locales.map((l) => [hreflang(l), `${SITE_URL}/${l}${p.path}`]));

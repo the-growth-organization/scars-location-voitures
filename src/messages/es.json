@@ -115,7 +115,13 @@
     "searchEndTime": "Hora de devolución",
     "searchRequired": "Elija el lugar y las fechas de recogida y devolución.",
     "searchAllCities": "Otras ciudades de Marruecos (entrega)",
-    "searchDelivery": "Entrega del coche en esta ciudad"
+    "searchDelivery": "Entrega del coche en esta ciudad",
+    "searchOurCities": "Nuestras ciudades",
+    "searchOtherReturn": "Devolver en otra ciudad",
+    "searchReturnPlace": "Lugar de devolución",
+    "searchAllCitiesShort": "Todas las ciudades de Marruecos (entrega)",
+    "couponMinDays": "desde {days} días",
+    "couponAuto": "Se aplica automáticamente al reservar"
   },
   "Cars": {
     "title": "Nuestros coches",
@@ -157,7 +163,8 @@
     "promoUntil": "hasta el {date}",
     "anyAgency": "Todas las agencias",
     "availableNowFilter": "Disponibles hoy",
-    "promoActivated": "Su código de descuento está activado: se aplicará automáticamente a su reserva."
+    "promoActivated": "Su código de descuento está activado: se aplicará automáticamente a su reserva.",
+    "deliveredTo": "Entregado en {city}"
   },
   "Booking": {
     "title": "Reservar {car}",
@@ -464,7 +471,8 @@
     "allClients": "Todos los clientes",
     "clientGroups": "Grupos de clientes",
     "promotions": "Promociones",
-    "pricing": "Precios"
+    "pricing": "Precios",
+    "cities": "Ciudades"
   },
   "Managers": {
     "title": "Gestores",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "Buscar una ciudad…",
     "choose": "Elegir una ciudad",
-    "noResult": "No se encontró ninguna ciudad."
+    "noResult": "No se encontró ninguna ciudad.",
+    "title": "Ciudades",
+    "subtitle": "«Nuestras ciudades» y su orden en la búsqueda, coordenadas (gastos de devolución), aeropuertos y agencias de aeropuerto.",
+    "add": "Añadir una ciudad",
+    "edit": "Editar ciudad",
+    "formHint": "Si los deja vacíos, las coordenadas y el aeropuerto se toman de nuestra lista.",
+    "importAgencies": "Importar las ciudades de las agencias",
+    "imported": "{count, plural, =0 {Ninguna ciudad que añadir} one {Una ciudad añadida} other {# ciudades añadidas}}",
+    "createAirports": "Crear agencias de aeropuerto ({count})",
+    "airportsDone": "Cada ciudad activa con aeropuerto ya tiene su agencia de aeropuerto.",
+    "airportsConfirm": "¿Crear una agencia «Aeropuerto» en el aparcamiento del aeropuerto para: {cities}?",
+    "airportsCreated": "{count, plural, =0 {Ninguna agencia creada} one {Una agencia de aeropuerto creada} other {# agencias de aeropuerto creadas}}",
+    "empty": "Ninguna ciudad configurada",
+    "emptyHint": "Sin configuración, «Nuestras ciudades» usa las ciudades de las agencias activas.",
+    "order": "Orden",
+    "city": "Ciudad",
+    "coordinates": "Coordenadas",
+    "airport": "Aeropuerto",
+    "airportAgency": "Agencia de aeropuerto",
+    "ourCities": "Nuestras ciudades",
+    "up": "Subir",
+    "down": "Bajar",
+    "deleteConfirm": "¿Quitar {city} de la lista?",
+    "footHint": "Las ciudades marcadas como «Nuestras ciudades» aparecen en este orden en la búsqueda, entre las agencias y todas las ciudades de Marruecos. Las coordenadas sirven para calcular los gastos de devolución en otra ciudad.",
+    "lat": "Latitud",
+    "lng": "Longitud",
+    "airportCode": "Código del aeropuerto (IATA)",
+    "airportCodeHint": "3 letras, p. ej. RBA, CMN, RAK.",
+    "featured": "Mostrar en «Nuestras ciudades»",
+    "duplicate": "Esta ciudad ya está en la lista."
   },
   "Agencies": {
     "title": "Mis agencias",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, one {# maleta} other {# maletas}}",
     "bookThis": "Reservar este coche",
     "allDetails": "Ver todos los detalles",
-    "delivery": "entrega"
+    "delivery": "entrega",
+    "returnFeeIncluded": "Devolución en {city} ({km} km): +{fee}, incluido en el precio",
+    "deliveredTo": "Entregado en {city}"
   },
   "Docs": {
     "title": "Documentación",
@@ -2316,7 +2355,8 @@
       "car": "Coche",
       "rental": "Alquiler",
       "inspection": "Inspecciones",
-      "other": "Otros"
+      "other": "Otros",
+      "driver2": "Segundo conductor"
     },
     "var": {
       "company_address": "Dirección",
@@ -2365,7 +2405,47 @@
       "return_damages": "Daños a la devolución",
       "client_signature_img": "Firma del cliente",
       "today": "Fecha de hoy",
-      "company_logo_img": "Logotipo"
+      "company_logo_img": "Logotipo",
+      "client_nationality": "Nacionalidad",
+      "client_address": "Domicilio permanente",
+      "client_license_issued_on": "Permiso expedido el",
+      "client_license_issued_by": "Permiso expedido por",
+      "client_passport_number": "N.º de pasaporte",
+      "client_passport_issued_on": "Pasaporte expedido el",
+      "client_passport_issued_by": "Pasaporte expedido por",
+      "client_id_issued_on": "DNI expedido el",
+      "client_id_issued_by": "DNI expedido por",
+      "driver2_last_name": "Apellidos",
+      "driver2_first_name": "Nombre",
+      "driver2_nationality": "Nacionalidad",
+      "driver2_birth_date": "Fecha de nacimiento",
+      "driver2_address": "Domicilio permanente",
+      "driver2_phone": "Teléfono",
+      "driver2_license_number": "N.º de permiso",
+      "driver2_license_issued_on": "Permiso expedido el",
+      "driver2_license_issued_by": "Permiso expedido por",
+      "driver2_passport_number": "N.º de pasaporte",
+      "driver2_passport_issued_on": "Pasaporte expedido el",
+      "driver2_passport_issued_by": "Pasaporte expedido por",
+      "driver2_id_number": "N.º de DNI",
+      "driver2_id_issued_on": "DNI expedido el",
+      "driver2_id_issued_by": "DNI expedido por",
+      "start_day": "Fecha de salida",
+      "start_time": "Hora de salida",
+      "end_day": "Fecha de devolución",
+      "end_time": "Hora de devolución",
+      "extension": "Prórroga",
+      "returned_at": "Vehículo devuelto el",
+      "return_fee": "Gastos de devolución",
+      "protection": "Cobertura",
+      "franchise": "Franquicia",
+      "young_driver_fee": "Recargo conductor joven",
+      "departure_fuel_gauge": "Indicador de combustible a la salida",
+      "return_fuel_gauge": "Indicador de combustible a la devolución",
+      "fuel_petrol_box": "Casilla «Sin plomo»",
+      "fuel_diesel_box": "Casilla «Gasóleo»",
+      "agency_signature_img": "Firma de la agencia (visto bueno)",
+      "client_id_number": "N.º de DNI"
     },
     "signClient": "Firma del cliente",
     "signAgency": "Firma de la agencia",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "Firma guardada eliminada.",
     "sigImportHint": "Foto o escaneo de su firma, por ejemplo con el sello (PNG o JPG).",
     "sigImportPick": "Elegir una imagen",
-    "sigKeep": "Guardar como mi firma para próximos contratos"
+    "sigKeep": "Guardar como mi firma para próximos contratos",
+    "scarsTemplate": "Plantilla S.CARS",
+    "scarsHint": "Contrato en papel S.CARS: 1.er y 2.º conductor, vehículo, firmas y condiciones generales (artículos 1 a 9).",
+    "scarsConfirm": "¿Sustituir el encabezado y el cuerpo actuales por la plantilla S.CARS? No se guarda nada hasta pulsar «Guardar»."
   },
   "AlertSettings": {
     "title": "Alertas",
@@ -2488,7 +2571,13 @@
     "rejected": "Hola {name}, lo sentimos: su solicitud de reserva {reference} ({car}, del {start} al {end}) no ha podido aceptarse.\nMotivo: {reason}\n\nHay otros coches disponibles en las mismas fechas:\n{alternatives}",
     "cancelled": "Hola {name}, su reserva {reference} ({car}, del {start} al {end}) ha sido cancelada.\nMotivo: {reason}\n\nOtros coches disponibles:\n{alternatives}",
     "contractSigned": "Hola {name}, su contrato {reference} ({car}) está firmado por usted y la agencia. Descárguelo en PDF:\n{link}",
-    "contractReminder": "Hola {name}, recordatorio de su reserva {reference} ({car}, del {start} al {end}): firme su contrato en línea antes de la salida.\n{docs}\n{link}"
+    "contractReminder": "Hola {name}, recordatorio de su reserva {reference} ({car}, del {start} al {end}): firme su contrato en línea antes de la salida.\n{docs}\n{link}",
+    "floatLabel": "Escribir por WhatsApp",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "Preguntar por WhatsApp",
+    "pageMessage": "Hola, le escribo desde la página «{title}»: {url}",
+    "carMessage": "Hola, me interesa el {car}. {url}",
+    "carDatesMessage": "Hola, quisiera alquilar el {car} del {start} al {end}. {url}"
   },
   "ExtrasAdmin": {
     "title": "Suplementos",
@@ -3155,5 +3244,42 @@
     "added": "{name} añadido al grupo",
     "removeMember": "Quitar del grupo",
     "deleteConfirm": "¿Eliminar el grupo «{name}»?"
+  },
+  "CityPage": {
+    "metaTitle": "Alquiler de coches en {city}",
+    "metaDescription": "Alquile un coche en {city}: agencias, entrega en la dirección que elija y precios degresivos según la duración.",
+    "title": "Alquiler de coches en {city}",
+    "subtitleAgencies": "{count, plural, one {Una agencia} other {# agencias}} en {city}, y toda nuestra flota con entrega allí.",
+    "subtitleDelivery": "Toda nuestra flota puede entregarse en {city}, en la dirección que elija.",
+    "fleetTitle": "Nuestros coches en {city}",
+    "fleetCount": "{count, plural, one {# coche} other {# coches}}"
+  },
+  "Identity": {
+    "title": "Documentos de identidad",
+    "idCardNumber": "N.º de DNI",
+    "nationality": "Nacionalidad",
+    "address": "Domicilio permanente",
+    "licenseIssuedOn": "Permiso expedido el",
+    "licenseIssuedBy": "Permiso expedido por (lugar)",
+    "passportNumber": "N.º de pasaporte",
+    "passportIssuedOn": "Pasaporte expedido el",
+    "passportIssuedBy": "Pasaporte expedido por (lugar)",
+    "idCardIssuedOn": "DNI expedido el",
+    "idCardIssuedBy": "DNI expedido por (lugar)",
+    "secondDriver": "Segundo conductor",
+    "addSecondDriver": "Añadir un segundo conductor",
+    "noSecondDriver": "Ningún segundo conductor en el contrato.",
+    "secondDriverHint": "Sus datos se incluyen en el contrato de alquiler.",
+    "fullName": "Nombre y apellidos",
+    "firstName": "Nombre",
+    "lastName": "Apellidos",
+    "birthDate": "Fecha de nacimiento",
+    "phone": "Teléfono",
+    "licenseNumber": "N.º de permiso",
+    "license": "Permiso de conducir",
+    "passport": "Pasaporte",
+    "idCard": "DNI",
+    "issuedOnShort": "expedido el {date}",
+    "issuedByShort": "en {place}"
   }
 }

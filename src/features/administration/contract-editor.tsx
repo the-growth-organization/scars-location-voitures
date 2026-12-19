@@ -2,6 +2,7 @@
 
 import {
   AlignCenter,
+  FileText,
   AlignLeft,
   AlignRight,
   Bold,
@@ -26,6 +27,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/misc";
 import { useRouter } from "@/i18n/navigation";
+import { SCARS_CONTRACT_BODY, SCARS_CONTRACT_HEADER } from "@/lib/contract-scars";
 import { CONTRACT_CSS, CONTRACT_VARIABLES, DEFAULT_CONTRACT_BODY, DEFAULT_CONTRACT_HEADER, SAMPLE_VALUES, fillContract, type ContractVariable } from "@/lib/contract";
 import { ACCEPT_IMAGES, uploadFile } from "@/lib/upload-client";
 import { cn } from "@/lib/utils";
@@ -157,7 +159,20 @@ export function ContractEditor({ initial }: { initial: { headerHtml: string; bod
               </button>
             ))}
           </div>
-          <div className="ms-auto flex gap-2">
+          <div className="ms-auto flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              title={t("scarsHint")}
+              onClick={() => {
+                if (!window.confirm(t("scarsConfirm"))) return;
+                setHtml((h) => ({ ...h, header: SCARS_CONTRACT_HEADER, body: SCARS_CONTRACT_BODY }));
+                if (mode === "visual" && visualRef.current) visualRef.current.innerHTML = part === "header" ? SCARS_CONTRACT_HEADER : SCARS_CONTRACT_BODY;
+              }}
+            >
+              <FileText />
+              {t("scarsTemplate")}
+            </Button>
             <Button
               size="sm"
               variant="ghost"

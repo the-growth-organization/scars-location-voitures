@@ -3,8 +3,8 @@ import { and, desc, eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { carInspections, clientProfiles } from "@/db/schema";
-import { fillContract, type ContractVariable } from "@/lib/contract";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { checkBox, fillContract, fuelGauge, type ContractVariable } from "@/lib/contract";
+import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
 import { extraName } from "@/lib/pricing";
 import { getContractSettings } from "@/server/app-settings";
 import { getReservationForStaff } from "@/server/queries/reservations";
@@ -31,7 +31,11 @@ export async function renderContract(reservationId: string, locale: string) {
   const ret = inspections.find((i) => i.kind === "return");
   const money = (n: number) => formatMoney(n, locale);
   const civ = profile?.civility ? e(`civility.${profile.civility}`) : "";
-  const sig = dep?.signaturePublicId ? documentViewUrl(dep.signaturePublicId, "image", "png") : null;
+  const day = (d?: string | null) => (d ? formatDate(d, locale) : "");
+  const d2 = r.secondDriver;
+  const agencySig = r.contractAgencySignature ? documentViewUrl(r.contractAgencySignature, "image", "png") : null;
+  const clientSig = r.contractClientSignature ? documentViewUrl(r.contractClientSignature, "image", "png") : null;
+  const sig = clientSig ?? (dep?.signaturePublicId ? documentViewUrl(dep.signaturePublicId, "image", "png") : null);
   const v: Partial<Record<ContractVariable, string>> = {
     company_address: site.contact.address,
     company_phone: site.contact.phone,
@@ -50,6 +54,30 @@ export async function renderContract(reservationId: string, locale: string) {
     client_birth_date: r.driverBirthDate ? formatDate(r.driverBirthDate, locale) : profile?.birthDate ? formatDate(profile.birthDate, locale) : "",
     client_id_number: profile?.idCardNumber ?? "",
     client_license_number: r.driverLicenseNumber ?? profile?.licenseNumber ?? "",
+    client_nationality: profile?.nationality ?? "",
+    client_address: profile?.address ?? "",
+    client_license_issued_on: day(profile?.licenseIssuedOn),
+    client_license_issued_by: profile?.licenseIssuedBy ?? "",
+    client_passport_number: profile?.passportNumber ?? "",
+    client_passport_issued_on: day(profile?.passportIssuedOn),
+    client_passport_issued_by: profile?.passportIssuedBy ?? "",
+    client_id_issued_on: day(profile?.idCardIssuedOn),
+    client_id_issued_by: profile?.idCardIssuedBy ?? "",
+    driver2_last_name: d2?.lastName ?? "",
+    driver2_first_name: d2?.firstName ?? "",
+    driver2_nationality: d2?.nationality ?? "",
+    driver2_birth_date: day(d2?.birthDate),
+    driver2_address: d2?.address ?? "",
+    driver2_phone: d2?.phone ?? "",
+    driver2_license_number: d2?.licenseNumber ?? "",
+    driver2_license_issued_on: day(d2?.licenseIssuedOn),
+    driver2_license_issued_by: d2?.licenseIssuedBy ?? "",
+    driver2_passport_number: d2?.passportNumber ?? "",
+    driver2_passport_issued_on: day(d2?.passportIssuedOn),
+    driver2_passport_issued_by: d2?.passportIssuedBy ?? "",
+    driver2_id_number: d2?.idCardNumber ?? "",
+    driver2_id_issued_on: day(d2?.idCardIssuedOn),
+    driver2_id_issued_by: d2?.idCardIssuedBy ?? "",
     client_license_expires_on: r.driverLicenseExpiresOn ? formatDate(r.driverLicenseExpiresOn, locale) : profile?.licenseExpiresOn ? formatDate(profile.licenseExpiresOn, locale) : "",
     car_brand: r.car.brand,
     car_model: r.car.model,
@@ -71,7 +99,23 @@ export async function renderContract(reservationId: string, locale: string) {
     extras_total: money(r.extrasTotal + (r.driverTotal ?? 0)),
     discount: money(r.discountAmount),
     total_price: money(r.totalPrice),
-    deposit: money(r.deposit),
+    deposit: r.deposit != null ? money(r.deposit) : "",
+    start_day: formatDate(r.startDate, locale),
+    start_time: r.pickupTime ? r.pickupTime.slice(0, 5) : "",
+    end_day: formatDate(r.endDate, locale),
+    end_time: r.returnTime ? r.returnTime.slice(0, 5) : "",
+    // Prolongation : nouvelle date de retour (date initiale entre parenthèses).
+    extension: r.originalEndDate && r.originalEndDate !== r.endDate ? `${formatDate(r.endDate, locale)} (${formatDate(r.originalEndDate, locale)})` : "",
+    returned_at: r.returnedAt ? formatDateTime(r.returnedAt, locale) : "",
+    return_fee: money(r.returnFee ?? 0),
+    protection: r.protectionName ?? "",
+    franchise: r.franchise != null ? money(r.franchise) : "",
+    young_driver_fee: money(r.youngDriverFee ?? 0),
+    departure_fuel_gauge: fuelGauge(dep?.fuelEighths),
+    return_fuel_gauge: fuelGauge(ret?.fuelEighths),
+    fuel_petrol_box: checkBox(r.car.fuel === "petrol" || r.car.fuel === "hybrid"),
+    fuel_diesel_box: checkBox(r.car.fuel === "diesel"),
+    agency_signature_img: agencySig ? `<img src="${esc(agencySig)}" alt="" style="height:70px">` : "",
     departure_mileage: dep ? `${dep.mileage.toLocaleString(locale)} km` : "",
     departure_fuel: dep ? `${dep.fuelEighths}/8` : "",
     departure_damages: dep?.damages ?? (dep ? "—" : ""),

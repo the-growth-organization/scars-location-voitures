@@ -115,7 +115,13 @@
     "searchEndTime": "반납 시간",
     "searchRequired": "장소와 인수·반납 날짜를 선택하세요.",
     "searchAllCities": "모로코 기타 도시 (배달)",
-    "searchDelivery": "이 도시로 차량 배달"
+    "searchDelivery": "이 도시로 차량 배달",
+    "searchOurCities": "운영 도시",
+    "searchOtherReturn": "다른 도시에서 반납",
+    "searchReturnPlace": "반납 장소",
+    "searchAllCitiesShort": "모로코 전 도시 (배송)",
+    "couponMinDays": "{days}일 이상",
+    "couponAuto": "예약 시 자동 적용"
   },
   "Cars": {
     "title": "차량 목록",
@@ -157,7 +163,8 @@
     "promoUntil": "{date}까지",
     "anyAgency": "모든 지점",
     "availableNowFilter": "오늘 이용 가능",
-    "promoActivated": "할인 코드가 활성화되었습니다. 예약 시 자동으로 적용됩니다."
+    "promoActivated": "할인 코드가 활성화되었습니다. 예약 시 자동으로 적용됩니다.",
+    "deliveredTo": "{city}(으)로 배송"
   },
   "Booking": {
     "title": "{car} 예약",
@@ -464,7 +471,8 @@
     "allClients": "전체 고객",
     "clientGroups": "고객 그룹",
     "promotions": "프로모션",
-    "pricing": "요금"
+    "pricing": "요금",
+    "cities": "도시"
   },
   "Managers": {
     "title": "매니저",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "도시 검색…",
     "choose": "도시 선택",
-    "noResult": "도시를 찾을 수 없습니다."
+    "noResult": "도시를 찾을 수 없습니다.",
+    "title": "도시",
+    "subtitle": "'운영 도시'와 검색 순서, 좌표(반납 수수료), 공항 및 공항 지점.",
+    "add": "도시 추가",
+    "edit": "도시 수정",
+    "formHint": "비워 두면 좌표와 공항은 당사 목록에서 가져옵니다.",
+    "importAgencies": "지점 도시 가져오기",
+    "imported": "도시 {count}곳 추가됨",
+    "createAirports": "공항 지점 생성({count})",
+    "airportsDone": "공항이 있는 모든 도시에 공항 지점이 있습니다.",
+    "airportsConfirm": "다음 도시의 공항 주차장에 '공항' 지점을 만들까요: {cities}?",
+    "airportsCreated": "공항 지점 {count}곳 생성됨",
+    "empty": "설정된 도시 없음",
+    "emptyHint": "설정이 없으면 '운영 도시'는 운영 중인 지점의 도시를 사용합니다.",
+    "order": "순서",
+    "city": "도시",
+    "coordinates": "좌표",
+    "airport": "공항",
+    "airportAgency": "공항 지점",
+    "ourCities": "운영 도시",
+    "up": "위로",
+    "down": "아래로",
+    "deleteConfirm": "목록에서 {city}을(를) 제거할까요?",
+    "footHint": "'운영 도시'로 표시된 도시는 검색에서 지점과 모로코 전 도시 사이에 이 순서로 표시됩니다. 좌표는 편도 반납 수수료 계산에 사용됩니다.",
+    "lat": "위도",
+    "lng": "경도",
+    "airportCode": "공항 코드(IATA)",
+    "airportCodeHint": "3글자, 예: RBA, CMN, RAK.",
+    "featured": "'운영 도시'에 표시",
+    "duplicate": "이미 목록에 있는 도시입니다."
   },
   "Agencies": {
     "title": "내 지점",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, other {캐리어 #개}}",
     "bookThis": "이 차량 예약",
     "allDetails": "상세 정보 모두 보기",
-    "delivery": "배달"
+    "delivery": "배달",
+    "returnFeeIncluded": "{city} 반납({km} km): +{fee}, 요금에 포함",
+    "deliveredTo": "{city}(으)로 배송"
   },
   "Docs": {
     "title": "문서",
@@ -2316,7 +2355,8 @@
       "car": "차량",
       "rental": "렌트",
       "inspection": "차량 점검",
-      "other": "기타"
+      "other": "기타",
+      "driver2": "제2 운전자"
     },
     "var": {
       "company_address": "주소",
@@ -2365,7 +2405,47 @@
       "return_damages": "반납 시 손상",
       "client_signature_img": "고객 서명",
       "today": "오늘 날짜",
-      "company_logo_img": "로고"
+      "company_logo_img": "로고",
+      "client_nationality": "국적",
+      "client_address": "상주 주소",
+      "client_license_issued_on": "면허 발급일",
+      "client_license_issued_by": "면허 발급처",
+      "client_passport_number": "여권 번호",
+      "client_passport_issued_on": "여권 발급일",
+      "client_passport_issued_by": "여권 발급처",
+      "client_id_issued_on": "신분증 발급일",
+      "client_id_issued_by": "신분증 발급처",
+      "driver2_last_name": "성",
+      "driver2_first_name": "이름",
+      "driver2_nationality": "국적",
+      "driver2_birth_date": "생년월일",
+      "driver2_address": "상주 주소",
+      "driver2_phone": "전화",
+      "driver2_license_number": "면허 번호",
+      "driver2_license_issued_on": "면허 발급일",
+      "driver2_license_issued_by": "면허 발급처",
+      "driver2_passport_number": "여권 번호",
+      "driver2_passport_issued_on": "여권 발급일",
+      "driver2_passport_issued_by": "여권 발급처",
+      "driver2_id_number": "신분증 번호",
+      "driver2_id_issued_on": "신분증 발급일",
+      "driver2_id_issued_by": "신분증 발급처",
+      "start_day": "출발일",
+      "start_time": "출발 시간",
+      "end_day": "반납일",
+      "end_time": "반납 시간",
+      "extension": "연장",
+      "returned_at": "차량 반납 일시",
+      "return_fee": "반납 수수료",
+      "protection": "보호 플랜",
+      "franchise": "자기부담금",
+      "young_driver_fee": "초보 운전자 수수료",
+      "departure_fuel_gauge": "출발 시 연료 게이지",
+      "return_fuel_gauge": "반납 시 연료 게이지",
+      "fuel_petrol_box": "'무연 휘발유' 체크박스",
+      "fuel_diesel_box": "'경유' 체크박스",
+      "agency_signature_img": "지점 서명(승인)",
+      "client_id_number": "신분증 번호"
     },
     "signClient": "고객 서명",
     "signAgency": "지점 서명",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "저장된 서명을 삭제했습니다.",
     "sigImportHint": "서명 사진 또는 스캔(예: 도장 포함, PNG/JPG).",
     "sigImportPick": "이미지 선택",
-    "sigKeep": "다음 계약을 위해 내 서명으로 저장"
+    "sigKeep": "다음 계약을 위해 내 서명으로 저장",
+    "scarsTemplate": "S.CARS 템플릿",
+    "scarsHint": "S.CARS 종이 계약서: 제1·제2 운전자, 차량, 서명 및 약관(제1~9조).",
+    "scarsConfirm": "현재 머리글과 본문을 S.CARS 템플릿으로 바꿀까요? '저장'을 누르기 전에는 저장되지 않습니다."
   },
   "AlertSettings": {
     "title": "알림",
@@ -2488,7 +2571,13 @@
     "rejected": "{name}님, 죄송합니다. 예약 요청 {reference}({car}, {start}~{end})을 수락할 수 없었습니다.\n사유: {reason}\n\n같은 날짜에 이용 가능한 다른 차량:\n{alternatives}",
     "cancelled": "{name}님, 예약 {reference}({car}, {start}~{end})이(가) 취소되었습니다.\n사유: {reason}\n\n다른 이용 가능 차량:\n{alternatives}",
     "contractSigned": "{name}님, 렌터카 계약 {reference}({car})에 고객님과 지점의 서명이 완료되었습니다. PDF 다운로드:\n{link}",
-    "contractReminder": "{name}님, 예약 {reference}({car}, {start}~{end}) 안내입니다. 픽업 전에 온라인으로 계약서에 서명해 주세요.\n{docs}\n{link}"
+    "contractReminder": "{name}님, 예약 {reference}({car}, {start}~{end}) 안내입니다. 픽업 전에 온라인으로 계약서에 서명해 주세요.\n{docs}\n{link}",
+    "floatLabel": "WhatsApp로 문의",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "WhatsApp로 문의",
+    "pageMessage": "안녕하세요, \"{title}\" 페이지에서 연락드립니다: {url}",
+    "carMessage": "안녕하세요, {car}에 관심이 있습니다. {url}",
+    "carDatesMessage": "안녕하세요, {car}을(를) {start}부터 {end}까지 빌리고 싶습니다. {url}"
   },
   "ExtrasAdmin": {
     "title": "추가 옵션",
@@ -3155,5 +3244,42 @@
     "added": "{name}님을 그룹에 추가했습니다",
     "removeMember": "그룹에서 제거",
     "deleteConfirm": "\"{name}\" 그룹을 삭제할까요?"
+  },
+  "CityPage": {
+    "metaTitle": "{city} 렌터카",
+    "metaDescription": "{city}에서 렌터카: 지점, 원하는 주소로 배송, 기간별 할인 요금.",
+    "title": "{city} 렌터카",
+    "subtitleAgencies": "{city}에 지점 {count}곳, 모든 차량 배송 가능.",
+    "subtitleDelivery": "모든 차량을 {city}의 원하는 주소로 배송합니다.",
+    "fleetTitle": "{city}의 차량",
+    "fleetCount": "차량 {count}대"
+  },
+  "Identity": {
+    "title": "신분 서류",
+    "idCardNumber": "신분증 번호",
+    "nationality": "국적",
+    "address": "상주 주소",
+    "licenseIssuedOn": "면허 발급일",
+    "licenseIssuedBy": "면허 발급처",
+    "passportNumber": "여권 번호",
+    "passportIssuedOn": "여권 발급일",
+    "passportIssuedBy": "여권 발급처",
+    "idCardIssuedOn": "신분증 발급일",
+    "idCardIssuedBy": "신분증 발급처",
+    "secondDriver": "제2 운전자",
+    "addSecondDriver": "제2 운전자 추가",
+    "noSecondDriver": "계약서에 제2 운전자가 없습니다.",
+    "secondDriverHint": "이 정보는 임대 계약서에 기재됩니다.",
+    "fullName": "성명",
+    "firstName": "이름",
+    "lastName": "성",
+    "birthDate": "생년월일",
+    "phone": "전화",
+    "licenseNumber": "면허 번호",
+    "license": "운전면허",
+    "passport": "여권",
+    "idCard": "신분증",
+    "issuedOnShort": "{date} 발급",
+    "issuedByShort": "{place}"
   }
 }

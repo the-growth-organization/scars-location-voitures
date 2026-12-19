@@ -26,7 +26,12 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
       label: t("fleet"),
       icon: "fleet",
       // Sous-menu : toutes les voitures, puis une entrée par agence (celles du périmètre pour un gestionnaire).
-      children: [{ href: `${base}/fleet`, label: t("allCars"), exactQuery: true }, ...fleetAgencies.map((a) => ({ href: `${base}/fleet?agency=${a.id}`, label: `${a.city} · ${a.name}` }))],
+      also: base === "/admin" ? [`${base}/cities`] : undefined,
+      children: [
+        { href: `${base}/fleet`, label: t("allCars"), exactQuery: true },
+        ...(base === "/admin" ? [{ href: `${base}/cities`, label: t("cities") }] : []),
+        ...fleetAgencies.map((a) => ({ href: `${base}/fleet?agency=${a.id}`, label: `${a.city} · ${a.name}` })),
+      ],
     },
     base === "/admin"
       ? {

@@ -17,6 +17,32 @@ export const CONTRACT_VARIABLES = {
     "client_id_number",
     "client_license_number",
     "client_license_expires_on",
+    "client_nationality",
+    "client_address",
+    "client_license_issued_on",
+    "client_license_issued_by",
+    "client_passport_number",
+    "client_passport_issued_on",
+    "client_passport_issued_by",
+    "client_id_issued_on",
+    "client_id_issued_by",
+  ],
+  driver2: [
+    "driver2_last_name",
+    "driver2_first_name",
+    "driver2_nationality",
+    "driver2_birth_date",
+    "driver2_address",
+    "driver2_phone",
+    "driver2_license_number",
+    "driver2_license_issued_on",
+    "driver2_license_issued_by",
+    "driver2_passport_number",
+    "driver2_passport_issued_on",
+    "driver2_passport_issued_by",
+    "driver2_id_number",
+    "driver2_id_issued_on",
+    "driver2_id_issued_by",
   ],
   car: ["car_brand", "car_model", "car_year", "car_plate", "car_color", "car_vin", "car_fuel", "car_transmission", "car_category"],
   rental: [
@@ -32,14 +58,49 @@ export const CONTRACT_VARIABLES = {
     "discount",
     "total_price",
     "deposit",
+    "start_day",
+    "start_time",
+    "end_day",
+    "end_time",
+    "extension",
+    "returned_at",
+    "return_fee",
+    "protection",
+    "franchise",
+    "young_driver_fee",
   ],
-  inspection: ["departure_mileage", "departure_fuel", "departure_damages", "return_mileage", "return_fuel", "return_damages", "client_signature_img"],
+  inspection: [
+    "departure_mileage",
+    "departure_fuel",
+    "departure_fuel_gauge",
+    "departure_damages",
+    "return_mileage",
+    "return_fuel",
+    "return_fuel_gauge",
+    "return_damages",
+    "fuel_petrol_box",
+    "fuel_diesel_box",
+    "client_signature_img",
+    "agency_signature_img",
+  ],
   other: ["today", "company_logo_img"],
 } as const;
 
 export type ContractVariable = (typeof CONTRACT_VARIABLES)[keyof typeof CONTRACT_VARIABLES][number];
 export const ALL_CONTRACT_VARIABLES = Object.values(CONTRACT_VARIABLES).flat() as ContractVariable[];
-const RAW_HTML: ContractVariable[] = ["client_signature_img", "company_logo_img"];
+const RAW_HTML: ContractVariable[] = ["client_signature_img", "agency_signature_img", "company_logo_img", "departure_fuel_gauge", "return_fuel_gauge", "fuel_petrol_box", "fuel_diesel_box"];
+
+/** Case à cocher imprimable (☒ / ☐). */
+export const checkBox = (on: boolean) => `<span style="font-size:15px;line-height:1">${on ? "&#9746;" : "&#9744;"}</span>`;
+
+/** Jauge de carburant du contrat papier (0, 1/4, 1/2, 3/4, 1) avec le niveau en huitièmes coché. */
+export function fuelGauge(eighths: number | null | undefined) {
+  const marks = ["0", "1/4", "1/2", "3/4", "1"];
+  const near = eighths == null ? -1 : Math.round(Math.max(0, Math.min(8, eighths)) / 2);
+  return `<span style="display:inline-flex;gap:6px;align-items:center;white-space:nowrap">${marks
+    .map((m, i) => `<span style="display:inline-flex;align-items:center;gap:2px">${checkBox(i === near)}<span style="font-size:11px">${m}</span></span>`)
+    .join("")}</span>`;
+}
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -81,6 +142,17 @@ export const SAMPLE_VALUES: Partial<Record<ContractVariable, string>> = {
   client_id_number: "AB123456",
   client_license_number: "AB123456",
   client_license_expires_on: "30/06/2031",
+  client_nationality: "Marocaine",
+  client_address: "25 rue Oued Sebou, Agdal, Rabat",
+  client_license_issued_on: "14/03/2012",
+  client_license_issued_by: "Rabat",
+  client_passport_number: "",
+  client_passport_issued_on: "",
+  client_passport_issued_by: "",
+  client_id_issued_on: "02/09/2019",
+  client_id_issued_by: "Rabat",
+  driver2_last_name: "",
+  driver2_first_name: "",
   car_brand: "Dacia",
   car_model: "Logan",
   car_year: "2024",
@@ -102,6 +174,21 @@ export const SAMPLE_VALUES: Partial<Record<ContractVariable, string>> = {
   discount: "0,00 MAD",
   total_price: "960,00 MAD",
   deposit: "5 000,00 MAD",
+  start_day: "12/11/2026",
+  start_time: "10:00",
+  end_day: "15/11/2026",
+  end_time: "10:00",
+  extension: "",
+  returned_at: "",
+  return_fee: "0,00 MAD",
+  protection: "Base",
+  franchise: "10 000,00 MAD",
+  young_driver_fee: "0,00 MAD",
+  departure_fuel_gauge: fuelGauge(8),
+  return_fuel_gauge: fuelGauge(null),
+  fuel_petrol_box: checkBox(false),
+  fuel_diesel_box: checkBox(true),
+  agency_signature_img: "",
   departure_mileage: "45 210 km",
   departure_fuel: "8/8",
   departure_damages: "Rayure pare-choc arrière",

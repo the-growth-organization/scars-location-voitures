@@ -9,8 +9,11 @@ import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import { rentalDays, todayISO } from "@/lib/utils";
 import { listPublicCars } from "@/server/queries/cars";
 import { publicSite, waLink } from "@/server/public-site";
-import { getPricingTiers } from "@/server/app-settings";
+import { getPricingTiers, getReturnFeeSettings } from "@/server/app-settings";
+import { cityGeo, ourCities as getOurCities } from "@/server/cities";
+import { returnFee } from "@/lib/rental-pricing";
 import { pricingGroupOf, tierPercent, tieredDailyPrice } from "@/lib/rental-pricing";
+import { formatMoney } from "@/lib/utils";
 import { AvailableCars } from "./available-cars";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/reservation">) {
@@ -22,6 +25,8 @@ const searchSchema = z.object({
   // Une agence, ou une ville du Maroc (livraison) : toutes les voitures disponibles sont alors proposées.
   agency: z.coerce.number().int().positive().optional().catch(undefined),
   city: z.string().trim().min(2).max(80).optional().catch(undefined),
+  /** Retour dans une autre ville (frais au km) */
+  returnCity: z.string().trim().min(2).max(80).optional().catch(undefined),
   start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   startTime: z.string().regex(/^\d{2}:\d{2}$/).optional().catch(undefined),
@@ -41,12 +46,31 @@ export default async function ReservationPage({ params, searchParams }: PageProp
   const [t, { agencies, contact }, session] = await Promise.all([getTranslations("ReservationPage"), publicSite(), auth()]);
   const agency = q?.agency ? agencies.find((a) => a.id === q.agency) : undefined;
   const city = q && !agency ? q.city : undefined;
-  const cars = q && (agency || city) ? await listPublicCars({ agencyId: agency?.id, start: q.start, end: q.end, limit: 300 }) : null;
+  // Tout le parc libre sur la période : les voitures déjà dans la ville de départ d'abord, les autres y sont livrées.
+  const cars = q && (agency || city) ? await listPublicCars({ start: q.start, end: q.end, limit: 300 }) : null;
   const days = q ? rentalDays(q.start, q.end) : 0;
-  const tiers = await getPricingTiers();
-  const query = q
-    ? new URLSearchParams(Object.entries({ agency: agency ? String(agency.id) : undefined, place: city, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime }).filter(([, v]) => v) as [string, string][]).toString()
-    : "";
+  const [tiers, retCfg, ourCities] = await Promise.all([getPricingTiers(), getReturnFeeSettings(), getOurCities()]);
+  const pickupCity = agency?.city ?? city ?? "";
+  const returnCity = q?.returnCity && q.returnCity.toLowerCase() !== pickupCity.toLowerCase() ? q.returnCity : undefined;
+  const ret = returnCity ? returnFee(await cityGeo(pickupCity), await cityGeo(returnCity), retCfg) : null;
+  const sameCity = (c: string) => c.trim().toLowerCase() === pickupCity.trim().toLowerCase();
+  /** Lien vers la réservation : l'agence choisie si la voiture y est, sinon livraison dans la ville de départ. */
+  const queryFor = (car?: { agencyId: number; city: string }) =>
+    q
+      ? new URLSearchParams(
+          Object.entries({
+            agency: agency && (!car || car.agencyId === agency.id) ? String(agency.id) : undefined,
+            // Voiture dans la ville de départ : prise à son agence ; sinon livrée dans la ville de départ.
+            place: car ? (sameCity(car.city) ? undefined : pickupCity) : city,
+            returnPlace: returnCity,
+            start: q.start,
+            end: q.end,
+            startTime: q.startTime,
+            endTime: q.endTime,
+          }).filter(([, v]) => v) as [string, string][],
+        ).toString()
+      : "";
+  const query = queryFor();
   const steps = [
     { Icon: CalendarCheck, title: t("step1"), body: t("step1Body") },
     { Icon: CarFront, title: t("step2"), body: t("step2Body") },
@@ -59,9 +83,10 @@ export default async function ReservationPage({ params, searchParams }: PageProp
       <p className="mt-3 max-w-2xl text-ink-3">{t("subtitle")}</p>
       <div className="mt-8">
         <HeroSearch
-          agencies={agencies.map((a) => ({ id: a.id, city: a.city, name: a.name, address: a.address }))}
+          agencies={agencies.map((a) => ({ id: a.id, city: a.city, name: a.name, address: a.address, isAirport: a.isAirport }))}
           locale={locale}
-          initial={q ? { agency: agency?.id, city, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime } : {}}
+          ourCities={ourCities}
+          initial={q ? { agency: agency?.id, city, returnCity, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime } : {}}
         />
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
@@ -83,6 +108,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
             days={days}
             query={query}
             place={agency ? `${agency.city} · ${agency.name}` : `${city} · ${t("delivery")}`}
+            returnNote={ret && returnCity ? t("returnFeeIncluded", { city: returnCity, km: ret.km, fee: formatMoney(ret.fee, locale) }) : null}
             cars={cars.map((c) => {
               const promo = activePromoPercent(c, q.start);
               // Prix par jour : promotion de la voiture, puis palier dégressif atteint (même calcul qu'à la réservation).
@@ -101,7 +127,10 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                 basePrice: c.dailyPrice,
                 perDay,
                 promo,
-                total: perDay * days,
+                total: perDay * days + (ret?.fee ?? 0),
+                inCity: sameCity(c.city),
+                location: sameCity(c.city) ? `${c.city} · ${c.agencyName}` : t("deliveredTo", { city: pickupCity }),
+                query: queryFor(c),
               };
             })}
           />

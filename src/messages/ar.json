@@ -115,7 +115,13 @@
     "searchEndTime": "ساعة الإرجاع",
     "searchRequired": "اختر المكان وتاريخَي الاستلام والإرجاع.",
     "searchAllCities": "مدن أخرى في المغرب (توصيل)",
-    "searchDelivery": "توصيل السيارة إلى هذه المدينة"
+    "searchDelivery": "توصيل السيارة إلى هذه المدينة",
+    "searchOurCities": "مدننا",
+    "searchOtherReturn": "الإرجاع في مدينة أخرى",
+    "searchReturnPlace": "مكان الإرجاع",
+    "searchAllCitiesShort": "جميع مدن المغرب (توصيل)",
+    "couponMinDays": "ابتداءً من {days} أيام",
+    "couponAuto": "تُطبَّق تلقائيًا عند الحجز"
   },
   "Cars": {
     "title": "سياراتنا",
@@ -157,7 +163,8 @@
     "promoUntil": "حتى {date}",
     "anyAgency": "جميع الوكالات",
     "availableNowFilter": "المتاحة اليوم",
-    "promoActivated": "تم تفعيل رمز التخفيض: سيُطبَّق تلقائيًا على حجزك."
+    "promoActivated": "تم تفعيل رمز التخفيض: سيُطبَّق تلقائيًا على حجزك.",
+    "deliveredTo": "تُسلَّم في {city}"
   },
   "Booking": {
     "title": "حجز {car}",
@@ -464,7 +471,8 @@
     "allClients": "كل الزبناء",
     "clientGroups": "مجموعات الزبناء",
     "promotions": "العروض",
-    "pricing": "الأسعار"
+    "pricing": "الأسعار",
+    "cities": "المدن"
   },
   "Managers": {
     "title": "المسيّرون",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "ابحث عن مدينة…",
     "choose": "اختر مدينة",
-    "noResult": "لم يتم العثور على أي مدينة."
+    "noResult": "لم يتم العثور على أي مدينة.",
+    "title": "المدن",
+    "subtitle": "«مدننا» وترتيبها في البحث، الإحداثيات (رسوم الإرجاع)، المطارات ووكالات المطار.",
+    "add": "إضافة مدينة",
+    "edit": "تعديل المدينة",
+    "formHint": "إذا تُركت فارغة، تؤخذ الإحداثيات والمطار من قائمتنا.",
+    "importAgencies": "استيراد مدن الوكالات",
+    "imported": "{count, plural, =0 {لا توجد مدينة لإضافتها} one {أُضيفت مدينة واحدة} other {أُضيفت # مدن}}",
+    "createAirports": "إنشاء وكالات المطار ({count})",
+    "airportsDone": "كل مدينة نشطة بها مطار لديها وكالة مطار بالفعل.",
+    "airportsConfirm": "إنشاء وكالة «المطار» في موقف المطار لـ: {cities}؟",
+    "airportsCreated": "{count, plural, =0 {لم تُنشأ أي وكالة} one {أُنشئت وكالة مطار واحدة} other {أُنشئت # وكالات مطار}}",
+    "empty": "لا توجد مدينة مضبوطة",
+    "emptyHint": "بدون ضبط، تعرض «مدننا» مدن الوكالات النشطة.",
+    "order": "الترتيب",
+    "city": "المدينة",
+    "coordinates": "الإحداثيات",
+    "airport": "المطار",
+    "airportAgency": "وكالة المطار",
+    "ourCities": "مدننا",
+    "up": "إلى الأعلى",
+    "down": "إلى الأسفل",
+    "deleteConfirm": "إزالة {city} من القائمة؟",
+    "footHint": "تظهر المدن المحددة «مدننا» بهذا الترتيب في البحث، بين الوكالات وجميع مدن المغرب. تُستعمل الإحداثيات لحساب رسوم الإرجاع في مدينة أخرى.",
+    "lat": "خط العرض",
+    "lng": "خط الطول",
+    "airportCode": "رمز المطار (IATA)",
+    "airportCodeHint": "3 أحرف، مثل RBA وCMN وRAK.",
+    "featured": "عرض في «مدننا»",
+    "duplicate": "هذه المدينة موجودة بالفعل في القائمة."
   },
   "Agencies": {
     "title": "وكالاتي",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, one {حقيبة واحدة} other {# حقائب}}",
     "bookThis": "احجز هذه السيارة",
     "allDetails": "عرض كل التفاصيل",
-    "delivery": "توصيل"
+    "delivery": "توصيل",
+    "returnFeeIncluded": "الإرجاع إلى {city} ({km} كم): +{fee}، مشمول في السعر",
+    "deliveredTo": "تُسلَّم في {city}"
   },
   "Docs": {
     "title": "الدليل",
@@ -2316,7 +2355,8 @@
       "car": "السيارة",
       "rental": "الكراء",
       "inspection": "محاضر المعاينة",
-      "other": "متفرقات"
+      "other": "متفرقات",
+      "driver2": "السائق الثاني"
     },
     "var": {
       "company_address": "العنوان",
@@ -2365,7 +2405,47 @@
       "return_damages": "الأضرار عند الإرجاع",
       "client_signature_img": "توقيع الزبون",
       "today": "تاريخ اليوم",
-      "company_logo_img": "الشعار"
+      "company_logo_img": "الشعار",
+      "client_nationality": "الجنسية",
+      "client_address": "العنوان الدائم",
+      "client_license_issued_on": "تاريخ إصدار الرخصة",
+      "client_license_issued_by": "جهة إصدار الرخصة",
+      "client_passport_number": "رقم الجواز",
+      "client_passport_issued_on": "تاريخ إصدار الجواز",
+      "client_passport_issued_by": "جهة إصدار الجواز",
+      "client_id_issued_on": "تاريخ إصدار البطاقة",
+      "client_id_issued_by": "جهة إصدار البطاقة",
+      "driver2_last_name": "الاسم العائلي",
+      "driver2_first_name": "الاسم الشخصي",
+      "driver2_nationality": "الجنسية",
+      "driver2_birth_date": "تاريخ الازدياد",
+      "driver2_address": "العنوان الدائم",
+      "driver2_phone": "الهاتف",
+      "driver2_license_number": "رقم الرخصة",
+      "driver2_license_issued_on": "تاريخ إصدار الرخصة",
+      "driver2_license_issued_by": "جهة إصدار الرخصة",
+      "driver2_passport_number": "رقم الجواز",
+      "driver2_passport_issued_on": "تاريخ إصدار الجواز",
+      "driver2_passport_issued_by": "جهة إصدار الجواز",
+      "driver2_id_number": "رقم البطاقة",
+      "driver2_id_issued_on": "تاريخ إصدار البطاقة",
+      "driver2_id_issued_by": "جهة إصدار البطاقة",
+      "start_day": "تاريخ الانطلاق",
+      "start_time": "ساعة الانطلاق",
+      "end_day": "تاريخ الإرجاع",
+      "end_time": "ساعة الإرجاع",
+      "extension": "التمديد",
+      "returned_at": "تاريخ إرجاع السيارة",
+      "return_fee": "رسوم الإرجاع",
+      "protection": "عرض الحماية",
+      "franchise": "مبلغ التحمل",
+      "young_driver_fee": "رسوم السائق الشاب",
+      "departure_fuel_gauge": "مؤشر الوقود عند الانطلاق",
+      "return_fuel_gauge": "مؤشر الوقود عند الإرجاع",
+      "fuel_petrol_box": "خانة «بنزين بدون رصاص»",
+      "fuel_diesel_box": "خانة «غازوال»",
+      "agency_signature_img": "توقيع الوكالة (التأشيرة)",
+      "client_id_number": "رقم البطاقة الوطنية"
     },
     "signClient": "توقيع العميل",
     "signAgency": "توقيع الوكالة",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "تم حذف التوقيع المحفوظ.",
     "sigImportHint": "صورة أو مسح لتوقيعك، مثلًا مع الختم (PNG أو JPG).",
     "sigImportPick": "اختر صورة",
-    "sigKeep": "احفظه كتوقيعي للعقود القادمة"
+    "sigKeep": "احفظه كتوقيعي للعقود القادمة",
+    "scarsTemplate": "نموذج S.CARS",
+    "scarsHint": "عقد S.CARS الورقي: السائق الأول والثاني، السيارة، التوقيعات والشروط العامة (المواد 1 إلى 9).",
+    "scarsConfirm": "استبدال الترويسة والمتن الحاليين بنموذج S.CARS؟ لا يُحفظ شيء قبل «حفظ»."
   },
   "AlertSettings": {
     "title": "التنبيهات",
@@ -2488,7 +2571,13 @@
     "rejected": "مرحبًا {name}، نأسف: لم نتمكن من قبول طلب الحجز {reference} ({car}، من {start} إلى {end}).\nالسبب: {reason}\n\nتتوفر سيارات أخرى في نفس التواريخ:\n{alternatives}",
     "cancelled": "مرحبًا {name}، تم إلغاء حجزك {reference} ({car}، من {start} إلى {end}).\nالسبب: {reason}\n\nسيارات أخرى متاحة:\n{alternatives}",
     "contractSigned": "مرحبًا {name}، عقد الكراء {reference} ({car}) موقّع منك ومن الوكالة. حمّله بصيغة PDF:\n{link}",
-    "contractReminder": "مرحبًا {name}، تذكير بخصوص حجزك {reference} ({car}، من {start} إلى {end}): يرجى توقيع عقدك عبر الإنترنت قبل الانطلاق.\n{docs}\n{link}"
+    "contractReminder": "مرحبًا {name}، تذكير بخصوص حجزك {reference} ({car}، من {start} إلى {end}): يرجى توقيع عقدك عبر الإنترنت قبل الانطلاق.\n{docs}\n{link}",
+    "floatLabel": "راسلنا على واتساب",
+    "button": "واتساب",
+    "askOnWhatsApp": "اسأل عبر واتساب",
+    "pageMessage": "مرحبًا، أتواصل معكم من صفحة «{title}»: {url}",
+    "carMessage": "مرحبًا، أنا مهتم بسيارة {car}. {url}",
+    "carDatesMessage": "مرحبًا، أرغب في كراء {car} من {start} إلى {end}. {url}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -3155,5 +3244,42 @@
     "added": "تمت إضافة {name} إلى المجموعة",
     "removeMember": "إزالة من المجموعة",
     "deleteConfirm": "حذف المجموعة «{name}»؟"
+  },
+  "CityPage": {
+    "metaTitle": "كراء السيارات في {city}",
+    "metaDescription": "استأجر سيارة في {city}: وكالات، توصيل إلى العنوان الذي تختاره وأسعار تنازلية حسب المدة.",
+    "title": "كراء السيارات في {city}",
+    "subtitleAgencies": "{count, plural, one {وكالة واحدة} other {# وكالات}} في {city}، ويمكن توصيل كل أسطولنا إلى هناك.",
+    "subtitleDelivery": "يمكن توصيل كل أسطولنا إلى {city}، إلى العنوان الذي تختاره.",
+    "fleetTitle": "سياراتنا في {city}",
+    "fleetCount": "{count, plural, one {سيارة واحدة} other {# سيارات}}"
+  },
+  "Identity": {
+    "title": "وثائق الهوية",
+    "idCardNumber": "رقم البطاقة الوطنية",
+    "nationality": "الجنسية",
+    "address": "العنوان الدائم",
+    "licenseIssuedOn": "تاريخ إصدار الرخصة",
+    "licenseIssuedBy": "جهة إصدار الرخصة",
+    "passportNumber": "رقم جواز السفر",
+    "passportIssuedOn": "تاريخ إصدار الجواز",
+    "passportIssuedBy": "جهة إصدار الجواز",
+    "idCardIssuedOn": "تاريخ إصدار البطاقة",
+    "idCardIssuedBy": "جهة إصدار البطاقة",
+    "secondDriver": "السائق الثاني",
+    "addSecondDriver": "إضافة سائق ثانٍ",
+    "noSecondDriver": "لا يوجد سائق ثانٍ في العقد.",
+    "secondDriverHint": "تُدرج هذه المعلومات في عقد الكراء.",
+    "fullName": "الاسم الكامل",
+    "firstName": "الاسم الشخصي",
+    "lastName": "الاسم العائلي",
+    "birthDate": "تاريخ الازدياد",
+    "phone": "الهاتف",
+    "licenseNumber": "رقم رخصة السياقة",
+    "license": "رخصة السياقة",
+    "passport": "جواز السفر",
+    "idCard": "البطاقة الوطنية",
+    "issuedOnShort": "صادر في {date}",
+    "issuedByShort": "في {place}"
   }
 }

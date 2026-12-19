@@ -9,7 +9,7 @@ import { db } from "@/db";
 import { adminProfiles, auditLogs, clientProfiles, managerEvents, managers, users } from "@/db/schema";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { resolvePhoto } from "@/server/photo";
-import { adminProfileSchema, PHONE_RE } from "@/lib/validation";
+import { adminProfileSchema, identityDocsSchema, PHONE_RE } from "@/lib/validation";
 
 const phone = z.string().trim().regex(PHONE_RE, "phone");
 const optionalPhone = z
@@ -50,7 +50,7 @@ const clientSelfSchema = z.object({
     .refine((s) => s === null || (/^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s) < new Date()), "date"),
   licenseNumber: optionalText(64),
   idCardNumber: optionalText(64),
-});
+}).extend(identityDocsSchema.shape);
 /** Le gestionnaire modifie ses coordonnées ; identité, contrat et pièces restent gérés par l'administrateur. */
 const managerSelfSchema = z.object({
   phone,

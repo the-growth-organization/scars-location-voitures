@@ -115,7 +115,13 @@
     "searchEndTime": "还车时间",
     "searchRequired": "请选择地点以及取车和还车日期。",
     "searchAllCities": "摩洛哥其他城市（送车）",
-    "searchDelivery": "送车至该城市"
+    "searchDelivery": "送车至该城市",
+    "searchOurCities": "我们的城市",
+    "searchOtherReturn": "异地还车",
+    "searchReturnPlace": "还车地点",
+    "searchAllCitiesShort": "摩洛哥所有城市（送车）",
+    "couponMinDays": "满{days}天",
+    "couponAuto": "预订时自动生效"
   },
   "Cars": {
     "title": "我们的车辆",
@@ -157,7 +163,8 @@
     "promoUntil": "至 {date}",
     "anyAgency": "所有门店",
     "availableNowFilter": "今日可租",
-    "promoActivated": "您的优惠码已激活：预订时将自动使用。"
+    "promoActivated": "您的优惠码已激活：预订时将自动使用。",
+    "deliveredTo": "送至{city}"
   },
   "Booking": {
     "title": "预订 {car}",
@@ -464,7 +471,8 @@
     "allClients": "所有客户",
     "clientGroups": "客户分组",
     "promotions": "促销",
-    "pricing": "价格"
+    "pricing": "价格",
+    "cities": "城市"
   },
   "Managers": {
     "title": "经理",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "搜索城市…",
     "choose": "选择城市",
-    "noResult": "未找到城市。"
+    "noResult": "未找到城市。",
+    "title": "城市",
+    "subtitle": "“我们的城市”及其在搜索中的顺序、坐标（异地还车费）、机场及机场门店。",
+    "add": "添加城市",
+    "edit": "编辑城市",
+    "formHint": "留空时将使用我们列表中的坐标和机场。",
+    "importAgencies": "导入门店所在城市",
+    "imported": "已添加 {count} 个城市",
+    "createAirports": "创建机场门店（{count}）",
+    "airportsDone": "所有设有机场的城市都已有机场门店。",
+    "airportsConfirm": "为以下城市在机场停车场创建“机场”门店：{cities}？",
+    "airportsCreated": "已创建 {count} 家机场门店",
+    "empty": "尚未设置城市",
+    "emptyHint": "未设置时，“我们的城市”显示营业门店所在城市。",
+    "order": "顺序",
+    "city": "城市",
+    "coordinates": "坐标",
+    "airport": "机场",
+    "airportAgency": "机场门店",
+    "ourCities": "我们的城市",
+    "up": "上移",
+    "down": "下移",
+    "deleteConfirm": "从列表中移除{city}？",
+    "footHint": "标记为“我们的城市”的城市按此顺序显示在搜索中，位于门店与摩洛哥所有城市之间。坐标用于计算异地还车费。",
+    "lat": "纬度",
+    "lng": "经度",
+    "airportCode": "机场代码（IATA）",
+    "airportCodeHint": "3 个字母，如 RBA、CMN、RAK。",
+    "featured": "显示在“我们的城市”中",
+    "duplicate": "该城市已在列表中。"
   },
   "Agencies": {
     "title": "我的门店",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, other {# 件行李}}",
     "bookThis": "预订这辆车",
     "allDetails": "查看全部详情",
-    "delivery": "送车"
+    "delivery": "送车",
+    "returnFeeIncluded": "在{city}还车（{km} 公里）：+{fee}，已含在价格中",
+    "deliveredTo": "送至{city}"
   },
   "Docs": {
     "title": "文档",
@@ -2316,7 +2355,8 @@
       "car": "车辆",
       "rental": "租赁",
       "inspection": "验车记录",
-      "other": "其他"
+      "other": "其他",
+      "driver2": "第二驾驶员"
     },
     "var": {
       "company_address": "地址",
@@ -2365,7 +2405,47 @@
       "return_damages": "还车损伤",
       "client_signature_img": "客户签名",
       "today": "今天日期",
-      "company_logo_img": "标志"
+      "company_logo_img": "标志",
+      "client_nationality": "国籍",
+      "client_address": "常住地址",
+      "client_license_issued_on": "驾照签发日期",
+      "client_license_issued_by": "驾照签发地",
+      "client_passport_number": "护照号",
+      "client_passport_issued_on": "护照签发日期",
+      "client_passport_issued_by": "护照签发地",
+      "client_id_issued_on": "身份证签发日期",
+      "client_id_issued_by": "身份证签发地",
+      "driver2_last_name": "姓",
+      "driver2_first_name": "名",
+      "driver2_nationality": "国籍",
+      "driver2_birth_date": "出生日期",
+      "driver2_address": "常住地址",
+      "driver2_phone": "电话",
+      "driver2_license_number": "驾照号",
+      "driver2_license_issued_on": "驾照签发日期",
+      "driver2_license_issued_by": "驾照签发地",
+      "driver2_passport_number": "护照号",
+      "driver2_passport_issued_on": "护照签发日期",
+      "driver2_passport_issued_by": "护照签发地",
+      "driver2_id_number": "身份证号",
+      "driver2_id_issued_on": "身份证签发日期",
+      "driver2_id_issued_by": "身份证签发地",
+      "start_day": "取车日期",
+      "start_time": "取车时间",
+      "end_day": "还车日期",
+      "end_time": "还车时间",
+      "extension": "延期",
+      "returned_at": "车辆归还时间",
+      "return_fee": "异地还车费",
+      "protection": "保障方案",
+      "franchise": "免赔额",
+      "young_driver_fee": "新手驾驶员费",
+      "departure_fuel_gauge": "取车时油量表",
+      "return_fuel_gauge": "还车时油量表",
+      "fuel_petrol_box": "“无铅汽油”勾选框",
+      "fuel_diesel_box": "“柴油”勾选框",
+      "agency_signature_img": "门店签名（审批）",
+      "client_id_number": "身份证号"
     },
     "signClient": "客户签名",
     "signAgency": "门店签名",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "已删除保存的签名。",
     "sigImportHint": "签名的照片或扫描件，例如带印章（PNG 或 JPG）。",
     "sigImportPick": "选择图片",
-    "sigKeep": "保存为我的签名以便日后使用"
+    "sigKeep": "保存为我的签名以便日后使用",
+    "scarsTemplate": "S.CARS 模板",
+    "scarsHint": "S.CARS 纸质合同：第一、第二驾驶员、车辆、签名及一般条款（第 1 至 9 条）。",
+    "scarsConfirm": "用 S.CARS 模板替换当前页眉和正文？点击“保存”前不会保存。"
   },
   "AlertSettings": {
     "title": "提醒",
@@ -2488,7 +2571,13 @@
     "rejected": "{name}您好，很抱歉：您的预订申请 {reference}（{car}，{start} 至 {end}）未能通过。\n原因：{reason}\n\n相同日期还有其他可用车辆：\n{alternatives}",
     "cancelled": "{name} 您好，您的预订 {reference}（{car}，{start} 至 {end}）已取消。\n原因：{reason}\n\n其他可用车辆：\n{alternatives}",
     "contractSigned": "{name} 您好，您的租车合同 {reference}（{car}）已由您和门店签署。下载 PDF：\n{link}",
-    "contractReminder": "{name} 您好，提醒您预订 {reference}（{car}，{start} 至 {end}）：请在取车前在线签署合同。\n{docs}\n{link}"
+    "contractReminder": "{name} 您好，提醒您预订 {reference}（{car}，{start} 至 {end}）：请在取车前在线签署合同。\n{docs}\n{link}",
+    "floatLabel": "WhatsApp 咨询",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "WhatsApp 询问",
+    "pageMessage": "您好，我从“{title}”页面联系您：{url}",
+    "carMessage": "您好，我对{car}感兴趣。{url}",
+    "carDatesMessage": "您好，我想租{car}，从{start}到{end}。{url}"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -3155,5 +3244,42 @@
     "added": "已将 {name} 加入分组",
     "removeMember": "移出分组",
     "deleteConfirm": "删除分组“{name}”？"
+  },
+  "CityPage": {
+    "metaTitle": "{city}租车",
+    "metaDescription": "在{city}租车：门店、送车到您指定的地址，租期越长日租越低。",
+    "title": "{city}租车",
+    "subtitleAgencies": "{city}有{count}家门店，全部车辆均可送达。",
+    "subtitleDelivery": "全部车辆均可送至{city}您指定的地址。",
+    "fleetTitle": "{city}的车辆",
+    "fleetCount": "{count} 辆车"
+  },
+  "Identity": {
+    "title": "身份证件",
+    "idCardNumber": "身份证号",
+    "nationality": "国籍",
+    "address": "常住地址",
+    "licenseIssuedOn": "驾照签发日期",
+    "licenseIssuedBy": "驾照签发地",
+    "passportNumber": "护照号",
+    "passportIssuedOn": "护照签发日期",
+    "passportIssuedBy": "护照签发地",
+    "idCardIssuedOn": "身份证签发日期",
+    "idCardIssuedBy": "身份证签发地",
+    "secondDriver": "第二驾驶员",
+    "addSecondDriver": "添加第二驾驶员",
+    "noSecondDriver": "合同中没有第二驾驶员。",
+    "secondDriverHint": "这些信息会写入租车合同。",
+    "fullName": "姓名",
+    "firstName": "名",
+    "lastName": "姓",
+    "birthDate": "出生日期",
+    "phone": "电话",
+    "licenseNumber": "驾照号",
+    "license": "驾照",
+    "passport": "护照",
+    "idCard": "身份证",
+    "issuedOnShort": "{date}签发",
+    "issuedByShort": "于{place}"
   }
 }

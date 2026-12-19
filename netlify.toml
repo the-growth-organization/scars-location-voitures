@@ -14,3 +14,16 @@
 # Netlify détecte Next.js et applique automatiquement son adaptateur (OpenNext).
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Domaines secondaires par ville (facultatif) : ajouter le domaine en « domain alias » dans Netlify,
+# puis décommenter une redirection 301 par domaine vers la page de la ville.
+# [[redirects]]
+#   from = "https://rent-car-essaouira.com/*"
+#   to = "https://dizy-cars.com/fr/city/essaouira"
+#   status = 301
+#   force = true
+# [[redirects]]
+#   from = "https://www.rent-car-essaouira.com/*"
+#   to = "https://dizy-cars.com/fr/city/essaouira"
+#   status = 301
+#   force = true

@@ -115,7 +115,13 @@
     "searchEndTime": "Return time",
     "searchRequired": "Choose the location and the pick-up and return dates.",
     "searchAllCities": "Other cities in Morocco (delivery)",
-    "searchDelivery": "Car delivered in this city"
+    "searchDelivery": "Car delivered in this city",
+    "searchOurCities": "Our cities",
+    "searchOtherReturn": "Return to another city",
+    "searchReturnPlace": "Return location",
+    "searchAllCitiesShort": "All cities in Morocco (delivery)",
+    "couponMinDays": "from {days} days",
+    "couponAuto": "Applied automatically when you book"
   },
   "Cars": {
     "title": "Our cars",
@@ -157,7 +163,8 @@
     "promoUntil": "until {date}",
     "anyAgency": "All branches",
     "availableNowFilter": "Available today",
-    "promoActivated": "Your discount code is active: it will be applied automatically to your booking."
+    "promoActivated": "Your discount code is active: it will be applied automatically to your booking.",
+    "deliveredTo": "Delivered to {city}"
   },
   "Booking": {
     "title": "Book {car}",
@@ -464,7 +471,8 @@
     "allClients": "All customers",
     "clientGroups": "Customer groups",
     "promotions": "Promotions",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "cities": "Cities"
   },
   "Managers": {
     "title": "Managers",
@@ -1892,7 +1900,36 @@
   "Cities": {
     "search": "Search a city…",
     "choose": "Choose a city",
-    "noResult": "No city found."
+    "noResult": "No city found.",
+    "title": "Cities",
+    "subtitle": "\"Our cities\" and their order in the search, coordinates (return fees), airports and airport branches.",
+    "add": "Add a city",
+    "edit": "Edit city",
+    "formHint": "Coordinates and airport are taken from our list if left empty.",
+    "importAgencies": "Import branch cities",
+    "imported": "{count, plural, =0 {No city to add} one {One city added} other {# cities added}}",
+    "createAirports": "Create airport branches ({count})",
+    "airportsDone": "Every active city with an airport already has its airport branch.",
+    "airportsConfirm": "Create an \"Airport\" branch at the airport car park for: {cities}?",
+    "airportsCreated": "{count, plural, =0 {No branch created} one {One airport branch created} other {# airport branches created}}",
+    "empty": "No city set up",
+    "emptyHint": "Without settings, \"Our cities\" uses the cities of active branches.",
+    "order": "Order",
+    "city": "City",
+    "coordinates": "Coordinates",
+    "airport": "Airport",
+    "airportAgency": "Airport branch",
+    "ourCities": "Our cities",
+    "up": "Move up",
+    "down": "Move down",
+    "deleteConfirm": "Remove {city} from the list?",
+    "footHint": "Cities marked \"Our cities\" appear in this order in the search, between the branches and all cities in Morocco. Coordinates are used to compute one-way return fees.",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "airportCode": "Airport code (IATA)",
+    "airportCodeHint": "3 letters, e.g. RBA, CMN, RAK.",
+    "featured": "Show in \"Our cities\"",
+    "duplicate": "This city is already in the list."
   },
   "Agencies": {
     "title": "My branches",
@@ -2101,7 +2138,9 @@
     "bags": "{count, plural, one {# bag} other {# bags}}",
     "bookThis": "Book this car",
     "allDetails": "Show all details",
-    "delivery": "delivery"
+    "delivery": "delivery",
+    "returnFeeIncluded": "Return to {city} ({km} km): +{fee}, included in the price",
+    "deliveredTo": "Delivered to {city}"
   },
   "Docs": {
     "title": "Documentation",
@@ -2316,7 +2355,8 @@
       "car": "Car",
       "rental": "Rental",
       "inspection": "Check-in / check-out",
-      "other": "Other"
+      "other": "Other",
+      "driver2": "Second driver"
     },
     "var": {
       "company_address": "Address",
@@ -2365,7 +2405,47 @@
       "return_damages": "Damage at check-in",
       "client_signature_img": "Client signature",
       "today": "Today's date",
-      "company_logo_img": "Logo"
+      "company_logo_img": "Logo",
+      "client_nationality": "Nationality",
+      "client_address": "Permanent address",
+      "client_license_issued_on": "Licence issued on",
+      "client_license_issued_by": "Licence issued by",
+      "client_passport_number": "Passport no.",
+      "client_passport_issued_on": "Passport issued on",
+      "client_passport_issued_by": "Passport issued by",
+      "client_id_issued_on": "ID issued on",
+      "client_id_issued_by": "ID issued by",
+      "driver2_last_name": "Last name",
+      "driver2_first_name": "First name",
+      "driver2_nationality": "Nationality",
+      "driver2_birth_date": "Date of birth",
+      "driver2_address": "Permanent address",
+      "driver2_phone": "Phone",
+      "driver2_license_number": "Licence no.",
+      "driver2_license_issued_on": "Licence issued on",
+      "driver2_license_issued_by": "Licence issued by",
+      "driver2_passport_number": "Passport no.",
+      "driver2_passport_issued_on": "Passport issued on",
+      "driver2_passport_issued_by": "Passport issued by",
+      "driver2_id_number": "ID card no.",
+      "driver2_id_issued_on": "ID issued on",
+      "driver2_id_issued_by": "ID issued by",
+      "start_day": "Departure date",
+      "start_time": "Departure time",
+      "end_day": "Return date",
+      "end_time": "Return time",
+      "extension": "Extension",
+      "returned_at": "Vehicle returned on",
+      "return_fee": "Return fee",
+      "protection": "Protection plan",
+      "franchise": "Excess",
+      "young_driver_fee": "Young driver fee",
+      "departure_fuel_gauge": "Fuel gauge at departure",
+      "return_fuel_gauge": "Fuel gauge at return",
+      "fuel_petrol_box": "\"Unleaded\" box",
+      "fuel_diesel_box": "\"Diesel\" box",
+      "agency_signature_img": "Agency signature (approval)",
+      "client_id_number": "ID card no."
     },
     "signClient": "Customer signature",
     "signAgency": "Agency signature",
@@ -2397,7 +2477,10 @@
     "sigDeleted": "Saved signature deleted.",
     "sigImportHint": "Photo or scan of your signature, for example with the stamp (PNG or JPG).",
     "sigImportPick": "Choose an image",
-    "sigKeep": "Save as my signature for future contracts"
+    "sigKeep": "Save as my signature for future contracts",
+    "scarsTemplate": "S.CARS template",
+    "scarsHint": "S.CARS paper contract: 1st and 2nd driver, vehicle, signatures and general terms (articles 1 to 9).",
+    "scarsConfirm": "Replace the current header and body with the S.CARS template? Nothing is saved until you click \"Save\"."
   },
   "AlertSettings": {
     "title": "Alerts",
@@ -2488,7 +2571,13 @@
     "rejected": "Hello {name}, we are sorry: your booking request {reference} ({car}, {start} to {end}) could not be accepted.\nReason: {reason}\n\nOther cars are available on the same dates:\n{alternatives}",
     "cancelled": "Hello {name}, your booking {reference} ({car}, {start} to {end}) has been cancelled.\nReason: {reason}\n\nOther cars are available:\n{alternatives}",
     "contractSigned": "Hello {name}, your rental contract {reference} ({car}) is signed by you and the agency. Download it as a PDF:\n{link}",
-    "contractReminder": "Hello {name}, a quick reminder for your booking {reference} ({car}, {start} to {end}): please sign your contract online before pickup.\n{docs}\n{link}"
+    "contractReminder": "Hello {name}, a quick reminder for your booking {reference} ({car}, {start} to {end}): please sign your contract online before pickup.\n{docs}\n{link}",
+    "floatLabel": "Chat on WhatsApp",
+    "button": "WhatsApp",
+    "askOnWhatsApp": "Ask on WhatsApp",
+    "pageMessage": "Hello, I'm contacting you from the page \"{title}\": {url}",
+    "carMessage": "Hello, I'm interested in the {car}. {url}",
+    "carDatesMessage": "Hello, I'd like to rent the {car} from {start} to {end}. {url}"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -3155,5 +3244,42 @@
     "added": "{name} added to the group",
     "removeMember": "Remove from group",
     "deleteConfirm": "Delete the group \"{name}\"?"
+  },
+  "CityPage": {
+    "metaTitle": "Car rental in {city}",
+    "metaDescription": "Rent a car in {city}: branches, delivery to the address of your choice and lower daily rates for longer rentals.",
+    "title": "Car rental in {city}",
+    "subtitleAgencies": "{count, plural, one {One branch} other {# branches}} in {city}, and our whole fleet can be delivered there.",
+    "subtitleDelivery": "Our whole fleet can be delivered to {city}, at the address of your choice.",
+    "fleetTitle": "Our cars in {city}",
+    "fleetCount": "{count, plural, one {# car} other {# cars}}"
+  },
+  "Identity": {
+    "title": "Identity documents",
+    "idCardNumber": "ID card no.",
+    "nationality": "Nationality",
+    "address": "Permanent address",
+    "licenseIssuedOn": "Licence issued on",
+    "licenseIssuedBy": "Licence issued by (place)",
+    "passportNumber": "Passport no.",
+    "passportIssuedOn": "Passport issued on",
+    "passportIssuedBy": "Passport issued by (place)",
+    "idCardIssuedOn": "ID card issued on",
+    "idCardIssuedBy": "ID card issued by (place)",
+    "secondDriver": "Second driver",
+    "addSecondDriver": "Add a second driver",
+    "noSecondDriver": "No second driver on the contract.",
+    "secondDriverHint": "This information is printed on the rental contract.",
+    "fullName": "Full name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "birthDate": "Date of birth",
+    "phone": "Phone",
+    "licenseNumber": "Licence no.",
+    "license": "Driving licence",
+    "passport": "Passport",
+    "idCard": "ID card",
+    "issuedOnShort": "issued {date}",
+    "issuedByShort": "in {place}"
   }
 }

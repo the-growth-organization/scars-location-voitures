@@ -465,6 +465,25 @@ export const promotions = pgTable(
   ],
 );
 
+/** Deuxième conducteur du contrat de location. */
+export type SecondDriver = {
+  firstName: string;
+  lastName: string;
+  nationality?: string | null;
+  birthDate?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  licenseNumber?: string | null;
+  licenseIssuedOn?: string | null;
+  licenseIssuedBy?: string | null;
+  passportNumber?: string | null;
+  passportIssuedOn?: string | null;
+  passportIssuedBy?: string | null;
+  idCardNumber?: string | null;
+  idCardIssuedOn?: string | null;
+  idCardIssuedBy?: string | null;
+};
+
 export const reservations = pgTable(
   "reservations",
   {
@@ -518,6 +537,8 @@ export const reservations = pgTable(
     licenseCheckedAt: timestamp("license_checked_at", { withTimezone: true, mode: "date" }),
     licenseCheckedBy: uuid("license_checked_by").references(() => users.id),
     driverLicenseExpiresOn: date("driver_license_expires_on", { mode: "string" }),
+    /** Deuxième conducteur inscrit au contrat (facultatif) */
+    secondDriver: jsonb("second_driver").$type<SecondDriver>(),
     /** Heures de prise et de retour (facultatives) */
     pickupTime: time("pickup_time"),
     returnTime: time("return_time"),
@@ -919,6 +940,16 @@ export const clientProfiles = pgTable("client_profiles", {
   licenseNumber: varchar("license_number", { length: 64 }),
   licenseExpiresOn: date("license_expires_on", { mode: "string" }),
   idCardNumber: varchar("id_card_number", { length: 64 }),
+  /** Pièces d'identité du contrat : nationalité, adresse permanente, dates et lieux de délivrance */
+  nationality: varchar("nationality", { length: 80 }),
+  address: text("address"),
+  licenseIssuedOn: date("license_issued_on", { mode: "string" }),
+  licenseIssuedBy: varchar("license_issued_by", { length: 120 }),
+  passportNumber: varchar("passport_number", { length: 64 }),
+  passportIssuedOn: date("passport_issued_on", { mode: "string" }),
+  passportIssuedBy: varchar("passport_issued_by", { length: 120 }),
+  idCardIssuedOn: date("id_card_issued_on", { mode: "string" }),
+  idCardIssuedBy: varchar("id_card_issued_by", { length: 120 }),
   /** Inscrit à la newsletter en acceptant les conditions de location */
   newsletterAt: timestamp("newsletter_at", { withTimezone: true, mode: "date" }),
   notes: text("notes"),

@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { CityCombobox } from "@/components/ui/city-combobox";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { IdentityDocsFields } from "@/components/identity-docs-fields";
+import { EMPTY_IDENTITY_DOCS, identityDocsFrom, type IdentityDocsValues } from "@/lib/identity-docs";
 import { useRouter } from "@/i18n/navigation";
 import { ACCEPT_IMAGES, uploadFile } from "@/lib/upload-client";
 import { changeMyPassword, updateMyProfile } from "@/server/actions/profile";
@@ -29,7 +31,7 @@ type Values = {
   birthDate: string;
   licenseNumber: string;
   idCardNumber?: string;
-};
+} & Partial<IdentityDocsValues>;
 
 function Card({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
@@ -85,6 +87,7 @@ export function ProfileForm({
     birthDate: "",
     licenseNumber: "",
     idCardNumber: "",
+    ...EMPTY_IDENTITY_DOCS,
     ...initial,
   });
   const [photo, setPhoto] = useState<{ publicId: string; url: string } | null | undefined>(undefined);
@@ -130,6 +133,7 @@ export function ProfileForm({
               birthDate: v.birthDate,
               licenseNumber: v.licenseNumber,
               idCardNumber: v.idCardNumber ?? "",
+              ...identityDocsFrom(v),
             };
     start(async () => {
       const r = await updateMyProfile({ data, photo: photo === undefined ? undefined : photo && { publicId: photo.publicId } });
@@ -227,6 +231,7 @@ export function ProfileForm({
                 <Field label={t("idCardNumber")} error={msg(errors.idCardNumber)}>
                   {(p) => <Input {...p} dir="ltr" value={v.idCardNumber ?? ""} onChange={(x) => set("idCardNumber", x.target.value)} />}
                 </Field>
+                <IdentityDocsFields value={identityDocsFrom(v)} onChange={(k, x) => set(k, x)} errors={errors} />
               </>
             )}
             {role === "manager" && (
