@@ -3281,5 +3281,11 @@
     "idCard": "IDカード",
     "issuedOnShort": "{date}交付",
     "issuedByShort": "{place}で"
+  },
+  "Currency": {
+    "label": "通貨",
+    "search": "通貨を検索",
+    "noResult": "通貨が見つかりません。",
+    "madEquivalent": "{amount}（ディルハムで請求）"
   }
 }

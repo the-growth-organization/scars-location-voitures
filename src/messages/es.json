@@ -3281,5 +3281,11 @@
     "idCard": "DNI",
     "issuedOnShort": "expedido el {date}",
     "issuedByShort": "en {place}"
+  },
+  "Currency": {
+    "label": "Moneda",
+    "search": "Buscar una moneda",
+    "noResult": "No se encontró ninguna moneda.",
+    "madEquivalent": "Es decir, {amount}; importe facturado en dírhams"
   }
 }

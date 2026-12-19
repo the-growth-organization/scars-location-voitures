@@ -3281,5 +3281,11 @@
     "idCard": "Personalausweis",
     "issuedOnShort": "ausgestellt am {date}",
     "issuedByShort": "in {place}"
+  },
+  "Currency": {
+    "label": "Währung",
+    "search": "Währung suchen",
+    "noResult": "Keine Währung gefunden.",
+    "madEquivalent": "Das sind {amount}, abgerechnet in Dirham"
   }
 }

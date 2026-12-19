@@ -3281,5 +3281,11 @@
     "idCard": "ID card",
     "issuedOnShort": "issued {date}",
     "issuedByShort": "in {place}"
+  },
+  "Currency": {
+    "label": "Currency",
+    "search": "Search a currency",
+    "noResult": "No currency found.",
+    "madEquivalent": "That is {amount}, the amount charged in dirhams"
   }
 }

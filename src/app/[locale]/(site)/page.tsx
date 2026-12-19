@@ -1,3 +1,4 @@
+import { getMoney } from "@/server/currency";
 import { JsonLd } from "@/components/json-ld";
 import { SITE_URL } from "@/server/seo";
 import { CheckCircle2, MessageCircle } from "lucide-react";
@@ -19,6 +20,7 @@ const GROUPS = ["category", "city", "agency"] as const;
 type Group = (typeof GROUPS)[number];
 
 export default async function HomePage({ params, searchParams }: PageProps<"/[locale]">) {
+  const money = await getMoney();
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -115,7 +117,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
           {coupon && (
             <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-dashed border-saffron bg-saffron/15 px-4 py-2.5 text-sm font-semibold text-ink">
               <TicketPercent className="size-5 text-saffron-ink" aria-hidden />
-              {coupon.label} · {coupon.kind === "percent" ? `-${coupon.value} %` : `-${coupon.value} MAD`}
+              {coupon.label} · {coupon.kind === "percent" ? `-${coupon.value} %` : `-${money(coupon.value, locale)}`}
               {coupon.minDays > 1 && <span className="font-normal text-ink-3">({t("couponMinDays", { days: coupon.minDays })})</span>}
               <span className="font-normal text-ink-3">{t("couponAuto")}</span>
             </p>

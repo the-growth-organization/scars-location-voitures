@@ -1,3 +1,5 @@
+import { getMoney } from "@/server/currency";
+import { MadEquivalent } from "@/components/currency-provider";
 import { notFound } from "next/navigation";
 import { and, desc, eq } from "drizzle-orm";
 import { ArrowLeft, CheckCircle2, Clock } from "lucide-react";
@@ -9,7 +11,7 @@ import { CarPhoto } from "@/components/car-photo";
 import { Badge, reservationTone } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
 import { extraCost, extraName } from "@/lib/pricing";
-import { formatDate, formatDateTime, formatMoney, todayISO } from "@/lib/utils";
+import { formatDate, formatDateTime, todayISO } from "@/lib/utils";
 import { getBookingSettings } from "@/server/app-settings";
 import { latestClientDocuments } from "@/server/queries/client-documents";
 import { RecapActions, ClientDocuments } from "@/features/account/recap-actions";
@@ -20,6 +22,7 @@ import { CLIENT_DOC_KINDS } from "@/server/queries/client-documents";
 
 /** Récapitulatif d'une réservation côté client : détails, impression ou PDF, annulation, prolongation, pièces. */
 export default async function ClientReservationPage({ params, searchParams }: PageProps<"/[locale]/account/reservations/[id]">) {
+  const money = await getMoney();
   const { locale, id } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -44,10 +47,10 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
   const pendingExt = extensions.find((x) => x.status === "pending");
   const extraLabel = (x: (typeof r.extras)[number]) => extraName(x.extra, tx, locale);
   const rows: [string, string][] = [
-    [tb("rental"), `${r.days} × ${formatMoney(r.dailyPrice, locale)} = ${formatMoney(r.dailyPrice * r.days, locale)}`],
-    ...(r.withDriver ? [[tb("driverLine"), r.driverTotal > 0 ? formatMoney(r.driverTotal, locale) : tb("onQuote")] as [string, string]] : []),
-    ...r.extras.map((x) => [extraLabel(x), formatMoney(extraCost({ price: x.unitPricePerDay, pricing: x.pricing, qty: x.quantity }, r.days), locale)] as [string, string]),
-    ...(r.discountAmount > 0 ? [[`${tb("discount")}${r.promotion ? ` (${r.promotion.code})` : ""}`, `−${formatMoney(r.discountAmount, locale)}`] as [string, string]] : []),
+    [tb("rental"), `${r.days} × ${money(r.dailyPrice, locale)} = ${money(r.dailyPrice * r.days, locale)}`],
+    ...(r.withDriver ? [[tb("driverLine"), r.driverTotal > 0 ? money(r.driverTotal, locale) : tb("onQuote")] as [string, string]] : []),
+    ...r.extras.map((x) => [extraLabel(x), money(extraCost({ price: x.unitPricePerDay, pricing: x.pricing, qty: x.quantity }, r.days), locale)] as [string, string]),
+    ...(r.discountAmount > 0 ? [[`${tb("discount")}${r.promotion ? ` (${r.promotion.code})` : ""}`, `−${money(r.discountAmount, locale)}`] as [string, string]] : []),
   ];
 
   return (
@@ -126,9 +129,10 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
             ))}
             <div className="flex items-baseline justify-between border-t border-mist pt-3">
               <dt className="font-bold text-ink">{tb("totalSum")}</dt>
-              <dd className="text-2xl font-extrabold text-ink" style={{ fontStretch: "112%" }}>{formatMoney(r.totalPrice, locale)}</dd>
+              <dd className="text-2xl font-extrabold text-ink" style={{ fontStretch: "112%" }}>{money(r.totalPrice, locale)}</dd>
             </div>
-            <div className="flex justify-between"><dt className="text-ink-2">{tb("depositLabel")}</dt><dd className="font-semibold text-ink">{formatMoney(r.deposit, locale)}</dd></div>
+            <MadEquivalent value={r.totalPrice} locale={locale} className="text-end text-xs text-ink-3" />
+            <div className="flex justify-between"><dt className="text-ink-2">{tb("depositLabel")}</dt><dd className="font-semibold text-ink">{money(r.deposit, locale)}</dd></div>
           </dl>
           <p className="mt-4 text-xs text-ink-3">{t("bookedOn", { date: formatDateTime(r.createdAt, locale) })}</p>
         </div>

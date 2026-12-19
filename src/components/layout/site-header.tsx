@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "./language-switcher";
+import { CurrencySwitcher } from "./currency-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 import { MobileNav } from "./mobile-nav";
@@ -49,7 +50,8 @@ export async function SiteHeader() {
           <MobileNav links={links} loggedIn={Boolean(session?.user)} loginLabel={t("login")} menuLabel={t("menu")} />
         </div>
         {/* La langue reste en haut à droite, y compris en arabe et en darija. */}
-        <div className="order-last rtl:order-first">
+        <div className="order-last flex items-center gap-1.5 rtl:order-first">
+          <CurrencySwitcher />
           <LanguageSwitcher />
         </div>
       </div>

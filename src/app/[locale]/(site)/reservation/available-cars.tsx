@@ -1,5 +1,6 @@
 "use client";
 
+import { MadEquivalent, useMoney } from "@/components/currency-provider";
 import Image from "next/image";
 import { ArrowDownUp, Briefcase, Eye, Fuel, Gauge, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -8,7 +9,6 @@ import { CarArt } from "@/components/car-art";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { CarCategory } from "@/db/schema";
-import { formatMoney } from "@/lib/utils";
 
 type Car = {
   id: string;
@@ -34,6 +34,7 @@ type Sort = "price_asc" | "price_desc" | "name_asc" | "name_desc";
 
 /** Voitures libres sur la période, au lieu choisi : nombre en haut, tri par nom ou par prix, détails ou réserver. */
 export function AvailableCars({ cars, days, place, locale, returnNote }: { cars: Car[]; days: number; query: string; place: string; locale: string; returnNote?: string | null }) {
+  const formatMoney = useMoney();
   const t = useTranslations("ReservationPage");
   const e = useTranslations("Enums");
   const tc = useTranslations("Common");
@@ -101,6 +102,7 @@ export function AvailableCars({ cars, days, place, locale, returnNote }: { cars:
               <div className="flex flex-col justify-between gap-4 border-t border-mist p-5 sm:col-span-2 lg:col-span-1 lg:border-s lg:border-t-0">
                 <div>
                   <p className="text-2xl font-extrabold text-ink tabular" style={{ fontStretch: "112%" }}>{formatMoney(c.total, locale)}</p>
+                  <MadEquivalent value={c.total} locale={locale} className="text-xs text-ink-3" />
                   <p className="text-sm text-ink-3 tabular">
                     {c.promo && <span className="me-1.5 line-through">{formatMoney(c.basePrice, locale)}</span>}
                     {formatMoney(c.perDay, locale)} {tc("perDay")} · {tc("days", { count: days })}

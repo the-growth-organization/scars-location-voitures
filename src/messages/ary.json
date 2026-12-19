@@ -3281,5 +3281,11 @@
     "idCard": "لاكارط",
     "issuedOnShort": "تعطى نهار {date}",
     "issuedByShort": "ف{place}"
+  },
+  "Currency": {
+    "label": "العملة",
+    "search": "قلّب على عملة",
+    "noResult": "ما لقينا حتى عملة.",
+    "madEquivalent": "يعني {amount}، المبلغ لي كيتخلص بالدرهم"
   }
 }

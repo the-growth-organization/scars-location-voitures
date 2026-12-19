@@ -3281,5 +3281,11 @@
     "idCard": "신분증",
     "issuedOnShort": "{date} 발급",
     "issuedByShort": "{place}"
+  },
+  "Currency": {
+    "label": "통화",
+    "search": "통화 검색",
+    "noResult": "통화를 찾을 수 없습니다.",
+    "madEquivalent": "즉 {amount}, 디르함으로 청구됩니다"
   }
 }

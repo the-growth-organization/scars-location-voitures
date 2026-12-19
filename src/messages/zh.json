@@ -3281,5 +3281,11 @@
     "idCard": "身份证",
     "issuedOnShort": "{date}签发",
     "issuedByShort": "于{place}"
+  },
+  "Currency": {
+    "label": "货币",
+    "search": "搜索货币",
+    "noResult": "未找到货币。",
+    "madEquivalent": "即 {amount}，以迪拉姆计费"
   }
 }

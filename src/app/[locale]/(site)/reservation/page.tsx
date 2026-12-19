@@ -1,3 +1,4 @@
+import { getMoney } from "@/server/currency";
 import { CalendarCheck, CarFront, KeyRound, ShieldCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { z } from "zod";
@@ -13,7 +14,6 @@ import { getPricingTiers, getReturnFeeSettings } from "@/server/app-settings";
 import { cityGeo, ourCities as getOurCities } from "@/server/cities";
 import { returnFee } from "@/lib/rental-pricing";
 import { pricingGroupOf, tierPercent, tieredDailyPrice } from "@/lib/rental-pricing";
-import { formatMoney } from "@/lib/utils";
 import { AvailableCars } from "./available-cars";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/reservation">) {
@@ -38,6 +38,7 @@ const searchSchema = z.object({
  * (nombre, tri par nom ou par prix, prix de la location, détails ou réserver).
  */
 export default async function ReservationPage({ params, searchParams }: PageProps<"/[locale]/reservation">) {
+  const money = await getMoney();
   const { locale } = await params;
   setRequestLocale(locale);
   const raw = Object.fromEntries(Object.entries(await searchParams).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
@@ -108,7 +109,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
             days={days}
             query={query}
             place={agency ? `${agency.city} · ${agency.name}` : `${city} · ${t("delivery")}`}
-            returnNote={ret && returnCity ? t("returnFeeIncluded", { city: returnCity, km: ret.km, fee: formatMoney(ret.fee, locale) }) : null}
+            returnNote={ret && returnCity ? t("returnFeeIncluded", { city: returnCity, km: ret.km, fee: money(ret.fee, locale) }) : null}
             cars={cars.map((c) => {
               const promo = activePromoPercent(c, q.start);
               // Prix par jour : promotion de la voiture, puis palier dégressif atteint (même calcul qu'à la réservation).

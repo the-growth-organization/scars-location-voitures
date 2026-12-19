@@ -3281,5 +3281,11 @@
     "idCard": "البطاقة الوطنية",
     "issuedOnShort": "صادر في {date}",
     "issuedByShort": "في {place}"
+  },
+  "Currency": {
+    "label": "العملة",
+    "search": "ابحث عن عملة",
+    "noResult": "لم يتم العثور على أي عملة.",
+    "madEquivalent": "أي {amount}، المبلغ المفوتر بالدرهم"
   }
 }

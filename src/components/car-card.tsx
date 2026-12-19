@@ -1,9 +1,10 @@
+import { getMoney } from "@/server/currency";
 import Image from "next/image";
 import { Fuel, Gauge, MapPin, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CarArt } from "@/components/car-art";
-import { formatDate, formatMoney, todayISO } from "@/lib/utils";
+import { formatDate, todayISO } from "@/lib/utils";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import type { PublicCar } from "@/server/queries/cars";
 import { maxTierPercent, pricingGroupOf, tieredDailyPrice } from "@/lib/rental-pricing";
@@ -12,6 +13,7 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 import { absoluteUrl, siteWhatsApp } from "@/server/whatsapp";
 
 export async function CarCard({ car, locale, query, deliveredTo }: { car: PublicCar; locale: string; query?: string; /** Page ville : voiture d'une autre ville, livrée dans celle-ci */ deliveredTo?: string }) {
+  const money = await getMoney();
   const t = await getTranslations("Cars");
   const e = await getTranslations("Enums");
   const tp = await getTranslations("Pricing");
@@ -61,11 +63,11 @@ export async function CarCard({ car, locale, query, deliveredTo }: { car: Public
         </ul>
         <div className="mt-auto flex items-end justify-between pt-5">
           <p className="tabular">
-            {promo && <span className="me-1.5 text-sm text-ink-3 line-through">{formatMoney(car.dailyPrice, locale)}</span>}
-            <span className={`text-2xl font-extrabold ${promo ? "text-saffron-ink" : "text-ink"}`} style={{ fontStretch: "112%" }}>{formatMoney(promoPrice(car.dailyPrice, promo), locale)}</span>
+            {promo && <span className="me-1.5 text-sm text-ink-3 line-through">{money(car.dailyPrice, locale)}</span>}
+            <span className={`text-2xl font-extrabold ${promo ? "text-saffron-ink" : "text-ink"}`} style={{ fontStretch: "112%" }}>{money(promoPrice(car.dailyPrice, promo), locale)}</span>
             <span className="ms-1 text-sm text-ink-3">{c("perDay")}</span>
             {bestTier > 0 && (
-              <span className="block text-xs text-palm">{tp("fromPrice", { price: formatMoney(tieredDailyPrice(promoPrice(car.dailyPrice, promo), bestTier), locale) })}</span>
+              <span className="block text-xs text-palm">{tp("fromPrice", { price: money(tieredDailyPrice(promoPrice(car.dailyPrice, promo), bestTier), locale) })}</span>
             )}
           </p>
           <span className="flex items-center gap-2">

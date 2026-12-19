@@ -75,7 +75,7 @@ export function LanguageSwitcher({ className, tone = "light" }: { className?: st
         aria-controls={listId}
         aria-label={`${t("language")} : ${meta.native}`}
         className={cn(
-          "inline-flex h-10 items-center gap-2 rounded-full border px-3 text-sm font-semibold transition-colors",
+          "inline-flex h-10 items-center gap-2 rounded-full border px-2.5 text-sm sm:px-3 font-semibold transition-colors",
           tone === "dark"
             ? "border-white/20 text-white hover:bg-white/10"
             : "border-mist-2 bg-paper text-ink hover:border-ink-3",
@@ -84,8 +84,9 @@ export function LanguageSwitcher({ className, tone = "light" }: { className?: st
         )}
       >
         <Flag locale={current} />
-        <span dir="auto">{meta.native}</span>
-        <ChevronDown className="size-3.5 opacity-60" aria-hidden />
+        {/* Sur mobile, le drapeau seul : la place reste à la devise. */}
+        <span dir="auto" className="hidden sm:inline">{meta.native}</span>
+        <ChevronDown className="hidden size-3.5 opacity-60 sm:block" aria-hidden />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content

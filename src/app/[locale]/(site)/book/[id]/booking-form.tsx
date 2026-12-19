@@ -1,5 +1,6 @@
 "use client";
 
+import { MadEquivalent, useMoney } from "@/components/currency-provider";
 import Image from "next/image";
 import { CheckCircle2, Clock, KeyRound, MapPin, ShieldCheck, TicketPercent, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -17,7 +18,7 @@ import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import { extraCost } from "@/lib/pricing";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { CarCategory } from "@/db/schema";
-import { cn, formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
+import { cn, formatDate, rentalDays, todayISO } from "@/lib/utils";
 import { createReservation, previewQuote } from "@/server/actions/reservations";
 import { geoOf } from "@/lib/morocco-geo";
 import { returnFee as computeReturnFee, tieredDailyPrice, type ReturnFeeSettings } from "@/lib/rental-pricing";
@@ -85,6 +86,7 @@ type Props = {
 };
 
 export function BookingForm({ idsRequired = false, car, agencies, extras, pricing, driverPricePerDay, booked, initial, profile, suggestedPromo, socialEnabled, terms, locale }: Props) {
+  const formatMoney = useMoney();
   const t = useTranslations("Booking");
   const te = useTranslations("Errors");
   const tc = useTranslations("Common");
@@ -444,6 +446,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
               <dt className="font-bold text-ink">{t("totalSum")}</dt>
               <dd className="text-2xl font-extrabold text-ink" style={{ fontStretch: "112%" }}>{formatMoney(total, locale)}</dd>
             </div>
+            <MadEquivalent value={total} locale={locale} className="-mt-1 text-end text-xs text-ink-3" />
             <div className="flex justify-between rounded-xl bg-chalk px-3 py-2.5">
               <dt className="flex items-center gap-1.5 font-semibold text-ink-2"><ShieldCheck className="size-4" />{t("depositLabel")}</dt>
               <dd className="font-bold text-ink">{formatMoney(deposit, locale)}</dd>

@@ -1,3 +1,4 @@
+import { getMoney } from "@/server/currency";
 import { desc, eq } from "drizzle-orm";
 import { CalendarDays, ChevronRight, FileBadge, History, IdCard, MapPin, MessagesSquare } from "lucide-react";
 import { ChatPanel } from "@/features/chat/chat-panel";
@@ -8,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { CarPhoto } from "@/components/car-photo";
 import { Badge, EmptyState, reservationTone } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
-import { cn, formatDate, formatMoney, initials, todayISO } from "@/lib/utils";
+import { cn, formatDate, initials, todayISO } from "@/lib/utils";
 import { clientHistory } from "@/server/queries/client-space";
 import { ClientHistoryList } from "@/features/account/client-history";
 import { SelfProfilePage } from "@/features/profile/self-profile-page";
@@ -19,6 +20,7 @@ type Tab = "infos" | "reservations" | "documents" | "history" | "messages";
 
 /** Espace client, comme la fiche d'un gestionnaire : Informations, Réservations (toutes ses locations) et Historique. */
 export default async function AccountPage({ params, searchParams }: PageProps<"/[locale]/account">) {
+  const money = await getMoney();
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -75,7 +77,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
                 </ul>
               </div>
               <div className="flex items-center gap-3 sm:flex-col sm:items-end">
-                <p className="text-xl font-extrabold text-ink tabular" style={{ fontStretch: "112%" }}>{formatMoney(r.totalPrice, locale)}</p>
+                <p className="text-xl font-extrabold text-ink tabular" style={{ fontStretch: "112%" }}>{money(r.totalPrice, locale)}</p>
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-majorelle">{t("seeDetails")}<ChevronRight className="size-4 rtl:rotate-180" /></span>
               </div>
             </Link>

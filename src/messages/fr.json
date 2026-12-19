@@ -3281,5 +3281,11 @@
     "idCard": "CIN",
     "issuedOnShort": "délivré le {date}",
     "issuedByShort": "à {place}"
+  },
+  "Currency": {
+    "label": "Devise",
+    "search": "Rechercher une devise",
+    "noResult": "Aucune devise trouvée.",
+    "madEquivalent": "Soit {amount}, montant facturé en dirhams"
   }
 }
