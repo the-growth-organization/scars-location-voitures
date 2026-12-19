@@ -4,6 +4,17 @@ import { z } from "zod";
 import { db } from "@/db";
 import { appSettings } from "@/db/schema";
 import { DEFAULT_CONTRACT_BODY, DEFAULT_CONTRACT_HEADER } from "@/lib/contract";
+import {
+  DEFAULT_PRICING_TIERS,
+  DEFAULT_PROTECTION,
+  DEFAULT_RETURN_FEE,
+  pricingTiersSchema,
+  protectionSettingsSchema,
+  returnFeeSettingsSchema,
+  type PricingTiers,
+  type ProtectionSettings,
+  type ReturnFeeSettings,
+} from "@/lib/rental-pricing";
 
 /** Seuils des alertes (en jours ou en km), réglés par l'administrateur. */
 export const alertSettingsSchema = z.object({
@@ -90,3 +101,19 @@ export type HeroPhoto = z.infer<typeof heroPhotoSchema>;
 export const DEFAULT_HERO_PHOTO: HeroPhoto = { url: "", credit: "", focus: 50 };
 export const getHeroPhoto = () => read("hero_photo", heroPhotoSchema, DEFAULT_HERO_PHOTO);
 export const saveHeroPhoto = (v: HeroPhoto, userId: string) => write("hero_photo", v, userId);
+
+/* ──────────────── Prix : paliers dégressifs, franchise et protection, retour dans une autre ville ──────────────── */
+
+export const getPricingTiers = () => read("pricing_tiers", pricingTiersSchema, DEFAULT_PRICING_TIERS);
+export const savePricingTiers = (v: PricingTiers, userId: string) => write("pricing_tiers", v, userId);
+export const getProtectionSettings = () => read("protection", protectionSettingsSchema, DEFAULT_PROTECTION);
+export const saveProtectionSettings = (v: ProtectionSettings, userId: string) => write("protection", v, userId);
+export const getReturnFeeSettings = () => read("return_fee", returnFeeSettingsSchema, DEFAULT_RETURN_FEE);
+export const saveReturnFeeSettings = (v: ReturnFeeSettings, userId: string) => write("return_fee", v, userId);
+
+/** Tous les réglages de prix, en une fois (pages publiques et réservation). */
+export async function getPricingConfig() {
+  const [tiers, protection, returnFee] = await Promise.all([getPricingTiers(), getProtectionSettings(), getReturnFeeSettings()]);
+  return { tiers, protection, returnFee };
+}
+export type PricingConfig = Awaited<ReturnType<typeof getPricingConfig>>;

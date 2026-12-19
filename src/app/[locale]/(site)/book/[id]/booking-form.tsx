@@ -18,7 +18,9 @@ import { extraCost } from "@/lib/pricing";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { CarCategory } from "@/db/schema";
 import { cn, formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
-import { checkPromoCode, createReservation } from "@/server/actions/reservations";
+import { createReservation, previewQuote } from "@/server/actions/reservations";
+import { geoOf } from "@/lib/morocco-geo";
+import { returnFee as computeReturnFee, tieredDailyPrice, type ReturnFeeSettings } from "@/lib/rental-pricing";
 import { bookingLoginAction } from "@/server/actions/auth";
 import { getRecaptchaToken, RecaptchaScript } from "@/components/recaptcha/recaptcha";
 import { SocialButtons } from "../../(auth)/social-buttons";
@@ -41,11 +43,22 @@ type Props = {
     promoStartsOn: string | null;
     promoEndsOn: string | null;
     deposit: number;
+    franchise: number;
     images: string[];
     description: string | null;
   };
-  agencies: { id: number; label: string; address: string }[];
+  agencies: { id: number; label: string; address: string; city: string }[];
   extras: Extra[];
+  /** Prix dégressifs du groupe de la voiture, offres de protection, jeune conducteur, frais de retour */
+  pricing: {
+    tiers: { days: number; percent: number }[];
+    offers: { code: string; name: string; perDay: number; minAge: number; franchise: number; deposit: number }[];
+    youngFee: number;
+    youngMinDeposit: number;
+    youngYears: number;
+    returnFee: ReturnFeeSettings;
+    cityGeo: Record<string, { lat: number; lng: number }>;
+  };
   driverPricePerDay: number;
   booked: { start: string; end: string }[];
   initial: {
@@ -69,7 +82,7 @@ type Props = {
   locale: string;
 };
 
-export function BookingForm({ idsRequired = false, car, agencies, extras, driverPricePerDay, booked, initial, profile, suggestedPromo, socialEnabled, terms, locale }: Props) {
+export function BookingForm({ idsRequired = false, car, agencies, extras, pricing, driverPricePerDay, booked, initial, profile, suggestedPromo, socialEnabled, terms, locale }: Props) {
   const t = useTranslations("Booking");
   const te = useTranslations("Errors");
   const tc = useTranslations("Common");
@@ -94,38 +107,62 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, driver
   const driverTotal = 0;
   void driverPricePerDay;
   const carPromo = activePromoPercent(car, v.startDate);
-  const dayPrice = promoPrice(car.dailyPrice, carPromo);
+  const promoDayPrice = promoPrice(car.dailyPrice, carPromo);
+  // Palier dégressif atteint (même calcul que le serveur).
+  const tierPct = pricing.tiers.reduce((pct, x) => (days >= x.days ? x.percent : pct), 0);
+  const dayPrice = tieredDailyPrice(promoDayPrice, tierPct);
   const rental = dayPrice * days;
+  const [protection, setProtection] = useState(pricing.offers[0]?.code ?? "");
+  const [youngDriver, setYoungDriver] = useState(false);
+  const offer = pricing.offers.find((o) => o.code === protection) ?? null;
+  const protectionTotal = (offer?.perDay ?? 0) * days;
+  const youngFee = youngDriver ? pricing.youngFee : 0;
+  const franchise = offer ? offer.franchise : car.franchise;
+  const deposit = Math.max(offer ? offer.deposit : car.deposit, youngDriver ? pricing.youngMinDeposit : 0);
+  // Retour dans une autre ville : distance à vol d'oiseau × facteur route × prix par km.
+  const cityOf = (place: string, agencyId: number) => place || agencies.find((a) => a.id === agencyId)?.city || "";
+  const pickupCity = cityOf(v.pickupPlace, v.pickupAgencyId);
+  const returnCity = cityOf(v.returnPlace, v.returnAgencyId);
+  const geo = (c: string) => pricing.cityGeo[c] ?? geoOf(c);
+  const ret = pickupCity && returnCity && pickupCity.toLowerCase() !== returnCity.toLowerCase() ? computeReturnFee(geo(pickupCity), geo(returnCity), pricing.returnFee) : null;
   const [promoInput, setPromoInput] = useState("");
-  const [promo, setPromo] = useState<{ code: string; label: string; discount: number } | null>(null);
+  const [promo, setPromo] = useState<{ code: string | null; label: string; discount: number; auto: boolean } | null>(null);
   const [promoError, setPromoError] = useState(false);
   const [checkingPromo, startPromo] = useTransition();
+  const [typedCode, setTypedCode] = useState("");
   const discount = promo?.discount ?? 0;
-  const total = rental + extrasTotal + driverTotal - discount;
+  const total = rental + extrasTotal + driverTotal + protectionTotal + youngFee + (ret?.fee ?? 0) - discount;
 
-  function applyPromo(code: string, vals: Pick<typeof v, "startDate" | "endDate" | "extras" | "withDriver"> = v) {
+  // Promotion (code saisi ou promotion automatique) : calculée par le serveur à chaque changement.
+  useEffect(() => {
+    if (days < 1) return;
+    let alive = true;
+    const id = setTimeout(() => {
+      startPromo(async () => {
+        const r = await previewQuote({ code: typedCode || undefined, carId: car.id, startDate: v.startDate, endDate: v.endDate, extras: v.extras, withDriver: v.withDriver, protectionCode: protection, youngDriver, pickupCity, returnCity });
+        if (!alive || !r.ok) return;
+        setPromoError(Boolean(typedCode) && r.promoInvalid);
+        setPromo(r.promo ? { ...r.promo, discount: r.discount } : null);
+      });
+    }, 250);
+    return () => {
+      alive = false;
+      clearTimeout(id);
+    };
+  }, [typedCode, car.id, v.startDate, v.endDate, v.extras, v.withDriver, protection, youngDriver, pickupCity, returnCity, days]);
+
+  function applyPromo(code: string) {
     setPromoError(false);
-    startPromo(async () => {
-      const r = await checkPromoCode({ code, carId: car.id, startDate: vals.startDate, endDate: vals.endDate, extras: vals.extras, withDriver: vals.withDriver });
-      if (r.ok) setPromo({ code: r.code, label: r.label, discount: r.discount });
-      else {
-        setPromo(null);
-        setPromoError(true);
-      }
-    });
+    setTypedCode(code.trim().toUpperCase());
   }
-  const set = <K extends keyof typeof v>(k: K, value: (typeof v)[K]) => {
-    const next = { ...v, [k]: value };
-    setV(next);
-    if (promo && ["startDate", "endDate", "extras", "withDriver"].includes(k)) applyPromo(promo.code, next);
-  };
+  const set = <K extends keyof typeof v>(k: K, value: (typeof v)[K]) => setV((s) => ({ ...s, [k]: value }));
   const autoApplied = useRef(false);
   useEffect(() => {
     if (autoApplied.current || !suggestedPromo) return;
     autoApplied.current = true;
     setPromoInput(suggestedPromo);
     applyPromo(suggestedPromo);
-  }, [suggestedPromo]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [suggestedPromo]);
   const conflict = useMemo(() => booked.some((b) => b.start < v.endDate && b.end > v.startDate), [booked, v.startDate, v.endDate]);
 
   /** Lien de retour après une connexion sociale : les choix de la page sont conservés. */
@@ -150,7 +187,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, driver
           ? { driverFirstName: p.firstName, driverLastName: p.lastName, driverPhone: p.phone }
           : {};
       const res = await createReservation(
-        { ...v, ...driver, carId: car.id, promoCode: promo?.code },
+        { ...v, ...driver, carId: car.id, promoCode: promo?.code ?? undefined, protectionCode: protection || null, youngDriver },
         await getRecaptchaToken("booking"),
         guest,
         !guest && p ? p : undefined,
@@ -318,6 +355,37 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, driver
           </fieldset>
         )}
 
+        {/* Offres de protection et franchise */}
+        {pricing.offers.length > 0 && (
+          <fieldset className={section}>
+            <legend className="text-lg font-bold text-ink">{t("protectionTitle")}</legend>
+            <p className="mt-1 text-sm text-ink-3">{t("protectionHint")}</p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {pricing.offers.map((o) => {
+                const checked = protection === o.code;
+                return (
+                  <label key={o.code} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition-colors ${checked ? "border-majorelle bg-majorelle-soft" : "border-mist hover:border-mist-2"}`}>
+                    <input type="radio" name="protection" className="mt-1 size-4 accent-[var(--majorelle)]" checked={checked} onChange={() => setProtection(o.code)} />
+                    <span className="flex-1 text-sm">
+                      <span className="font-semibold text-ink">{o.name}</span>
+                      <span className="block text-xs text-ink-3">{t("offerFranchise", { amount: formatMoney(o.franchise, locale) })}</span>
+                      <span className="block text-xs text-ink-3">{t("offerDeposit", { amount: formatMoney(o.deposit, locale) })}</span>
+                      <span className="block text-xs text-ink-3">{t("offerMinAge", { age: o.minAge })}</span>
+                    </span>
+                    <span className="text-end text-sm font-semibold text-ink tabular">
+                      {o.perDay ? formatMoney(o.perDay, locale) : t("included")}
+                      {o.perDay > 0 && <span className="block text-[11px] font-normal text-ink-3">{tc("perDay")}</span>}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            <div className="mt-4">
+              <Checkbox checked={youngDriver} onChange={(e) => setYoungDriver(e.target.checked)} label={t("youngDriver", { years: pricing.youngYears, fee: formatMoney(pricing.youngFee, locale), deposit: formatMoney(pricing.youngMinDeposit, locale) })} />
+            </div>
+          </fieldset>
+        )}
+
         {/* Client connecté : informations à compléter */}
         {p && (
           <fieldset id="profile" className={cn(section, "scroll-mt-24")}>
@@ -356,28 +424,41 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, driver
                 <dd className="font-semibold"><span className="me-1.5 font-normal text-ink-3 line-through">{formatMoney(car.dailyPrice, locale)}</span>{formatMoney(dayPrice, locale)} {tc("perDay")}</dd>
               </div>
             )}
+            {tierPct > 0 && (
+              <div className="flex justify-between text-palm">
+                <dt>{t("tierDiscount", { percent: tierPct })}</dt>
+                <dd className="font-semibold">{formatMoney(dayPrice, locale)} {tc("perDay")}</dd>
+              </div>
+            )}
             <div className="flex justify-between"><dt className="text-ink-2">{t("rental")} ({tc("days", { count: days })})</dt><dd className="font-semibold text-ink">{formatMoney(rental, locale)}</dd></div>
+            {offer && protectionTotal > 0 && <div className="flex justify-between"><dt className="text-ink-2">{offer.name}</dt><dd className="font-semibold text-ink">{formatMoney(protectionTotal, locale)}</dd></div>}
+            {youngFee > 0 && <div className="flex justify-between"><dt className="text-ink-2">{t("youngDriverFee")}</dt><dd className="font-semibold text-ink">{formatMoney(youngFee, locale)}</dd></div>}
+            {ret && <div className="flex justify-between"><dt className="text-ink-2">{t("returnFee", { city: returnCity, km: ret.km })}</dt><dd className="font-semibold text-ink">{formatMoney(ret.fee, locale)}</dd></div>}
             {chosen.map((x) => (
               <div key={x.id} className="flex justify-between"><dt className="text-ink-2">{x.name}</dt><dd className="font-semibold text-ink">{formatMoney(extraCost(x, days), locale)}</dd></div>
             ))}
-            {promo && <div className="flex justify-between text-palm"><dt>{t("discount")} <span dir="ltr">({promo.code})</span></dt><dd className="font-semibold">−{formatMoney(discount, locale)}</dd></div>}
+            {promo && discount > 0 && <div className="flex justify-between text-palm"><dt>{t("discount")} {promo.code ? <span dir="ltr">({promo.code})</span> : <span>({promo.label})</span>}</dt><dd className="font-semibold">−{formatMoney(discount, locale)}</dd></div>}
             <div className="flex items-baseline justify-between border-t border-mist pt-3">
               <dt className="font-bold text-ink">{t("totalSum")}</dt>
               <dd className="text-2xl font-extrabold text-ink" style={{ fontStretch: "112%" }}>{formatMoney(total, locale)}</dd>
             </div>
             <div className="flex justify-between rounded-xl bg-chalk px-3 py-2.5">
               <dt className="flex items-center gap-1.5 font-semibold text-ink-2"><ShieldCheck className="size-4" />{t("depositLabel")}</dt>
-              <dd className="font-bold text-ink">{formatMoney(car.deposit, locale)}</dd>
+              <dd className="font-bold text-ink">{formatMoney(deposit, locale)}</dd>
+            </div>
+            <div className="flex justify-between rounded-xl bg-chalk px-3 py-2.5">
+              <dt className="font-semibold text-ink-2">{t("franchiseLabel")}</dt>
+              <dd className="font-bold text-ink">{formatMoney(franchise, locale)}</dd>
             </div>
           </dl>
           <p className="mt-2 text-xs text-ink-3">{t("depositHint")}</p>
 
           <div className="mt-4">
-            {promo ? (
+            {promo?.code ? (
               <p className="flex items-center gap-2 rounded-xl bg-palm-soft px-3 py-2 text-sm font-medium text-palm">
                 <TicketPercent className="size-4 shrink-0" />
                 <span className="flex-1" dir="ltr">{promo.label}</span>
-                <button type="button" onClick={() => { setPromo(null); setPromoInput(""); }} aria-label={t("promoRemove")} className="rounded p-0.5 hover:bg-palm/10"><X className="size-4" /></button>
+                <button type="button" onClick={() => { setTypedCode(""); setPromoInput(""); }} aria-label={t("promoRemove")} className="rounded p-0.5 hover:bg-palm/10"><X className="size-4" /></button>
               </p>
             ) : (
               <div>

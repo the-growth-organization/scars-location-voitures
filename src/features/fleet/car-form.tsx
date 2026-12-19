@@ -38,6 +38,8 @@ export type CarFormValues = {
   mileage: number | "";
   dailyPrice: number | "";
   deposit: number | "";
+  franchise: number | "";
+  pricingGroup: string;
   airConditioning: boolean;
   purchaseCity: string;
   purchaseDate: string;
@@ -64,7 +66,9 @@ const DEFAULTS: CarFormValues = {
   vin: "",
   mileage: 0,
   dailyPrice: "",
-  deposit: 5000,
+  deposit: "",
+  franchise: "",
+  pricingGroup: "",
   airConditioning: true,
   purchaseCity: "",
   purchaseDate: "",
@@ -132,6 +136,7 @@ export function CarForm({
   const tc = useTranslations("Common");
   const td = useTranslations("Documents");
   const e = useTranslations("Enums");
+  const tp = useTranslations("Pricing");
   const router = useRouter();
   const [v, setV] = useState<CarFormValues>({ ...DEFAULTS, ...initial });
   const [images, setImages] = useState<Img[]>(initialImages);
@@ -341,7 +346,16 @@ export function CarForm({
       <div className={tab === "pricing" ? undefined : "hidden"}>
       <Section title={t("pricing")}>
         <Field label={t("dailyPrice")} required error={err("dailyPrice")}>{(p) => <Input {...p} type="number" min={1} step={10} value={v.dailyPrice} onChange={num("dailyPrice")} />}</Field>
-        <Field label={t("deposit")} required error={err("deposit")}>{(p) => <Input {...p} type="number" min={0} step={500} value={v.deposit} onChange={num("deposit")} />}</Field>
+        <Field label={t("deposit")} optionalLabel={tc("optional")} hint={t("coverAutoHint")} error={err("deposit")}>{(p) => <Input {...p} type="number" min={0} step={500} value={v.deposit} onChange={num("deposit")} />}</Field>
+        <Field label={t("franchise")} optionalLabel={tc("optional")} hint={t("coverAutoHint")} error={err("franchise")}>{(p) => <Input {...p} type="number" min={0} step={500} value={v.franchise} onChange={num("franchise")} />}</Field>
+        <Field label={t("pricingGroup")} hint={t("pricingGroupHint")}>
+          {(p) => (
+            <Select {...p} value={v.pricingGroup} onChange={(x) => set("pricingGroup", x.target.value)}>
+              <option value="">{t("pricingGroupAuto")}</option>
+              {(["city", "suv", "mpv", "luxury", "sedan"] as const).map((g) => <option key={g} value={g}>{tp(`group.${g}`)}</option>)}
+            </Select>
+          )}
+        </Field>
       </Section>
 
       </div>

@@ -211,6 +211,13 @@
       "when": 1794416518942,
       "tag": "0029_paper_signature",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797687128948,
+      "tag": "0030_findcar_pricing_promotions",
+      "breakpoints": true
     }
   ]
 }

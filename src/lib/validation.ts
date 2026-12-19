@@ -65,7 +65,10 @@ export const carSchema = z.object({
     .optional(),
   mileage: z.coerce.number().int().min(0, "number"),
   dailyPrice: z.coerce.number().positive("number"),
-  deposit: z.coerce.number().min(0, "number"),
+  /** Caution et franchise facultatives : vides, elles sont calculées à partir du prix par jour */
+  deposit: z.preprocess((v) => (v === "" || v === null || v === undefined ? null : v), z.coerce.number().min(0, "number").nullable()).default(null),
+  franchise: z.preprocess((v) => (v === "" || v === null || v === undefined ? null : v), z.coerce.number().min(0, "number").nullable()).default(null),
+  pricingGroup: z.preprocess((v) => (v === "" ? null : v), z.enum(["city", "suv", "mpv", "luxury", "sedan"]).nullable()).default(null),
   airConditioning: z.boolean(),
   purchaseCity: required(120),
   purchaseDate: isoDate.refine((d) => d <= new Date().toISOString().slice(0, 10), "futureDate"),
@@ -105,6 +108,9 @@ export const reservationSchema = z
     /** Lieu de départ / de restitution choisi parmi les villes du Maroc (vide = l'agence) */
     pickupPlace: z.preprocess(emptyToNullR, z.string().trim().max(120).nullable()).default(null),
     returnPlace: z.preprocess(emptyToNullR, z.string().trim().max(120).nullable()).default(null),
+    /** Offre de protection choisie (vide = offre de base) et jeune conducteur (moins de 2 ans de permis) */
+    protectionCode: z.preprocess(emptyToNullR, z.string().trim().max(32).nullable()).default(null),
+    youngDriver: z.boolean().default(false),
     /** Conditions de location acceptées (obligatoire) */
     acceptTerms: z.literal(true, { error: "acceptTerms" }),
   })

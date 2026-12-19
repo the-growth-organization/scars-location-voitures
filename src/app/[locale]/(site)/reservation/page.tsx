@@ -9,6 +9,8 @@ import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import { rentalDays, todayISO } from "@/lib/utils";
 import { listPublicCars } from "@/server/queries/cars";
 import { publicSite, waLink } from "@/server/public-site";
+import { getPricingTiers } from "@/server/app-settings";
+import { pricingGroupOf, tierPercent, tieredDailyPrice } from "@/lib/rental-pricing";
 import { AvailableCars } from "./available-cars";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/reservation">) {
@@ -41,6 +43,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
   const city = q && !agency ? q.city : undefined;
   const cars = q && (agency || city) ? await listPublicCars({ agencyId: agency?.id, start: q.start, end: q.end, limit: 300 }) : null;
   const days = q ? rentalDays(q.start, q.end) : 0;
+  const tiers = await getPricingTiers();
   const query = q
     ? new URLSearchParams(Object.entries({ agency: agency ? String(agency.id) : undefined, place: city, start: q.start, end: q.end, startTime: q.startTime, endTime: q.endTime }).filter(([, v]) => v) as [string, string][]).toString()
     : "";
@@ -82,7 +85,8 @@ export default async function ReservationPage({ params, searchParams }: PageProp
             place={agency ? `${agency.city} · ${agency.name}` : `${city} · ${t("delivery")}`}
             cars={cars.map((c) => {
               const promo = activePromoPercent(c, q.start);
-              const perDay = promoPrice(c.dailyPrice, promo);
+              // Prix par jour : promotion de la voiture, puis palier dégressif atteint (même calcul qu'à la réservation).
+              const perDay = tieredDailyPrice(promoPrice(c.dailyPrice, promo), tierPercent(tiers, pricingGroupOf(c), days));
               return {
                 id: c.id,
                 name: `${c.brand} ${c.model}`,

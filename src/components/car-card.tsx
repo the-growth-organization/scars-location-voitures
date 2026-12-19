@@ -6,10 +6,14 @@ import { CarArt } from "@/components/car-art";
 import { formatDate, formatMoney, todayISO } from "@/lib/utils";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import type { PublicCar } from "@/server/queries/cars";
+import { maxTierPercent, pricingGroupOf, tieredDailyPrice } from "@/lib/rental-pricing";
+import { getPricingTiers } from "@/server/app-settings";
 
 export async function CarCard({ car, locale, query }: { car: PublicCar; locale: string; query?: string }) {
   const t = await getTranslations("Cars");
   const e = await getTranslations("Enums");
+  const tp = await getTranslations("Pricing");
+  const bestTier = maxTierPercent(await getPricingTiers(), pricingGroupOf(car));
   const c = await getTranslations("Common");
   const href = `/cars/${car.id}${query ? `?${query}` : ""}`;
   const promo = activePromoPercent(car, todayISO());
@@ -53,6 +57,9 @@ export async function CarCard({ car, locale, query }: { car: PublicCar; locale: 
             {promo && <span className="me-1.5 text-sm text-ink-3 line-through">{formatMoney(car.dailyPrice, locale)}</span>}
             <span className={`text-2xl font-extrabold ${promo ? "text-saffron-ink" : "text-ink"}`} style={{ fontStretch: "112%" }}>{formatMoney(promoPrice(car.dailyPrice, promo), locale)}</span>
             <span className="ms-1 text-sm text-ink-3">{c("perDay")}</span>
+            {bestTier > 0 && (
+              <span className="block text-xs text-palm">{tp("fromPrice", { price: formatMoney(tieredDailyPrice(promoPrice(car.dailyPrice, promo), bestTier), locale) })}</span>
+            )}
           </p>
           <span className="rounded-full bg-saffron px-3 py-1.5 text-xs font-bold text-[#141a2e] transition-transform group-hover:scale-105">{t("book")}</span>
         </div>

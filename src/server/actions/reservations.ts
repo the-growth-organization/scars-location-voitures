@@ -6,12 +6,12 @@ import { revalidatePath } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db";
-import { agencies, auditLogs, cars, clientProfiles, clientPromotions, extras, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus, carInspections } from "@/db/schema";
+import { agencies, auditLogs, cars, clientProfiles, clientPromotions, reservationExtensions, reservationExtras, reservations, users, type ReservationStatus, carInspections } from "@/db/schema";
 import { bookingProfileSchema, guestClientSchema, reservationSchema } from "@/lib/validation";
 import { auth, signIn } from "@/auth";
 import { mintBookingToken } from "@/server/booking-token";
 import { getBookingSettings } from "@/server/app-settings";
-import { extraName, extrasCost } from "@/lib/pricing";
+import { extraName } from "@/lib/pricing";
 import { getSiteSettings } from "@/server/site-settings";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 import { issuePasswordToken } from "@/server/tokens";
@@ -24,8 +24,8 @@ import { phoneNotifySafe } from "@/server/phone-notify";
 import { startTracking } from "@/server/message-tracking";
 import { notifyClientInvite, notifyClientRegistered, notifyExtensionDecision, notifyExtensionRequest, notifyReservationCreated } from "@/server/notifications";
 import { isLocale } from "@/i18n/config";
-import { computeDiscount, findApplicablePromotion, promotionLabel } from "@/server/promotions";
-import { activePromoPercent, promoPrice } from "@/lib/car-promo";
+import { promotionLabel } from "@/server/promotions";
+import { serverQuote } from "@/server/rental-quote";
 
 function fieldErrors(issues: z.core.$ZodIssue[]) {
   const out: Record<string, string> = {};
@@ -134,22 +134,31 @@ async function persistReservation(
   staffOnlyAllowed = false,
   createdBy: string | null = null,
 ) {
-    // Le prix est toujours recalculé côté serveur à partir des tarifs en base.
-    const days = rentalDays(r.startDate, r.endDate);
-    // Promotion de la voiture (en %) en cours au premier jour de la location.
-    const carPromo = activePromoPercent(car, r.startDate);
-    const dailyPrice = promoPrice(car.dailyPrice, carPromo);
-    const chosen = r.extras.length
-      ? await db.select().from(extras).where(and(inArray(extras.id, r.extras), eq(extras.isActive, true), staffOnlyAllowed ? undefined : eq(extras.staffOnly, false)))
-      : [];
-    const extrasTotal = extrasCost(chosen.map((x) => ({ price: x.pricePerDay, pricing: x.pricing })), days);
-    const bookingCfg = await getBookingSettings();
-    const driverTotal = r.withDriver ? bookingCfg.driverPricePerDay * days : 0;
-    const subtotal = dailyPrice * days + extrasTotal + driverTotal;
-    const promo = r.promoCode ? await findApplicablePromotion(r.promoCode, r.startDate, days, clientId) : null;
-    if (r.promoCode && !promo) return { ok: false as const, error: "promo_invalid", fieldErrors: { promoCode: "promo_invalid" } };
-    const discount = promo ? computeDiscount(promo, subtotal) : 0;
-    const total = subtotal - discount;
+    // Le prix est toujours recalculé côté serveur à partir des tarifs et réglages en base (jamais celui du navigateur).
+    const [pickupAgency, returnAgency] = await Promise.all([
+      db.select({ city: agencies.city }).from(agencies).where(eq(agencies.id, r.pickupAgencyId)).limit(1).then((x) => x[0]),
+      db.select({ city: agencies.city }).from(agencies).where(eq(agencies.id, r.returnAgencyId)).limit(1).then((x) => x[0]),
+    ]);
+    const pickupCity = r.pickupPlace || pickupAgency?.city || null;
+    const returnCity = r.returnPlace || returnAgency?.city || null;
+    const q = await serverQuote(car, {
+      startDate: r.startDate,
+      endDate: r.endDate,
+      extras: r.extras,
+      withDriver: r.withDriver,
+      staffOnlyAllowed,
+      protectionCode: r.protectionCode,
+      youngDriver: r.youngDriver,
+      pickupCity,
+      returnCity,
+      promoCode: r.promoCode,
+      clientId,
+      locale,
+    });
+    if (q.promoInvalid) return { ok: false as const, error: "promo_invalid", fieldErrors: { promoCode: "promo_invalid" } as Record<string, string> };
+    if (r.protectionCode && !q.offer) return { ok: false as const, error: "validation", fieldErrors: { protectionCode: "required" } as Record<string, string> };
+    const { days, carPromo, dailyPrice, extrasTotal, driverTotal, discount, total, promo, bookingCfg } = q;
+    const chosen = q.chosenExtras;
 
     const createdRow = await db.transaction(async (tx) => {
       const [{ seq }] = (
@@ -173,7 +182,16 @@ async function persistReservation(
           promotionId: promo?.id ?? null,
           discountAmount: discount,
           totalPrice: total,
-          deposit: car.deposit,
+          deposit: q.deposit,
+          franchise: q.franchise,
+          tierPercent: q.tierPct,
+          protectionCode: q.offer?.code ?? null,
+          protectionName: q.offer?.name ?? null,
+          protectionTotal: q.protectionTotal,
+          youngDriverFee: q.youngFee,
+          returnCity: q.returnFee ? returnCity : null,
+          returnDistanceKm: q.returnFee?.km ?? null,
+          returnFee: q.returnFee?.fee ?? 0,
           driverFirstName: r.driverFirstName,
           driverLastName: r.driverLastName,
           driverPhone: r.driverPhone,
@@ -449,26 +467,47 @@ export async function saveInternalNote(id: string, note: string): Promise<Action
   }
 }
 
-/** Vérifie un code promo pour l'aperçu du prix (le montant final est toujours recalculé à la réservation). */
-export async function checkPromoCode(input: { code: string; carId: string; startDate: string; endDate: string; extras: number[]; withDriver?: boolean }) {
+/**
+ * Aperçu du prix calculé par le serveur (code promo ou promotion automatique, frais de retour) ; le montant final
+ * est toujours recalculé à la réservation.
+ */
+export async function previewQuote(input: {
+  code?: string;
+  carId: string;
+  startDate: string;
+  endDate: string;
+  extras: number[];
+  withDriver?: boolean;
+  protectionCode?: string | null;
+  youngDriver?: boolean;
+  pickupCity?: string | null;
+  returnCity?: string | null;
+}) {
   const days = rentalDays(input.startDate, input.endDate);
-  if (!input.code.trim() || days < 1) return { ok: false as const };
-  const [car] = await db
-    .select({ dailyPrice: cars.dailyPrice, promoPercent: cars.promoPercent, promoStartsOn: cars.promoStartsOn, promoEndsOn: cars.promoEndsOn })
-    .from(cars)
-    .where(and(eq(cars.id, input.carId), eq(cars.status, "active")))
-    .limit(1);
+  if (days < 1 || !/^[0-9a-f-]{36}$/i.test(input.carId)) return { ok: false as const };
+  const [car] = await db.select().from(cars).where(and(eq(cars.id, input.carId), eq(cars.status, "active"))).limit(1);
   if (!car) return { ok: false as const };
   // Aperçu : un code réservé est vérifié pour le client connecté ; avant identification, il l'est à la réservation.
   const session = await auth();
   const clientId = session?.user?.role === "client" ? session.user.id : null;
-  const promo = await findApplicablePromotion(input.code, input.startDate, days, clientId, { trustRestricted: !clientId });
-  if (!promo) return { ok: false as const };
-  const ids = input.extras.filter((n) => Number.isInteger(n)).slice(0, 10);
-  const chosen = ids.length ? await db.select().from(extras).where(and(inArray(extras.id, ids), eq(extras.isActive, true), eq(extras.staffOnly, false))) : [];
-  const driver = input.withDriver ? (await getBookingSettings()).driverPricePerDay * days : 0;
-  const subtotal = promoPrice(car.dailyPrice, activePromoPercent(car, input.startDate)) * days + extrasCost(chosen.map((x) => ({ price: x.pricePerDay, pricing: x.pricing })), days) + driver;
-  return { ok: true as const, code: promo.code, label: promotionLabel(promo), discount: computeDiscount(promo, subtotal) };
+  const q = await serverQuote(car, { ...input, extras: input.extras ?? [], promoCode: input.code, clientId, trustRestricted: !clientId, locale: await getLocale() });
+  return {
+    ok: true as const,
+    promoInvalid: q.promoInvalid,
+    promo: q.promo ? { code: q.promo.target === "code" ? q.promo.code : null, label: promotionLabel({ ...q.promo, code: q.promo.target === "code" ? q.promo.code : q.promo.label }), auto: q.promo.target !== "code" } : null,
+    discount: q.discount,
+    total: q.total,
+    returnFee: q.returnFee,
+    deposit: q.deposit,
+    franchise: q.franchise,
+  };
+}
+
+/** Vérifie un code promo pour l'aperçu du prix (compatibilité : voir previewQuote). */
+export async function checkPromoCode(input: { code: string; carId: string; startDate: string; endDate: string; extras: number[]; withDriver?: boolean }) {
+  const r = await previewQuote(input);
+  if (!r.ok || r.promoInvalid || !r.promo?.code) return { ok: false as const };
+  return { ok: true as const, code: r.promo.code, label: r.promo.label, discount: r.discount };
 }
 
 /**

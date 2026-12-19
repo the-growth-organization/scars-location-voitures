@@ -9,7 +9,9 @@ import { CarArt } from "@/components/car-art";
 import { RichText } from "@/components/rich-text";
 import { getBookedRanges, getPublicCar, listAgencies } from "@/server/queries/cars";
 import { assignedPromotions } from "@/server/promotions";
-import { getBookingSettings } from "@/server/app-settings";
+import { getBookingSettings, getPricingConfig } from "@/server/app-settings";
+import { cityRows } from "@/server/cities";
+import { carCover, offerCover, offerName, offerPerDay, pricingGroupOf, TIER_DAYS } from "@/lib/rental-pricing";
 import { getSiteSettings, pageText } from "@/server/site-settings";
 import { defaultPageText } from "@/lib/site-page-defaults";
 import { BookingForm } from "./booking-form";
@@ -51,7 +53,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
   }
 
   const client = session?.user?.role === "client" ? session.user : null;
-  const [agencyRows, extraRows, booked, profile, promos, booking, site] = await Promise.all([
+  const [agencyRows, extraRows, booked, profile, promos, booking, site, pricing, cityList] = await Promise.all([
     listAgencies(),
     db.select().from(extras).where(and(eq(extras.isActive, true), eq(extras.staffOnly, false))).orderBy(asc(extras.sortOrder), asc(extras.id)),
     getBookedRanges(car.id),
@@ -77,7 +79,11 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
     client ? assignedPromotions(client.id) : [],
     getBookingSettings(),
     getSiteSettings(),
+    getPricingConfig(),
+    cityRows(),
   ]);
+  const cover = carCover(car, pricing.protection);
+  const group = pricingGroupOf(car);
   const [first, ...rest] = (profile?.name ?? client?.name ?? "").split(" ");
   // Code reçu par email (campagne) : appliqué automatiquement.
   const cookieCode = (await cookies()).get(PROMO_COOKIE)?.value;
@@ -111,11 +117,23 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
           promoPercent: car.promoPercent,
           promoStartsOn: car.promoStartsOn,
           promoEndsOn: car.promoEndsOn,
-          deposit: car.deposit,
+          deposit: cover.deposit,
+          franchise: cover.franchise,
           images: car.images.map((i) => i.url),
           description: car.description,
         }}
-        agencies={agencyRows.map((a) => ({ id: a.id, label: `${a.city} · ${a.name}`, address: a.address }))}
+        agencies={agencyRows.map((a) => ({ id: a.id, label: `${a.city} · ${a.name}`, address: a.address, city: a.city }))}
+        pricing={{
+          tiers: pricing.tiers.enabled ? TIER_DAYS.map((d, i) => ({ days: d, percent: pricing.tiers.groups[group][i] ?? 0 })) : [],
+          offers: pricing.protection.offers
+            .filter((o) => o.active)
+            .map((o) => ({ code: o.code, name: offerName(o, locale), perDay: offerPerDay(o, car.dailyPrice), minAge: o.minAge, ...offerCover(o, cover) })),
+          youngFee: pricing.protection.youngFee,
+          youngMinDeposit: pricing.protection.youngMinDeposit,
+          youngYears: pricing.protection.youngYears,
+          returnFee: pricing.returnFee,
+          cityGeo: Object.fromEntries(cityList.filter((c) => c.lat != null && c.lng != null).map((c) => [c.name, { lat: c.lat!, lng: c.lng! }])),
+        }}
         extras={extraRows.map((x) => ({ id: x.id, name: extraName(x, tx, locale), price: x.pricePerDay, pricing: x.pricing }))}
         driverPricePerDay={booking.driverPricePerDay}
         idsRequired={booking.idsAtBooking}

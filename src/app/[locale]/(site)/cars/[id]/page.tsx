@@ -10,6 +10,8 @@ import { CarArt } from "@/components/car-art";
 import { getBookedRanges, getPublicCar } from "@/server/queries/cars";
 import { formatDate, formatMoney, todayISO } from "@/lib/utils";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
+import { carCover, maxTierPercent, offerCover, offerName, offerPerDay, pricingGroupOf, tieredDailyPrice } from "@/lib/rental-pricing";
+import { getPricingConfig } from "@/server/app-settings";
 
 /** Partage d'une voiture : sa photo, marque et modèle, et « disponible, nous sommes à votre disposition ». */
 export async function generateMetadata({ params }: PageProps<"/[locale]/cars/[id]">): Promise<Metadata> {
@@ -44,7 +46,10 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
   const sp = await searchParams;
   const car = await getPublicCar(id, locale);
   if (!car) notFound();
-  const [t, e, c, booked] = await Promise.all([getTranslations("Cars"), getTranslations("Enums"), getTranslations("Common"), getBookedRanges(car.id)]);
+  const [t, e, c, tp, booked, pricing] = await Promise.all([getTranslations("Cars"), getTranslations("Enums"), getTranslations("Common"), getTranslations("Pricing"), getBookedRanges(car.id), getPricingConfig()]);
+  const cover = carCover(car, pricing.protection);
+  const offers = pricing.protection.offers.filter((o) => o.active);
+  const bestTier = maxTierPercent(pricing.tiers, pricingGroupOf(car));
 
   const start = typeof sp.start === "string" ? sp.start : undefined;
   const end = typeof sp.end === "string" ? sp.end : undefined;
@@ -141,10 +146,36 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
               -{promo} %{car.promoEndsOn ? ` · ${t("promoUntil", { date: formatDate(car.promoEndsOn, locale) })}` : ""}
             </p>
           )}
+          {bestTier > 0 && (
+            <p className="mt-2 text-sm text-ink-2">
+              {tp("fromPrice", { price: formatMoney(tieredDailyPrice(promoPrice(car.dailyPrice, promo), bestTier), locale) })}
+            </p>
+          )}
           <dl className="mt-5 space-y-2 border-t border-mist pt-5 text-sm">
             <div className="flex justify-between"><dt className="text-ink-3">{t("year")}</dt><dd className="font-semibold text-ink">{car.year}</dd></div>
-            <div className="flex justify-between"><dt className="text-ink-3">{t("deposit")}</dt><dd className="font-semibold text-ink">{formatMoney(car.deposit, locale)}</dd></div>
+            <div className="flex justify-between"><dt className="text-ink-3">{t("deposit")}</dt><dd className="font-semibold text-ink">{formatMoney(cover.deposit, locale)}</dd></div>
+            <div className="flex justify-between"><dt className="text-ink-3">{tp("franchise")}</dt><dd className="font-semibold text-ink">{formatMoney(cover.franchise, locale)}</dd></div>
           </dl>
+          {offers.length > 1 && (
+            <div className="mt-5 border-t border-mist pt-5">
+              <p className="text-sm font-bold text-ink">{tp("offersTitle")}</p>
+              <ul className="mt-2 space-y-1.5 text-xs">
+                {offers.map((o) => {
+                  const oc = offerCover(o, cover);
+                  const perDay = offerPerDay(o, car.dailyPrice);
+                  return (
+                    <li key={o.code} className="flex items-start justify-between gap-3 rounded-lg bg-chalk px-3 py-2">
+                      <span>
+                        <span className="font-semibold text-ink">{offerName(o, locale)}</span>
+                        <span className="block text-ink-3">{tp("offerCover", { franchise: formatMoney(oc.franchise, locale), deposit: formatMoney(oc.deposit, locale) })}</span>
+                      </span>
+                      <span className="shrink-0 font-semibold text-ink tabular">{perDay ? `+${formatMoney(perDay, locale)} ${c("perDay")}` : tp("included")}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           {hasDates && (
             <p className={`mt-5 flex items-start gap-2 rounded-xl px-3.5 py-3 text-sm font-medium ${conflict ? "bg-danger-soft text-danger" : "bg-palm-soft text-palm"}`}>
               {conflict ? <CalendarX2 className="mt-0.5 size-4 shrink-0" /> : <CalendarCheck2 className="mt-0.5 size-4 shrink-0" />}

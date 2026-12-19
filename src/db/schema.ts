@@ -75,6 +75,8 @@ export const reservationStatusEnum = pgEnum("reservation_status", [
 ]);
 export const tokenPurposeEnum = pgEnum("token_purpose", ["invite", "reset"]);
 export const promotionKindEnum = pgEnum("promotion_kind", ["percent", "amount"]);
+/** Cible d'une promotion : code saisi par le client, tous, une voiture, un groupe de clients, un client */
+export const promotionTargetEnum = pgEnum("promotion_target", ["code", "all", "car", "group", "client"]);
 export const dealTypeEnum = pgEnum("deal_type", ["prospect", "question", "negotiation", "rental", "cancellation", "promotion"]);
 export const appointmentKindEnum = pgEnum("appointment_kind", ["meeting", "call", "delivery", "test_drive", "other"]);
 export const appointmentStatusEnum = pgEnum("appointment_status", ["planned", "done", "cancelled", "no_show"]);
@@ -335,7 +337,11 @@ export const cars = pgTable(
     vin: varchar("vin", { length: 17 }).unique(),
     mileage: integer("mileage").notNull().default(0),
     dailyPrice: numeric("daily_price", { precision: 10, scale: 2, mode: "number" }).notNull(),
-    deposit: numeric("deposit", { precision: 10, scale: 2, mode: "number" }).notNull().default(0),
+    /** Caution et franchise facultatives : vides, elles sont calculées à partir du prix par jour (Administration → Prix) */
+    deposit: numeric("deposit", { precision: 10, scale: 2, mode: "number" }),
+    franchise: numeric("franchise", { precision: 10, scale: 2, mode: "number" }),
+    /** Groupe de prix dégressifs (citadine, SUV, monospace, luxe, berline) ; vide = selon la carrosserie */
+    pricingGroup: varchar("pricing_group", { length: 16 }),
     airConditioning: boolean("air_conditioning").notNull().default(true),
     /** Promotion de la voiture : remise en % sur le prix par jour, éventuellement limitée à une période */
     promoPercent: smallint("promo_percent"),
@@ -441,10 +447,19 @@ export const promotions = pgTable(
     isActive: boolean("is_active").notNull().default(true),
     /** Réservée aux clients à qui le code a été attribué (campagne d'email marketing) */
     restricted: boolean("restricted").notNull().default(false),
+    /** Hors « code », la promotion s'applique d'elle-même à sa cible */
+    target: promotionTargetEnum("target").notNull().default("code"),
+    carId: uuid("car_id"),
+    groupId: integer("group_id"),
+    clientId: uuid("client_id"),
+    /** Cible « all » : affichée en coupon sur l'accueil */
+    showOnHome: boolean("show_on_home").notNull().default(false),
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
     createdBy: uuid("created_by"),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (t) => [
+    index("promotions_target_idx").on(t.target),
     check("promotions_value_chk", sql`${t.value} > 0 AND (${t.kind} = 'amount' OR ${t.value} <= 100)`),
     check("promotions_dates_chk", sql`${t.startsOn} IS NULL OR ${t.endsOn} IS NULL OR ${t.endsOn} >= ${t.startsOn}`),
   ],
@@ -524,6 +539,19 @@ export const reservations = pgTable(
     /** Prolongation : date de fin d'origine (la première fois qu'on prolonge) */
     originalEndDate: date("original_end_date", { mode: "string" }),
     extendedAt: timestamp("extended_at", { withTimezone: true, mode: "date" }),
+    /** Remise du palier dégressif appliquée au prix par jour (en %) */
+    tierPercent: smallint("tier_percent").notNull().default(0),
+    /** Offre de protection choisie, son prix total et la franchise laissée au client */
+    protectionCode: varchar("protection_code", { length: 32 }),
+    protectionName: varchar("protection_name", { length: 80 }),
+    protectionTotal: numeric("protection_total", { precision: 10, scale: 2, mode: "number" }).notNull().default(0),
+    franchise: numeric("franchise", { precision: 10, scale: 2, mode: "number" }),
+    /** Frais jeune conducteur (moins de N ans de permis) */
+    youngDriverFee: numeric("young_driver_fee", { precision: 10, scale: 2, mode: "number" }).notNull().default(0),
+    /** Retour dans une autre ville : ville, distance retenue et frais */
+    returnCity: varchar("return_city", { length: 120 }),
+    returnDistanceKm: integer("return_distance_km"),
+    returnFee: numeric("return_fee", { precision: 10, scale: 2, mode: "number" }).notNull().default(0),
     ...timestamps,
   },
   (t) => [
@@ -1338,5 +1366,50 @@ export const userSignatures = pgTable("user_signatures", {
     .primaryKey()
     .references(() => users.id),
   publicId: varchar("public_id", { length: 300 }).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+});
+
+/* ─────────────────────────── Groupes de clients ─────────────────────────── */
+
+/** Groupe de clients (VIP, entreprises…), cible possible d'une promotion. */
+export const clientGroups = pgTable("client_groups", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  description: text("description"),
+  createdBy: uuid("created_by").references(() => users.id),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
+});
+
+export const clientGroupMembers = pgTable(
+  "client_group_members",
+  {
+    groupId: integer("group_id")
+      .notNull()
+      .references(() => clientGroups.id, { onDelete: "cascade" }),
+    clientId: uuid("client_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    addedAt: timestamp("added_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.groupId, t.clientId] }), index("client_group_members_client_idx").on(t.clientId)],
+);
+
+/* ─────────────────────────────── Villes ─────────────────────────────── */
+
+/**
+ * Réglages des villes (Administration → Villes) : « Nos villes » dans la liste du lieu de prise en charge (ordre),
+ * coordonnées corrigées (frais de retour), aéroport. Les autres villes du Maroc gardent leurs valeurs par défaut.
+ */
+export const cities = pgTable("cities", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 120 }).notNull().unique(),
+  slug: varchar("slug", { length: 120 }).notNull().unique(),
+  lat: numeric("lat", { precision: 9, scale: 6, mode: "number" }),
+  lng: numeric("lng", { precision: 9, scale: 6, mode: "number" }),
+  airportCode: varchar("airport_code", { length: 3 }),
+  /** Affichée dans « Nos villes » (ordre croissant) */
+  featured: boolean("featured").notNull().default(true),
+  sortOrder: smallint("sort_order").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
 });

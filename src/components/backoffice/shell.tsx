@@ -28,8 +28,20 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
       // Sous-menu : toutes les voitures, puis une entrée par agence (celles du périmètre pour un gestionnaire).
       children: [{ href: `${base}/fleet`, label: t("allCars"), exactQuery: true }, ...fleetAgencies.map((a) => ({ href: `${base}/fleet?agency=${a.id}`, label: `${a.city} · ${a.name}` }))],
     },
-    { href: `${base}/clients`, label: t("clients"), icon: "clients" },
+    base === "/admin"
+      ? {
+          href: `${base}/clients`,
+          label: t("clients"),
+          icon: "clients",
+          also: [`${base}/client-groups`],
+          children: [
+            { href: `${base}/clients`, label: t("allClients") },
+            { href: `${base}/client-groups`, label: t("clientGroups") },
+          ],
+        }
+      : { href: `${base}/clients`, label: t("clients"), icon: "clients" },
     { href: `${base}/reservations`, label: t("reservations"), icon: "reservations" },
+    ...(base === "/admin" ? [{ href: `${base}/promotions`, label: t("promotions"), icon: "promotions" as const }] : []),
     { href: `${base}/messages`, label: t("messages"), icon: "messages" },
     // Emails : communication (emails libres et promotions), journal des envois et modèles (administrateur).
     base === "/admin"
@@ -48,6 +60,7 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
     ...(base === "/admin" ? [{ href: `${base}/site`, label: t("site"), icon: "site" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/contract`, label: t("contract"), icon: "contract" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/extras`, label: t("extras"), icon: "extras" as const }] : []),
+    ...(base === "/admin" ? [{ href: `${base}/pricing`, label: t("pricing"), icon: "pricing" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/seo`, label: t("seo"), icon: "seo" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/security`, label: t("security"), icon: "security" as const }] : []),
     ...(base === "/admin" ? [{ href: `${base}/backup`, label: t("backup"), icon: "backup" as const }] : []),
