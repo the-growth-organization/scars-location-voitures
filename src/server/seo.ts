@@ -1,6 +1,7 @@
 import "server-only";
 import { citySlug } from "@/lib/morocco-geo";
 import { ourCities } from "@/server/cities";
+import { sitemapPosts } from "@/server/blog";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { agencies, cars } from "@/db/schema";
@@ -14,6 +15,7 @@ const PUBLIC_PAGES: { path: string; priority: number }[] = [
   { path: "/cars", priority: 0.9 },
   { path: "/reservation", priority: 0.8 },
   { path: "/agencies", priority: 0.7 },
+  { path: "/blog", priority: 0.6 },
   { path: "/about", priority: 0.5 },
   { path: "/contact", priority: 0.5 },
   { path: "/terms", priority: 0.2 },
@@ -43,10 +45,15 @@ export async function buildSitemapEntries() {
       lastModified: undefined as string | undefined,
     })),
   ];
-  return pages.flatMap((p) => {
+  // Articles du blog : seulement les langues dans lesquelles l'article est écrit.
+  const posts = (await sitemapPosts()).flatMap((b) => {
+    const languages = Object.fromEntries(b.locales.map((l) => [hreflang(l), `${SITE_URL}/${l}/blog/${b.slug}`]));
+    return b.locales.map((l) => ({ url: `${SITE_URL}/${l}/blog/${b.slug}`, lastModified: b.updatedAt.toISOString() as string | undefined, priority: 0.6, languages }));
+  });
+  return [...pages.flatMap((p) => {
     const languages = Object.fromEntries(routing.locales.map((l) => [hreflang(l), `${SITE_URL}/${l}${p.path}`]));
     return routing.locales.map((l) => ({ url: `${SITE_URL}/${l}${p.path}`, lastModified: p.lastModified, priority: p.priority, languages }));
-  });
+  }), ...posts];
 }
 
 /** Image de partage (WhatsApp, Facebook…) d'une photo Cloudinary : 1200×630, JPEG léger. */

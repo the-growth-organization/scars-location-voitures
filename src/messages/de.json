@@ -65,7 +65,8 @@
     "history": "Verlauf",
     "myDeals": "Meine Deals / Interessenten",
     "booking": "Buchung",
-    "messages": "Nachrichten"
+    "messages": "Nachrichten",
+    "blog": "Blog"
   },
   "Footer": {
     "tagline": "Abfahrbereite Autos in sechs marokkanischen Städten, zu einem Preis, der sich am Schalter nicht ändert.",
@@ -477,7 +478,8 @@
     "cities": "Städte",
     "payment": "Zahlung",
     "onlinePayment": "Online-Zahlung",
-    "paymentHistory": "Zahlungsverlauf"
+    "paymentHistory": "Zahlungsverlauf",
+    "blog": "Blog"
   },
   "Managers": {
     "title": "Disponenten",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "Die E-Mail wurde nicht gesendet (Versand nicht eingerichtet).",
     "sms_not_configured": "SMS / WhatsApp nicht eingerichtet (Twilio): siehe Versandprotokoll.",
     "sms_failed": "Versand fehlgeschlagen: siehe Versandprotokoll.",
-    "no_saved_signature": "Keine gespeicherte Unterschrift."
+    "no_saved_signature": "Keine gespeicherte Unterschrift.",
+    "invalid_format": "Ungültiges Format.",
+    "blog_slug_taken": "Diese Adresse wird bereits von einem anderen Artikel verwendet."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPal antwortet gerade nicht. Bitte versuchen Sie es gleich erneut.",
       "unknown": "Ein Fehler ist aufgetreten. Bitte erneut versuchen."
     }
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Tipps und Ratgeber für die Automiete in Marokko",
+    "subtitle": "Routen, Fahren, Flughäfen und gute Adressen, von unserem Team.",
+    "metaTitle": "Blog: Tipps zur Automiete in Marokko",
+    "metaDescription": "Praktische Ratgeber, Routen und Fahrtipps für Ihre Automiete in Marokko.",
+    "empty": "Die ersten Artikel erscheinen bald.",
+    "minutes": "{count} Min. Lesezeit",
+    "back": "Alle Artikel",
+    "notTranslated": "Dieser Artikel ist noch nicht in Ihre Sprache übersetzt: Hier ist die Originalfassung.",
+    "ctaTitle": "Bereit für die Straße?",
+    "ctaButton": "Auto buchen",
+    "adminTitle": "Blog",
+    "adminSubtitle": "Auf der Website veröffentlichte Artikel, eine Fassung pro Sprache.",
+    "new": "Neuer Artikel",
+    "emptyAdmin": "Keine Artikel",
+    "emptyAdminBody": "Schreiben Sie einen ersten Artikel: Er erscheint im Blog und in der Sitemap.",
+    "editSubtitle": "Artikel bearbeiten",
+    "languages": "Sprachen",
+    "languagesCount": "{count, plural, one {# Sprache} other {# Sprachen}}",
+    "postTitle": "Titel",
+    "excerpt": "Einleitung",
+    "excerptHint": "Zwei oder drei Sätze für die Liste und den Artikelanfang.",
+    "content": "Inhalt",
+    "seoTitle": "SEO",
+    "metaTitleHint": "Titel in Google ({count}/60 empfohlen). Leer: der Artikeltitel.",
+    "metaDescriptionHint": "Beschreibung in Google ({count}/155 empfohlen). Leer: die Einleitung.",
+    "coverAlt": "Alternativtext des Bildes",
+    "status": "Status",
+    "draft": "Entwurf",
+    "published": "Veröffentlicht",
+    "publishedAt": "Veröffentlichungsdatum",
+    "publishedAtHint": "Leer: jetzt. Ein zukünftiges Datum plant den Artikel.",
+    "slug": "Adresse (Slug)",
+    "slugHint": "Leer: aus dem französischen Titel. Für alle Sprachen gleich.",
+    "view": "Artikel ansehen",
+    "cover": "Titelbild",
+    "coverHint": "Empfohlen 1200 × 630: wird auch beim Teilen verwendet (WhatsApp, Facebook).",
+    "addCover": "Bild hinzufügen",
+    "changeCover": "Bild ändern",
+    "delete": "Artikel löschen",
+    "deleteConfirm": "Diesen Artikel in allen Sprachen löschen? Das kann nicht rückgängig gemacht werden.",
+    "translatedHint": "Sprachen verfasst. Andere Sprachen zeigen die französische Fassung."
   }
 }

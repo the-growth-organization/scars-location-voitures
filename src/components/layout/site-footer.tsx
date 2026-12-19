@@ -24,6 +24,7 @@ export async function SiteFooter() {
             <li><Link className="hover:text-white" href="/cars">{n("cars")}</Link></li>
             <li><Link className="hover:text-white" href="/reservation">{n("booking")}</Link></li>
             {multiAgency && <li><Link className="hover:text-white" href="/agencies">{n("agencies")}</Link></li>}
+            <li><Link className="hover:text-white" href="/blog">{n("blog")}</Link></li>
             <li><Link className="hover:text-white" href="/about">{n("about")}</Link></li>
           </ul>
         </nav>

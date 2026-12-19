@@ -224,3 +224,19 @@ body {
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+/* Article du blog */
+.blog-content { font-size: 1.075rem; line-height: 1.8; color: var(--ink-2); }
+.blog-content > * + * { margin-top: 1.1em; }
+.blog-content h2 { font-size: 1.55em; font-weight: 800; line-height: 1.3; color: var(--ink); margin-top: 1.8em; }
+.blog-content h3 { font-size: 1.22em; font-weight: 700; color: var(--ink); margin-top: 1.5em; }
+.blog-content ul { list-style: disc; padding-inline-start: 1.4em; }
+.blog-content ol { list-style: decimal; padding-inline-start: 1.4em; }
+.blog-content li + li { margin-top: .35em; }
+.blog-content a { color: var(--majorelle); text-decoration: underline; }
+.blog-content strong { font-weight: 700; color: var(--ink); }
+.blog-content blockquote { border-inline-start: 3px solid var(--majorelle); padding-inline-start: 1em; font-style: italic; }
+.blog-content img { border-radius: 1rem; max-width: 100%; height: auto; }
+.blog-content hr { border: 0; border-top: 1px solid var(--mist-2); margin: 2em 0; }
+.blog-content table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.blog-content th, .blog-content td { border: 1px solid var(--mist); padding: .5em .75em; text-align: start; }

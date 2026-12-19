@@ -1478,3 +1478,48 @@ export const payments = pgTable(
 export const paymentsRelations = relations(payments, ({ one }) => ({
   reservation: one(reservations, { fields: [payments.reservationId], references: [reservations.id] }),
 }));
+
+/* ─────────────────────────────── Blog ─────────────────────────────── */
+
+export const blogStatusEnum = pgEnum("blog_status", ["draft", "published"]);
+
+/** Article du blog : une adresse (slug) commune, un texte par langue (blog_post_translations). */
+export const blogPosts = pgTable(
+  "blog_posts",
+  {
+    id: serial("id").primaryKey(),
+    slug: varchar("slug", { length: 140 }).notNull().unique(),
+    status: blogStatusEnum("status").notNull().default("draft"),
+    coverUrl: text("cover_url").notNull().default(""),
+    publishedAt: timestamp("published_at", { withTimezone: true, mode: "date" }),
+    authorId: uuid("author_id").references(() => users.id, { onDelete: "set null" }),
+    ...timestamps,
+  },
+  (t) => [index("blog_posts_published_idx").on(t.status, t.publishedAt)],
+);
+
+export const blogPostTranslations = pgTable(
+  "blog_post_translations",
+  {
+    postId: integer("post_id")
+      .notNull()
+      .references(() => blogPosts.id, { onDelete: "cascade" }),
+    locale: localeEnum("locale").notNull(),
+    title: varchar("title", { length: 200 }).notNull(),
+    excerpt: text("excerpt").notNull().default(""),
+    /** HTML nettoyé (sanitize-html) avant l'enregistrement */
+    html: text("html").notNull().default(""),
+    metaTitle: varchar("meta_title", { length: 200 }).notNull().default(""),
+    metaDescription: varchar("meta_description", { length: 320 }).notNull().default(""),
+    coverAlt: varchar("cover_alt", { length: 200 }).notNull().default(""),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.postId, t.locale] })],
+);
+export const blogPostsRelations = relations(blogPosts, ({ many, one }) => ({
+  translations: many(blogPostTranslations),
+  author: one(users, { fields: [blogPosts.authorId], references: [users.id] }),
+}));
+export const blogPostTranslationsRelations = relations(blogPostTranslations, ({ one }) => ({
+  post: one(blogPosts, { fields: [blogPostTranslations.postId], references: [blogPosts.id] }),
+}));

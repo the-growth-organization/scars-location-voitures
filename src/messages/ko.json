@@ -65,7 +65,8 @@
     "history": "기록",
     "myDeals": "내 거래 / 잠재 고객",
     "booking": "예약",
-    "messages": "메시지"
+    "messages": "메시지",
+    "blog": "블로그"
   },
   "Footer": {
     "tagline": "모로코 6개 도시에서 바로 출발할 수 있는 차량. 안내된 요금은 카운터에서도 바뀌지 않습니다.",
@@ -477,7 +478,8 @@
     "cities": "도시",
     "payment": "결제",
     "onlinePayment": "온라인 결제",
-    "paymentHistory": "결제 내역"
+    "paymentHistory": "결제 내역",
+    "blog": "블로그"
   },
   "Managers": {
     "title": "매니저",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "이메일이 발송되지 않았습니다(발송 미설정).",
     "sms_not_configured": "SMS / WhatsApp 미설정(Twilio).",
     "sms_failed": "발송 실패. 발송 기록을 확인하세요.",
-    "no_saved_signature": "저장된 서명이 없습니다."
+    "no_saved_signature": "저장된 서명이 없습니다.",
+    "invalid_format": "형식이 올바르지 않습니다.",
+    "blog_slug_taken": "이 주소는 다른 글에서 이미 사용 중입니다."
   },
   "About": {
     "title": "잘 관리된 차량을 갖춘 모로코 렌터카",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPal이 응답하지 않습니다. 잠시 후 다시 시도해 주세요.",
       "unknown": "오류가 발생했습니다. 다시 시도해 주세요."
     }
+  },
+  "Blog": {
+    "eyebrow": "블로그",
+    "title": "모로코 렌터카 팁과 가이드",
+    "subtitle": "여행 경로, 운전, 공항, 추천 장소를 팀이 소개합니다.",
+    "metaTitle": "블로그: 모로코 렌터카 팁",
+    "metaDescription": "모로코 렌터카를 위한 실용 가이드, 여행 경로, 운전 팁.",
+    "empty": "첫 글이 곧 게시됩니다.",
+    "minutes": "{count}분 분량",
+    "back": "모든 글",
+    "notTranslated": "이 글은 아직 번역되지 않아 원문을 표시합니다.",
+    "ctaTitle": "떠날 준비 되셨나요?",
+    "ctaButton": "차량 예약",
+    "adminTitle": "블로그",
+    "adminSubtitle": "사이트에 게시되는 글(언어별 1개 버전).",
+    "new": "새 글",
+    "emptyAdmin": "글이 없습니다",
+    "emptyAdminBody": "첫 글을 작성하면 블로그와 사이트맵에 표시됩니다.",
+    "editSubtitle": "글 편집",
+    "languages": "언어",
+    "languagesCount": "{count}개 언어",
+    "postTitle": "제목",
+    "excerpt": "요약",
+    "excerptHint": "목록과 글 상단에 표시되는 두세 문장.",
+    "content": "본문",
+    "seoTitle": "SEO",
+    "metaTitleHint": "Google 제목(권장 60자 중 {count}). 비우면 글 제목 사용.",
+    "metaDescriptionHint": "Google 설명(권장 155자 중 {count}). 비우면 요약 사용.",
+    "coverAlt": "이미지 대체 텍스트",
+    "status": "상태",
+    "draft": "초안",
+    "published": "게시됨",
+    "publishedAt": "게시일",
+    "publishedAtHint": "비우면 즉시 게시. 미래 날짜는 예약 게시.",
+    "slug": "주소(슬러그)",
+    "slugHint": "비우면 프랑스어 제목에서 생성. 모든 언어 공통.",
+    "view": "글 보기",
+    "cover": "대표 이미지",
+    "coverHint": "권장 크기 1200 × 630. 공유(WhatsApp, Facebook) 시에도 사용됩니다.",
+    "addCover": "이미지 추가",
+    "changeCover": "이미지 변경",
+    "delete": "글 삭제",
+    "deleteConfirm": "모든 언어의 이 글을 삭제할까요? 되돌릴 수 없습니다.",
+    "translatedHint": "개 언어 작성됨. 다른 언어는 프랑스어 버전을 표시합니다."
   }
 }

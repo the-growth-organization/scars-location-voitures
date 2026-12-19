@@ -65,7 +65,8 @@
     "history": "History",
     "myDeals": "My deals / prospects",
     "booking": "Booking",
-    "messages": "Messages"
+    "messages": "Messages",
+    "blog": "Blog"
   },
   "Footer": {
     "tagline": "Cars ready to go in six Moroccan cities, at a quoted price that doesn't change at the counter.",
@@ -477,7 +478,8 @@
     "cities": "Cities",
     "payment": "Payment",
     "onlinePayment": "Online payment",
-    "paymentHistory": "Payment history"
+    "paymentHistory": "Payment history",
+    "blog": "Blog"
   },
   "Managers": {
     "title": "Managers",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "The email was not sent (email sending not configured).",
     "sms_not_configured": "SMS / WhatsApp not configured (Twilio): see the sending log.",
     "sms_failed": "Sending failed: see the sending log.",
-    "no_saved_signature": "No saved signature."
+    "no_saved_signature": "No saved signature.",
+    "invalid_format": "Invalid format.",
+    "blog_slug_taken": "This address is already used by another article."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPal is not responding right now. Please try again shortly.",
       "unknown": "Something went wrong. Please try again."
     }
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Tips and guides for renting a car in Morocco",
+    "subtitle": "Road trips, driving, airports and good addresses, from our team.",
+    "metaTitle": "Blog: tips for renting a car in Morocco",
+    "metaDescription": "Practical guides, road trips and driving tips for your car rental in Morocco.",
+    "empty": "The first articles are coming soon.",
+    "minutes": "{count} min read",
+    "back": "All articles",
+    "notTranslated": "This article is not translated into your language yet: here is the original version.",
+    "ctaTitle": "Ready to hit the road?",
+    "ctaButton": "Book a car",
+    "adminTitle": "Blog",
+    "adminSubtitle": "Articles published on the site, one version per language.",
+    "new": "New article",
+    "emptyAdmin": "No articles",
+    "emptyAdminBody": "Write a first article: it will appear in the blog and the sitemap.",
+    "editSubtitle": "Edit article",
+    "languages": "Languages",
+    "languagesCount": "{count, plural, one {# language} other {# languages}}",
+    "postTitle": "Title",
+    "excerpt": "Introduction",
+    "excerptHint": "Two or three sentences shown in the list and at the top of the article.",
+    "content": "Content",
+    "seoTitle": "SEO",
+    "metaTitleHint": "Title in Google ({count}/60 recommended). Empty: the article title.",
+    "metaDescriptionHint": "Description in Google ({count}/155 recommended). Empty: the introduction.",
+    "coverAlt": "Image alt text",
+    "status": "Status",
+    "draft": "Draft",
+    "published": "Published",
+    "publishedAt": "Publication date",
+    "publishedAtHint": "Empty: now. A future date schedules the article.",
+    "slug": "Address (slug)",
+    "slugHint": "Empty: taken from the French title. Shared by all languages.",
+    "view": "View article",
+    "cover": "Cover image",
+    "coverHint": "Recommended size 1200 × 630: also used for sharing (WhatsApp, Facebook).",
+    "addCover": "Add an image",
+    "changeCover": "Change image",
+    "delete": "Delete article",
+    "deleteConfirm": "Delete this article in every language? This cannot be undone.",
+    "translatedHint": "languages written. Other languages show the French version."
   }
 }

@@ -65,7 +65,8 @@
     "history": "历史记录",
     "myDeals": "我的商机 / 潜在客户",
     "booking": "预订",
-    "messages": "消息"
+    "messages": "消息",
+    "blog": "博客"
   },
   "Footer": {
     "tagline": "摩洛哥六座城市随时可出发的车辆，标价在柜台也不会改变。",
@@ -477,7 +478,8 @@
     "cities": "城市",
     "payment": "付款",
     "onlinePayment": "在线支付",
-    "paymentHistory": "付款记录"
+    "paymentHistory": "付款记录",
+    "blog": "博客"
   },
   "Managers": {
     "title": "经理",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "邮件未发送（未配置发送）。",
     "sms_not_configured": "短信 / WhatsApp 未配置（Twilio）。",
     "sms_failed": "发送失败：请查看发送日志。",
-    "no_saved_signature": "没有已保存的签名。"
+    "no_saved_signature": "没有已保存的签名。",
+    "invalid_format": "格式无效。",
+    "blog_slug_taken": "此网址已被其他文章使用。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPal 暂时无响应，请稍后重试。",
       "unknown": "出现错误，请重试。"
     }
+  },
+  "Blog": {
+    "eyebrow": "博客",
+    "title": "摩洛哥租车建议与指南",
+    "subtitle": "线路、驾驶、机场与好去处，由我们的团队分享。",
+    "metaTitle": "博客：摩洛哥租车建议",
+    "metaDescription": "摩洛哥租车实用指南、线路和驾驶建议。",
+    "empty": "首批文章即将发布。",
+    "minutes": "阅读约 {count} 分钟",
+    "back": "全部文章",
+    "notTranslated": "本文尚未翻译成您的语言，以下为原文。",
+    "ctaTitle": "准备好出发了吗？",
+    "ctaButton": "预订车辆",
+    "adminTitle": "博客",
+    "adminSubtitle": "网站发布的文章，每种语言一个版本。",
+    "new": "新文章",
+    "emptyAdmin": "暂无文章",
+    "emptyAdminBody": "撰写第一篇文章：它将出现在博客和站点地图中。",
+    "editSubtitle": "编辑文章",
+    "languages": "语言",
+    "languagesCount": "{count} 种语言",
+    "postTitle": "标题",
+    "excerpt": "导语",
+    "excerptHint": "在列表和文章开头显示的两三句话。",
+    "content": "正文",
+    "seoTitle": "SEO",
+    "metaTitleHint": "Google 中的标题（建议 60，当前 {count}）。留空则使用文章标题。",
+    "metaDescriptionHint": "Google 中的描述（建议 155，当前 {count}）。留空则使用导语。",
+    "coverAlt": "图片替代文字",
+    "status": "状态",
+    "draft": "草稿",
+    "published": "已发布",
+    "publishedAt": "发布日期",
+    "publishedAtHint": "留空即现在发布；未来日期则定时发布。",
+    "slug": "网址（slug）",
+    "slugHint": "留空则根据法语标题生成，所有语言通用。",
+    "view": "查看文章",
+    "cover": "封面图片",
+    "coverHint": "建议尺寸 1200 × 630，分享时（WhatsApp、Facebook）也会使用。",
+    "addCover": "添加图片",
+    "changeCover": "更换图片",
+    "delete": "删除文章",
+    "deleteConfirm": "要删除此文章的所有语言版本吗？此操作无法撤销。",
+    "translatedHint": "种语言已撰写。其他语言显示法语版本。"
   }
 }

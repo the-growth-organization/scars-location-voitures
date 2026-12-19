@@ -65,7 +65,8 @@
     "history": "Historique",
     "myDeals": "Mes Deals / Prospects",
     "booking": "Réservation",
-    "messages": "Messages"
+    "messages": "Messages",
+    "blog": "Blog"
   },
   "Footer": {
     "tagline": "Des voitures prêtes à partir dans six villes du Maroc, avec un prix annoncé qui ne change pas au comptoir.",
@@ -477,7 +478,8 @@
     "cities": "Villes",
     "payment": "Paiement",
     "onlinePayment": "Paiement en ligne",
-    "paymentHistory": "Historique des paiements"
+    "paymentHistory": "Historique des paiements",
+    "blog": "Blog"
   },
   "Managers": {
     "title": "Gestionnaires",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "L'email n'est pas parti (envoi d'emails non configuré).",
     "sms_not_configured": "SMS / WhatsApp non configurés (Twilio) : voir le Journal des envois.",
     "sms_failed": "L'envoi a échoué : voir le Journal des envois.",
-    "no_saved_signature": "Aucune signature enregistrée."
+    "no_saved_signature": "Aucune signature enregistrée.",
+    "invalid_format": "Format non valide.",
+    "blog_slug_taken": "Cette adresse est déjà utilisée par un autre article."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPal ne répond pas pour le moment. Réessayez dans un instant.",
       "unknown": "Une erreur est survenue. Réessayez."
     }
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Conseils et guides pour louer au Maroc",
+    "subtitle": "Itinéraires, conduite, aéroports et bonnes adresses, par notre équipe.",
+    "metaTitle": "Blog : conseils pour louer une voiture au Maroc",
+    "metaDescription": "Guides pratiques, itinéraires et conseils de conduite pour votre location de voiture au Maroc.",
+    "empty": "Les premiers articles arrivent bientôt.",
+    "minutes": "{count} min de lecture",
+    "back": "Tous les articles",
+    "notTranslated": "Cet article n'est pas encore traduit dans votre langue : voici la version d'origine.",
+    "ctaTitle": "Prêt à prendre la route ?",
+    "ctaButton": "Réserver une voiture",
+    "adminTitle": "Blog",
+    "adminSubtitle": "Articles publiés sur le site, une version par langue.",
+    "new": "Nouvel article",
+    "emptyAdmin": "Aucun article",
+    "emptyAdminBody": "Écrivez un premier article : il apparaîtra dans le blog et le sitemap.",
+    "editSubtitle": "Modifier l'article",
+    "languages": "Langues",
+    "languagesCount": "{count, plural, one {# langue} other {# langues}}",
+    "postTitle": "Titre",
+    "excerpt": "Chapeau",
+    "excerptHint": "Deux ou trois phrases affichées dans la liste et en tête d'article.",
+    "content": "Contenu",
+    "seoTitle": "Référencement",
+    "metaTitleHint": "Titre dans Google ({count}/60 conseillés). Vide : le titre de l'article.",
+    "metaDescriptionHint": "Description dans Google ({count}/155 conseillés). Vide : le chapeau.",
+    "coverAlt": "Texte alternatif de l'image",
+    "status": "État",
+    "draft": "Brouillon",
+    "published": "Publié",
+    "publishedAt": "Date de publication",
+    "publishedAtHint": "Vide : maintenant. Une date future programme l'article.",
+    "slug": "Adresse (slug)",
+    "slugHint": "Vide : tiré du titre français. Commun à toutes les langues.",
+    "view": "Voir l'article",
+    "cover": "Image de couverture",
+    "coverHint": "Format conseillé 1200 × 630 : utilisée aussi pour le partage (WhatsApp, Facebook).",
+    "addCover": "Ajouter une image",
+    "changeCover": "Changer l'image",
+    "delete": "Supprimer l'article",
+    "deleteConfirm": "Supprimer cet article dans toutes les langues ? Cette action est définitive.",
+    "translatedHint": "langues rédigées. Les autres langues affichent la version française."
   }
 }

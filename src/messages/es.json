@@ -65,7 +65,8 @@
     "history": "Historial",
     "myDeals": "Mis tratos / prospectos",
     "booking": "Reserva",
-    "messages": "Mensajes"
+    "messages": "Mensajes",
+    "blog": "Blog"
   },
   "Footer": {
     "tagline": "Coches listos para salir en seis ciudades de Marruecos, con un precio anunciado que no cambia en el mostrador.",
@@ -477,7 +478,8 @@
     "cities": "Ciudades",
     "payment": "Pago",
     "onlinePayment": "Pago en línea",
-    "paymentHistory": "Historial de pagos"
+    "paymentHistory": "Historial de pagos",
+    "blog": "Blog"
   },
   "Managers": {
     "title": "Gestores",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "El correo no se envió (envío no configurado).",
     "sms_not_configured": "SMS / WhatsApp no configurados (Twilio): vea el registro de envíos.",
     "sms_failed": "El envío falló: vea el registro de envíos.",
-    "no_saved_signature": "No hay firma guardada."
+    "no_saved_signature": "No hay firma guardada.",
+    "invalid_format": "Formato no válido.",
+    "blog_slug_taken": "Esta dirección ya la usa otro artículo."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPal no responde en este momento. Inténtelo de nuevo en un instante.",
       "unknown": "Se ha producido un error. Inténtelo de nuevo."
     }
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Consejos y guías para alquilar en Marruecos",
+    "subtitle": "Rutas, conducción, aeropuertos y buenas direcciones, por nuestro equipo.",
+    "metaTitle": "Blog: consejos para alquilar un coche en Marruecos",
+    "metaDescription": "Guías prácticas, rutas y consejos de conducción para su alquiler de coche en Marruecos.",
+    "empty": "Los primeros artículos llegarán pronto.",
+    "minutes": "{count} min de lectura",
+    "back": "Todos los artículos",
+    "notTranslated": "Este artículo aún no está traducido a su idioma: aquí tiene la versión original.",
+    "ctaTitle": "¿Listo para salir a la carretera?",
+    "ctaButton": "Reservar un coche",
+    "adminTitle": "Blog",
+    "adminSubtitle": "Artículos publicados en el sitio, una versión por idioma.",
+    "new": "Nuevo artículo",
+    "emptyAdmin": "Ningún artículo",
+    "emptyAdminBody": "Escriba un primer artículo: aparecerá en el blog y en el sitemap.",
+    "editSubtitle": "Editar artículo",
+    "languages": "Idiomas",
+    "languagesCount": "{count, plural, one {# idioma} other {# idiomas}}",
+    "postTitle": "Título",
+    "excerpt": "Entradilla",
+    "excerptHint": "Dos o tres frases mostradas en la lista y al inicio del artículo.",
+    "content": "Contenido",
+    "seoTitle": "SEO",
+    "metaTitleHint": "Título en Google ({count}/60 recomendados). Vacío: el título del artículo.",
+    "metaDescriptionHint": "Descripción en Google ({count}/155 recomendados). Vacío: la entradilla.",
+    "coverAlt": "Texto alternativo de la imagen",
+    "status": "Estado",
+    "draft": "Borrador",
+    "published": "Publicado",
+    "publishedAt": "Fecha de publicación",
+    "publishedAtHint": "Vacío: ahora. Una fecha futura programa el artículo.",
+    "slug": "Dirección (slug)",
+    "slugHint": "Vacío: se toma del título francés. Común a todos los idiomas.",
+    "view": "Ver artículo",
+    "cover": "Imagen de portada",
+    "coverHint": "Tamaño recomendado 1200 × 630: también se usa al compartir (WhatsApp, Facebook).",
+    "addCover": "Añadir una imagen",
+    "changeCover": "Cambiar imagen",
+    "delete": "Eliminar artículo",
+    "deleteConfirm": "¿Eliminar este artículo en todos los idiomas? Esta acción es definitiva.",
+    "translatedHint": "idiomas redactados. Los demás muestran la versión francesa."
   }
 }

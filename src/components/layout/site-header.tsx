@@ -18,6 +18,7 @@ export async function SiteHeader() {
     { href: "/cars", label: t("cars") },
     { href: "/reservation", label: t("booking") },
     ...(multiAgency ? [{ href: "/agencies", label: t("agencies") }] : []),
+    { href: "/blog", label: t("blog") },
     { href: "/about", label: t("about") },
     { href: "/contact", label: t("contact") },
   ];

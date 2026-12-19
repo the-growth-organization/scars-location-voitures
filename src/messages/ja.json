@@ -65,7 +65,8 @@
     "history": "履歴",
     "myDeals": "自分の商談・見込み客",
     "booking": "予約",
-    "messages": "メッセージ"
+    "messages": "メッセージ",
+    "blog": "ブログ"
   },
   "Footer": {
     "tagline": "モロッコ6都市ですぐに出発できる車を。表示価格はカウンターでも変わりません。",
@@ -477,7 +478,8 @@
     "cities": "都市",
     "payment": "支払い",
     "onlinePayment": "オンライン決済",
-    "paymentHistory": "支払い履歴"
+    "paymentHistory": "支払い履歴",
+    "blog": "ブログ"
   },
   "Managers": {
     "title": "マネージャー",
@@ -1196,7 +1198,9 @@
     "email_not_sent": "メールは送信されませんでした（送信未設定）。",
     "sms_not_configured": "SMS / WhatsApp が未設定です（Twilio）。",
     "sms_failed": "送信に失敗しました。送信ログをご確認ください。",
-    "no_saved_signature": "保存済みの署名がありません。"
+    "no_saved_signature": "保存済みの署名がありません。",
+    "invalid_format": "形式が正しくありません。",
+    "blog_slug_taken": "このURLは別の記事で使用されています。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -3415,5 +3419,49 @@
       "payment_provider": "PayPalが応答していません。しばらくしてから再度お試しください。",
       "unknown": "エラーが発生しました。もう一度お試しください。"
     }
+  },
+  "Blog": {
+    "eyebrow": "ブログ",
+    "title": "モロッコでのレンタカーのヒントとガイド",
+    "subtitle": "ルート、運転、空港、おすすめスポットをチームがご紹介。",
+    "metaTitle": "ブログ：モロッコでのレンタカーのヒント",
+    "metaDescription": "モロッコでのレンタカーに役立つガイド、ルート、運転のヒント。",
+    "empty": "最初の記事はまもなく公開されます。",
+    "minutes": "{count}分で読めます",
+    "back": "すべての記事",
+    "notTranslated": "この記事はまだお使いの言語に翻訳されていません。原文を表示しています。",
+    "ctaTitle": "出発の準備はできましたか？",
+    "ctaButton": "車を予約",
+    "adminTitle": "ブログ",
+    "adminSubtitle": "サイトに掲載する記事（言語ごとに1版）。",
+    "new": "新しい記事",
+    "emptyAdmin": "記事はありません",
+    "emptyAdminBody": "最初の記事を書くと、ブログとサイトマップに表示されます。",
+    "editSubtitle": "記事を編集",
+    "languages": "言語",
+    "languagesCount": "{count}言語",
+    "postTitle": "タイトル",
+    "excerpt": "リード文",
+    "excerptHint": "一覧と記事冒頭に表示される2〜3文。",
+    "content": "本文",
+    "seoTitle": "SEO",
+    "metaTitleHint": "Googleでのタイトル（推奨60字中{count}）。空欄で記事タイトル。",
+    "metaDescriptionHint": "Googleでの説明（推奨155字中{count}）。空欄でリード文。",
+    "coverAlt": "画像の代替テキスト",
+    "status": "状態",
+    "draft": "下書き",
+    "published": "公開",
+    "publishedAt": "公開日",
+    "publishedAtHint": "空欄で今すぐ。未来の日付で予約公開。",
+    "slug": "URL（スラッグ）",
+    "slugHint": "空欄でフランス語タイトルから生成。全言語共通。",
+    "view": "記事を見る",
+    "cover": "カバー画像",
+    "coverHint": "推奨サイズ1200×630。共有時（WhatsApp、Facebook）にも使用。",
+    "addCover": "画像を追加",
+    "changeCover": "画像を変更",
+    "delete": "記事を削除",
+    "deleteConfirm": "この記事を全言語で削除しますか？元に戻せません。",
+    "translatedHint": "言語で作成済み。他の言語ではフランス語版を表示します。"
   }
 }

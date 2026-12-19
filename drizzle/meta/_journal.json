@@ -232,6 +232,13 @@
       "when": 1797719182274,
       "tag": "0032_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797719660168,
+      "tag": "0033_blog",
+      "breakpoints": true
     }
   ]
 }
