@@ -132,3 +132,20 @@ export async function gtmContainerId() {
   const id = s.gtmId || process.env.NEXT_PUBLIC_GTM_ID || "";
   return /^GTM-[A-Z0-9]{4,12}$/.test(id) ? id : "";
 }
+
+/* ── Paiement en ligne (PayPal) ── */
+export const onlinePaymentSchema = z.object({
+  enabled: z.boolean().default(false),
+  /** Acompte demandé en ligne, en % du total (100 = paiement total) */
+  depositPercent: z.coerce.number().int().min(1).max(100).default(30),
+  /** Taux MAD → EUR appliqué pour PayPal (1 MAD = x EUR) */
+  eurRate: z.coerce.number().positive().max(1).default(0.091),
+  /** Production (live) ou bac à sable (sandbox) */
+  live: z.boolean().default(false),
+  /** Identifiants chiffrés (AES-GCM dérivé d'AUTH_SECRET), jamais renvoyés au navigateur */
+  paypalClientIdSealed: z.string().default(""),
+  paypalSecretSealed: z.string().default(""),
+});
+export type OnlinePaymentSettings = z.infer<typeof onlinePaymentSchema>;
+export const getOnlinePaymentSettings = () => read("online_payment", onlinePaymentSchema, onlinePaymentSchema.parse({}));
+export const saveOnlinePaymentSettings = (v: OnlinePaymentSettings, userId: string) => write("online_payment", v, userId);

@@ -1,8 +1,9 @@
 import { getMoney } from "@/server/currency";
+import { payToken, paypalConfig, reservationPaymentDue } from "@/server/payments";
 import { MadEquivalent } from "@/components/currency-provider";
 import { notFound } from "next/navigation";
 import { and, desc, eq } from "drizzle-orm";
-import { ArrowLeft, CheckCircle2, Clock } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Wallet } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db } from "@/db";
 import { reservationExtensions, reservations } from "@/db/schema";
@@ -33,6 +34,9 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
     with: { car: { with: { images: { orderBy: (i, { asc: a }) => [a(i.position)], limit: 1 } } }, pickupAgency: true, returnAgency: true, extras: { with: { extra: true } }, promotion: true },
   });
   if (!r) notFound();
+  const [due, payCfg, tp] = await Promise.all([reservationPaymentDue(r.id), paypalConfig(), getTranslations("Payment")]);
+  // Acompte en ligne proposé tant que la réservation est active et qu'il reste quelque chose à payer.
+  const payDue = payCfg.enabled && due && due.toPayOnline > 0 && ["pending", "confirmed"].includes(r.status) ? due : null;
   const [t, tb, ts, tx, e, booking, extensions, docs] = await Promise.all([
     getTranslations("Account"),
     getTranslations("Booking"),
@@ -68,6 +72,16 @@ export default async function ClientReservationPage({ params, searchParams }: Pa
             <p className="font-bold text-palm">{tb("receivedTitle")}</p>
             <p className="mt-1 text-ink-2">{tb("receivedBody", { ref: r.reference, hours: booking.responseHours })}</p>
           </div>
+        </div>
+      )}
+      {payDue && (
+        <div className="no-print mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-majorelle/30 bg-majorelle-soft px-5 py-4 text-sm text-ink">
+          <Wallet className="size-5 shrink-0 text-majorelle" />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold text-ink">{tp("boxTitle")}</p>
+            <p className="mt-0.5 text-ink-2">{tp("boxBody", { amount: money(payDue.toPayOnline, locale), percent: payDue.percent })}</p>
+          </div>
+          <Link href={`/pay/car/${r.id}?t=${payToken("car", r.id)}`} className="inline-flex h-10 items-center rounded-full bg-majorelle px-5 font-bold text-white dark:text-[#0f1322]">{tp("boxButton")}</Link>
         </div>
       )}
       {pendingExt && (

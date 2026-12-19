@@ -1,12 +1,12 @@
 "use client";
 
-import { BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck, DatabaseBackup, MessagesSquare, TicketPercent, Calculator } from "lucide-react";
+import { Wallet, BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck, DatabaseBackup, MessagesSquare, TicketPercent, Calculator } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-const ICONS = { dashboard: LayoutGrid, managers: UsersRound, fleet: CarFront, reservations: CalendarRange, profile: CircleUserRound, security: ShieldCheck, administration: Mails, clients: Contact, agencies: Building2, marketing: Megaphone, site: Globe, documentation: BookOpen, contract: FileSignature, extras: PackagePlus, seo: SearchCheck, backup: DatabaseBackup, messages: MessagesSquare, promotions: TicketPercent, pricing: Calculator };
+const ICONS = { dashboard: LayoutGrid, managers: UsersRound, fleet: CarFront, reservations: CalendarRange, profile: CircleUserRound, security: ShieldCheck, administration: Mails, clients: Contact, agencies: Building2, marketing: Megaphone, site: Globe, documentation: BookOpen, contract: FileSignature, extras: PackagePlus, seo: SearchCheck, backup: DatabaseBackup, messages: MessagesSquare, promotions: TicketPercent, pricing: Calculator, payment: Wallet };
 export type NavChild = { href: string; label: string; exactQuery?: boolean };
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean; children?: NavChild[]; /** Autres adresses qui activent l'entrée */ also?: string[] };
 

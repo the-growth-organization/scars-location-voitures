@@ -52,7 +52,7 @@ export async function onlineClients(): Promise<ActionResult<OnlineClient[]>> {
   }
 }
 
-export type NotificationKind = "booking" | "rental" | "available" | "extension" | "manager" | "deal" | "car";
+export type NotificationKind = "booking" | "rental" | "available" | "extension" | "manager" | "deal" | "car" | "payment";
 export type NotificationItem = { key: string; kind: NotificationKind; at: string; who: string; what: string; href: string; unread: boolean };
 
 /** Voitures du périmètre du gestionnaire (SQL), ou toutes. */
@@ -91,6 +91,9 @@ export async function notifications(): Promise<ActionResult<{ items: Notificatio
           FROM audit_logs l JOIN reservations r ON r.id::text = l.entity_id JOIN cars c ON c.id = r.car_id
           WHERE l.entity = 'reservation' AND l.action = 'extend' AND ${carFilter("c", scope)}
         UNION ALL
+        SELECT 'pay' || p.id, 'payment', p.paid_at, r.driver_first_name || ' ' || r.driver_last_name, to_char(p.amount_mad, 'FM999G999G990') || ' MAD', 'reservations/' || r.id, NULL
+          FROM payments p JOIN reservations r ON r.id = p.reservation_id JOIN cars c ON c.id = r.car_id
+          WHERE p.status = 'paid' AND p.method IN ('paypal', 'cmi', 'payzone') AND p.paid_at IS NOT NULL AND ${carFilter("c", scope)}        UNION ALL
         SELECT 'g' || m.id, 'manager', m.created_at, m.first_name || ' ' || m.last_name, '', 'managers/' || m.id, m.created_by
           FROM managers m JOIN users u ON u.id = m.user_id WHERE u.role = 'manager'
         UNION ALL

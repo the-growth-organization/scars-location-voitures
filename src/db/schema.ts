@@ -1444,3 +1444,37 @@ export const cities = pgTable("cities", {
   sortOrder: smallint("sort_order").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
 });
+
+/* ─────────────────────────────── Paiements ─────────────────────────────── */
+
+/** Moyens de paiement : PayPal en ligne aujourd'hui ; CMI, PayZone prévus ; espèces, carte, virement saisis à l'agence. */
+export const paymentMethodEnum = pgEnum("payment_method", ["paypal", "cmi", "payzone", "cash", "card", "transfer"]);
+export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed", "cancelled", "refunded"]);
+
+/** Paiement d'une réservation de voiture ou d'une réservation de service (montant enregistré en MAD). */
+export const payments = pgTable(
+  "payments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    reference: varchar("reference", { length: 24 }).notNull().unique(),
+    reservationId: uuid("reservation_id").references(() => reservations.id, { onDelete: "restrict" }),
+    /** Réservation de service (chauffeurs, bateaux, activités) : module à venir */
+    serviceBookingId: uuid("service_booking_id"),
+    method: paymentMethodEnum("method").notNull(),
+    status: paymentStatusEnum("status").notNull().default("pending"),
+    amountMad: numeric("amount_mad", { precision: 10, scale: 2, mode: "number" }).notNull(),
+    /** Devise débitée par le prestataire (EUR pour PayPal) et montant débité */
+    currency: varchar("currency", { length: 3 }).notNull().default("MAD"),
+    chargedAmount: numeric("charged_amount", { precision: 10, scale: 2, mode: "number" }).notNull(),
+    providerRef: varchar("provider_ref", { length: 120 }),
+    providerCaptureId: varchar("provider_capture_id", { length: 120 }),
+    failureReason: text("failure_reason"),
+    paidAt: timestamp("paid_at", { withTimezone: true, mode: "date" }),
+    createdBy: uuid("created_by").references(() => users.id),
+    ...timestamps,
+  },
+  (t) => [index("payments_reservation_idx").on(t.reservationId), index("payments_status_idx").on(t.status), uniqueIndex("payments_provider_ref_uq").on(t.method, t.providerRef)],
+);
+export const paymentsRelations = relations(payments, ({ one }) => ({
+  reservation: one(reservations, { fields: [payments.reservationId], references: [reservations.id] }),
+}));

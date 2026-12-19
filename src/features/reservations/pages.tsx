@@ -22,6 +22,8 @@ import { StaffSupplements } from "./staff-supplements";
 import { ReservationActions } from "./reservation-actions";
 import { ExtensionRequests, StaffClientDocuments } from "./extension-requests";
 import { SecondDriverPanel } from "./second-driver";
+import { ReservationPayments } from "@/features/payments/reservation-payments";
+import { listReservationPayments } from "@/server/payments";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 import { APP_BASE_URL } from "@/server/email";
 import { waNumber } from "@/lib/wa";
@@ -84,6 +86,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
   const [tcl, tenum, tid] = await Promise.all([getTranslations("Clients"), getTranslations("Enums"), getTranslations("Identity")]);
   // Client : liste noire, permis connu, numéro WhatsApp pour les messages pré-remplis (dans la langue de la réservation).
   const profile = await db.query.clientProfiles.findFirst({ where: eq(clientProfiles.userId, r.clientId) });
+  const payRows = await listReservationPayments(r.id);
   const tw = await getTranslations({ locale: r.locale, namespace: "WhatsApp" });
   const [extensionRows, docs] = await Promise.all([
     db.select().from(reservationExtensions).where(eq(reservationExtensions.reservationId, r.id)).orderBy(desc(reservationExtensions.createdAt)),
@@ -277,6 +280,14 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
             <div className="mt-6">
               <ReservationActions id={r.id} status={r.status} internalNote={r.internalNote} canValidate={canValidate} responsible={responsible} more={more} openPickup={openPickup} openReturn={Boolean(from.ret)} decide={from.decide === "confirm" || from.decide === "reject" ? from.decide : null} />
             </div>
+          </Panel>
+          <Panel className="p-6">
+            <ReservationPayments
+              reservationId={r.id}
+              total={r.totalPrice}
+              paid={payRows.filter((p) => p.status === "paid").reduce((a, p) => a + p.amountMad, 0)}
+              rows={payRows.map((p) => ({ ...p, paidAt: p.paidAt?.toISOString() ?? null, createdAt: p.createdAt.toISOString() }))}
+            />
           </Panel>
           {extensionRows.length > 0 && (
             <Panel className="p-6">
