@@ -408,7 +408,7 @@
     "errors": {
       "invalid": "Incorrect login (email or phone) or password.",
       "disabled": "This account is deactivated. Contact the administrator.",
-      "staff": "Team accounts sign in with their email and password.",
+      "staff": "Team accounts sign in with Google or with their email and password.",
       "OAuthAccountNotLinked": "This email is already linked to another sign-in method.",
       "tokenInvalid": "This link has expired or was already used. Request a new one.",
       "passwordMismatch": "The two passwords don't match.",
@@ -419,7 +419,9 @@
       "locked": "Too many attempts: this account is temporarily locked. Try again later or contact the administrator.",
       "totp_invalid": "Wrong or expired code. Enter the code shown now.",
       "captcha": "The anti-bot check failed. Reload the page and try again.",
-      "phoneTaken": "An account already exists with this number. Log in or request a new password."
+      "phoneTaken": "An account already exists with this number. Log in or request a new password.",
+      "staff_totp": "Two-factor authentication is on for this account: sign in with your email, password and code.",
+      "google_unverified": "Google did not confirm this email address: sign-in refused."
     },
     "totpTitle": "Two-step verification",
     "totpHint": "Open your authenticator app and enter the 6-digit code. You can also use a recovery code.",
@@ -3287,5 +3289,33 @@
     "search": "Search a currency",
     "noResult": "No currency found.",
     "madEquivalent": "That is {amount}, the amount charged in dirhams"
+  },
+  "Consent": {
+    "title": "Your cookies, your choice",
+    "body": "We use cookies the site needs to work and, with your consent, audience measurement and marketing cookies.",
+    "privacy": "Privacy policy",
+    "refuse": "Decline",
+    "customize": "Customize",
+    "acceptAll": "Accept all",
+    "saveChoice": "Save my choice",
+    "alwaysOn": "Always on",
+    "manage": "Manage cookies",
+    "necessary": {
+      "title": "Necessary",
+      "body": "Sign-in, booking, language, currency and security."
+    },
+    "analytics": {
+      "title": "Audience measurement",
+      "body": "Anonymous visit statistics to improve the site."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "body": "Tailored ads and offers on other sites."
+    },
+    "gtmTitle": "Google Tag Manager",
+    "gtmHint": "Loaded with Consent Mode v2: everything stays denied until the visitor accepts in the cookie banner.",
+    "gtmId": "Container ID",
+    "gtmEnv": "Empty: the NEXT_PUBLIC_GTM_ID variable ({id}) is used.",
+    "gtmInvalid": "Expected format: GTM-XXXXXXX."
   }
 }

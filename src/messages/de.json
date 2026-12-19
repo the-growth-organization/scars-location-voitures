@@ -408,7 +408,7 @@
     "errors": {
       "invalid": "Kennung (E-Mail oder Telefon) oder Passwort falsch.",
       "disabled": "Dieses Konto ist deaktiviert. Wenden Sie sich an den Administrator.",
-      "staff": "Team-Konten melden sich mit E-Mail und Passwort an.",
+      "staff": "Teamkonten melden sich mit Google oder mit E-Mail und Passwort an.",
       "OAuthAccountNotLinked": "Diese E-Mail ist bereits mit einer anderen Anmeldemethode verknüpft.",
       "tokenInvalid": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
       "passwordMismatch": "Die beiden Passwörter stimmen nicht überein.",
@@ -419,7 +419,9 @@
       "locked": "Zu viele Versuche: Dieses Konto ist vorübergehend gesperrt. Versuchen Sie es später erneut oder wenden Sie sich an den Administrator.",
       "totp_invalid": "Falscher oder abgelaufener Code. Geben Sie den aktuell angezeigten Code ein.",
       "captcha": "Die Anti-Bot-Prüfung ist fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es erneut.",
-      "phoneTaken": "Mit dieser Nummer existiert bereits ein Konto. Melden Sie sich an oder fordern Sie ein neues Passwort an."
+      "phoneTaken": "Mit dieser Nummer existiert bereits ein Konto. Melden Sie sich an oder fordern Sie ein neues Passwort an.",
+      "staff_totp": "Für dieses Konto ist die Zwei-Faktor-Authentifizierung aktiv: Melden Sie sich mit E-Mail, Passwort und Code an.",
+      "google_unverified": "Google hat diese E-Mail-Adresse nicht bestätigt: Anmeldung abgelehnt."
     },
     "totpTitle": "Bestätigung in zwei Schritten",
     "totpHint": "Öffnen Sie Ihre Authenticator-App und geben Sie den 6-stelligen Code ein. Sie können auch einen Wiederherstellungscode verwenden.",
@@ -3287,5 +3289,33 @@
     "search": "Währung suchen",
     "noResult": "Keine Währung gefunden.",
     "madEquivalent": "Das sind {amount}, abgerechnet in Dirham"
+  },
+  "Consent": {
+    "title": "Ihre Cookies, Ihre Wahl",
+    "body": "Wir verwenden notwendige Cookies und, mit Ihrer Zustimmung, Cookies zur Reichweitenmessung und für Marketing.",
+    "privacy": "Datenschutzerklärung",
+    "refuse": "Ablehnen",
+    "customize": "Anpassen",
+    "acceptAll": "Alle akzeptieren",
+    "saveChoice": "Auswahl speichern",
+    "alwaysOn": "Immer aktiv",
+    "manage": "Cookies verwalten",
+    "necessary": {
+      "title": "Notwendig",
+      "body": "Anmeldung, Buchung, Sprache, Währung und Sicherheit."
+    },
+    "analytics": {
+      "title": "Reichweitenmessung",
+      "body": "Anonyme Besuchsstatistiken zur Verbesserung der Website."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "body": "Passende Werbung und Angebote auf anderen Websites."
+    },
+    "gtmTitle": "Google Tag Manager",
+    "gtmHint": "Mit Consent Mode v2 geladen: Alles bleibt abgelehnt, bis der Besucher im Cookie-Banner zustimmt.",
+    "gtmId": "Container-ID",
+    "gtmEnv": "Leer: Die Variable NEXT_PUBLIC_GTM_ID ({id}) wird verwendet.",
+    "gtmInvalid": "Erwartetes Format: GTM-XXXXXXX."
   }
 }

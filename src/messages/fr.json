@@ -408,7 +408,7 @@
     "errors": {
       "invalid": "Identifiant (email ou téléphone) ou mot de passe incorrect.",
       "disabled": "Ce compte est désactivé. Contactez l'administrateur.",
-      "staff": "Les comptes de l'équipe se connectent avec leur email et leur mot de passe.",
+      "staff": "Les comptes de l'équipe se connectent avec Google ou avec leur email et leur mot de passe.",
       "OAuthAccountNotLinked": "Cet email est déjà associé à un autre mode de connexion.",
       "tokenInvalid": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
       "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
@@ -419,7 +419,9 @@
       "locked": "Trop de tentatives : ce compte est temporairement bloqué. Réessayez plus tard ou contactez l'administrateur.",
       "totp_invalid": "Code incorrect ou expiré. Saisissez le code affiché maintenant.",
       "captcha": "La vérification anti-robot a échoué. Rechargez la page et réessayez.",
-      "phoneTaken": "Un compte existe déjà avec ce numéro. Connectez-vous ou demandez un nouveau mot de passe."
+      "phoneTaken": "Un compte existe déjà avec ce numéro. Connectez-vous ou demandez un nouveau mot de passe.",
+      "staff_totp": "La double authentification est activée sur ce compte : connectez-vous avec votre email, votre mot de passe et votre code.",
+      "google_unverified": "Google n'a pas confirmé cette adresse email : connexion refusée."
     },
     "totpTitle": "Vérification en deux étapes",
     "totpHint": "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres. Vous pouvez aussi utiliser un code de secours.",
@@ -3287,5 +3289,33 @@
     "search": "Rechercher une devise",
     "noResult": "Aucune devise trouvée.",
     "madEquivalent": "Soit {amount}, montant facturé en dirhams"
+  },
+  "Consent": {
+    "title": "Vos cookies, votre choix",
+    "body": "Nous utilisons des cookies nécessaires au site, et avec votre accord des cookies de mesure d'audience et de marketing.",
+    "privacy": "Politique de confidentialité",
+    "refuse": "Refuser",
+    "customize": "Personnaliser",
+    "acceptAll": "Tout accepter",
+    "saveChoice": "Enregistrer mon choix",
+    "alwaysOn": "Toujours actifs",
+    "manage": "Gérer les cookies",
+    "necessary": {
+      "title": "Nécessaires",
+      "body": "Connexion, réservation, langue, devise et sécurité."
+    },
+    "analytics": {
+      "title": "Mesure d'audience",
+      "body": "Statistiques de visite anonymes pour améliorer le site."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "body": "Publicités et offres adaptées sur d'autres sites."
+    },
+    "gtmTitle": "Google Tag Manager",
+    "gtmHint": "Chargé avec le Consent Mode v2 : tout est refusé tant que le visiteur n'a pas accepté dans le bandeau de cookies.",
+    "gtmId": "Identifiant du conteneur",
+    "gtmEnv": "Vide : la variable NEXT_PUBLIC_GTM_ID ({id}) est utilisée.",
+    "gtmInvalid": "Format attendu : GTM-XXXXXXX."
   }
 }

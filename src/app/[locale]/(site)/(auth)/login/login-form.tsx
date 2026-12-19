@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { loginAction } from "@/server/actions/auth";
 import { RecaptchaField, RecaptchaNotice } from "@/components/recaptcha/recaptcha";
 
-const KNOWN = ["invalid", "disabled", "staff", "OAuthAccountNotLinked", "server", "locked", "totp_invalid", "captcha"];
+const KNOWN = ["invalid", "disabled", "staff", "staff_totp", "google_unverified", "OAuthAccountNotLinked", "server", "locked", "totp_invalid", "captcha"];
 
 export function LoginForm({ callbackUrl, initialError }: { callbackUrl?: string; initialError?: string }) {
   const t = useTranslations("Auth");

@@ -117,3 +117,18 @@ export async function getPricingConfig() {
   return { tiers, protection, returnFee };
 }
 export type PricingConfig = Awaited<ReturnType<typeof getPricingConfig>>;
+
+/* ── Mesure d'audience : Google Tag Manager (Consent Mode v2) ── */
+export const analyticsSettingsSchema = z.object({
+  /** Identifiant du conteneur GTM (GTM-XXXXXXX) ; vide = pas de GTM (sauf variable NEXT_PUBLIC_GTM_ID) */
+  gtmId: z.union([z.literal(""), z.string().trim().toUpperCase().regex(/^GTM-[A-Z0-9]{4,12}$/, "invalid")]).default(""),
+});
+export type AnalyticsSettings = z.infer<typeof analyticsSettingsSchema>;
+export const getAnalyticsSettings = () => read("analytics", analyticsSettingsSchema, { gtmId: "" });
+export const saveAnalyticsSettings = (v: AnalyticsSettings, userId: string) => write("analytics", v, userId);
+/** Conteneur GTM utilisé : celui du back-office, sinon la variable NEXT_PUBLIC_GTM_ID. */
+export async function gtmContainerId() {
+  const s = await getAnalyticsSettings().catch(() => ({ gtmId: "" }));
+  const id = s.gtmId || process.env.NEXT_PUBLIC_GTM_ID || "";
+  return /^GTM-[A-Z0-9]{4,12}$/.test(id) ? id : "";
+}

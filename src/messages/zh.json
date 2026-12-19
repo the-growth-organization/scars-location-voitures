@@ -408,7 +408,7 @@
     "errors": {
       "invalid": "账号（邮箱或电话）或密码错误。",
       "disabled": "该账户已停用，请联系管理员。",
-      "staff": "团队账户请使用邮箱和密码登录。",
+      "staff": "团队账户通过 Google 或邮箱和密码登录。",
       "OAuthAccountNotLinked": "该邮箱已绑定其他登录方式。",
       "tokenInvalid": "该链接已过期或已被使用，请重新申请。",
       "passwordMismatch": "两次输入的密码不一致。",
@@ -419,7 +419,9 @@
       "locked": "尝试次数过多：此账户已被暂时锁定。请稍后再试或联系管理员。",
       "totp_invalid": "验证码错误或已过期，请输入当前显示的验证码。",
       "captcha": "人机验证失败。请刷新页面后重试。",
-      "phoneTaken": "该号码已有账户。请登录或重置密码。"
+      "phoneTaken": "该号码已有账户。请登录或重置密码。",
+      "staff_totp": "此账户已启用两步验证：请使用邮箱、密码和验证码登录。",
+      "google_unverified": "Google 未确认此邮箱地址：登录被拒绝。"
     },
     "totpTitle": "两步验证",
     "totpHint": "打开验证器应用并输入 6 位验证码，也可以使用备用码。",
@@ -3287,5 +3289,33 @@
     "search": "搜索货币",
     "noResult": "未找到货币。",
     "madEquivalent": "即 {amount}，以迪拉姆计费"
+  },
+  "Consent": {
+    "title": "您的 Cookie，由您决定",
+    "body": "我们使用网站运行所需的 Cookie，并在您同意后使用访问统计和营销 Cookie。",
+    "privacy": "隐私政策",
+    "refuse": "拒绝",
+    "customize": "自定义",
+    "acceptAll": "全部接受",
+    "saveChoice": "保存我的选择",
+    "alwaysOn": "始终启用",
+    "manage": "管理 Cookie",
+    "necessary": {
+      "title": "必要",
+      "body": "登录、预订、语言、货币及安全。"
+    },
+    "analytics": {
+      "title": "访问统计",
+      "body": "用于改进网站的匿名访问统计。"
+    },
+    "marketing": {
+      "title": "营销",
+      "body": "在其他网站上的个性化广告和优惠。"
+    },
+    "gtmTitle": "Google Tag Manager",
+    "gtmHint": "通过 Consent Mode v2 加载：访客在 Cookie 横幅中同意前，一律拒绝。",
+    "gtmId": "容器 ID",
+    "gtmEnv": "留空：使用变量 NEXT_PUBLIC_GTM_ID（{id}）。",
+    "gtmInvalid": "格式应为：GTM-XXXXXXX。"
   }
 }

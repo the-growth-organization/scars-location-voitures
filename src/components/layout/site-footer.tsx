@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/logo";
+import { ConsentLink } from "@/components/cookie-banner";
 import { publicSite } from "@/server/public-site";
 
 export async function SiteFooter() {
@@ -32,6 +33,7 @@ export async function SiteFooter() {
             <li><Link className="hover:text-white" href="/contact">{n("contact")}</Link></li>
             <li><Link className="hover:text-white" href="/terms">{t("terms")}</Link></li>
             <li><Link className="hover:text-white" href="/privacy">{t("privacy")}</Link></li>
+            <li><ConsentLink className="text-start hover:text-white" /></li>
           </ul>
         </nav>
       </div>

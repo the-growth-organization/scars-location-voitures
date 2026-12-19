@@ -408,7 +408,7 @@
     "errors": {
       "invalid": "Usuario (email o teléfono) o contraseña incorrectos.",
       "disabled": "Esta cuenta está desactivada. Contacta con el administrador.",
-      "staff": "Las cuentas del equipo inician sesión con su correo y su contraseña.",
+      "staff": "Las cuentas del equipo inician sesión con Google o con su email y contraseña.",
       "OAuthAccountNotLinked": "Este correo ya está vinculado a otro método de acceso.",
       "tokenInvalid": "Este enlace ha caducado o ya se ha usado. Solicita uno nuevo.",
       "passwordMismatch": "Las dos contraseñas no coinciden.",
@@ -419,7 +419,9 @@
       "locked": "Demasiados intentos: esta cuenta está bloqueada temporalmente. Vuelva a intentarlo más tarde o contacte con el administrador.",
       "totp_invalid": "Código incorrecto o caducado. Introduzca el código que aparece ahora.",
       "captcha": "La verificación antirrobots ha fallado. Recarga la página e inténtalo de nuevo.",
-      "phoneTaken": "Ya existe una cuenta con este número. Inicie sesión o solicite una nueva contraseña."
+      "phoneTaken": "Ya existe una cuenta con este número. Inicie sesión o solicite una nueva contraseña.",
+      "staff_totp": "La verificación en dos pasos está activada en esta cuenta: inicie sesión con su email, contraseña y código.",
+      "google_unverified": "Google no ha confirmado esta dirección: inicio de sesión rechazado."
     },
     "totpTitle": "Verificación en dos pasos",
     "totpHint": "Abra su aplicación de autenticación e introduzca el código de 6 cifras. También puede usar un código de recuperación.",
@@ -3287,5 +3289,33 @@
     "search": "Buscar una moneda",
     "noResult": "No se encontró ninguna moneda.",
     "madEquivalent": "Es decir, {amount}; importe facturado en dírhams"
+  },
+  "Consent": {
+    "title": "Sus cookies, su elección",
+    "body": "Usamos cookies necesarias para el sitio y, con su consentimiento, cookies de medición de audiencia y de marketing.",
+    "privacy": "Política de privacidad",
+    "refuse": "Rechazar",
+    "customize": "Personalizar",
+    "acceptAll": "Aceptar todo",
+    "saveChoice": "Guardar mi elección",
+    "alwaysOn": "Siempre activas",
+    "manage": "Gestionar cookies",
+    "necessary": {
+      "title": "Necesarias",
+      "body": "Inicio de sesión, reserva, idioma, moneda y seguridad."
+    },
+    "analytics": {
+      "title": "Medición de audiencia",
+      "body": "Estadísticas de visitas anónimas para mejorar el sitio."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "body": "Anuncios y ofertas personalizados en otros sitios."
+    },
+    "gtmTitle": "Google Tag Manager",
+    "gtmHint": "Se carga con Consent Mode v2: todo queda denegado hasta que el visitante acepte en el banner de cookies.",
+    "gtmId": "ID del contenedor",
+    "gtmEnv": "Vacío: se usa la variable NEXT_PUBLIC_GTM_ID ({id}).",
+    "gtmInvalid": "Formato esperado: GTM-XXXXXXX."
   }
 }

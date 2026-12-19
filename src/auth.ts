@@ -4,10 +4,7 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import Credentials from "next-auth/providers/credentials";
 import { readBookingToken } from "@/server/booking-token";
 import Google from "next-auth/providers/google";
-import Apple from "next-auth/providers/apple";
 import Facebook from "next-auth/providers/facebook";
-import Twitter from "next-auth/providers/twitter";
-import TikTok from "next-auth/providers/tiktok";
 import bcrypt from "bcryptjs";
 import { and, eq, isNotNull, isNull, lt, or } from "drizzle-orm";
 import { toE164 } from "@/lib/phone";
@@ -51,30 +48,31 @@ class TotpInvalid extends CredentialsSignin {
 
 
 /**
- * Instagram : l'ancienne "Basic Display API" a été fermée par Meta fin 2024.
- * On utilise "Instagram API with Instagram Login", réservée aux comptes Pro (Business / Creator).
+ * X (Twitter) en OAuth 2.0 : adresse email confirmée (scope users.email, champ confirmed_email).
+ * Un compte X créé autrefois sans email reçoit l'adresse à la connexion suivante si elle est libre.
  */
-function InstagramLogin(clientId: string, clientSecret: string): Provider {
+function XLogin(clientId: string, clientSecret: string): Provider {
   return {
-    id: "instagram",
-    name: "Instagram",
+    id: "twitter",
+    name: "X",
     type: "oauth",
     clientId,
     clientSecret,
+    checks: ["pkce", "state"],
     authorization: {
-      url: "https://www.instagram.com/oauth/authorize",
-      params: { scope: "instagram_business_basic" },
+      url: "https://x.com/i/oauth2/authorize",
+      params: { scope: "users.read tweet.read users.email offline.access" },
     },
-    token: "https://api.instagram.com/oauth/access_token",
-    userinfo: "https://graph.instagram.com/me?fields=user_id,username,name,profile_picture_url",
-    client: { token_endpoint_auth_method: "client_secret_post" },
-    checks: ["state"],
-    profile(profile: { user_id?: string; id?: string; username?: string; name?: string; profile_picture_url?: string }) {
+    token: "https://api.x.com/2/oauth2/token",
+    userinfo: "https://api.x.com/2/users/me?user.fields=profile_image_url,confirmed_email",
+    allowDangerousEmailAccountLinking: true,
+    profile(raw: { data?: { id: string; name?: string; username?: string; profile_image_url?: string; confirmed_email?: string } }) {
+      const p = raw.data ?? ({} as NonNullable<typeof raw.data>);
       return {
-        id: String(profile.user_id ?? profile.id),
-        name: profile.name || profile.username || null,
-        email: null,
-        image: profile.profile_picture_url ?? null,
+        id: String(p.id),
+        name: p.name || p.username || null,
+        email: p.confirmed_email?.toLowerCase() ?? null,
+        image: p.profile_image_url ?? null,
       };
     },
   };
@@ -83,12 +81,8 @@ function InstagramLogin(clientId: string, clientSecret: string): Provider {
 /** Fournisseurs sociaux activés selon les variables d'environnement présentes. */
 export const socialProviders = {
   google: Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET),
-  // Apple : AUTH_APPLE_SECRET est un jeton JWT signé avec la clé .p8 (valable 6 mois au plus).
-  apple: Boolean(process.env.AUTH_APPLE_ID && process.env.AUTH_APPLE_SECRET),
   facebook: Boolean(process.env.AUTH_FACEBOOK_ID && process.env.AUTH_FACEBOOK_SECRET),
   twitter: Boolean(process.env.AUTH_TWITTER_ID && process.env.AUTH_TWITTER_SECRET),
-  tiktok: Boolean(process.env.AUTH_TIKTOK_ID && process.env.AUTH_TIKTOK_SECRET),
-  instagram: Boolean(process.env.AUTH_INSTAGRAM_ID && process.env.AUTH_INSTAGRAM_SECRET),
 } as const;
 export type SocialProviderId = keyof typeof socialProviders;
 
@@ -159,13 +153,10 @@ const providers: Provider[] = [
     },
   }),
 ];
-if (socialProviders.google) providers.push(Google);
-if (socialProviders.apple) providers.push(Apple);
+// Google et X : un client déjà inscrit avec le même email (vérifié) retrouve son compte.
+if (socialProviders.google) providers.push(Google({ allowDangerousEmailAccountLinking: true }));
 if (socialProviders.facebook) providers.push(Facebook);
-if (socialProviders.twitter) providers.push(Twitter);
-if (socialProviders.tiktok) providers.push(TikTok);
-if (socialProviders.instagram)
-  providers.push(InstagramLogin(process.env.AUTH_INSTAGRAM_ID!, process.env.AUTH_INSTAGRAM_SECRET!));
+if (socialProviders.twitter) providers.push(XLogin(process.env.AUTH_TWITTER_ID!, process.env.AUTH_TWITTER_SECRET!));
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: DrizzleAdapter(db, {
@@ -181,17 +172,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   providers,
   callbacks: {
-    async signIn({ user, account }) {
-      if (!user?.id || account?.provider === "credentials") return true;
-      // Connexion sociale : réservée aux clients actifs. Le personnel se connecte par email + mot de passe.
+    async signIn({ user, account, profile }) {
+      if (!account || account.type === "credentials") return true;
+      // Google : rattachement par email seulement si Google confirme l'adresse.
+      if (account.provider === "google" && (profile as { email_verified?: boolean } | undefined)?.email_verified !== true) return "/fr/login?error=google_unverified";
+      if (!user?.id) return true;
       const [row] = await db
-        .select({ status: users.status, role: users.role })
+        .select({ status: users.status, role: users.role, email: users.email, totp: users.totpEnabledAt })
         .from(users)
         .where(eq(users.id, user.id))
         .limit(1);
       if (!row) return true; // nouveau client, créé par l'adaptateur
       if (row.status !== "active") return "/fr/login?error=disabled";
-      if (row.role !== "client") return "/fr/login?error=staff";
+      // Équipe : Google seulement, et jamais si la double authentification est activée (code exigé).
+      if (row.role !== "client") {
+        if (account.provider !== "google") return "/fr/login?error=staff";
+        if (row.totp) return "/fr/login?error=staff_totp";
+      }
+      // Compte X créé sans email : l'adresse confirmée est ajoutée si elle n'appartient à personne.
+      if (account.provider === "twitter" && !row.email && user.email) {
+        const email = user.email.toLowerCase();
+        const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
+        if (!taken) await db.update(users).set({ email, emailVerified: new Date() }).where(eq(users.id, user.id));
+      }
       return true;
     },
     async jwt({ token, user }) {
