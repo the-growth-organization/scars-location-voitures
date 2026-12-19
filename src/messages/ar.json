@@ -479,7 +479,25 @@
     "payment": "الدفع",
     "onlinePayment": "الدفع عبر الإنترنت",
     "paymentHistory": "سجل المدفوعات",
-    "blog": "المدونة"
+    "blog": "المدونة",
+    "overview": "نظرة عامة",
+    "statistics": "الإحصاءات",
+    "list": "القائمة",
+    "fleetStats": "إحصاءات الأسطول",
+    "agenciesByCity": "الوكالات حسب المدينة",
+    "agenciesStats": "إحصاءات الوكالات",
+    "campaign": "الحملات",
+    "phoneCampaigns": "SMS وواتساب",
+    "autoMessages": "الرسائل التلقائية",
+    "gateways": "بوابات SMS وواتساب",
+    "stats": {
+      "dashboard": "الإحصاءات",
+      "managers": "إحصاءات المسيّرين",
+      "fleet": "إحصاءات الأسطول",
+      "agencies": "إحصاءات الوكالات",
+      "reservations": "إحصاءات الحجوزات",
+      "subtitle": "مؤشرات ورسوم بيانية لآخر 12 شهرًا."
+    }
   },
   "Managers": {
     "title": "المسيّرون",
@@ -1200,7 +1218,8 @@
     "sms_failed": "فشل الإرسال: راجع سجل الإرسال.",
     "no_saved_signature": "لا يوجد توقيع محفوظ.",
     "invalid_format": "صيغة غير صالحة.",
-    "blog_slug_taken": "هذا العنوان مستعمل من مقالة أخرى."
+    "blog_slug_taken": "هذا العنوان مستعمل من مقالة أخرى.",
+    "phone_campaign_recipients": "اختر بين 1 و300 مستلم."
   },
   "About": {
     "title": "وكالة مغربية بسيارات في حالة جيدة",
@@ -2534,7 +2553,9 @@
       "manager": "مسيّر جديد: {who}",
       "deal": "زبون جديد في التفاوض: {who}",
       "car": "سيارة جديدة في الأسطول: {what}",
-      "payment": "دفع {who} مبلغ {what} عبر الإنترنت"
+      "payment": "دفع {who} مبلغ {what} عبر الإنترنت",
+      "cancelled": "ألغى {who} حجزه ({what})",
+      "message": "{who}: {what}"
     },
     "alerts": "التنبيهات",
     "alertsCount": "{count, plural, =0 {التنبيهات} one {تنبيه واحد} other {# تنبيهات}}",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "اسأل عبر واتساب",
     "pageMessage": "مرحبًا، أتواصل معكم من صفحة «{title}»: {url}",
     "carMessage": "مرحبًا، أنا مهتم بسيارة {car}. {url}",
-    "carDatesMessage": "مرحبًا، أرغب في كراء {car} من {start} إلى {end}. {url}"
+    "carDatesMessage": "مرحبًا، أرغب في كراء {car} من {start} إلى {end}. {url}",
+    "extensionAccepted": "مرحبًا {name}، خبر سار: تم تمديد كراء {car} حتى {end}. حجزك: {link}",
+    "extensionRefused": "مرحبًا {name}، لا يمكننا تمديد كراء {car}. يبقى الإرجاع يوم {end} في {returnAgency}.\n{reason}",
+    "paymentReceived": "مرحبًا {name}، استلمنا دفعتك بقيمة {amount} للحجز {reference} ({car}). شكرًا! حجزك: {link}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "تذكيرات الزبون (من الحجز)",
         "to": "ترسل عند الطلب"
+      },
+      "payment_received": {
+        "label": "تم استلام الدفع عبر الإنترنت",
+        "to": "العميل"
+      },
+      "auto_reminder": {
+        "label": "تذكيرات تلقائية (الاستلام، الإرجاع)",
+        "to": "العميل"
       }
     },
     "colChannel": "القناة",
@@ -3463,5 +3495,99 @@
     "delete": "حذف المقالة",
     "deleteConfirm": "حذف هذه المقالة بكل اللغات؟ لا يمكن التراجع.",
     "translatedHint": "لغات مكتوبة. تعرض اللغات الأخرى النسخة الفرنسية."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "تم استلام الدفع · {ref}",
+      "title": "شكرًا على دفعتك",
+      "body": "مرحبًا {name}،\nاستلمنا {amount} (الدفعة {payment}) لحجزك {ref} ({car}).\nالباقي يُدفع في الوكالة.",
+      "cta": "عرض حجزي"
+    }
+  },
+  "Gateway": {
+    "title": "بوابات SMS وواتساب",
+    "subtitle": "حساب Twilio المستعمل للرسائل التلقائية والحملات.",
+    "intro": "القيم المدخلة هنا تحل محل متغيرات TWILIO_* في Netlify. الرمز مشفّر ولا يُعرض مجددًا.",
+    "ready": "جاهز",
+    "notReady": "غير مهيأ",
+    "accountSid": "Account SID",
+    "accountSidHint": "لوحة Twilio ← Account info (AC…).",
+    "authToken": "رمز المصادقة",
+    "authTokenHint": "لوحة Twilio ← Account info.",
+    "tokenSaved": "محفوظ. اتركه فارغًا للإبقاء عليه، و«-» لحذفه.",
+    "smsFrom": "رقم SMS",
+    "smsFromHint": "رقم Twilio الذي يرسل SMS (+1…) أو خدمة رسائل.",
+    "messagingServiceSid": "خدمة الرسائل (اختياري)",
+    "messagingServiceSidHint": "MG…: يُستعمل بدل رقم SMS.",
+    "whatsappFrom": "رقم واتساب",
+    "whatsappFromHint": "رقم واتساب بيزنس المرتبط بـ Twilio (+212…) أو بيئة الاختبار +14155238886.",
+    "waContentSid": "قالب واتساب (اختياري)",
+    "waContentSidHint": "HX… معتمد من Meta، مع 1 = الاسم و2 = الرسالة: ضروري خارج نافذة 24 ساعة.",
+    "statusUrl": "إشعارات الاستلام: {url}",
+    "testTitle": "رسالة تجريبية",
+    "channel": "القناة",
+    "testTo": "الرقم",
+    "testSend": "إرسال التجربة",
+    "testSent": "تم إرسال الرسالة التجريبية."
+  },
+  "AutoMessages": {
+    "title": "الرسائل التلقائية",
+    "subtitle": "ما يتلقاه العميل دون تدخل الفريق، حسب القناة. كل إرسال مسجّل.",
+    "event": "الحدث",
+    "notConfigured": "غير مهيأ",
+    "emailOn": "مفعّل",
+    "emailOff": "معطّل",
+    "ev": {
+      "received": "تم استلام الطلب",
+      "confirmed": "تم قبول الحجز",
+      "rejected": "تم رفض الحجز",
+      "cancelled": "تم إلغاء الحجز",
+      "contract_signed": "تم توقيع العقد من الطرفين",
+      "extension": "التمديد (مقبول أو مرفوض)",
+      "payment": "تم استلام الدفع عبر الإنترنت",
+      "pickup_reminder": "تذكير قبل الاستلام",
+      "return_reminder": "تذكير قبل الإرجاع"
+    },
+    "evHint": {
+      "received": "فور طلب العميل.",
+      "confirmed": "مع رابط توقيع العقد.",
+      "rejected": "مع السبب وسيارات أخرى متاحة.",
+      "cancelled": "مع السبب.",
+      "contract_signed": "مع العقد بصيغة PDF.",
+      "extension": "الرد على طلب التمديد.",
+      "payment": "بعد دفع PayPal ناجح.",
+      "pickup_reminder": "الحجوزات المؤكدة، مرة واحدة، في الموعد المختار أدناه.",
+      "return_reminder": "الكراءات الجارية، مرة واحدة، في الموعد المختار أدناه."
+    },
+    "phoneAlsoWithEmail": "الإرسال أيضًا عبر SMS / واتساب للعملاء الذين لديهم بريد",
+    "phoneAlsoWithEmailHint": "غير محدد: تُرسل SMS وواتساب فقط للعملاء بدون بريد.",
+    "remindersTitle": "التذكيرات المبرمجة",
+    "remindersHint": "تُفحص كل ساعة (دالة Netlify المبرمجة). تذكير واحد من كل نوع لكل حجز.",
+    "pickupReminder": "تذكير قبل الاستلام",
+    "returnReminder": "تذكير قبل الإرجاع",
+    "hoursBefore": "ساعات قبل"
+  },
+  "PhoneCampaign": {
+    "title": "SMS وواتساب",
+    "subtitle": "إرسال جماعي لعملاء مختارين حسب المدينة أو أيام الكراء أو البحث.",
+    "channel": "القناة",
+    "cities": "المدن",
+    "noCity": "بدون مدينة",
+    "minDays": "أيام دنيا",
+    "maxDays": "أيام قصوى",
+    "search": "بحث",
+    "message": "الرسالة",
+    "messageHint": "يُستبدل '{prenom}' باسم العميل. تُختصر الروابط وتُتبّع.",
+    "placeholder": "مرحبًا '{prenom}'، خصم 15% على كل سياراتنا هذا الأسبوع بالرمز WEEKEND15: dizy-cars.com",
+    "recipients": "{count, plural, zero {لا مستلمين} one {مستلم واحد} two {مستلمان} few {# مستلمين} many {# مستلمًا} other {# مستلم}}",
+    "notConfigured": "القناة غير مهيأة (البوابات)",
+    "whatsappNote": "خارج نافذة 24 ساعة، يتطلب واتساب قالبًا معتمدًا (البوابات).",
+    "send": "إرسال",
+    "confirm": "إرسال هذه الرسالة إلى {count} عميل؟",
+    "tooMany": "{max} مستلم كحد أقصى لكل إرسال: ضيّق عوامل التصفية.",
+    "done": "أُرسل: {sent}، فشل: {failed}.",
+    "historyTitle": "السجل",
+    "noHistory": "لا توجد إرسالات جماعية.",
+    "stats": "{total} مستلم · {sent} أُرسل · {failed} فشل"
   }
 }

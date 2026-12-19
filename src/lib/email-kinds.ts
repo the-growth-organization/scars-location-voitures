@@ -16,6 +16,8 @@ export const EMAIL_KINDS = [
   { key: "contract_signed", group: "reservations" },
   { key: "extension_request", group: "reservations" },
   { key: "extension_decision", group: "reservations" },
+  { key: "payment_received", group: "reservations" },
+  { key: "auto_reminder", group: "reservations" },
   { key: "car_created", group: "fleet" },
   { key: "car_updated", group: "fleet" },
   { key: "car_agency_assigned", group: "fleet" },

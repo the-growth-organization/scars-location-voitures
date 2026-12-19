@@ -1,7 +1,7 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { Wallet, Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, BellRing, MessagesSquare } from "lucide-react";
+import { CalendarX, MessageSquare, Wallet, Bell, CalendarPlus, CarFront, CircleCheck, Droplets, Handshake, KeyRound, Repeat, Settings2, ShieldCheck, Stamp, TriangleAlert, UserPlus, UsersRound, Wrench, ClipboardList, CheckCheck, BellRing, MessagesSquare } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -106,6 +106,8 @@ const N_ICON: Record<NotificationItem["kind"], React.ReactNode> = {
   deal: <Handshake />,
   car: <CarFront />,
   payment: <Wallet />,
+  cancelled: <CalendarX />,
+  message: <MessageSquare />,
 };
 
 /** Notifications : événements récents, avec le nombre de non lus. */

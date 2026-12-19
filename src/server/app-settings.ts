@@ -149,3 +149,35 @@ export const onlinePaymentSchema = z.object({
 export type OnlinePaymentSettings = z.infer<typeof onlinePaymentSchema>;
 export const getOnlinePaymentSettings = () => read("online_payment", onlinePaymentSchema, onlinePaymentSchema.parse({}));
 export const saveOnlinePaymentSettings = (v: OnlinePaymentSettings, userId: string) => write("online_payment", v, userId);
+
+/* ── Passerelle SMS et WhatsApp (Twilio) ── */
+export const phoneGatewaySchema = z.object({
+  accountSid: z.string().default(""),
+  /** Jeton chiffré (AES-GCM dérivé d'AUTH_SECRET), jamais renvoyé au navigateur */
+  authTokenSealed: z.string().default(""),
+  smsFrom: z.string().default(""),
+  messagingServiceSid: z.string().default(""),
+  whatsappFrom: z.string().default(""),
+  waContentSid: z.string().default(""),
+});
+export type PhoneGatewaySettings = z.infer<typeof phoneGatewaySchema>;
+export const getPhoneGatewaySettings = () => read("phone_gateway", phoneGatewaySchema, phoneGatewaySchema.parse({}));
+export const savePhoneGatewaySettings = (v: PhoneGatewaySettings, userId: string) => write("phone_gateway", v, userId);
+
+/* ── Messages automatiques par SMS et WhatsApp (les emails s'activent par type dans Modèles d'emails) ── */
+export const AUTO_EVENTS = ["received", "confirmed", "rejected", "cancelled", "contract_signed", "extension", "payment", "pickup_reminder", "return_reminder"] as const;
+export type AutoEvent = (typeof AUTO_EVENTS)[number];
+const phoneChannels = z.object({ sms: z.boolean().default(true), whatsapp: z.boolean().default(true) }).prefault({});
+export const autoMessagesSchema = z.object({
+  events: z.object(Object.fromEntries(AUTO_EVENTS.map((e) => [e, phoneChannels])) as Record<AutoEvent, typeof phoneChannels>).prefault({}),
+  /** SMS / WhatsApp aussi aux clients qui ont un email (sinon : seulement aux clients sans email) */
+  phoneAlsoWithEmail: z.boolean().default(false),
+  /** Rappels automatiques avant la prise en charge et avant le retour (désactivés par défaut) */
+  pickupReminder: z.boolean().default(false),
+  pickupReminderHours: z.coerce.number().int().min(1).max(168).default(24),
+  returnReminder: z.boolean().default(false),
+  returnReminderHours: z.coerce.number().int().min(1).max(168).default(12),
+});
+export type AutoMessagesSettings = z.infer<typeof autoMessagesSchema>;
+export const getAutoMessagesSettings = () => read("auto_messages", autoMessagesSchema, autoMessagesSchema.parse({}));
+export const saveAutoMessagesSettings = (v: AutoMessagesSettings, userId: string) => write("auto_messages", v, userId);

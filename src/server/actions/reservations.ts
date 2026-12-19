@@ -80,8 +80,8 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
     missingDocs: missing,
     replyTo: r.pickupAgency.managerEmail || site.contact.email || null,
   }).catch((e) => console.error("[email]", e));
-  // Client sans email : WhatsApp (ou SMS) automatique.
-  if (!r.client.email) await phoneNotifySafe(r.id, kind, reason);
+  // WhatsApp (ou SMS) automatique : clients sans email, ou tous selon Messages automatiques.
+  await phoneNotifySafe(r.id, kind, reason);
 }
 
 /* ───────────────────────── Côté client ───────────────────────── */

@@ -16,24 +16,47 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
   const t = await getTranslations("Back");
   const n = await getTranslations("Nav");
   const fleetAgencies = await allAgencies().catch(() => []);
+  const admin = base === "/admin";
   const items: NavItem[] = [
-    { href: base, label: t("dashboard"), icon: "dashboard", exact: true },
-    { href: `${base}/agencies`, label: t("agencies"), icon: "agencies" },
+    {
+      href: base,
+      label: t("dashboard"),
+      icon: "dashboard",
+      exact: true,
+      also: [`${base}/stats`],
+      children: [
+        { href: base, label: t("overview") },
+        { href: `${base}/stats`, label: t("statistics") },
+      ],
+    },
     // Gestionnaires : gestion par l'administrateur, consultation par les gestionnaires.
-    { href: `${base}/managers`, label: t("managers"), icon: "managers" },
+    admin
+      ? {
+          href: `${base}/managers`,
+          label: t("managers"),
+          icon: "managers",
+          children: [
+            { href: `${base}/managers`, label: t("list") },
+            { href: `${base}/managers/stats`, label: t("statistics") },
+          ],
+        }
+      : { href: `${base}/managers`, label: t("managers"), icon: "managers" },
     {
       href: `${base}/fleet`,
       label: t("fleet"),
       icon: "fleet",
-      // Sous-menu : toutes les voitures, puis une entrée par agence (celles du périmètre pour un gestionnaire).
-      also: base === "/admin" ? [`${base}/cities`] : undefined,
+      // Sous-menu : voitures, agences, villes, puis une entrée par agence (celles du périmètre pour un gestionnaire).
+      also: [`${base}/agencies`, ...(admin ? [`${base}/cities`] : [])],
       children: [
         { href: `${base}/fleet`, label: t("allCars"), exactQuery: true },
-        ...(base === "/admin" ? [{ href: `${base}/cities`, label: t("cities") }] : []),
+        { href: `${base}/fleet/stats`, label: t("fleetStats") },
+        { href: `${base}/agencies`, label: t("agenciesByCity") },
+        { href: `${base}/agencies/stats`, label: t("agenciesStats") },
+        ...(admin ? [{ href: `${base}/cities`, label: t("cities") }] : []),
         ...fleetAgencies.map((a) => ({ href: `${base}/fleet?agency=${a.id}`, label: `${a.city} · ${a.name}` })),
       ],
     },
-    base === "/admin"
+    admin
       ? {
           href: `${base}/clients`,
           label: t("clients"),
@@ -45,30 +68,41 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
           ],
         }
       : { href: `${base}/clients`, label: t("clients"), icon: "clients" },
-    { href: `${base}/reservations`, label: t("reservations"), icon: "reservations" },
-    ...(base === "/admin" ? [{ href: `${base}/promotions`, label: t("promotions"), icon: "promotions" as const }] : []),
+    {
+      href: `${base}/reservations`,
+      label: t("reservations"),
+      icon: "reservations",
+      children: [
+        { href: `${base}/reservations`, label: t("list") },
+        { href: `${base}/reservations/stats`, label: t("statistics") },
+      ],
+    },
+    ...(admin ? [{ href: `${base}/promotions`, label: t("promotions"), icon: "promotions" as const }] : []),
     { href: `${base}/messages`, label: t("messages"), icon: "messages" },
-    // Emails : communication (emails libres et promotions), journal des envois et modèles (administrateur).
-    base === "/admin"
+    // Campagne : emails, SMS et WhatsApp, journal des envois, modèles, passerelles et messages automatiques.
+    admin
       ? {
           href: `${base}/marketing`,
-          label: t("emails"),
-          icon: "administration",
+          label: t("campaign"),
+          icon: "marketing",
           also: [`${base}/administration`],
           children: [
             { href: `${base}/marketing`, label: t("emailCommunication") },
+            { href: `${base}/marketing/phone`, label: t("phoneCampaigns") },
             { href: `${base}/administration/logs`, label: t("emailLogs") },
             { href: `${base}/administration`, label: t("emailTemplates") },
+            { href: `${base}/administration/auto-messages`, label: t("autoMessages") },
+            { href: `${base}/administration/gateways`, label: t("gateways") },
           ],
         }
       : { href: `${base}/marketing`, label: t("emailCommunication"), icon: "marketing" },
-    ...(base === "/admin" ? [{ href: `${base}/site`, label: t("site"), icon: "site" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/contract`, label: t("contract"), icon: "contract" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/extras`, label: t("extras"), icon: "extras" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/pricing`, label: t("pricing"), icon: "pricing" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/blog`, label: t("blog"), icon: "blog" as const }] : []),
-    ...(base === "/admin"
+    ...(admin
       ? [
+          { href: `${base}/site`, label: t("site"), icon: "site" as const },
+          { href: `${base}/blog`, label: t("blog"), icon: "blog" as const },
+          { href: `${base}/contract`, label: t("contract"), icon: "contract" as const },
+          { href: `${base}/extras`, label: t("extras"), icon: "extras" as const },
+          { href: `${base}/pricing`, label: t("pricing"), icon: "pricing" as const },
           {
             href: `${base}/payments`,
             label: t("payment"),
@@ -78,12 +112,11 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
               { href: `${base}/payments/history`, label: t("paymentHistory") },
             ],
           },
+          { href: `${base}/seo`, label: t("seo"), icon: "seo" as const },
+          { href: `${base}/security`, label: t("security"), icon: "security" as const },
+          { href: `${base}/backup`, label: t("backup"), icon: "backup" as const },
         ]
-      : []),
-    ...(base === "/admin" ? [{ href: `${base}/seo`, label: t("seo"), icon: "seo" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/security`, label: t("security"), icon: "security" as const }] : []),
-    ...(base === "/admin" ? [{ href: `${base}/backup`, label: t("backup"), icon: "backup" as const }] : []),
-    ...(base === "/manager" ? [{ href: `${base}/profile`, label: t("profile"), icon: "profile" as const }] : []),
+      : [{ href: `${base}/profile`, label: t("profile"), icon: "profile" as const }]),
     { href: `${base}/documentation`, label: t("documentation"), icon: "documentation" },
   ];
 

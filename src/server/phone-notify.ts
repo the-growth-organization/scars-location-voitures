@@ -5,13 +5,14 @@ import { db } from "@/db";
 import { clientProfiles, reservations, users } from "@/db/schema";
 import { formatDate, formatMoney } from "@/lib/utils";
 import { APP_BASE_URL } from "@/server/email";
-import { phoneRoute, sendPhoneMessage, type PhoneChannel } from "@/server/phone-messages";
+import { e164, phoneRoute, sendPhoneMessage, type PhoneChannel } from "@/server/phone-messages";
+import { getAutoMessagesSettings, type AutoEvent } from "@/server/app-settings";
 import { issuePasswordToken } from "@/server/tokens";
 import { startTracking } from "@/server/message-tracking";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
 
 /** Événements automatiques (client sans email) et rappels envoyés depuis la fiche de la réservation. */
-export type PhoneEvent = "received" | "confirmed" | "rejected" | "cancelled" | "contract_signed";
+export type PhoneEvent = "received" | "confirmed" | "rejected" | "cancelled" | "contract_signed" | "extension_accepted" | "extension_refused" | "payment_received";
 export type ClientMessageKind = PhoneEvent | "contract_reminder" | "pickup_reminder" | "return_reminder";
 
 /**
@@ -19,7 +20,7 @@ export type ClientMessageKind = PhoneEvent | "contract_reminder" | "pickup_remin
  * sa réservation ou son contrat (lien personnel de 48 h s'il n'a pas de mot de passe) et le canal à utiliser :
  * email s'il en a un, sinon WhatsApp s'il a un numéro WhatsApp, sinon SMS.
  */
-export async function buildClientMessage(reservationId: string, kind: ClientMessageKind, reason?: string | null) {
+export async function buildClientMessage(reservationId: string, kind: ClientMessageKind, reason?: string | null, amount?: string | null) {
   const r = await db.query.reservations.findFirst({ where: eq(reservations.id, reservationId), with: { car: true, client: true, pickupAgency: true, returnAgency: true } });
   if (!r) return null;
   const [p] = await db.select({ whatsapp: clientProfiles.whatsapp, firstName: clientProfiles.firstName }).from(clientProfiles).where(eq(clientProfiles.userId, r.clientId)).limit(1);
@@ -57,6 +58,7 @@ export async function buildClientMessage(reservationId: string, kind: ClientMess
     // WhatsApp affiche l'aperçu du premier lien (photo de la voiture) ; inutile par SMS et par email.
     carLink: channel === "whatsapp" ? `${APP_BASE_URL}/${l}/cars/${r.car.id}` : "",
     reason: reason || "—",
+    amount: amount || "",
     alternatives: `${APP_BASE_URL}/${l}/cars?start=${r.startDate}&end=${r.endDate}&dispo=1`,
   };
   const key = {
@@ -68,23 +70,60 @@ export async function buildClientMessage(reservationId: string, kind: ClientMess
     contract_reminder: "contractReminder",
     pickup_reminder: "reminder",
     return_reminder: "return",
+    extension_accepted: "extensionAccepted",
+    extension_refused: "extensionRefused",
+    payment_received: "paymentReceived",
   }[kind];
   const text = tw(key, vars).replace(/^\s+/, "");
   return { r, channel, phone, text, link, firstName: vars.name, locale: l, email: r.client.email };
 }
 
+const SETTING_EVENT: Record<ClientMessageKind, AutoEvent | null> = {
+  received: "received",
+  confirmed: "confirmed",
+  rejected: "rejected",
+  cancelled: "cancelled",
+  contract_signed: "contract_signed",
+  extension_accepted: "extension",
+  extension_refused: "extension",
+  payment_received: "payment",
+  pickup_reminder: "pickup_reminder",
+  return_reminder: "return_reminder",
+  contract_reminder: null,
+};
+
 /**
- * Client sans email : il reçoit automatiquement, sans clic de l'équipe, les étapes de sa réservation
- * par WhatsApp (s'il a un numéro WhatsApp) ou sinon par SMS.
+ * Canal SMS / WhatsApp d'un message automatique, selon Administration → Messages automatiques :
+ * WhatsApp si le client a un numéro WhatsApp et que WhatsApp est activé pour cet événement, sinon SMS.
+ * Par défaut, seulement pour les clients sans email.
  */
-export async function phoneNotifyReservation(reservationId: string, event: PhoneEvent, reason?: string | null) {
-  const m = await buildClientMessage(reservationId, event, reason);
-  if (!m || m.email || !m.phone) return;
-  const trackId = await startTracking({ reservationId, kind: event, channel: m.phone.channel, to: m.phone.to });
-  await sendPhoneMessage(m.phone.channel, `reservation_${event}`, m.phone.to, m.text, m.firstName, trackId);
+export async function autoPhoneRoute(kind: ClientMessageKind, c: { email: string | null; whatsapp: string | null | undefined; phone: string | null | undefined }) {
+  const ev = SETTING_EVENT[kind];
+  const s = await getAutoMessagesSettings();
+  if (!ev) return phoneRoute({ email: c.email, whatsapp: c.whatsapp, phone: c.phone });
+  if (c.email && !s.phoneAlsoWithEmail) return null;
+  const ch = s.events[ev];
+  if (ch.whatsapp && e164(c.whatsapp)) return { channel: "whatsapp" as const, to: c.whatsapp! };
+  if (ch.sms && e164(c.phone)) return { channel: "sms" as const, to: c.phone! };
+  if (ch.sms && e164(c.whatsapp)) return { channel: "sms" as const, to: c.whatsapp! };
+  return null;
+}
+
+/**
+ * Messages automatiques par WhatsApp ou SMS (étapes de la réservation, prolongation, paiement reçu),
+ * sans clic de l'équipe, selon les canaux activés pour l'événement.
+ */
+export async function phoneNotifyReservation(reservationId: string, event: PhoneEvent, reason?: string | null, amount?: string | null) {
+  const m = await buildClientMessage(reservationId, event, reason, amount);
+  if (!m) return;
+  const [p] = await db.select({ whatsapp: clientProfiles.whatsapp }).from(clientProfiles).where(eq(clientProfiles.userId, m.r.clientId)).limit(1);
+  const route = await autoPhoneRoute(event, { email: m.email, whatsapp: p?.whatsapp, phone: m.r.client.phone || m.r.driverPhone });
+  if (!route) return;
+  const trackId = await startTracking({ reservationId, kind: event, channel: route.channel, to: route.to });
+  await sendPhoneMessage(route.channel, `reservation_${event}`, route.to, m.text, m.firstName, trackId);
 }
 
 /** Variante qui n'échoue jamais (appelée après une action de l'utilisateur). */
-export function phoneNotifySafe(reservationId: string, event: PhoneEvent, reason?: string | null) {
-  return phoneNotifyReservation(reservationId, event, reason).catch((e) => console.error(`[sms] réservation ${event}`, e));
+export function phoneNotifySafe(reservationId: string, event: PhoneEvent, reason?: string | null, amount?: string | null) {
+  return phoneNotifyReservation(reservationId, event, reason, amount).catch((e) => console.error(`[sms] réservation ${event}`, e));
 }

@@ -52,7 +52,7 @@ export async function onlineClients(): Promise<ActionResult<OnlineClient[]>> {
   }
 }
 
-export type NotificationKind = "booking" | "rental" | "available" | "extension" | "manager" | "deal" | "car" | "payment";
+export type NotificationKind = "booking" | "rental" | "available" | "extension" | "manager" | "deal" | "car" | "payment" | "cancelled" | "message";
 export type NotificationItem = { key: string; kind: NotificationKind; at: string; who: string; what: string; href: string; unread: boolean };
 
 /** Voitures du périmètre du gestionnaire (SQL), ou toutes. */
@@ -91,6 +91,15 @@ export async function notifications(): Promise<ActionResult<{ items: Notificatio
           FROM audit_logs l JOIN reservations r ON r.id::text = l.entity_id JOIN cars c ON c.id = r.car_id
           WHERE l.entity = 'reservation' AND l.action = 'extend' AND ${carFilter("c", scope)}
         UNION ALL
+        SELECT 'k' || r.id, 'cancelled', r.cancelled_at, r.driver_first_name || ' ' || r.driver_last_name, c.brand || ' ' || c.model, 'reservations/' || r.id, NULL
+          FROM reservations r JOIN cars c ON c.id = r.car_id WHERE r.cancelled_at IS NOT NULL AND ${carFilter("c", scope)}
+        UNION ALL
+        SELECT * FROM (
+          SELECT DISTINCT ON (m.conversation_id) 'msg' || m.id, 'message', m.created_at, coalesce(u.name, u.email, ''), left(m.body, 80), 'messages?c=' || m.conversation_id, m.sender_id
+            FROM chat_messages m JOIN chat_conversations cv ON cv.id = m.conversation_id JOIN users u ON u.id = m.sender_id
+            WHERE m.sender_id <> ${user.id}
+              AND (${user.role === "admin" ? sql`cv.kind = 'client' OR ` : sql``}(cv.kind = 'staff' AND cv.pair_key LIKE ${"%" + user.id + "%"}))
+            ORDER BY m.conversation_id, m.created_at DESC) lastmsg        UNION ALL
         SELECT 'pay' || p.id, 'payment', p.paid_at, r.driver_first_name || ' ' || r.driver_last_name, to_char(p.amount_mad, 'FM999G999G990') || ' MAD', 'reservations/' || r.id, NULL
           FROM payments p JOIN reservations r ON r.id = p.reservation_id JOIN cars c ON c.id = r.car_id
           WHERE p.status = 'paid' AND p.method IN ('paypal', 'cmi', 'payzone') AND p.paid_at IS NOT NULL AND ${carFilter("c", scope)}        UNION ALL

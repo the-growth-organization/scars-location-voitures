@@ -1523,3 +1523,21 @@ export const blogPostsRelations = relations(blogPosts, ({ many, one }) => ({
 export const blogPostTranslationsRelations = relations(blogPostTranslations, ({ one }) => ({
   post: one(blogPosts, { fields: [blogPostTranslations.postId], references: [blogPosts.id] }),
 }));
+
+/** Envois groupés par SMS ou WhatsApp (Campagne → SMS et WhatsApp) ; le détail de chaque envoi est dans message_logs. */
+export const phoneCampaigns = pgTable(
+  "phone_campaigns",
+  {
+    id: serial("id").primaryKey(),
+    /** sms ou whatsapp */
+    channel: varchar("channel", { length: 10 }).notNull(),
+    message: text("message").notNull(),
+    filters: jsonb("filters").$type<Record<string, unknown>>(),
+    recipientCount: integer("recipient_count").notNull().default(0),
+    sentCount: integer("sent_count").notNull().default(0),
+    failedCount: integer("failed_count").notNull().default(0),
+    createdBy: uuid("created_by").references(() => users.id),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("phone_campaigns_created_idx").on(t.createdAt)],
+);

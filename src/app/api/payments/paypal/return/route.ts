@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { db } from "@/db";
 import { auditLogs, payments } from "@/db/schema";
 import { paypalCapture } from "@/server/payments";
+import { notifyPaymentReceived } from "@/server/notifications";
 
 /**
  * Retour de PayPal après validation : capture de la commande. Un paiement réussi n'est enregistré qu'une fois
@@ -29,8 +30,10 @@ export async function GET(req: NextRequest) {
       .set({ status: "paid", paidAt: new Date(), providerCaptureId: cap.captureId, failureReason: null, updatedAt: new Date() })
       .where(and(eq(payments.id, p.id), eq(payments.status, "pending")))
       .returning({ id: payments.id });
-    if (done && p.reservationId)
+    if (done && p.reservationId) {
       await db.insert(auditLogs).values({ entity: "reservation", entityId: p.reservationId, action: "payment", changes: { reference: p.reference, method: "paypal", amount: p.amountMad, charged: `${p.chargedAmount} ${p.currency}` } });
+      await notifyPaymentReceived(p.reservationId, p.amountMad, p.reference).catch((e) => console.error("[paiement] avis", e));
+    }
     return result("paid");
   } catch (e) {
     console.error("[paypal] capture", e);

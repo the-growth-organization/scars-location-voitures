@@ -479,7 +479,25 @@
     "payment": "Payment",
     "onlinePayment": "Online payment",
     "paymentHistory": "Payment history",
-    "blog": "Blog"
+    "blog": "Blog",
+    "overview": "Overview",
+    "statistics": "Statistics",
+    "list": "List",
+    "fleetStats": "Fleet statistics",
+    "agenciesByCity": "Agencies by city",
+    "agenciesStats": "Agency statistics",
+    "campaign": "Campaigns",
+    "phoneCampaigns": "SMS and WhatsApp",
+    "autoMessages": "Automatic messages",
+    "gateways": "SMS and WhatsApp gateways",
+    "stats": {
+      "dashboard": "Statistics",
+      "managers": "Manager statistics",
+      "fleet": "Fleet statistics",
+      "agencies": "Agency statistics",
+      "reservations": "Booking statistics",
+      "subtitle": "Counters and charts for the last 12 months."
+    }
   },
   "Managers": {
     "title": "Managers",
@@ -1200,7 +1218,8 @@
     "sms_failed": "Sending failed: see the sending log.",
     "no_saved_signature": "No saved signature.",
     "invalid_format": "Invalid format.",
-    "blog_slug_taken": "This address is already used by another article."
+    "blog_slug_taken": "This address is already used by another article.",
+    "phone_campaign_recipients": "Choose between 1 and 300 recipients."
   },
   "About": {
     "title": "A Moroccan agency with well-kept cars",
@@ -2534,7 +2553,9 @@
       "manager": "New manager: {who}",
       "deal": "New client in negotiation: {who}",
       "car": "New car in the fleet: {what}",
-      "payment": "{who} paid {what} online"
+      "payment": "{who} paid {what} online",
+      "cancelled": "{who} cancelled their booking ({what})",
+      "message": "{who}: {what}"
     },
     "alerts": "Alerts",
     "alertsCount": "{count, plural, =0 {Alerts} one {# alert} other {# alerts}}",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "Ask on WhatsApp",
     "pageMessage": "Hello, I'm contacting you from the page \"{title}\": {url}",
     "carMessage": "Hello, I'm interested in the {car}. {url}",
-    "carDatesMessage": "Hello, I'd like to rent the {car} from {start} to {end}. {url}"
+    "carDatesMessage": "Hello, I'd like to rent the {car} from {start} to {end}. {url}",
+    "extensionAccepted": "Hello {name}, good news: your {car} rental is extended until {end}. Your booking: {link}",
+    "extensionRefused": "Hello {name}, we cannot extend your {car} rental. Return is still due on {end} at {returnAgency}.\n{reason}",
+    "paymentReceived": "Hello {name}, we received your payment of {amount} for booking {reference} ({car}). Thank you! Your booking: {link}"
   },
   "ExtrasAdmin": {
     "title": "Extras",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "Client reminders (from the booking)",
         "to": "Sent on demand"
+      },
+      "payment_received": {
+        "label": "Online payment received",
+        "to": "Client"
+      },
+      "auto_reminder": {
+        "label": "Automatic reminders (pick-up, return)",
+        "to": "Client"
       }
     },
     "colChannel": "Channel",
@@ -3463,5 +3495,99 @@
     "delete": "Delete article",
     "deleteConfirm": "Delete this article in every language? This cannot be undone.",
     "translatedHint": "languages written. Other languages show the French version."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "Payment received · {ref}",
+      "title": "Thank you for your payment",
+      "body": "Hello {name},\nWe received {amount} (payment {payment}) for your booking {ref} ({car}).\nThe balance is paid at the agency.",
+      "cta": "See my booking"
+    }
+  },
+  "Gateway": {
+    "title": "SMS and WhatsApp gateways",
+    "subtitle": "Twilio account used for automatic messages and campaigns.",
+    "intro": "Values entered here override the Netlify TWILIO_* variables. The token is encrypted and never shown again.",
+    "ready": "ready",
+    "notReady": "not configured",
+    "accountSid": "Account SID",
+    "accountSidHint": "Twilio Console → Account info (AC…).",
+    "authToken": "Auth token",
+    "authTokenHint": "Twilio Console → Account info.",
+    "tokenSaved": "Saved. Leave empty to keep it, “-” to clear it.",
+    "smsFrom": "SMS number",
+    "smsFromHint": "Twilio number sending SMS (+1…), or a messaging service.",
+    "messagingServiceSid": "Messaging service (optional)",
+    "messagingServiceSidHint": "MG…: used instead of the SMS number.",
+    "whatsappFrom": "WhatsApp number",
+    "whatsappFromHint": "WhatsApp Business number linked to Twilio (+212…), or the sandbox +14155238886.",
+    "waContentSid": "WhatsApp template (optional)",
+    "waContentSidHint": "HX… approved by Meta, with 1 = first name and 2 = message: needed outside the 24-hour window.",
+    "statusUrl": "Delivery receipts: {url}",
+    "testTitle": "Test message",
+    "channel": "Channel",
+    "testTo": "Number",
+    "testSend": "Send test",
+    "testSent": "Test message sent."
+  },
+  "AutoMessages": {
+    "title": "Automatic messages",
+    "subtitle": "What clients receive without any action from the team, by channel. Every send is logged.",
+    "event": "Event",
+    "notConfigured": "not configured",
+    "emailOn": "On",
+    "emailOff": "Off",
+    "ev": {
+      "received": "Booking received",
+      "confirmed": "Booking accepted",
+      "rejected": "Booking declined",
+      "cancelled": "Booking cancelled",
+      "contract_signed": "Contract countersigned",
+      "extension": "Extension (accepted or declined)",
+      "payment": "Online payment received",
+      "pickup_reminder": "Reminder before pick-up",
+      "return_reminder": "Reminder before return"
+    },
+    "evHint": {
+      "received": "As soon as the client books.",
+      "confirmed": "With the link to sign the contract.",
+      "rejected": "With the reason and other available cars.",
+      "cancelled": "With the reason.",
+      "contract_signed": "With the contract as a PDF.",
+      "extension": "Answer to the extension request.",
+      "payment": "After a successful PayPal payment.",
+      "pickup_reminder": "Confirmed bookings, once, at the time chosen below.",
+      "return_reminder": "Ongoing rentals, once, at the time chosen below."
+    },
+    "phoneAlsoWithEmail": "Also send SMS / WhatsApp to clients who have an email",
+    "phoneAlsoWithEmailHint": "Unchecked: SMS and WhatsApp only go to clients without an email.",
+    "remindersTitle": "Scheduled reminders",
+    "remindersHint": "Checked every hour (Netlify scheduled function). One reminder of each kind per booking.",
+    "pickupReminder": "Reminder before pick-up",
+    "returnReminder": "Reminder before return",
+    "hoursBefore": "Hours before"
+  },
+  "PhoneCampaign": {
+    "title": "SMS and WhatsApp",
+    "subtitle": "Bulk send to clients chosen by city, rental days or search.",
+    "channel": "Channel",
+    "cities": "Cities",
+    "noCity": "No city",
+    "minDays": "Min. days",
+    "maxDays": "Max. days",
+    "search": "Search",
+    "message": "Message",
+    "messageHint": "'{prenom}' is replaced by the client's first name. Links are shortened and tracked.",
+    "placeholder": "Hello '{prenom}', 15% off all our cars this weekend with code WEEKEND15: dizy-cars.com",
+    "recipients": "{count, plural, one {# recipient} other {# recipients}}",
+    "notConfigured": "Channel not configured (Gateways)",
+    "whatsappNote": "Outside the 24-hour window, WhatsApp requires an approved template (Gateways).",
+    "send": "Send",
+    "confirm": "Send this message to {count} clients?",
+    "tooMany": "At most {max} recipients per send: narrow the filters.",
+    "done": "Sent: {sent}, failed: {failed}.",
+    "historyTitle": "History",
+    "noHistory": "No bulk sends yet.",
+    "stats": "{total} recipients · {sent} sent · {failed} failed"
   }
 }

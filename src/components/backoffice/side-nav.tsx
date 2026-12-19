@@ -1,7 +1,8 @@
 "use client";
 
-import { Newspaper, Wallet, BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck, DatabaseBackup, MessagesSquare, TicketPercent, Calculator } from "lucide-react";
+import { ChevronDown, Newspaper, Wallet, BookOpen, Building2, FileSignature, PackagePlus, CalendarRange, Globe, Megaphone, CarFront, CircleUserRound, Contact, LayoutGrid, Mails, Menu, ShieldCheck, UsersRound, SearchCheck, DatabaseBackup, MessagesSquare, TicketPercent, Calculator } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,26 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
     return (search.get("agency") ?? null) === want;
   };
   const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const isActive = (i: NavItem) => (i.exact ? pathname === i.href : under(i.href) || Boolean(i.also?.some(under)));
+  const isActive = (i: NavItem) => (i.exact ? pathname === i.href : under(i.href)) || Boolean(i.also?.some(under));
+
+  // Sous-menus repliables : ouverts quand la rubrique est active, ou à la demande (mémorisé dans le navigateur).
+  const [open, setOpen] = useState<string[]>([]);
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      try {
+        setOpen(JSON.parse(localStorage.getItem("dizy-nav-open") ?? "[]"));
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  const toggle = (href: string) =>
+    setOpen((cur) => {
+      const next = cur.includes(href) ? cur.filter((x) => x !== href) : [...cur, href];
+      try {
+        localStorage.setItem("dizy-nav-open", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
 
   if (mobile) {
     return (
@@ -65,11 +85,13 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
         const active = isActive(i);
         return (
           <div key={i.href}>
+          <div className="relative flex items-center">
           <Link
             href={i.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors",
+              "relative flex flex-1 items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors",
+              i.children && "pe-9",
               active ? "bg-majorelle-soft text-majorelle" : "text-ink-2 hover:bg-chalk hover:text-ink",
             )}
           >
@@ -77,7 +99,19 @@ export function SideNav({ items, mobile }: { items: NavItem[]; mobile?: boolean 
             <Icon className="size-[18px]" />
             {i.label}
           </Link>
-          {i.children && (
+          {i.children && !active && (
+            <button
+              type="button"
+              onClick={() => toggle(i.href)}
+              aria-expanded={open.includes(i.href)}
+              aria-label={i.label}
+              className="absolute end-1 grid size-7 place-items-center rounded-md text-ink-3 hover:bg-mist hover:text-ink"
+            >
+              <ChevronDown className={cn("size-4 transition-transform", open.includes(i.href) && "rotate-180")} />
+            </button>
+          )}
+          </div>
+          {i.children && (active || open.includes(i.href)) && (
             <ul className="mt-0.5 mb-1 ms-[1.35rem] space-y-0.5 border-s border-mist ps-2">
               {i.children.map((c) => {
                 const on = childActive(c);

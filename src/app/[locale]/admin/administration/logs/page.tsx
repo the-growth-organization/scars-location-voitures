@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { emailLogs, messageLogs } from "@/db/schema";
 import { PageHeader } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
-import { PHONE_SETUP } from "@/server/phone-messages";
+import { phoneSetup } from "@/server/phone-messages";
 import { SendLogs } from "@/features/administration/send-logs";
 
 /** Emails → Journal des envois : emails, SMS et WhatsApp (les 1 000 derniers de chaque). */
@@ -23,7 +23,7 @@ export default async function SendLogsPage({ params }: PageProps<"/[locale]/admi
       <SendLogs
         emails={emails.map((l) => ({ id: String(l.id), kind: l.kind, to: l.toEmail, subject: l.subject, status: l.status, error: l.error, at: l.createdAt.toISOString() }))}
         phones={phones.map((l) => ({ id: String(l.id), channel: l.channel === "sms" ? "sms" : "whatsapp", kind: l.kind, to: l.toPhone, body: l.body, status: l.status, error: l.error, at: l.createdAt.toISOString() }))}
-        phoneSetup={PHONE_SETUP}
+        phoneSetup={await phoneSetup()}
       />
     </>
   );

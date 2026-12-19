@@ -8,7 +8,7 @@ import { waLink, waNumber } from "@/lib/wa";
 import { assertReservationInScope } from "@/server/agency-scope";
 import { sendSimpleEmail } from "@/server/email";
 import { assertRole, toActionError, type ActionResult } from "@/server/guards";
-import { PHONE_SETUP, sendPhoneMessage } from "@/server/phone-messages";
+import { phoneSetup, sendPhoneMessage } from "@/server/phone-messages";
 import { buildClientMessage } from "@/server/phone-notify";
 import { shortenText } from "@/server/short-links";
 import { setTrackingStatus, startTracking } from "@/server/message-tracking";
@@ -31,7 +31,7 @@ export async function remindClient(reservationId: string, kind: ReminderKind): P
     if (!m.channel) return { ok: false, error: "no_contact" };
     let out: { channel: "email" | "whatsapp" | "sms"; waLink?: string };
     // Suivi : envoyé, délivré, lu (affiché sur la fiche de la réservation, à l'étape concernée).
-    const manual = m.channel === "whatsapp" && !PHONE_SETUP.whatsapp;
+    const manual = m.channel === "whatsapp" && !(await phoneSetup()).whatsapp;
     const trackId = await startTracking({ reservationId, kind, channel: m.channel, to: m.channel === "email" ? m.email! : m.phone!.to, sentBy: staff.id, status: manual ? "manual" : "sent" });
     if (m.channel === "email") {
       const t = await getTranslations({ locale: m.locale, namespace: "ClientReminder" });

@@ -479,7 +479,25 @@
     "payment": "Pago",
     "onlinePayment": "Pago en línea",
     "paymentHistory": "Historial de pagos",
-    "blog": "Blog"
+    "blog": "Blog",
+    "overview": "Vista general",
+    "statistics": "Estadísticas",
+    "list": "Lista",
+    "fleetStats": "Estadísticas de la flota",
+    "agenciesByCity": "Agencias por ciudad",
+    "agenciesStats": "Estadísticas de las agencias",
+    "campaign": "Campañas",
+    "phoneCampaigns": "SMS y WhatsApp",
+    "autoMessages": "Mensajes automáticos",
+    "gateways": "Pasarelas SMS y WhatsApp",
+    "stats": {
+      "dashboard": "Estadísticas",
+      "managers": "Estadísticas de los gestores",
+      "fleet": "Estadísticas de la flota",
+      "agencies": "Estadísticas de las agencias",
+      "reservations": "Estadísticas de las reservas",
+      "subtitle": "Contadores y gráficos de los últimos 12 meses."
+    }
   },
   "Managers": {
     "title": "Gestores",
@@ -1200,7 +1218,8 @@
     "sms_failed": "El envío falló: vea el registro de envíos.",
     "no_saved_signature": "No hay firma guardada.",
     "invalid_format": "Formato no válido.",
-    "blog_slug_taken": "Esta dirección ya la usa otro artículo."
+    "blog_slug_taken": "Esta dirección ya la usa otro artículo.",
+    "phone_campaign_recipients": "Elija entre 1 y 300 destinatarios."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -2534,7 +2553,9 @@
       "manager": "Nuevo gestor: {who}",
       "deal": "Nuevo cliente en negociación: {who}",
       "car": "Nuevo coche en la flota: {what}",
-      "payment": "{who} pagó {what} en línea"
+      "payment": "{who} pagó {what} en línea",
+      "cancelled": "{who} canceló su reserva ({what})",
+      "message": "{who}: {what}"
     },
     "alerts": "Alertas",
     "alertsCount": "{count, plural, =0 {Alertas} one {# alerta} other {# alertas}}",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "Preguntar por WhatsApp",
     "pageMessage": "Hola, le escribo desde la página «{title}»: {url}",
     "carMessage": "Hola, me interesa el {car}. {url}",
-    "carDatesMessage": "Hola, quisiera alquilar el {car} del {start} al {end}. {url}"
+    "carDatesMessage": "Hola, quisiera alquilar el {car} del {start} al {end}. {url}",
+    "extensionAccepted": "Hola {name}, buenas noticias: su alquiler {car} se prolonga hasta el {end}. Su reserva: {link}",
+    "extensionRefused": "Hola {name}, no podemos prolongar su alquiler {car}. La devolución sigue prevista el {end} en {returnAgency}.\n{reason}",
+    "paymentReceived": "Hola {name}, hemos recibido su pago de {amount} para la reserva {reference} ({car}). ¡Gracias! Su reserva: {link}"
   },
   "ExtrasAdmin": {
     "title": "Suplementos",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "Recordatorios al cliente (desde la reserva)",
         "to": "Enviados a petición"
+      },
+      "payment_received": {
+        "label": "Pago en línea recibido",
+        "to": "Cliente"
+      },
+      "auto_reminder": {
+        "label": "Recordatorios automáticos (recogida, devolución)",
+        "to": "Cliente"
       }
     },
     "colChannel": "Canal",
@@ -3463,5 +3495,99 @@
     "delete": "Eliminar artículo",
     "deleteConfirm": "¿Eliminar este artículo en todos los idiomas? Esta acción es definitiva.",
     "translatedHint": "idiomas redactados. Los demás muestran la versión francesa."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "Pago recibido · {ref}",
+      "title": "Gracias por su pago",
+      "body": "Hola {name},\nHemos recibido {amount} (pago {payment}) para su reserva {ref} ({car}).\nEl resto se paga en la agencia.",
+      "cta": "Ver mi reserva"
+    }
+  },
+  "Gateway": {
+    "title": "Pasarelas SMS y WhatsApp",
+    "subtitle": "Cuenta de Twilio usada para mensajes automáticos y campañas.",
+    "intro": "Los valores introducidos aquí sustituyen a las variables TWILIO_* de Netlify. El token se cifra y no se vuelve a mostrar.",
+    "ready": "listo",
+    "notReady": "sin configurar",
+    "accountSid": "Account SID",
+    "accountSidHint": "Consola de Twilio → Account info (AC…).",
+    "authToken": "Auth token",
+    "authTokenHint": "Consola de Twilio → Account info.",
+    "tokenSaved": "Guardado. Déjelo vacío para conservarlo, «-» para borrarlo.",
+    "smsFrom": "Número SMS",
+    "smsFromHint": "Número de Twilio que envía los SMS (+1…), o un servicio de mensajería.",
+    "messagingServiceSid": "Servicio de mensajería (opcional)",
+    "messagingServiceSidHint": "MG…: se usa en lugar del número SMS.",
+    "whatsappFrom": "Número de WhatsApp",
+    "whatsappFromHint": "Número de WhatsApp Business vinculado a Twilio (+212…), o el sandbox +14155238886.",
+    "waContentSid": "Plantilla de WhatsApp (opcional)",
+    "waContentSidHint": "HX… aprobado por Meta, con 1 = nombre y 2 = mensaje: necesario fuera de la ventana de 24 h.",
+    "statusUrl": "Acuses de recibo: {url}",
+    "testTitle": "Mensaje de prueba",
+    "channel": "Canal",
+    "testTo": "Número",
+    "testSend": "Enviar prueba",
+    "testSent": "Mensaje de prueba enviado."
+  },
+  "AutoMessages": {
+    "title": "Mensajes automáticos",
+    "subtitle": "Lo que recibe el cliente sin acción del equipo, por canal. Cada envío queda registrado.",
+    "event": "Evento",
+    "notConfigured": "sin configurar",
+    "emailOn": "Activado",
+    "emailOff": "Desactivado",
+    "ev": {
+      "received": "Reserva recibida",
+      "confirmed": "Reserva aceptada",
+      "rejected": "Reserva rechazada",
+      "cancelled": "Reserva cancelada",
+      "contract_signed": "Contrato firmado por ambas partes",
+      "extension": "Prolongación (aceptada o rechazada)",
+      "payment": "Pago en línea recibido",
+      "pickup_reminder": "Recordatorio antes de la recogida",
+      "return_reminder": "Recordatorio antes de la devolución"
+    },
+    "evHint": {
+      "received": "En cuanto el cliente reserva.",
+      "confirmed": "Con el enlace para firmar el contrato.",
+      "rejected": "Con el motivo y otros coches disponibles.",
+      "cancelled": "Con el motivo.",
+      "contract_signed": "Con el contrato en PDF.",
+      "extension": "Respuesta a la solicitud de prolongación.",
+      "payment": "Tras un pago con PayPal correcto.",
+      "pickup_reminder": "Reservas confirmadas, una vez, con la antelación elegida abajo.",
+      "return_reminder": "Alquileres en curso, una vez, con la antelación elegida abajo."
+    },
+    "phoneAlsoWithEmail": "Enviar también SMS / WhatsApp a los clientes con email",
+    "phoneAlsoWithEmailHint": "Desmarcado: SMS y WhatsApp solo se envían a clientes sin email.",
+    "remindersTitle": "Recordatorios programados",
+    "remindersHint": "Se comprueban cada hora (función programada de Netlify). Un recordatorio de cada tipo por reserva.",
+    "pickupReminder": "Recordatorio antes de la recogida",
+    "returnReminder": "Recordatorio antes de la devolución",
+    "hoursBefore": "Horas antes"
+  },
+  "PhoneCampaign": {
+    "title": "SMS y WhatsApp",
+    "subtitle": "Envío masivo a clientes elegidos por ciudad, días alquilados o búsqueda.",
+    "channel": "Canal",
+    "cities": "Ciudades",
+    "noCity": "Sin ciudad",
+    "minDays": "Días mín.",
+    "maxDays": "Días máx.",
+    "search": "Búsqueda",
+    "message": "Mensaje",
+    "messageHint": "'{prenom}' se sustituye por el nombre del cliente. Los enlaces se acortan y se siguen.",
+    "placeholder": "Hola '{prenom}', -15 % en todos nuestros coches este fin de semana con el código WEEKEND15: dizy-cars.com",
+    "recipients": "{count, plural, one {# destinatario} other {# destinatarios}}",
+    "notConfigured": "Canal sin configurar (Pasarelas)",
+    "whatsappNote": "Fuera de la ventana de 24 h, WhatsApp exige una plantilla aprobada (Pasarelas).",
+    "send": "Enviar",
+    "confirm": "¿Enviar este mensaje a {count} clientes?",
+    "tooMany": "Como máximo {max} destinatarios por envío: afine los filtros.",
+    "done": "Enviados: {sent}, fallidos: {failed}.",
+    "historyTitle": "Historial",
+    "noHistory": "Ningún envío masivo.",
+    "stats": "{total} destinatarios · {sent} enviados · {failed} fallidos"
   }
 }

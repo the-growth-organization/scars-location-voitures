@@ -1,6 +1,7 @@
 import "server-only";
-import { sql } from "drizzle-orm";
+import { desc, sql } from "drizzle-orm";
 import { db } from "@/db";
+import { phoneCampaigns } from "@/db/schema";
 
 /** Clients joignables par email (actifs, avec une adresse), avec leur ville et leurs jours de location. */
 export async function marketingAudience() {
@@ -127,3 +128,32 @@ export async function listCommunications() {
   }));
 }
 export type CommunicationRow = Awaited<ReturnType<typeof listCommunications>>[number];
+
+/** Clients joignables par SMS ou WhatsApp (avec ou sans email), pour Campagne → SMS et WhatsApp. */
+export async function phoneAudience() {
+  const res = await db.execute<{ id: string; first_name: string | null; last_name: string | null; name: string | null; phone: string | null; whatsapp: string | null; city: string | null; days: number }>(sql`
+    SELECT u.id, p.first_name, p.last_name, u.name, nullif(u.phone, '') AS phone, nullif(p.whatsapp, '') AS whatsapp, p.city,
+           coalesce(sum(r.days), 0)::int AS days
+    FROM users u
+    LEFT JOIN client_profiles p ON p.user_id = u.id
+    LEFT JOIN reservations r ON r.client_id = u.id AND r.status IN ('confirmed', 'ongoing', 'completed')
+    WHERE u.role = 'client' AND u.status = 'active'
+      AND (nullif(u.phone, '') IS NOT NULL OR nullif(p.whatsapp, '') IS NOT NULL)
+    GROUP BY u.id, p.first_name, p.last_name, p.city, p.whatsapp
+    ORDER BY coalesce(p.last_name, u.name), p.first_name
+  `);
+  return res.rows.map((r) => ({
+    id: r.id,
+    firstName: r.first_name ?? "",
+    name: `${r.first_name ?? ""} ${r.last_name ?? ""}`.trim() || r.name || "—",
+    phone: r.phone,
+    whatsapp: r.whatsapp,
+    city: r.city,
+    days: r.days,
+  }));
+}
+export type PhoneAudienceRow = Awaited<ReturnType<typeof phoneAudience>>[number];
+
+export async function listPhoneCampaigns() {
+  return db.select().from(phoneCampaigns).orderBy(desc(phoneCampaigns.createdAt)).limit(100);
+}

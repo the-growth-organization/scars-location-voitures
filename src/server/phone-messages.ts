@@ -2,6 +2,8 @@ import "server-only";
 import { db } from "@/db";
 import { messageLogs } from "@/db/schema";
 import { waNumber } from "@/lib/wa";
+import { getPhoneGatewaySettings } from "@/server/app-settings";
+import { openSecret } from "@/server/security";
 import { shortenText } from "@/server/short-links";
 import { setTrackingStatus, TWILIO_STATUS_URL } from "@/server/message-tracking";
 
@@ -16,19 +18,38 @@ import { setTrackingStatus, TWILIO_STATUS_URL } from "@/server/message-tracking"
  *   {{1}} = prénom, {{2}} = message. Indispensable pour écrire à un client qui n'a pas écrit dans les dernières 24 h.
  * Sans configuration, rien ne part et le journal l'indique (« non configuré »).
  */
-const SID = process.env.TWILIO_ACCOUNT_SID ?? "";
-const TOKEN = process.env.TWILIO_AUTH_TOKEN ?? "";
-const SMS_FROM = process.env.TWILIO_SMS_FROM ?? "";
-const SMS_SERVICE = process.env.TWILIO_MESSAGING_SERVICE_SID ?? "";
-const WA_FROM = process.env.TWILIO_WHATSAPP_FROM ?? "";
-const WA_TEMPLATE = process.env.TWILIO_WA_CONTENT_SID ?? "";
+/**
+ * Réglages de la passerelle : Administration → Campagne → Passerelles (jeton chiffré), sinon les variables Netlify.
+ */
+export async function phoneGateway() {
+  const g = await getPhoneGatewaySettings().catch(() => null);
+  let token = "";
+  if (g?.authTokenSealed) {
+    try {
+      token = openSecret(g.authTokenSealed);
+    } catch {
+      token = "";
+    }
+  }
+  const sid = g?.accountSid || process.env.TWILIO_ACCOUNT_SID || "";
+  token = token || process.env.TWILIO_AUTH_TOKEN || "";
+  const smsFrom = g?.smsFrom || process.env.TWILIO_SMS_FROM || "";
+  const smsService = g?.messagingServiceSid || process.env.TWILIO_MESSAGING_SERVICE_SID || "";
+  const waFrom = g?.whatsappFrom || process.env.TWILIO_WHATSAPP_FROM || "";
+  const waTemplate = g?.waContentSid || process.env.TWILIO_WA_CONTENT_SID || "";
+  return { sid, token, smsFrom, smsService, waFrom, waTemplate };
+}
 
-export const PHONE_SETUP = {
-  account: Boolean(SID && TOKEN),
-  sms: Boolean(SID && TOKEN && (SMS_FROM || SMS_SERVICE)),
-  whatsapp: Boolean(SID && TOKEN && WA_FROM),
-  whatsappTemplate: Boolean(WA_TEMPLATE),
-};
+/** Canaux prêts à l'envoi (affiché dans le journal et les réglages). */
+export async function phoneSetup() {
+  const g = await phoneGateway();
+  return {
+    account: Boolean(g.sid && g.token),
+    sms: Boolean(g.sid && g.token && (g.smsFrom || g.smsService)),
+    whatsapp: Boolean(g.sid && g.token && g.waFrom),
+    whatsappTemplate: Boolean(g.waTemplate),
+  };
+}
 
 export type PhoneChannel = "sms" | "whatsapp";
 
@@ -45,10 +66,10 @@ async function log(channel: PhoneChannel, kind: string, to: string, body: string
     .catch((e) => console.error("[sms] journal", e));
 }
 
-async function twilio(params: Record<string, string>) {
-  const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${SID}/Messages.json`, {
+async function twilio(g: { sid: string; token: string }, params: Record<string, string>) {
+  const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${g.sid}/Messages.json`, {
     method: "POST",
-    headers: { authorization: `Basic ${Buffer.from(`${SID}:${TOKEN}`).toString("base64")}`, "content-type": "application/x-www-form-urlencoded" },
+    headers: { authorization: `Basic ${Buffer.from(`${g.sid}:${g.token}`).toString("base64")}`, "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams(params),
     signal: AbortSignal.timeout(10_000),
   });
@@ -65,7 +86,9 @@ export async function sendPhoneMessage(channel: PhoneChannel, kind: string, rawT
   const to = e164(rawTo);
   if (!to) return { ok: false as const, error: "no_number" };
   const body = await shortenText(text, trackId);
-  const ready = channel === "sms" ? PHONE_SETUP.sms : PHONE_SETUP.whatsapp;
+  const g = await phoneGateway();
+  const setup = await phoneSetup();
+  const ready = channel === "sms" ? setup.sms : setup.whatsapp;
   if (!ready) {
     await log(channel, kind, to, body, "skipped", "Twilio non configuré");
     await setTrackingStatus(trackId, "skipped");
@@ -74,14 +97,14 @@ export async function sendPhoneMessage(channel: PhoneChannel, kind: string, rawT
   try {
     let id: string | null;
     if (channel === "sms") {
-      id = await twilio({ To: to, Body: body.slice(0, 1500), StatusCallback: TWILIO_STATUS_URL, ...(SMS_SERVICE ? { MessagingServiceSid: SMS_SERVICE } : { From: SMS_FROM }) });
+      id = await twilio(g, { To: to, Body: body.slice(0, 1500), StatusCallback: TWILIO_STATUS_URL, ...(g.smsService ? { MessagingServiceSid: g.smsService } : { From: g.smsFrom }) });
     } else {
-      const from = `whatsapp:${WA_FROM.startsWith("+") ? WA_FROM : `+${WA_FROM.replace(/\D/g, "")}`}`;
+      const from = `whatsapp:${g.waFrom.startsWith("+") ? g.waFrom : `+${g.waFrom.replace(/\D/g, "")}`}`;
       // Modèle approuvé : le message passe même hors de la fenêtre de 24 h de WhatsApp.
-      const msg: Record<string, string> = WA_TEMPLATE
-        ? { ContentSid: WA_TEMPLATE, ContentVariables: JSON.stringify({ 1: firstName || "", 2: body.replace(/\n{2,}/g, "\n").slice(0, 900) }) }
+      const msg: Record<string, string> = g.waTemplate
+        ? { ContentSid: g.waTemplate, ContentVariables: JSON.stringify({ 1: firstName || "", 2: body.replace(/\n{2,}/g, "\n").slice(0, 900) }) }
         : { Body: body.slice(0, 1500) };
-      id = await twilio({ To: `whatsapp:${to}`, From: from, StatusCallback: TWILIO_STATUS_URL, ...msg });
+      id = await twilio(g, { To: `whatsapp:${to}`, From: from, StatusCallback: TWILIO_STATUS_URL, ...msg });
     }
     await log(channel, kind, to, body, "sent", null, id);
     await setTrackingStatus(trackId, "sent", id);

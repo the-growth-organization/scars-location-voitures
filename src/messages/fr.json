@@ -479,7 +479,25 @@
     "payment": "Paiement",
     "onlinePayment": "Paiement en ligne",
     "paymentHistory": "Historique des paiements",
-    "blog": "Blog"
+    "blog": "Blog",
+    "overview": "Vue d'ensemble",
+    "statistics": "Statistiques",
+    "list": "Liste",
+    "fleetStats": "Statistiques du parc",
+    "agenciesByCity": "Agences par ville",
+    "agenciesStats": "Statistiques des agences",
+    "campaign": "Campagne",
+    "phoneCampaigns": "SMS et WhatsApp",
+    "autoMessages": "Messages automatiques",
+    "gateways": "Passerelles SMS et WhatsApp",
+    "stats": {
+      "dashboard": "Statistiques",
+      "managers": "Statistiques des gestionnaires",
+      "fleet": "Statistiques du parc",
+      "agencies": "Statistiques des agences",
+      "reservations": "Statistiques des réservations",
+      "subtitle": "Compteurs et graphiques des 12 derniers mois."
+    }
   },
   "Managers": {
     "title": "Gestionnaires",
@@ -1200,7 +1218,8 @@
     "sms_failed": "L'envoi a échoué : voir le Journal des envois.",
     "no_saved_signature": "Aucune signature enregistrée.",
     "invalid_format": "Format non valide.",
-    "blog_slug_taken": "Cette adresse est déjà utilisée par un autre article."
+    "blog_slug_taken": "Cette adresse est déjà utilisée par un autre article.",
+    "phone_campaign_recipients": "Choisissez entre 1 et 300 destinataires."
   },
   "About": {
     "title": "Une agence marocaine, des voitures bien tenues",
@@ -2534,7 +2553,9 @@
       "manager": "Nouveau gestionnaire : {who}",
       "deal": "Nouveau client en négociation : {who}",
       "car": "Nouvelle voiture dans le parc : {what}",
-      "payment": "{who} a payé {what} en ligne"
+      "payment": "{who} a payé {what} en ligne",
+      "cancelled": "{who} a annulé sa réservation ({what})",
+      "message": "{who} : {what}"
     },
     "alerts": "Alertes",
     "alertsCount": "{count, plural, =0 {Alertes} one {# alerte} other {# alertes}}",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "Demander sur WhatsApp",
     "pageMessage": "Bonjour, je vous contacte depuis la page « {title} » : {url}",
     "carMessage": "Bonjour, je suis intéressé(e) par la {car}. {url}",
-    "carDatesMessage": "Bonjour, je souhaite louer la {car} du {start} au {end}. {url}"
+    "carDatesMessage": "Bonjour, je souhaite louer la {car} du {start} au {end}. {url}",
+    "extensionAccepted": "Bonjour {name}, bonne nouvelle : votre location {car} est prolongée jusqu'au {end}. Votre réservation : {link}",
+    "extensionRefused": "Bonjour {name}, nous ne pouvons pas prolonger votre location {car}. Le retour reste prévu le {end} à {returnAgency}.\n{reason}",
+    "paymentReceived": "Bonjour {name}, nous avons bien reçu votre paiement de {amount} pour la réservation {reference} ({car}). Merci ! Votre réservation : {link}"
   },
   "ExtrasAdmin": {
     "title": "Suppléments",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "Rappels au client (depuis la réservation)",
         "to": "Envoyés à la demande"
+      },
+      "payment_received": {
+        "label": "Paiement en ligne reçu",
+        "to": "Client"
+      },
+      "auto_reminder": {
+        "label": "Rappels automatiques (prise en charge, retour)",
+        "to": "Client"
       }
     },
     "colChannel": "Canal",
@@ -3463,5 +3495,99 @@
     "delete": "Supprimer l'article",
     "deleteConfirm": "Supprimer cet article dans toutes les langues ? Cette action est définitive.",
     "translatedHint": "langues rédigées. Les autres langues affichent la version française."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "Paiement reçu · {ref}",
+      "title": "Merci pour votre paiement",
+      "body": "Bonjour {name},\nNous avons bien reçu {amount} (paiement {payment}) pour votre réservation {ref} ({car}).\nLe reste se règle à l'agence.",
+      "cta": "Voir ma réservation"
+    }
+  },
+  "Gateway": {
+    "title": "Passerelles SMS et WhatsApp",
+    "subtitle": "Compte Twilio utilisé pour les messages automatiques et les campagnes.",
+    "intro": "Les valeurs saisies ici remplacent les variables TWILIO_* de Netlify. Le jeton est chiffré et n'est jamais réaffiché.",
+    "ready": "prêt",
+    "notReady": "non configuré",
+    "accountSid": "Account SID",
+    "accountSidHint": "Console Twilio → Account info (AC…).",
+    "authToken": "Auth token",
+    "authTokenHint": "Console Twilio → Account info.",
+    "tokenSaved": "Enregistré. Laissez vide pour le garder, « - » pour l'effacer.",
+    "smsFrom": "Numéro SMS",
+    "smsFromHint": "Numéro Twilio qui envoie les SMS (+1…), ou un service de messagerie.",
+    "messagingServiceSid": "Service de messagerie (facultatif)",
+    "messagingServiceSidHint": "MG… : utilisé à la place du numéro SMS.",
+    "whatsappFrom": "Numéro WhatsApp",
+    "whatsappFromHint": "Numéro WhatsApp Business relié à Twilio (+212…), ou le bac à sable +14155238886.",
+    "waContentSid": "Modèle WhatsApp (facultatif)",
+    "waContentSidHint": "HX… approuvé par Meta, avec 1 = prénom et 2 = message : nécessaire pour écrire hors de la fenêtre de 24 h.",
+    "statusUrl": "Accusés de réception : {url}",
+    "testTitle": "Message d'essai",
+    "channel": "Canal",
+    "testTo": "Numéro",
+    "testSend": "Envoyer l'essai",
+    "testSent": "Message d'essai envoyé."
+  },
+  "AutoMessages": {
+    "title": "Messages automatiques",
+    "subtitle": "Ce que le client reçoit sans clic de l'équipe, par canal. Chaque envoi est noté dans le journal.",
+    "event": "Événement",
+    "notConfigured": "non configuré",
+    "emailOn": "Activé",
+    "emailOff": "Désactivé",
+    "ev": {
+      "received": "Demande reçue",
+      "confirmed": "Réservation acceptée",
+      "rejected": "Réservation refusée",
+      "cancelled": "Réservation annulée",
+      "contract_signed": "Contrat co-signé",
+      "extension": "Prolongation (acceptée ou refusée)",
+      "payment": "Paiement en ligne reçu",
+      "pickup_reminder": "Rappel avant la prise en charge",
+      "return_reminder": "Rappel avant le retour"
+    },
+    "evHint": {
+      "received": "Dès la demande du client.",
+      "confirmed": "Avec le lien du contrat à signer.",
+      "rejected": "Avec le motif et d'autres voitures disponibles.",
+      "cancelled": "Avec le motif.",
+      "contract_signed": "Avec le contrat en PDF.",
+      "extension": "Réponse à la demande de prolongation.",
+      "payment": "Après un paiement PayPal réussi.",
+      "pickup_reminder": "Réservations confirmées, une fois, au délai choisi plus bas.",
+      "return_reminder": "Locations en cours, une fois, au délai choisi plus bas."
+    },
+    "phoneAlsoWithEmail": "Envoyer aussi par SMS / WhatsApp aux clients qui ont un email",
+    "phoneAlsoWithEmailHint": "Décoché : SMS et WhatsApp ne partent qu'aux clients sans email (l'email suffit).",
+    "remindersTitle": "Rappels programmés",
+    "remindersHint": "Vérifiés toutes les heures (fonction programmée Netlify). Un seul rappel de chaque sorte par réservation.",
+    "pickupReminder": "Rappel avant la prise en charge",
+    "returnReminder": "Rappel avant le retour",
+    "hoursBefore": "Heures avant"
+  },
+  "PhoneCampaign": {
+    "title": "SMS et WhatsApp",
+    "subtitle": "Envoi groupé aux clients choisis par ville, jours loués ou recherche.",
+    "channel": "Canal",
+    "cities": "Villes",
+    "noCity": "Sans ville",
+    "minDays": "Jours min.",
+    "maxDays": "Jours max.",
+    "search": "Recherche",
+    "message": "Message",
+    "messageHint": "'{prenom}' est remplacé par le prénom du client. Les liens sont raccourcis et suivis.",
+    "placeholder": "Bonjour '{prenom}', -15 % sur toutes nos voitures ce week-end avec le code WEEKEND15 : dizy-cars.com",
+    "recipients": "{count, plural, one {# destinataire} other {# destinataires}}",
+    "notConfigured": "Canal non configuré (Passerelles)",
+    "whatsappNote": "Hors de la fenêtre de 24 h, WhatsApp exige un modèle approuvé (Passerelles).",
+    "send": "Envoyer",
+    "confirm": "Envoyer ce message à {count} clients ?",
+    "tooMany": "{max} destinataires au plus par envoi : affinez les filtres.",
+    "done": "Envoyé : {sent}, échecs : {failed}.",
+    "historyTitle": "Historique",
+    "noHistory": "Aucun envoi groupé.",
+    "stats": "{total} destinataires · {sent} envoyés · {failed} échecs"
   }
 }

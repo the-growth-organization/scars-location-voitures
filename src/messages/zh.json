@@ -479,7 +479,25 @@
     "payment": "付款",
     "onlinePayment": "在线支付",
     "paymentHistory": "付款记录",
-    "blog": "博客"
+    "blog": "博客",
+    "overview": "概览",
+    "statistics": "统计",
+    "list": "列表",
+    "fleetStats": "车队统计",
+    "agenciesByCity": "按城市的门店",
+    "agenciesStats": "门店统计",
+    "campaign": "营销活动",
+    "phoneCampaigns": "短信和 WhatsApp",
+    "autoMessages": "自动消息",
+    "gateways": "短信和 WhatsApp 网关",
+    "stats": {
+      "dashboard": "统计",
+      "managers": "管理员统计",
+      "fleet": "车队统计",
+      "agencies": "门店统计",
+      "reservations": "预订统计",
+      "subtitle": "最近 12 个月的指标和图表。"
+    }
   },
   "Managers": {
     "title": "经理",
@@ -1200,7 +1218,8 @@
     "sms_failed": "发送失败：请查看发送日志。",
     "no_saved_signature": "没有已保存的签名。",
     "invalid_format": "格式无效。",
-    "blog_slug_taken": "此网址已被其他文章使用。"
+    "blog_slug_taken": "此网址已被其他文章使用。",
+    "phone_campaign_recipients": "请选择 1 至 300 位收件人。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -2534,7 +2553,9 @@
       "manager": "新管理员：{who}",
       "deal": "新的洽谈客户：{who}",
       "car": "车队新增车辆：{what}",
-      "payment": "{who} 在线支付了 {what}"
+      "payment": "{who} 在线支付了 {what}",
+      "cancelled": "{who} 取消了预订（{what}）",
+      "message": "{who}：{what}"
     },
     "alerts": "提醒",
     "alertsCount": "{count} 条提醒",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "WhatsApp 询问",
     "pageMessage": "您好，我从“{title}”页面联系您：{url}",
     "carMessage": "您好，我对{car}感兴趣。{url}",
-    "carDatesMessage": "您好，我想租{car}，从{start}到{end}。{url}"
+    "carDatesMessage": "您好，我想租{car}，从{start}到{end}。{url}",
+    "extensionAccepted": "{name} 您好，好消息：您的 {car} 租期已延长至 {end}。您的预订：{link}",
+    "extensionRefused": "{name} 您好，很抱歉无法延长您的 {car} 租期。仍请于 {end} 在 {returnAgency} 还车。\n{reason}",
+    "paymentReceived": "{name} 您好，我们已收到您为预订 {reference}（{car}）支付的 {amount}。谢谢！您的预订：{link}"
   },
   "ExtrasAdmin": {
     "title": "附加服务",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "客户提醒（来自预订）",
         "to": "按需发送"
+      },
+      "payment_received": {
+        "label": "已收到在线付款",
+        "to": "客户"
+      },
+      "auto_reminder": {
+        "label": "自动提醒（取车、还车）",
+        "to": "客户"
       }
     },
     "colChannel": "渠道",
@@ -3463,5 +3495,99 @@
     "delete": "删除文章",
     "deleteConfirm": "要删除此文章的所有语言版本吗？此操作无法撤销。",
     "translatedHint": "种语言已撰写。其他语言显示法语版本。"
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "已收到付款 · {ref}",
+      "title": "感谢您的付款",
+      "body": "{name} 您好：\n我们已收到您预订 {ref}（{car}）的 {amount}（付款 {payment}）。\n余款在门店支付。",
+      "cta": "查看我的预订"
+    }
+  },
+  "Gateway": {
+    "title": "短信和 WhatsApp 网关",
+    "subtitle": "用于自动消息和营销活动的 Twilio 账户。",
+    "intro": "此处填写的值将覆盖 Netlify 的 TWILIO_* 变量。令牌会加密保存且不再显示。",
+    "ready": "已就绪",
+    "notReady": "未配置",
+    "accountSid": "Account SID",
+    "accountSidHint": "Twilio 控制台 → Account info（AC…）。",
+    "authToken": "Auth token",
+    "authTokenHint": "Twilio 控制台 → Account info。",
+    "tokenSaved": "已保存。留空保持不变，输入“-”清除。",
+    "smsFrom": "短信号码",
+    "smsFromHint": "发送短信的 Twilio 号码（+1…），或使用消息服务。",
+    "messagingServiceSid": "消息服务（可选）",
+    "messagingServiceSidHint": "MG…：代替短信号码使用。",
+    "whatsappFrom": "WhatsApp 号码",
+    "whatsappFromHint": "与 Twilio 关联的 WhatsApp Business 号码（+212…），或沙盒 +14155238886。",
+    "waContentSid": "WhatsApp 模板（可选）",
+    "waContentSidHint": "经 Meta 批准的 HX…（1 = 名字，2 = 消息）：在 24 小时窗口外发送时必需。",
+    "statusUrl": "送达回执：{url}",
+    "testTitle": "测试消息",
+    "channel": "渠道",
+    "testTo": "号码",
+    "testSend": "发送测试",
+    "testSent": "测试消息已发送。"
+  },
+  "AutoMessages": {
+    "title": "自动消息",
+    "subtitle": "客户无需团队操作即可收到的消息（按渠道）。每次发送都会记录。",
+    "event": "事件",
+    "notConfigured": "未配置",
+    "emailOn": "已启用",
+    "emailOff": "已停用",
+    "ev": {
+      "received": "已收到预订",
+      "confirmed": "预订已确认",
+      "rejected": "预订被拒绝",
+      "cancelled": "预订已取消",
+      "contract_signed": "合同已会签",
+      "extension": "延期（接受或拒绝）",
+      "payment": "已收到在线付款",
+      "pickup_reminder": "取车前提醒",
+      "return_reminder": "还车前提醒"
+    },
+    "evHint": {
+      "received": "客户预订后立即发送。",
+      "confirmed": "附带合同签署链接。",
+      "rejected": "附带原因及其他可用车辆。",
+      "cancelled": "附带原因。",
+      "contract_signed": "附带合同 PDF。",
+      "extension": "对延期申请的答复。",
+      "payment": "PayPal 付款成功后。",
+      "pickup_reminder": "已确认的预订，按下方设定的时间发送一次。",
+      "return_reminder": "进行中的租赁，按下方设定的时间发送一次。"
+    },
+    "phoneAlsoWithEmail": "也向有邮箱的客户发送短信 / WhatsApp",
+    "phoneAlsoWithEmailHint": "未勾选：短信和 WhatsApp 仅发送给无邮箱的客户。",
+    "remindersTitle": "定时提醒",
+    "remindersHint": "每小时检查（Netlify 定时函数）。每个预订每类提醒只发一次。",
+    "pickupReminder": "取车前提醒",
+    "returnReminder": "还车前提醒",
+    "hoursBefore": "提前小时数"
+  },
+  "PhoneCampaign": {
+    "title": "短信和 WhatsApp",
+    "subtitle": "按城市、租车天数或搜索选择客户群发。",
+    "channel": "渠道",
+    "cities": "城市",
+    "noCity": "无城市",
+    "minDays": "最少天数",
+    "maxDays": "最多天数",
+    "search": "搜索",
+    "message": "消息",
+    "messageHint": "'{prenom}' 将替换为客户名字。链接会被缩短并跟踪。",
+    "placeholder": "'{prenom}' 您好，本周末使用优惠码 WEEKEND15 全部车辆 85 折：dizy-cars.com",
+    "recipients": "{count} 位收件人",
+    "notConfigured": "渠道未配置（网关）",
+    "whatsappNote": "超出 24 小时窗口时，WhatsApp 需要已批准的模板（网关）。",
+    "send": "发送",
+    "confirm": "将此消息发送给 {count} 位客户？",
+    "tooMany": "每次最多 {max} 位收件人，请缩小筛选范围。",
+    "done": "已发送 {sent}，失败 {failed}。",
+    "historyTitle": "历史记录",
+    "noHistory": "暂无群发记录。",
+    "stats": "{total} 位收件人 · 已发送 {sent} · 失败 {failed}"
   }
 }

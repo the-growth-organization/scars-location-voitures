@@ -13,7 +13,7 @@ import { clientMessages } from "@/db/schema";
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const SECRET = process.env.AUTH_SECRET ?? "dizy";
 
-export type TrackedKind = "received" | "confirmed" | "rejected" | "cancelled" | "contract_signed" | "contract_reminder" | "pickup_reminder" | "return_reminder";
+export type TrackedKind = "received" | "confirmed" | "rejected" | "cancelled" | "contract_signed" | "contract_reminder" | "pickup_reminder" | "return_reminder" | "extension_accepted" | "extension_refused" | "payment_received";
 
 export async function startTracking(m: { reservationId: string; kind: TrackedKind; channel: "email" | "sms" | "whatsapp"; to: string; sentBy?: string | null; status?: string }) {
   try {

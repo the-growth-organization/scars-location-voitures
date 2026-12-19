@@ -479,7 +479,25 @@
     "payment": "الخلاص",
     "onlinePayment": "الخلاص أونلاين",
     "paymentHistory": "تاريخ الخلاصات",
-    "blog": "البلوگ"
+    "blog": "البلوگ",
+    "overview": "نظرة عامة",
+    "statistics": "الإحصائيات",
+    "list": "اللائحة",
+    "fleetStats": "إحصائيات الطوموبيلات",
+    "agenciesByCity": "الوكالات حسب المدينة",
+    "agenciesStats": "إحصائيات الوكالات",
+    "campaign": "الحملات",
+    "phoneCampaigns": "SMS وواتساب",
+    "autoMessages": "الميساجات الأوتوماتيكية",
+    "gateways": "بوابات SMS وواتساب",
+    "stats": {
+      "dashboard": "الإحصائيات",
+      "managers": "إحصائيات المسيرين",
+      "fleet": "إحصائيات الطوموبيلات",
+      "agencies": "إحصائيات الوكالات",
+      "reservations": "إحصائيات الحجوزات",
+      "subtitle": "أرقام ومبيانات ديال آخر 12 شهر."
+    }
   },
   "Managers": {
     "title": "المسيّرين",
@@ -1200,7 +1218,8 @@
     "sms_failed": "الإرسال فشل: شوف سجل الإرسال.",
     "no_saved_signature": "ما كاين حتى توقيع مسجل.",
     "invalid_format": "الصيغة ماشي صحيحة.",
-    "blog_slug_taken": "هاد العنوان مستعمل فمقال آخر."
+    "blog_slug_taken": "هاد العنوان مستعمل فمقال آخر.",
+    "phone_campaign_recipients": "ختار بين 1 و300 مستقبل."
   },
   "About": {
     "title": "وكالة مغربية، وطوموبيلات مقادّين",
@@ -2534,7 +2553,9 @@
       "manager": "مسير جديد: {who}",
       "deal": "كليان جديد فالتفاوض: {who}",
       "car": "طوموبيل جديدة فالبارك: {what}",
-      "payment": "{who} خلّص {what} أونلاين"
+      "payment": "{who} خلّص {what} أونلاين",
+      "cancelled": "{who} لغى الحجز ديالو ({what})",
+      "message": "{who}: {what}"
     },
     "alerts": "التنبيهات",
     "alertsCount": "{count, plural, =0 {التنبيهات} one {تنبيه واحد} other {# تنبيهات}}",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "سول فالواتساب",
     "pageMessage": "السلام، كنتواصل معاكم من الصفحة «{title}»: {url}",
     "carMessage": "السلام، عجباتني {car}. {url}",
-    "carDatesMessage": "السلام، بغيت نكري {car} من {start} حتى {end}. {url}"
+    "carDatesMessage": "السلام، بغيت نكري {car} من {start} حتى {end}. {url}",
+    "extensionAccepted": "السلام {name}، خبر زوين: الكرا ديال {car} تمدّد حتى {end}. الحجز ديالك: {link}",
+    "extensionRefused": "السلام {name}، ما نقدروش نمددو الكرا ديال {car}. الرجوع باقي نهار {end} فـ {returnAgency}.\n{reason}",
+    "paymentReceived": "السلام {name}، توصلنا بالخلاص ديالك {amount} ديال الحجز {reference} ({car}). شكرا! الحجز ديالك: {link}"
   },
   "ExtrasAdmin": {
     "title": "الإضافات",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "تذكيرات الكليان (من الحجز)",
         "to": "كيتصيفطو ملي تبغي"
+      },
+      "payment_received": {
+        "label": "خلاص أونلاين وصل",
+        "to": "الكليان"
+      },
+      "auto_reminder": {
+        "label": "تفكيرات أوتوماتيكية (الاستلام، الرجوع)",
+        "to": "الكليان"
       }
     },
     "colChannel": "القناة",
@@ -3463,5 +3495,99 @@
     "delete": "مسح المقال",
     "deleteConfirm": "نمسحو هاد المقال بكاع اللغات؟ ما يمكنش ترجع.",
     "translatedHint": "لغات مكتوبين. اللغات الأخرى كيبينو النسخة الفرنسية."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "الخلاص وصل · {ref}",
+      "title": "شكرا على الخلاص",
+      "body": "السلام {name}،\nتوصلنا بـ {amount} (الخلاص {payment}) ديال الحجز ديالك {ref} ({car}).\nالباقي كيتخلص فالوكالة.",
+      "cta": "شوف الحجز ديالي"
+    }
+  },
+  "Gateway": {
+    "title": "بوابات SMS وواتساب",
+    "subtitle": "حساب Twilio لي كيتستعمل للميساجات الأوتوماتيكية والحملات.",
+    "intro": "القيم لي كتدخل هنا كتعوض المتغيرات TWILIO_* ديال Netlify. التوكن مشفّر وما كيتعاودش يبان.",
+    "ready": "واجد",
+    "notReady": "ما مقادش",
+    "accountSid": "Account SID",
+    "accountSidHint": "كونسول Twilio ← Account info (AC…).",
+    "authToken": "Auth token",
+    "authTokenHint": "كونسول Twilio ← Account info.",
+    "tokenSaved": "مسجل. خليه خاوي باش يبقى، «-» باش تمسحو.",
+    "smsFrom": "نمرة SMS",
+    "smsFromHint": "نمرة Twilio لي كتصيفط SMS (+1…) ولا خدمة ميساجات.",
+    "messagingServiceSid": "خدمة الميساجات (اختياري)",
+    "messagingServiceSidHint": "MG…: كيتستعمل بلاصة نمرة SMS.",
+    "whatsappFrom": "نمرة واتساب",
+    "whatsappFromHint": "نمرة واتساب بيزنس مربوطة بـ Twilio (+212…) ولا السندبوكس +14155238886.",
+    "waContentSid": "موديل واتساب (اختياري)",
+    "waContentSidHint": "HX… مقبول من Meta، فيه 1 = السمية و2 = الميساج: ضروري برا ديال 24 ساعة.",
+    "statusUrl": "إشعارات الوصول: {url}",
+    "testTitle": "ميساج ديال التجربة",
+    "channel": "القناة",
+    "testTo": "النمرة",
+    "testSend": "صيفط التجربة",
+    "testSent": "ميساج التجربة تصيفط."
+  },
+  "AutoMessages": {
+    "title": "الميساجات الأوتوماتيكية",
+    "subtitle": "شنو كيوصل الكليان بلا ما يتدخل الفريق، حسب القناة. كل إرسال مسجل.",
+    "event": "الحدث",
+    "notConfigured": "ما مقادش",
+    "emailOn": "مفعّل",
+    "emailOff": "مطفي",
+    "ev": {
+      "received": "الطلب توصل",
+      "confirmed": "الحجز تقبل",
+      "rejected": "الحجز ترفض",
+      "cancelled": "الحجز تلغى",
+      "contract_signed": "الكونترا تسنيا من جوج",
+      "extension": "التمديد (مقبول ولا مرفوض)",
+      "payment": "خلاص أونلاين وصل",
+      "pickup_reminder": "تفكير قبل الاستلام",
+      "return_reminder": "تفكير قبل الرجوع"
+    },
+    "evHint": {
+      "received": "غير يطلب الكليان.",
+      "confirmed": "مع الرابط باش يسني الكونترا.",
+      "rejected": "مع السبب وطوموبيلات أخرى متوفرة.",
+      "cancelled": "مع السبب.",
+      "contract_signed": "مع الكونترا PDF.",
+      "extension": "الجواب على طلب التمديد.",
+      "payment": "من بعد خلاص PayPal ناجح.",
+      "pickup_reminder": "الحجوزات المأكدة، مرة وحدة، فالوقت لي مختار لتحت.",
+      "return_reminder": "الكرا لي جاري، مرة وحدة، فالوقت لي مختار لتحت."
+    },
+    "phoneAlsoWithEmail": "صيفط حتى بـ SMS / واتساب للكليان لي عندهم إيميل",
+    "phoneAlsoWithEmailHint": "ملي ما يكونش مختار: SMS وواتساب غير للكليان بلا إيميل.",
+    "remindersTitle": "التفكيرات المبرمجة",
+    "remindersHint": "كيتشافو كل ساعة (فونكسيون Netlify مبرمجة). تفكير واحد من كل نوع لكل حجز.",
+    "pickupReminder": "تفكير قبل الاستلام",
+    "returnReminder": "تفكير قبل الرجوع",
+    "hoursBefore": "شحال من ساعة قبل"
+  },
+  "PhoneCampaign": {
+    "title": "SMS وواتساب",
+    "subtitle": "إرسال جماعي لكليان مختارين حسب المدينة، أيام الكرا ولا البحث.",
+    "channel": "القناة",
+    "cities": "المدن",
+    "noCity": "بلا مدينة",
+    "minDays": "أيام دنيا",
+    "maxDays": "أيام قصوى",
+    "search": "قلّب",
+    "message": "الميساج",
+    "messageHint": "'{prenom}' كيتبدل بسمية الكليان. الروابط كيتقصرو وكيتتبعو.",
+    "placeholder": "السلام '{prenom}'، -15% على كاع الطوموبيلات هاد الويكاند بالكود WEEKEND15: dizy-cars.com",
+    "recipients": "{count, plural, one {# مستقبل} other {# مستقبلين}}",
+    "notConfigured": "القناة ما مقاداش (البوابات)",
+    "whatsappNote": "برا ديال 24 ساعة، واتساب كيطلب موديل مقبول (البوابات).",
+    "send": "صيفط",
+    "confirm": "نصيفطو هاد الميساج لـ {count} كليان؟",
+    "tooMany": "{max} مستقبل على الأكثر فكل إرسال: دقق الفلاتر.",
+    "done": "تصيفط: {sent}، ما دازش: {failed}.",
+    "historyTitle": "التاريخ",
+    "noHistory": "حتى إرسال جماعي.",
+    "stats": "{total} مستقبل · {sent} تصيفطو · {failed} ما دازوش"
   }
 }

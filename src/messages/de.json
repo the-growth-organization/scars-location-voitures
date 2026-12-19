@@ -479,7 +479,25 @@
     "payment": "Zahlung",
     "onlinePayment": "Online-Zahlung",
     "paymentHistory": "Zahlungsverlauf",
-    "blog": "Blog"
+    "blog": "Blog",
+    "overview": "Übersicht",
+    "statistics": "Statistiken",
+    "list": "Liste",
+    "fleetStats": "Flottenstatistik",
+    "agenciesByCity": "Agenturen nach Stadt",
+    "agenciesStats": "Agenturstatistik",
+    "campaign": "Kampagnen",
+    "phoneCampaigns": "SMS und WhatsApp",
+    "autoMessages": "Automatische Nachrichten",
+    "gateways": "SMS- und WhatsApp-Gateways",
+    "stats": {
+      "dashboard": "Statistiken",
+      "managers": "Statistik der Verwalter",
+      "fleet": "Flottenstatistik",
+      "agencies": "Agenturstatistik",
+      "reservations": "Buchungsstatistik",
+      "subtitle": "Kennzahlen und Diagramme der letzten 12 Monate."
+    }
   },
   "Managers": {
     "title": "Disponenten",
@@ -1200,7 +1218,8 @@
     "sms_failed": "Versand fehlgeschlagen: siehe Versandprotokoll.",
     "no_saved_signature": "Keine gespeicherte Unterschrift.",
     "invalid_format": "Ungültiges Format.",
-    "blog_slug_taken": "Diese Adresse wird bereits von einem anderen Artikel verwendet."
+    "blog_slug_taken": "Diese Adresse wird bereits von einem anderen Artikel verwendet.",
+    "phone_campaign_recipients": "Wählen Sie 1 bis 300 Empfänger."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -2534,7 +2553,9 @@
       "manager": "Neuer Verwalter: {who}",
       "deal": "Neuer Kunde in Verhandlung: {who}",
       "car": "Neues Auto im Fuhrpark: {what}",
-      "payment": "{who} hat {what} online bezahlt"
+      "payment": "{who} hat {what} online bezahlt",
+      "cancelled": "{who} hat die Buchung storniert ({what})",
+      "message": "{who}: {what}"
     },
     "alerts": "Warnungen",
     "alertsCount": "{count, plural, =0 {Warnungen} one {# Warnung} other {# Warnungen}}",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "Per WhatsApp fragen",
     "pageMessage": "Hallo, ich schreibe Ihnen von der Seite „{title}“: {url}",
     "carMessage": "Hallo, ich interessiere mich für den {car}. {url}",
-    "carDatesMessage": "Hallo, ich möchte den {car} vom {start} bis {end} mieten. {url}"
+    "carDatesMessage": "Hallo, ich möchte den {car} vom {start} bis {end} mieten. {url}",
+    "extensionAccepted": "Hallo {name}, gute Nachricht: Ihre Miete {car} ist bis {end} verlängert. Ihre Buchung: {link}",
+    "extensionRefused": "Hallo {name}, wir können Ihre Miete {car} nicht verlängern. Die Rückgabe bleibt am {end} bei {returnAgency}.\n{reason}",
+    "paymentReceived": "Hallo {name}, wir haben Ihre Zahlung von {amount} für die Buchung {reference} ({car}) erhalten. Danke! Ihre Buchung: {link}"
   },
   "ExtrasAdmin": {
     "title": "Zusatzleistungen",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "Kundenerinnerungen (aus der Buchung)",
         "to": "Auf Anfrage gesendet"
+      },
+      "payment_received": {
+        "label": "Online-Zahlung erhalten",
+        "to": "Kunde"
+      },
+      "auto_reminder": {
+        "label": "Automatische Erinnerungen (Abholung, Rückgabe)",
+        "to": "Kunde"
       }
     },
     "colChannel": "Kanal",
@@ -3463,5 +3495,99 @@
     "delete": "Artikel löschen",
     "deleteConfirm": "Diesen Artikel in allen Sprachen löschen? Das kann nicht rückgängig gemacht werden.",
     "translatedHint": "Sprachen verfasst. Andere Sprachen zeigen die französische Fassung."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "Zahlung erhalten · {ref}",
+      "title": "Vielen Dank für Ihre Zahlung",
+      "body": "Hallo {name},\nwir haben {amount} (Zahlung {payment}) für Ihre Buchung {ref} ({car}) erhalten.\nDer Rest wird bei der Agentur bezahlt.",
+      "cta": "Meine Buchung ansehen"
+    }
+  },
+  "Gateway": {
+    "title": "SMS- und WhatsApp-Gateways",
+    "subtitle": "Twilio-Konto für automatische Nachrichten und Kampagnen.",
+    "intro": "Die hier eingegebenen Werte ersetzen die Netlify-Variablen TWILIO_*. Das Token wird verschlüsselt und nie wieder angezeigt.",
+    "ready": "bereit",
+    "notReady": "nicht eingerichtet",
+    "accountSid": "Account SID",
+    "accountSidHint": "Twilio-Konsole → Account info (AC…).",
+    "authToken": "Auth-Token",
+    "authTokenHint": "Twilio-Konsole → Account info.",
+    "tokenSaved": "Gespeichert. Leer lassen zum Behalten, „-“ zum Löschen.",
+    "smsFrom": "SMS-Nummer",
+    "smsFromHint": "Twilio-Nummer für SMS (+1 …) oder ein Messaging-Service.",
+    "messagingServiceSid": "Messaging-Service (optional)",
+    "messagingServiceSidHint": "MG …: wird statt der SMS-Nummer verwendet.",
+    "whatsappFrom": "WhatsApp-Nummer",
+    "whatsappFromHint": "Mit Twilio verbundene WhatsApp-Business-Nummer (+212 …) oder die Sandbox +14155238886.",
+    "waContentSid": "WhatsApp-Vorlage (optional)",
+    "waContentSidHint": "Von Meta genehmigtes HX … mit 1 = Vorname und 2 = Nachricht: nötig außerhalb des 24-Stunden-Fensters.",
+    "statusUrl": "Zustellbestätigungen: {url}",
+    "testTitle": "Testnachricht",
+    "channel": "Kanal",
+    "testTo": "Nummer",
+    "testSend": "Test senden",
+    "testSent": "Testnachricht gesendet."
+  },
+  "AutoMessages": {
+    "title": "Automatische Nachrichten",
+    "subtitle": "Was Kunden ohne Zutun des Teams erhalten, je Kanal. Jeder Versand wird protokolliert.",
+    "event": "Ereignis",
+    "notConfigured": "nicht eingerichtet",
+    "emailOn": "Aktiv",
+    "emailOff": "Aus",
+    "ev": {
+      "received": "Buchung erhalten",
+      "confirmed": "Buchung angenommen",
+      "rejected": "Buchung abgelehnt",
+      "cancelled": "Buchung storniert",
+      "contract_signed": "Vertrag gegengezeichnet",
+      "extension": "Verlängerung (angenommen oder abgelehnt)",
+      "payment": "Online-Zahlung erhalten",
+      "pickup_reminder": "Erinnerung vor der Abholung",
+      "return_reminder": "Erinnerung vor der Rückgabe"
+    },
+    "evHint": {
+      "received": "Sobald der Kunde bucht.",
+      "confirmed": "Mit dem Link zur Vertragsunterzeichnung.",
+      "rejected": "Mit Begründung und anderen verfügbaren Autos.",
+      "cancelled": "Mit Begründung.",
+      "contract_signed": "Mit dem Vertrag als PDF.",
+      "extension": "Antwort auf die Verlängerungsanfrage.",
+      "payment": "Nach erfolgreicher PayPal-Zahlung.",
+      "pickup_reminder": "Bestätigte Buchungen, einmal, zum unten gewählten Zeitpunkt.",
+      "return_reminder": "Laufende Mieten, einmal, zum unten gewählten Zeitpunkt."
+    },
+    "phoneAlsoWithEmail": "SMS / WhatsApp auch an Kunden mit E-Mail senden",
+    "phoneAlsoWithEmailHint": "Deaktiviert: SMS und WhatsApp nur an Kunden ohne E-Mail.",
+    "remindersTitle": "Geplante Erinnerungen",
+    "remindersHint": "Stündlich geprüft (geplante Netlify-Funktion). Eine Erinnerung jeder Art pro Buchung.",
+    "pickupReminder": "Erinnerung vor der Abholung",
+    "returnReminder": "Erinnerung vor der Rückgabe",
+    "hoursBefore": "Stunden vorher"
+  },
+  "PhoneCampaign": {
+    "title": "SMS und WhatsApp",
+    "subtitle": "Sammelversand an Kunden nach Stadt, Miettagen oder Suche.",
+    "channel": "Kanal",
+    "cities": "Städte",
+    "noCity": "Ohne Stadt",
+    "minDays": "Min. Tage",
+    "maxDays": "Max. Tage",
+    "search": "Suche",
+    "message": "Nachricht",
+    "messageHint": "'{prenom}' wird durch den Vornamen ersetzt. Links werden gekürzt und verfolgt.",
+    "placeholder": "Hallo '{prenom}', dieses Wochenende 15 % auf alle Autos mit dem Code WEEKEND15: dizy-cars.com",
+    "recipients": "{count, plural, one {# Empfänger} other {# Empfänger}}",
+    "notConfigured": "Kanal nicht eingerichtet (Gateways)",
+    "whatsappNote": "Außerhalb des 24-Stunden-Fensters verlangt WhatsApp eine genehmigte Vorlage (Gateways).",
+    "send": "Senden",
+    "confirm": "Diese Nachricht an {count} Kunden senden?",
+    "tooMany": "Höchstens {max} Empfänger pro Versand: Filter eingrenzen.",
+    "done": "Gesendet: {sent}, fehlgeschlagen: {failed}.",
+    "historyTitle": "Verlauf",
+    "noHistory": "Noch keine Sammelversände.",
+    "stats": "{total} Empfänger · {sent} gesendet · {failed} fehlgeschlagen"
   }
 }

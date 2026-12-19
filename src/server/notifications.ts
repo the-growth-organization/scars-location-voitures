@@ -4,6 +4,7 @@ import "server-only";
 import { extraName } from "@/lib/pricing";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { createTranslator } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { agencies, carManagers, cars, clientProfiles, managerAgencies, managers, marketingCampaigns, marketingRecipients, promotions, reservations, users } from "@/db/schema";
 import { formatDate, formatMoney } from "@/lib/utils";
@@ -433,7 +434,9 @@ export async function notifyExtensionRequest(reservationId: string, extensionId:
 /** Réponse à la demande de prolongation, envoyée au client. */
 export async function notifyExtensionDecision(reservationId: string, accepted: boolean, requestedEnd: string, reason?: string | null) {
   const r = await db.query.reservations.findFirst({ where: eq(reservations.id, reservationId), with: { car: true, client: true } });
-  if (!r?.client.email) return;
+  if (!r) return;
+  await phoneNotifySafe(reservationId, accepted ? "extension_accepted" : "extension_refused", reason);
+  if (!r.client.email) return;
   const { m, date, locale: l } = await tr(r.locale);
   await sendSimpleEmail(
     "extension_decision",
@@ -562,8 +565,8 @@ export async function notifyContractSigned(reservationId: string) {
       { label: m("contractSignedCta"), href: `${APP_BASE_URL}/${l}/contract/${r.id}?download=1` },
     ], trackId).catch((e) => console.error("[email] contrat co-signé", e));
   }
-  // Client sans email : contrat co-signé envoyé par WhatsApp ou SMS.
-  else await phoneNotifySafe(reservationId, "contract_signed");
+  // WhatsApp ou SMS : clients sans email, ou tous selon Messages automatiques.
+  await phoneNotifySafe(reservationId, "contract_signed");
   for (const s of await reservationTeam(reservationId)) {
     const { m, locale: l } = await tr(s.locale);
     await sendSimpleEmail("contract_signed", s.email, l, m("contractSignedSubject", vars), m("contractSignedTitle"), m("contractSignedStaffBody", vars), [
@@ -571,4 +574,26 @@ export async function notifyContractSigned(reservationId: string) {
       { label: m("tplBtnBooking"), href: `${APP_BASE_URL}/${l}/${s.role === "admin" ? "admin" : "manager"}/reservations/${r.id}` },
     ]).catch((e) => console.error("[email] contrat co-signé", e));
   }
+}
+
+/** Paiement en ligne reçu : email au client (s'il est activé) et WhatsApp / SMS selon Messages automatiques. */
+export async function notifyPaymentReceived(reservationId: string, amountMad: number, paymentRef: string) {
+  const r = await db.query.reservations.findFirst({ where: eq(reservations.id, reservationId), with: { car: true, client: true } });
+  if (!r) return;
+  const l = r.locale;
+  const amount = formatMoney(amountMad, l);
+  await phoneNotifySafe(reservationId, "payment_received", null, amount);
+  if (!r.client.email) return;
+  const t = await getTranslations({ locale: l, namespace: "AutoMessage" });
+  const trackId = await startTracking({ reservationId, kind: "payment_received", channel: "email", to: r.client.email });
+  await sendSimpleEmail(
+    "payment_received",
+    r.client.email,
+    l,
+    t("payment.subject", { ref: r.reference }),
+    t("payment.title"),
+    t("payment.body", { name: r.driverFirstName, amount, ref: r.reference, payment: paymentRef, car: `${r.car.brand} ${r.car.model}` }),
+    [{ label: t("payment.cta"), href: `${APP_BASE_URL}/${l}/account/reservations/${r.id}` }],
+    trackId,
+  ).catch((e) => console.error("[email] paiement reçu", e));
 }

@@ -239,6 +239,13 @@
       "when": 1797719660168,
       "tag": "0033_blog",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797720796224,
+      "tag": "0034_phone_campaigns",
+      "breakpoints": true
     }
   ]
 }

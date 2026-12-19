@@ -479,7 +479,25 @@
     "payment": "결제",
     "onlinePayment": "온라인 결제",
     "paymentHistory": "결제 내역",
-    "blog": "블로그"
+    "blog": "블로그",
+    "overview": "개요",
+    "statistics": "통계",
+    "list": "목록",
+    "fleetStats": "차량 통계",
+    "agenciesByCity": "도시별 지점",
+    "agenciesStats": "지점 통계",
+    "campaign": "캠페인",
+    "phoneCampaigns": "SMS 및 WhatsApp",
+    "autoMessages": "자동 메시지",
+    "gateways": "SMS·WhatsApp 게이트웨이",
+    "stats": {
+      "dashboard": "통계",
+      "managers": "관리자 통계",
+      "fleet": "차량 통계",
+      "agencies": "지점 통계",
+      "reservations": "예약 통계",
+      "subtitle": "최근 12개월의 지표와 차트."
+    }
   },
   "Managers": {
     "title": "매니저",
@@ -1200,7 +1218,8 @@
     "sms_failed": "발송 실패. 발송 기록을 확인하세요.",
     "no_saved_signature": "저장된 서명이 없습니다.",
     "invalid_format": "형식이 올바르지 않습니다.",
-    "blog_slug_taken": "이 주소는 다른 글에서 이미 사용 중입니다."
+    "blog_slug_taken": "이 주소는 다른 글에서 이미 사용 중입니다.",
+    "phone_campaign_recipients": "수신자를 1~300명 선택하세요."
   },
   "About": {
     "title": "잘 관리된 차량을 갖춘 모로코 렌터카",
@@ -2534,7 +2553,9 @@
       "manager": "새 관리자: {who}",
       "deal": "협상 중인 새 고객: {who}",
       "car": "새 차량: {what}",
-      "payment": "{who}님이 {what}을(를) 온라인 결제했습니다"
+      "payment": "{who}님이 {what}을(를) 온라인 결제했습니다",
+      "cancelled": "{who}님이 예약을 취소했습니다({what})",
+      "message": "{who}: {what}"
     },
     "alerts": "경고",
     "alertsCount": "경고 {count}건",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "WhatsApp로 문의",
     "pageMessage": "안녕하세요, \"{title}\" 페이지에서 연락드립니다: {url}",
     "carMessage": "안녕하세요, {car}에 관심이 있습니다. {url}",
-    "carDatesMessage": "안녕하세요, {car}을(를) {start}부터 {end}까지 빌리고 싶습니다. {url}"
+    "carDatesMessage": "안녕하세요, {car}을(를) {start}부터 {end}까지 빌리고 싶습니다. {url}",
+    "extensionAccepted": "{name}님, {car} 렌트가 {end}까지 연장되었습니다. 예약: {link}",
+    "extensionRefused": "{name}님, {car} 렌트를 연장할 수 없습니다. 반납은 {end} {returnAgency}에서 그대로입니다.\n{reason}",
+    "paymentReceived": "{name}님, 예약 {reference}({car})의 {amount} 결제를 받았습니다. 감사합니다! 예약: {link}"
   },
   "ExtrasAdmin": {
     "title": "추가 옵션",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "고객 알림(예약에서)",
         "to": "요청 시 발송"
+      },
+      "payment_received": {
+        "label": "온라인 결제 완료",
+        "to": "고객"
+      },
+      "auto_reminder": {
+        "label": "자동 알림(인수, 반납)",
+        "to": "고객"
       }
     },
     "colChannel": "채널",
@@ -3463,5 +3495,99 @@
     "delete": "글 삭제",
     "deleteConfirm": "모든 언어의 이 글을 삭제할까요? 되돌릴 수 없습니다.",
     "translatedHint": "개 언어 작성됨. 다른 언어는 프랑스어 버전을 표시합니다."
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "결제 완료 · {ref}",
+      "title": "결제해 주셔서 감사합니다",
+      "body": "{name}님,\n예약 {ref}({car})의 {amount}(결제 {payment})를 받았습니다.\n잔액은 지점에서 결제해 주세요.",
+      "cta": "내 예약 보기"
+    }
+  },
+  "Gateway": {
+    "title": "SMS·WhatsApp 게이트웨이",
+    "subtitle": "자동 메시지와 캠페인에 쓰는 Twilio 계정.",
+    "intro": "여기 입력한 값이 Netlify의 TWILIO_* 변수보다 우선합니다. 토큰은 암호화되며 다시 표시되지 않습니다.",
+    "ready": "준비됨",
+    "notReady": "미설정",
+    "accountSid": "Account SID",
+    "accountSidHint": "Twilio 콘솔 → Account info (AC…).",
+    "authToken": "인증 토큰",
+    "authTokenHint": "Twilio 콘솔 → Account info.",
+    "tokenSaved": "저장됨. 비워 두면 유지, '-'를 입력하면 삭제.",
+    "smsFrom": "SMS 번호",
+    "smsFromHint": "SMS를 보내는 Twilio 번호(+1…) 또는 메시징 서비스.",
+    "messagingServiceSid": "메시징 서비스(선택)",
+    "messagingServiceSidHint": "MG…: SMS 번호 대신 사용.",
+    "whatsappFrom": "WhatsApp 번호",
+    "whatsappFromHint": "Twilio에 연결된 WhatsApp Business 번호(+212…) 또는 샌드박스 +14155238886.",
+    "waContentSid": "WhatsApp 템플릿(선택)",
+    "waContentSidHint": "Meta 승인 HX…(1 = 이름, 2 = 메시지): 24시간 창 밖 발송 시 필요.",
+    "statusUrl": "전달 확인: {url}",
+    "testTitle": "테스트 메시지",
+    "channel": "채널",
+    "testTo": "번호",
+    "testSend": "테스트 보내기",
+    "testSent": "테스트 메시지를 보냈습니다."
+  },
+  "AutoMessages": {
+    "title": "자동 메시지",
+    "subtitle": "팀의 조작 없이 고객에게 전송되는 메시지(채널별). 모든 발송이 기록됩니다.",
+    "event": "이벤트",
+    "notConfigured": "미설정",
+    "emailOn": "사용",
+    "emailOff": "사용 안 함",
+    "ev": {
+      "received": "예약 접수",
+      "confirmed": "예약 승인",
+      "rejected": "예약 거절",
+      "cancelled": "예약 취소",
+      "contract_signed": "계약 완료",
+      "extension": "연장(승인 또는 거절)",
+      "payment": "온라인 결제 완료",
+      "pickup_reminder": "인수 전 알림",
+      "return_reminder": "반납 전 알림"
+    },
+    "evHint": {
+      "received": "고객 예약 즉시.",
+      "confirmed": "계약 서명 링크 포함.",
+      "rejected": "사유와 다른 이용 가능 차량 포함.",
+      "cancelled": "사유 포함.",
+      "contract_signed": "계약서 PDF 포함.",
+      "extension": "연장 요청에 대한 답변.",
+      "payment": "PayPal 결제 성공 후.",
+      "pickup_reminder": "확정된 예약에 아래 설정 시점에 1회.",
+      "return_reminder": "진행 중 렌트에 아래 설정 시점에 1회."
+    },
+    "phoneAlsoWithEmail": "이메일이 있는 고객에게도 SMS / WhatsApp 발송",
+    "phoneAlsoWithEmailHint": "해제 시 SMS와 WhatsApp은 이메일이 없는 고객에게만 발송.",
+    "remindersTitle": "예약 알림",
+    "remindersHint": "매시간 확인(Netlify 예약 함수). 예약당 종류별 1회.",
+    "pickupReminder": "인수 전 알림",
+    "returnReminder": "반납 전 알림",
+    "hoursBefore": "몇 시간 전"
+  },
+  "PhoneCampaign": {
+    "title": "SMS 및 WhatsApp",
+    "subtitle": "도시, 렌트 일수, 검색으로 고른 고객에게 일괄 발송.",
+    "channel": "채널",
+    "cities": "도시",
+    "noCity": "도시 없음",
+    "minDays": "최소 일수",
+    "maxDays": "최대 일수",
+    "search": "검색",
+    "message": "메시지",
+    "messageHint": "'{prenom}'은 고객 이름으로 바뀝니다. 링크는 단축·추적됩니다.",
+    "placeholder": "'{prenom}'님, 이번 주말 코드 WEEKEND15로 전 차량 15% 할인: dizy-cars.com",
+    "recipients": "수신자 {count}명",
+    "notConfigured": "채널 미설정(게이트웨이)",
+    "whatsappNote": "24시간 창 밖에서는 승인된 템플릿이 필요합니다(게이트웨이).",
+    "send": "보내기",
+    "confirm": "이 메시지를 고객 {count}명에게 보낼까요?",
+    "tooMany": "1회 최대 {max}명입니다. 필터를 좁혀 주세요.",
+    "done": "발송 {sent}, 실패 {failed}.",
+    "historyTitle": "내역",
+    "noHistory": "일괄 발송 내역이 없습니다.",
+    "stats": "수신 {total} · 발송 {sent} · 실패 {failed}"
   }
 }

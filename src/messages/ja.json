@@ -479,7 +479,25 @@
     "payment": "支払い",
     "onlinePayment": "オンライン決済",
     "paymentHistory": "支払い履歴",
-    "blog": "ブログ"
+    "blog": "ブログ",
+    "overview": "概要",
+    "statistics": "統計",
+    "list": "一覧",
+    "fleetStats": "車両の統計",
+    "agenciesByCity": "都市別の店舗",
+    "agenciesStats": "店舗の統計",
+    "campaign": "キャンペーン",
+    "phoneCampaigns": "SMSとWhatsApp",
+    "autoMessages": "自動メッセージ",
+    "gateways": "SMS・WhatsAppゲートウェイ",
+    "stats": {
+      "dashboard": "統計",
+      "managers": "管理者の統計",
+      "fleet": "車両の統計",
+      "agencies": "店舗の統計",
+      "reservations": "予約の統計",
+      "subtitle": "過去12か月の指標とグラフ。"
+    }
   },
   "Managers": {
     "title": "マネージャー",
@@ -1200,7 +1218,8 @@
     "sms_failed": "送信に失敗しました。送信ログをご確認ください。",
     "no_saved_signature": "保存済みの署名がありません。",
     "invalid_format": "形式が正しくありません。",
-    "blog_slug_taken": "このURLは別の記事で使用されています。"
+    "blog_slug_taken": "このURLは別の記事で使用されています。",
+    "phone_campaign_recipients": "宛先は1〜300件で選んでください。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -2534,7 +2553,9 @@
       "manager": "新しい担当者：{who}",
       "deal": "交渉中の新規顧客：{who}",
       "car": "新しい車両：{what}",
-      "payment": "{who}さんが{what}をオンラインで支払いました"
+      "payment": "{who}さんが{what}をオンラインで支払いました",
+      "cancelled": "{who}さんが予約をキャンセルしました（{what}）",
+      "message": "{who}：{what}"
     },
     "alerts": "アラート",
     "alertsCount": "アラート{count}件",
@@ -2587,7 +2608,10 @@
     "askOnWhatsApp": "WhatsAppで質問",
     "pageMessage": "こんにちは。「{title}」のページから連絡しています：{url}",
     "carMessage": "こんにちは。{car}に興味があります。{url}",
-    "carDatesMessage": "こんにちは。{car}を{start}から{end}まで借りたいです。{url}"
+    "carDatesMessage": "こんにちは。{car}を{start}から{end}まで借りたいです。{url}",
+    "extensionAccepted": "{name}様、{car}のレンタルを{end}まで延長しました。ご予約：{link}",
+    "extensionRefused": "{name}様、{car}のレンタル延長はお受けできません。返却は{end}、{returnAgency}のままです。\n{reason}",
+    "paymentReceived": "{name}様、ご予約{reference}（{car}）の{amount}のお支払いを受け付けました。ありがとうございます。ご予約：{link}"
   },
   "ExtrasAdmin": {
     "title": "オプション",
@@ -2808,6 +2832,14 @@
       "client_reminder": {
         "label": "お客様へのリマインド（予約から）",
         "to": "必要に応じて送信"
+      },
+      "payment_received": {
+        "label": "オンライン決済の受付",
+        "to": "顧客"
+      },
+      "auto_reminder": {
+        "label": "自動リマインダー（受取・返却）",
+        "to": "顧客"
       }
     },
     "colChannel": "チャネル",
@@ -3463,5 +3495,99 @@
     "delete": "記事を削除",
     "deleteConfirm": "この記事を全言語で削除しますか？元に戻せません。",
     "translatedHint": "言語で作成済み。他の言語ではフランス語版を表示します。"
+  },
+  "AutoMessage": {
+    "payment": {
+      "subject": "お支払いを受け付けました · {ref}",
+      "title": "お支払いありがとうございます",
+      "body": "{name}様\nご予約{ref}（{car}）の{amount}（支払番号 {payment}）を受け付けました。\n残額は店舗でお支払いください。",
+      "cta": "予約を見る"
+    }
+  },
+  "Gateway": {
+    "title": "SMS・WhatsAppゲートウェイ",
+    "subtitle": "自動メッセージとキャンペーンで使うTwilioアカウント。",
+    "intro": "ここで入力した値はNetlifyのTWILIO_*変数より優先されます。トークンは暗号化され、再表示されません。",
+    "ready": "準備完了",
+    "notReady": "未設定",
+    "accountSid": "Account SID",
+    "accountSidHint": "Twilioコンソール → Account info（AC…）。",
+    "authToken": "認証トークン",
+    "authTokenHint": "Twilioコンソール → Account info。",
+    "tokenSaved": "保存済み。空欄で維持、「-」で削除。",
+    "smsFrom": "SMS送信番号",
+    "smsFromHint": "SMSを送るTwilio番号（+1…）、またはメッセージングサービス。",
+    "messagingServiceSid": "メッセージングサービス（任意）",
+    "messagingServiceSidHint": "MG…：SMS番号の代わりに使用。",
+    "whatsappFrom": "WhatsApp番号",
+    "whatsappFromHint": "Twilioに接続したWhatsApp Business番号（+212…）、またはサンドボックス+14155238886。",
+    "waContentSid": "WhatsAppテンプレート（任意）",
+    "waContentSidHint": "Meta承認済みのHX…（1＝名、2＝本文）。24時間枠外の送信に必要。",
+    "statusUrl": "配信通知：{url}",
+    "testTitle": "テストメッセージ",
+    "channel": "チャネル",
+    "testTo": "番号",
+    "testSend": "テスト送信",
+    "testSent": "テストメッセージを送信しました。"
+  },
+  "AutoMessages": {
+    "title": "自動メッセージ",
+    "subtitle": "チームの操作なしでお客様に届くメッセージ（チャネル別）。すべての送信は記録されます。",
+    "event": "イベント",
+    "notConfigured": "未設定",
+    "emailOn": "有効",
+    "emailOff": "無効",
+    "ev": {
+      "received": "予約受付",
+      "confirmed": "予約確定",
+      "rejected": "予約不可",
+      "cancelled": "予約キャンセル",
+      "contract_signed": "契約締結",
+      "extension": "延長（承認・不可）",
+      "payment": "オンライン決済の受付",
+      "pickup_reminder": "受取前のリマインダー",
+      "return_reminder": "返却前のリマインダー"
+    },
+    "evHint": {
+      "received": "お客様の予約直後。",
+      "confirmed": "契約署名リンク付き。",
+      "rejected": "理由と他の空車情報付き。",
+      "cancelled": "理由付き。",
+      "contract_signed": "契約書PDF付き。",
+      "extension": "延長リクエストへの回答。",
+      "payment": "PayPal決済の完了後。",
+      "pickup_reminder": "確定済み予約に1回、下で選んだタイミングで。",
+      "return_reminder": "レンタル中に1回、下で選んだタイミングで。"
+    },
+    "phoneAlsoWithEmail": "メールのあるお客様にもSMS／WhatsAppで送る",
+    "phoneAlsoWithEmailHint": "オフの場合、SMSとWhatsAppはメールのないお客様にのみ送信。",
+    "remindersTitle": "予約リマインダー",
+    "remindersHint": "1時間ごとに確認（Netlifyスケジュール関数）。予約ごとに各種1回。",
+    "pickupReminder": "受取前のリマインダー",
+    "returnReminder": "返却前のリマインダー",
+    "hoursBefore": "何時間前"
+  },
+  "PhoneCampaign": {
+    "title": "SMSとWhatsApp",
+    "subtitle": "都市・レンタル日数・検索で選んだお客様に一斉送信。",
+    "channel": "チャネル",
+    "cities": "都市",
+    "noCity": "都市なし",
+    "minDays": "最小日数",
+    "maxDays": "最大日数",
+    "search": "検索",
+    "message": "メッセージ",
+    "messageHint": "'{prenom}'はお客様の名に置き換わります。リンクは短縮・計測されます。",
+    "placeholder": "'{prenom}'様、今週末はコードWEEKEND15で全車15%オフ：dizy-cars.com",
+    "recipients": "{count}件の宛先",
+    "notConfigured": "チャネル未設定（ゲートウェイ）",
+    "whatsappNote": "24時間枠外では承認済みテンプレートが必要です（ゲートウェイ）。",
+    "send": "送信",
+    "confirm": "このメッセージを{count}人のお客様に送信しますか？",
+    "tooMany": "1回の送信は最大{max}件です。条件を絞ってください。",
+    "done": "送信 {sent}件、失敗 {failed}件。",
+    "historyTitle": "履歴",
+    "noHistory": "一斉送信はまだありません。",
+    "stats": "宛先{total} · 送信{sent} · 失敗{failed}"
   }
 }
