@@ -30,7 +30,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
-      {wa && <WhatsAppFloat number={wa} label={tw("floatLabel")} template={tw("pageMessage")} />}
+      {wa && <WhatsAppFloat number={wa} label={tw("floatLabel")} template={tw("pageMessage", { title: "{title}", url: "{url}" })} />}
       {gate?.need && <PasswordGate name={gate.name ?? ""} />}
       {/* Discussion avec l'agence, pour le client connecté. */}
       {session?.user?.role === "client" && !gate?.need && <ClientChatWidget />}
