@@ -12,6 +12,7 @@
     "db:studio": "drizzle-kit studio",
     "typecheck": "tsc --noEmit",
     "i18n:check": "node scripts/check-i18n.mjs",
+    "blog:maroc": "tsx scripts/seed-blog-maroc.ts",
     "postinstall": "node scripts/copy-flags.mjs",
     "predev": "node scripts/copy-flags.mjs",
     "prebuild": "node scripts/copy-flags.mjs"
