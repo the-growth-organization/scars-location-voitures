@@ -14,6 +14,8 @@ const phone = z
   .regex(PHONE_RE, "phone")
   .refine((v) => isPossiblePhoneNumber(v.startsWith("+") ? v : `+${v}`), "phone");
 const required = (max = 120) => z.string().trim().min(1, "required").max(max);
+/** Vide (ou absent) → null, pour les champs facultatifs. */
+const emptyToNullR = (v: unknown) => (v === undefined || (typeof v === "string" && v.trim() === "") ? null : v);
 
 function yearsBetween(birth: string, ref = new Date()) {
   const b = new Date(`${birth}T00:00:00Z`);
@@ -70,9 +72,10 @@ export const carSchema = z.object({
   franchise: z.preprocess((v) => (v === "" || v === null || v === undefined ? null : v), z.coerce.number().min(0, "number").nullable()).default(null),
   pricingGroup: z.preprocess((v) => (v === "" ? null : v), z.enum(["city", "suv", "mpv", "luxury", "sedan"]).nullable()).default(null),
   airConditioning: z.boolean(),
-  purchaseCity: required(120),
-  purchaseDate: isoDate.refine((d) => d <= new Date().toISOString().slice(0, 10), "futureDate"),
-  purchasePrice: z.coerce.number().positive("number"),
+  /** Achat facultatif : ville, date et prix peuvent rester vides (enregistrés à NULL) */
+  purchaseCity: z.preprocess(emptyToNullR, z.string().trim().max(120).nullable()).default(null),
+  purchaseDate: z.preprocess(emptyToNullR, isoDate.refine((d) => d <= new Date().toISOString().slice(0, 10), "futureDate").nullable()).default(null),
+  purchasePrice: z.preprocess(emptyToNullR, z.coerce.number().positive("number").nullable()).default(null),
   descriptions: z.record(z.string(), z.string().max(2000)).refine((d) => (d.fr ?? "").trim().length > 0, "required"),
 });
 export type CarInput = z.infer<typeof carSchema>;
@@ -82,7 +85,6 @@ export const carDeactivationSchema = z.object({
   note: z.string().trim().max(1000).optional(),
 });
 
-const emptyToNullR = (v: unknown) => (v === undefined || (typeof v === "string" && v.trim() === "") ? null : v);
 const optText = (max: number) => z.preprocess(emptyToNullR, z.string().trim().max(max).nullable()).default(null);
 /** Date passée facultative (date de délivrance d'une pièce, naissance). */
 const pastDate = z.preprocess(emptyToNullR, isoDate.refine((d) => new Date(d) <= new Date(), "date").nullable()).default(null);

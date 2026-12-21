@@ -361,9 +361,9 @@ export function CarForm({
       </div>
       <div className={tab === "infos" ? undefined : "hidden"}>
       <Section title={t("purchase")} hint={t("purchaseHint")}>
-        <Field label={t("purchaseCity")} required error={err("purchaseCity")}>{(p) => <CityCombobox {...p} value={v.purchaseCity} onChange={(c) => set("purchaseCity", c)} />}</Field>
-        <Field label={t("purchaseDate")} required error={err("purchaseDate")}>{(p) => <Input {...p} type="date" max={new Date().toISOString().slice(0, 10)} value={v.purchaseDate} onChange={(x) => set("purchaseDate", x.target.value)} />}</Field>
-        <Field label={t("purchasePrice")} required error={err("purchasePrice")}>{(p) => <Input {...p} type="number" min={0} step={1000} value={v.purchasePrice} onChange={num("purchasePrice")} />}</Field>
+        <Field label={t("purchaseCity")} optionalLabel={tc("optional")} error={err("purchaseCity")}>{(p) => <CityCombobox {...p} value={v.purchaseCity} onChange={(c) => set("purchaseCity", c)} />}</Field>
+        <Field label={t("purchaseDate")} optionalLabel={tc("optional")} error={err("purchaseDate")}>{(p) => <Input {...p} type="date" max={new Date().toISOString().slice(0, 10)} value={v.purchaseDate} onChange={(x) => set("purchaseDate", x.target.value)} />}</Field>
+        <Field label={t("purchasePrice")} optionalLabel={tc("optional")} error={err("purchasePrice")}>{(p) => <Input {...p} type="number" min={0} step={1000} value={v.purchasePrice} onChange={num("purchasePrice")} />}</Field>
       </Section>
 
       </div>
