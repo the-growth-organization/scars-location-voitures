@@ -1,9 +1,8 @@
-import { CarStatsCharts, FleetStats, StatsDisclosure } from "@/features/stats/sections";
-import { getLocale } from "next-intl/server";
+import { CarStatsCharts } from "@/features/stats/sections";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
-import { Building2, CalendarDays, ChartGantt, ClipboardCheck, ClipboardList, Droplets, Lock, Plus, ShieldCheck, Stamp, Table2, Wallet } from "lucide-react";
+import { BarChart3, Building2, CalendarDays, ChartGantt, ClipboardCheck, ClipboardList, Droplets, Lock, Plus, ShieldCheck, Stamp, Table2, Wallet } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/db";
 import { tablePreferences } from "@/db/schema";
@@ -39,13 +38,12 @@ import { formatDate, formatDateTime, formatMoney, todayISO } from "@/lib/utils";
 import { FleetTable } from "./fleet-table";
 import { CarPromotion } from "./car-promotion";
 import { CarForm } from "./car-form";
-import { CAR_STATES, carState, STATE_TONE } from "@/lib/car-state";
 import type { CarView } from "@/lib/car-views";
 
 type Base = "/admin" | "/manager";
 
 export async function FleetListPage({ base, userId, view = "table", agencyId }: { base: Base; userId: string; view?: "table" | "calendar" | "timeline"; agencyId?: number }) {
-  const t = await getTranslations("Fleet");
+  const [t, tb] = await Promise.all([getTranslations("Fleet"), getTranslations("Back")]);
   const [all, [prefs], scope] = await Promise.all([
     listFleet(),
     db.select().from(tablePreferences).where(and(eq(tablePreferences.userId, userId), eq(tablePreferences.tableKey, "fleet"))),
@@ -56,23 +54,18 @@ export async function FleetListPage({ base, userId, view = "table", agencyId }: 
   const rows = all.filter((r) => inScope(r, scope) && (!agencyId || r.agencyId === agencyId || r.extraAgencyIds.includes(agencyId)));
   const agencyRow = agencyId ? all.find((r) => r.agencyId === agencyId) : undefined;
   const q = agencyId ? `agency=${agencyId}` : "";
-  const stats = CAR_STATES.map((s) => ({ label: t(`state.${s}`), value: rows.filter((r) => carState(r) === s).length, tone: STATE_TONE[s] }));
   return (
     <>
       <PageHeader
         title={agencyRow ? `${t("title")} · ${agencyRow.city}, ${agencyRow.agencyName}` : t("title")}
         subtitle={t("subtitle")}
-        actions={<Button asChild><Link href={`${base}/fleet/new`}><Plus />{t("new")}</Link></Button>}
+        actions={
+          <>
+            <Button asChild variant="outline"><Link href={`${base}/fleet/stats`}><BarChart3 />{tb("statistics")}</Link></Button>
+            <Button asChild><Link href={`${base}/fleet/new`}><Plus />{t("new")}</Link></Button>
+          </>
+        }
       />
-      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        {stats.map((s) => (
-          <Panel key={s.label} className="p-5">
-            <p className="text-xs font-medium text-ink-3">{s.label}</p>
-            <p className="mt-2 text-3xl font-extrabold text-ink tabular" style={{ fontStretch: "115%" }}>{s.value}</p>
-          </Panel>
-        ))}
-      </div>
-      <StatsDisclosure><FleetStats filter={{ scope, agencyId }} locale={await getLocale()} /></StatsDisclosure>
       {/* Vue tableau ou vue calendrier (planning de toutes les voitures) */}
       <div role="tablist" aria-label={t("viewMode")} className="mb-4 inline-flex rounded-xl bg-mist/60 p-1 text-sm font-semibold">
         {(["table", "calendar", "timeline"] as const).map((v) => (

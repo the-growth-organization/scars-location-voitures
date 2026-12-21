@@ -1,10 +1,7 @@
-import { ReservationsStats, StatsDisclosure } from "@/features/stats/sections";
-import { currentAgencyScope } from "@/server/agency-scope";
-import { getLocale } from "next-intl/server";
 import { ReservationSteps } from "./reservation-steps";
 import { reservationSteps } from "@/lib/reservation-step";
 import { notFound } from "next/navigation";
-import { CalendarPlus } from "lucide-react";
+import { BarChart3, CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { and, desc, eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
@@ -34,7 +31,7 @@ export type DecideParams = { decide?: string; extension?: string; ret?: boolean 
 type Base = "/admin" | "/manager";
 
 export async function ReservationsListPage({ base, userId }: { base: Base; userId: string }) {
-  const t = await getTranslations("Reservations");
+  const [t, tb] = await Promise.all([getTranslations("Reservations"), getTranslations("Back")]);
   const [rows, [prefs]] = await Promise.all([
     listReservationsForStaff(),
     db.select().from(tablePreferences).where(and(eq(tablePreferences.userId, userId), eq(tablePreferences.tableKey, "reservations"))),
@@ -45,12 +42,16 @@ export async function ReservationsListPage({ base, userId }: { base: Base; userI
         title={t("title")}
         subtitle={t("subtitle")}
         actions={
-          <Button asChild>
-            <Link href={`${base}/reservations/new`}><CalendarPlus />{t("newReservation")}</Link>
-          </Button>
+          <>
+            <Button asChild variant="outline">
+              <Link href={`${base}/reservations/stats`}><BarChart3 />{tb("statistics")}</Link>
+            </Button>
+            <Button asChild>
+              <Link href={`${base}/reservations/new`}><CalendarPlus />{t("newReservation")}</Link>
+            </Button>
+          </>
         }
       />
-      <StatsDisclosure><ReservationsStats filter={{ scope: await currentAgencyScope() }} locale={await getLocale()} /></StatsDisclosure>
       <ReservationsTable rows={rows} base={base} userId={userId} isAdmin={base === "/admin"} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
     </>
   );

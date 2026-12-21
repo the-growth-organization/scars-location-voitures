@@ -23,24 +23,10 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
       label: t("dashboard"),
       icon: "dashboard",
       exact: true,
-      also: [`${base}/stats`],
-      children: [
-        { href: base, label: t("overview") },
-        { href: `${base}/stats`, label: t("statistics") },
-      ],
+      // Le tableau de bord réunit l'aperçu et les statistiques (l'ancienne adresse /stats y renvoie).
     },
     // Gestionnaires : gestion par l'administrateur, consultation par les gestionnaires.
-    admin
-      ? {
-          href: `${base}/managers`,
-          label: t("managers"),
-          icon: "managers",
-          children: [
-            { href: `${base}/managers`, label: t("list") },
-            { href: `${base}/managers/stats`, label: t("statistics") },
-          ],
-        }
-      : { href: `${base}/managers`, label: t("managers"), icon: "managers" },
+    { href: `${base}/managers`, label: t("managers"), icon: "managers" },
     {
       href: `${base}/fleet`,
       label: t("fleet"),

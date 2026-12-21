@@ -1,4 +1,3 @@
-import { ManagersStats } from "@/features/stats/sections";
 import { and, eq } from "drizzle-orm";
 import { Plus } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,8 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/misc";
 import { requireRole } from "@/server/guards";
-import { listManagersWithStats, managersDailyTrend } from "@/server/queries/managers";
-import { ManagersCharts } from "./managers-charts";
+import { listManagersWithStats } from "@/server/queries/managers";
 import { ManagersTable } from "@/features/managers/managers-table";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/managers">) {
@@ -22,9 +20,8 @@ export default async function ManagersPage({ params }: PageProps<"/[locale]/admi
   setRequestLocale(locale);
   const admin = await requireRole(["admin"], "/admin/managers");
   const t = await getTranslations("Managers");
-  const [rows, trend, [prefs]] = await Promise.all([
+  const [rows, [prefs]] = await Promise.all([
     listManagersWithStats(),
-    managersDailyTrend(30),
     db
       .select()
       .from(tablePreferences)
@@ -42,15 +39,8 @@ export default async function ManagersPage({ params }: PageProps<"/[locale]/admi
           </Button>
         }
       />
-      {/* Le tableau d'abord, les graphiques ensuite. */}
+      {/* Les statistiques des gestionnaires sont sur le tableau de bord. */}
       <ManagersTable rows={rows} meUserId={admin.id} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
-      <div className="mt-6">
-        <ManagersCharts managers={rows} trend={trend} />
-      </div>
-      {/* Chiffre d'affaires et locations traitées par gestionnaire (12 mois). */}
-      <div className="mt-6">
-        <ManagersStats locale={locale} />
-      </div>
     </>
   );
 }

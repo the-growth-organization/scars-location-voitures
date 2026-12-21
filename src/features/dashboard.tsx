@@ -1,4 +1,6 @@
-import { DashboardStats } from "@/features/stats/sections";
+import { DashboardStats, ManagersStats } from "@/features/stats/sections";
+import { ManagersCharts } from "@/app/[locale]/admin/managers/managers-charts";
+import { listManagersWithStats, managersDailyTrend } from "@/server/queries/managers";
 import { agencyScope } from "@/server/agency-scope";
 import { ArrowDownToLine, ArrowUpFromLine, ShieldAlert } from "lucide-react";
 import { eq } from "drizzle-orm";
@@ -104,6 +106,20 @@ export async function Dashboard({ base, user, locale }: { base: "/admin" | "/man
       <div className="mt-8">
         <DashboardStats filter={{ scope: await agencyScope(user) }} locale={locale} />
       </div>
+      {/* Administrateur : statistiques des gestionnaires (anciennement sur la page Gestionnaires). */}
+      {base === "/admin" && <ManagersSection locale={locale} />}
     </>
+  );
+}
+
+/** Statistiques des gestionnaires : activité, tendance sur 30 jours, chiffre d'affaires et locations traitées (12 mois). */
+async function ManagersSection({ locale }: { locale: string }) {
+  const [t, rows, trend] = await Promise.all([getTranslations("Back"), listManagersWithStats(), managersDailyTrend(30)]);
+  return (
+    <section className="mt-8 space-y-4">
+      <h2 className="text-lg font-bold text-ink">{t("managers")}</h2>
+      <ManagersCharts managers={rows} trend={trend} />
+      <ManagersStats locale={locale} />
+    </section>
   );
 }
