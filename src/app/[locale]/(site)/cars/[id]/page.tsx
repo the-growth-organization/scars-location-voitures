@@ -50,7 +50,7 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
   const sp = await searchParams;
   const car = await getPublicCar(id, locale);
   if (!car) notFound();
-  const [t, e, c, tp, booked, pricing] = await Promise.all([getTranslations("Cars"), getTranslations("Enums"), getTranslations("Common"), getTranslations("Pricing"), getBookedRanges(car.id), getPricingConfig()]);
+  const [tb, t, e, c, tp, booked, pricing] = await Promise.all([getTranslations("Booking"), getTranslations("Cars"), getTranslations("Enums"), getTranslations("Common"), getTranslations("Pricing"), getBookedRanges(car.id), getPricingConfig()]);
   const cover = carCover(car, pricing.protection);
   const offers = pricing.protection.offers.filter((o) => o.active);
   const bestTier = maxTierPercent(pricing.tiers, pricingGroupOf(car));
@@ -164,6 +164,7 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
           {offers.length > 1 && (
             <div className="mt-5 border-t border-mist pt-5">
               <p className="text-sm font-bold text-ink">{tp("offersTitle")}</p>
+              {pricing.protection.maxBilledDays > 0 && <p className="mt-1 text-xs text-ink-3">{tb("protectionCap", { days: pricing.protection.maxBilledDays })}</p>}
               <ul className="mt-2 space-y-1.5 text-xs">
                 {offers.map((o) => {
                   const oc = offerCover(o, cover);

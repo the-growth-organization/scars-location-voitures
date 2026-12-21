@@ -77,7 +77,7 @@ export async function serverQuote(car: QuoteCar, r: QuoteRequest) {
     tierPct,
     extrasTotal,
     driverTotal,
-    protection: offer ? { perDay: offerPerDay(offer, car.dailyPrice) } : null,
+    protection: offer ? { perDay: offerPerDay(offer, car.dailyPrice), maxBilledDays: cfg.protection.maxBilledDays } : null,
     youngFee,
     returnFee: fee?.fee ?? 0,
   });

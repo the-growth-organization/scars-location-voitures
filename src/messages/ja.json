@@ -280,7 +280,8 @@
     "tierDiscount": "長期割引：-{percent}%",
     "youngDriverFee": "若年ドライバー",
     "returnFee": "{city}で返却（{km} km）",
-    "franchiseLabel": "免責額"
+    "franchiseLabel": "免責額",
+    "protectionCap": "レンタル期間が長くても、料金は最大{days}日分です。"
   },
   "Extras": {
     "child_seat": "チャイルドシート",
@@ -3224,7 +3225,8 @@
     "fromPrice": "長期レンタルなら1日{price}から",
     "franchise": "免責額",
     "offerCover": "免責 {franchise}・保証金 {deposit}",
-    "included": "込み"
+    "included": "込み",
+    "maxBilledDays": "請求日数の上限（0 = 上限なし）"
   },
   "Promotions": {
     "title": "プロモーション",

@@ -280,7 +280,8 @@
     "tierDiscount": "Längere Miete: -{percent} %",
     "youngDriverFee": "Junger Fahrer",
     "returnFee": "Rückgabe in {city} ({km} km)",
-    "franchiseLabel": "Selbstbeteiligung"
+    "franchiseLabel": "Selbstbeteiligung",
+    "protectionCap": "Wird höchstens für {days} Tage berechnet, auch bei längerer Miete."
   },
   "Extras": {
     "child_seat": "Kindersitz",
@@ -3224,7 +3225,8 @@
     "fromPrice": "Ab {price} pro Tag bei längerer Miete",
     "franchise": "Selbstbeteiligung",
     "offerCover": "SB {franchise} · Kaution {deposit}",
-    "included": "Inklusive"
+    "included": "Inklusive",
+    "maxBilledDays": "Höchstens berechnete Tage (0 = ohne Obergrenze)"
   },
   "Promotions": {
     "title": "Aktionen",

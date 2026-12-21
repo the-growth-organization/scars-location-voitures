@@ -179,6 +179,9 @@ export function PricingForm({ initial, locale }: { initial: { tiers: PricingTier
             {t("addOffer")}
           </Button>
         </div>
+        <div className="mt-4 max-w-xs">
+          <Field label={t("maxBilledDays")}>{(f) => <Input {...f} type="number" min={0} max={365} value={prot.maxBilledDays as Num} onChange={(e) => setProt((p) => ({ ...p, maxBilledDays: e.target.value as never }))} />}</Field>
+        </div>
         <div className="scroll-thin mt-4 overflow-x-auto">
           <table className="w-full min-w-[980px] text-sm">
             <thead className="text-xs font-semibold text-ink-3">

@@ -21,7 +21,7 @@ import type { CarCategory } from "@/db/schema";
 import { cn, formatDate, rentalDays, todayISO } from "@/lib/utils";
 import { createReservation, previewQuote } from "@/server/actions/reservations";
 import { geoOf } from "@/lib/morocco-geo";
-import { returnFee as computeReturnFee, tieredDailyPrice, type ReturnFeeSettings } from "@/lib/rental-pricing";
+import { protectionCost, returnFee as computeReturnFee, tieredDailyPrice, type ReturnFeeSettings } from "@/lib/rental-pricing";
 import { bookingLoginAction } from "@/server/actions/auth";
 import { getRecaptchaToken, RecaptchaScript } from "@/components/recaptcha/recaptcha";
 import { SocialButtons } from "../../(auth)/social-buttons";
@@ -54,6 +54,8 @@ type Props = {
   pricing: {
     tiers: { days: number; percent: number }[];
     offers: { code: string; name: string; perDay: number; minAge: number; franchise: number; deposit: number }[];
+    /** Protection facturée N jours au maximum (0 = sans plafond) */
+    maxBilledDays: number;
     youngFee: number;
     youngMinDeposit: number;
     youngYears: number;
@@ -119,7 +121,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
   const [protection, setProtection] = useState(pricing.offers[0]?.code ?? "");
   const [youngDriver, setYoungDriver] = useState(false);
   const offer = pricing.offers.find((o) => o.code === protection) ?? null;
-  const protectionTotal = (offer?.perDay ?? 0) * days;
+  const protectionTotal = protectionCost(offer?.perDay ?? 0, days, pricing.maxBilledDays);
   const youngFee = youngDriver ? pricing.youngFee : 0;
   const franchise = offer ? offer.franchise : car.franchise;
   const deposit = Math.max(offer ? offer.deposit : car.deposit, youngDriver ? pricing.youngMinDeposit : 0);
@@ -363,7 +365,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
         {pricing.offers.length > 0 && (
           <fieldset className={section}>
             <legend className="text-lg font-bold text-ink">{t("protectionTitle")}</legend>
-            <p className="mt-1 text-sm text-ink-3">{t("protectionHint")}</p>
+            <p className="mt-1 text-sm text-ink-3">{t("protectionHint")}{pricing.maxBilledDays > 0 && ` ${t("protectionCap", { days: pricing.maxBilledDays })}`}</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {pricing.offers.map((o) => {
                 const checked = protection === o.code;

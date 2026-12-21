@@ -130,6 +130,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
           offers: pricing.protection.offers
             .filter((o) => o.active)
             .map((o) => ({ code: o.code, name: offerName(o, locale), perDay: offerPerDay(o, car.dailyPrice), minAge: o.minAge, ...offerCover(o, cover) })),
+          maxBilledDays: pricing.protection.maxBilledDays,
           youngFee: pricing.protection.youngFee,
           youngMinDeposit: pricing.protection.youngMinDeposit,
           youngYears: pricing.protection.youngYears,

@@ -280,7 +280,8 @@
     "tierDiscount": "كراء طويل: ‎-{percent}٪",
     "youngDriverFee": "سائق شاب",
     "returnFee": "الإرجاع في {city} ({km} كلم)",
-    "franchiseLabel": "مبلغ التحمل"
+    "franchiseLabel": "مبلغ التحمل",
+    "protectionCap": "تُحتسب لمدة {days} أيام كحد أقصى، حتى لو كانت مدة الكراء أطول."
   },
   "Extras": {
     "child_seat": "مقعد أطفال",
@@ -3224,7 +3225,8 @@
     "fromPrice": "ابتداءً من {price} لليوم في الكراء الطويل",
     "franchise": "مبلغ التحمل",
     "offerCover": "التحمل {franchise} · الكفالة {deposit}",
-    "included": "مشمولة"
+    "included": "مشمولة",
+    "maxBilledDays": "أقصى عدد من الأيام المحتسبة (0 = بدون سقف)"
   },
   "Promotions": {
     "title": "العروض",

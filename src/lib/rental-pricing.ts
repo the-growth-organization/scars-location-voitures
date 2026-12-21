@@ -109,6 +109,8 @@ export const protectionSettingsSchema = z.object({
   youngFee: z.coerce.number().min(0).max(100_000),
   youngMinDeposit: z.coerce.number().min(0).max(1_000_000),
   youngYears: z.coerce.number().int().min(0).max(10),
+  /** Protection facturée N jours au maximum par location (0 = sans plafond) */
+  maxBilledDays: z.coerce.number().int().min(0).max(365),
   offers: z.array(protectionOfferSchema).min(1).max(8),
 });
 export type ProtectionSettings = z.infer<typeof protectionSettingsSchema>;
@@ -124,11 +126,12 @@ export const DEFAULT_PROTECTION: ProtectionSettings = {
   youngFee: 500,
   youngMinDeposit: 6000,
   youngYears: 2,
+  maxBilledDays: 10,
   offers: [
     { code: "basic", names: { fr: "Base", en: "Basic", es: "Básica", de: "Basis", ar: "أساسي", ary: "عادي", ja: "ベーシック", zh: "基础", ko: "기본" }, active: true, franchisePercent: 100, depositPercent: 100, pricePercent: 0, minPerDay: 0, maxPerDay: 0, minAge: 18 },
     { code: "smart", names: { fr: "Smart sans caution", en: "Smart, no deposit", es: "Smart sin fianza", de: "Smart ohne Kaution", ar: "سمارت بدون كفالة", ary: "سمارت بلا ضمانة", ja: "スマート（保証金なし）", zh: "智能·免押金", ko: "스마트 (보증금 없음)" }, active: true, franchisePercent: 50, depositPercent: 0, pricePercent: 8, minPerDay: 60, maxPerDay: 0, minAge: 23 },
     { code: "premium", names: { fr: "Premium", en: "Premium", es: "Premium", de: "Premium", ar: "بريميوم", ary: "بريميوم", ja: "プレミアム", zh: "高级", ko: "프리미엄" }, active: true, franchisePercent: 20, depositPercent: 50, pricePercent: 12, minPerDay: 80, maxPerDay: 0, minAge: 21 },
-    { code: "zero", names: { fr: "Zéro risque", en: "Zero risk", es: "Riesgo cero", de: "Null Risiko", ar: "صفر مخاطر", ary: "بلا خطر", ja: "ゼロリスク", zh: "零风险", ko: "제로 리스크" }, active: true, franchisePercent: 0, depositPercent: 0, pricePercent: 25, minPerDay: 120, maxPerDay: 0, minAge: 25 },
+    { code: "zero", names: { fr: "Zéro risque", en: "Zero risk", es: "Riesgo cero", de: "Null Risiko", ar: "صفر مخاطر", ary: "بلا خطر", ja: "ゼロリスク", zh: "零风险", ko: "제로 리스크" }, active: true, franchisePercent: 0, depositPercent: 0, pricePercent: 15, minPerDay: 90, maxPerDay: 0, minAge: 25 },
   ],
 };
 
@@ -150,6 +153,11 @@ export function carCover(car: { dailyPrice: number; franchise?: number | null; d
 export function offerPerDay(o: ProtectionOffer, carDailyPrice: number) {
   if (!o.pricePercent && !o.minPerDay) return 0;
   return Math.round(clamp((carDailyPrice * o.pricePercent) / 100, o.minPerDay, o.maxPerDay));
+}
+
+/** Prix total d'une protection pour la location : facturée `maxBilledDays` jours au maximum (0 = sans plafond). */
+export function protectionCost(perDay: number, days: number, maxBilledDays: number) {
+  return perDay * (maxBilledDays > 0 ? Math.min(days, maxBilledDays) : days);
 }
 
 /** Montants laissés au client avec une offre (franchise et caution). */
@@ -208,7 +216,7 @@ export type QuoteInput = {
   tierPct: number;
   extrasTotal: number;
   driverTotal: number;
-  protection: { perDay: number } | null;
+  protection: { perDay: number; maxBilledDays: number } | null;
   youngFee: number;
   returnFee: number;
   discount?: number;
@@ -217,7 +225,7 @@ export type QuoteInput = {
 export function quote(q: QuoteInput) {
   const dailyPrice = tieredDailyPrice(q.pricePerDay, q.tierPct);
   const rental = dailyPrice * q.days;
-  const protectionTotal = (q.protection?.perDay ?? 0) * q.days;
+  const protectionTotal = q.protection ? protectionCost(q.protection.perDay, q.days, q.protection.maxBilledDays) : 0;
   const subtotal = rental + q.extrasTotal + q.driverTotal + protectionTotal + q.youngFee + q.returnFee;
   const discount = Math.min(subtotal, q.discount ?? 0);
   return { dailyPrice, rental, protectionTotal, subtotal, discount, total: subtotal - discount };

@@ -280,7 +280,8 @@
     "tierDiscount": "长租优惠：-{percent}%",
     "youngDriverFee": "新手驾驶员",
     "returnFee": "在{city}还车（{km} 公里）",
-    "franchiseLabel": "免赔额"
+    "franchiseLabel": "免赔额",
+    "protectionCap": "最多按 {days} 天收费，租期更长也不加收。"
   },
   "Extras": {
     "child_seat": "儿童座椅",
@@ -3224,7 +3225,8 @@
     "fromPrice": "长租低至每天 {price}",
     "franchise": "免赔额",
     "offerCover": "免赔 {franchise} · 押金 {deposit}",
-    "included": "已含"
+    "included": "已含",
+    "maxBilledDays": "最多收费天数（0 = 不封顶）"
   },
   "Promotions": {
     "title": "促销",

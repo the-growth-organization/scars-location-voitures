@@ -280,7 +280,8 @@
     "tierDiscount": "Longer rental: -{percent}%",
     "youngDriverFee": "Young driver",
     "returnFee": "Return in {city} ({km} km)",
-    "franchiseLabel": "Excess"
+    "franchiseLabel": "Excess",
+    "protectionCap": "Charged for {days} days at most, even on longer rentals."
   },
   "Extras": {
     "child_seat": "Child seat",
@@ -3224,7 +3225,8 @@
     "fromPrice": "From {price} per day for longer rentals",
     "franchise": "Excess",
     "offerCover": "Excess {franchise} · deposit {deposit}",
-    "included": "Included"
+    "included": "Included",
+    "maxBilledDays": "Maximum days charged (0 = no cap)"
   },
   "Promotions": {
     "title": "Promotions",

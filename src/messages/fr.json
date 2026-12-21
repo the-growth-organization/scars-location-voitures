@@ -280,7 +280,8 @@
     "tierDiscount": "Location longue : -{percent} %",
     "youngDriverFee": "Jeune conducteur",
     "returnFee": "Retour à {city} ({km} km)",
-    "franchiseLabel": "Franchise"
+    "franchiseLabel": "Franchise",
+    "protectionCap": "Facturée {days} jours au maximum, même si la location dure plus longtemps."
   },
   "Extras": {
     "child_seat": "Siège enfant",
@@ -3224,7 +3225,8 @@
     "fromPrice": "À partir de {price} par jour en location longue",
     "franchise": "Franchise",
     "offerCover": "Franchise {franchise} · caution {deposit}",
-    "included": "Incluse"
+    "included": "Incluse",
+    "maxBilledDays": "Jours facturés au maximum (0 = sans plafond)"
   },
   "Promotions": {
     "title": "Promotions",

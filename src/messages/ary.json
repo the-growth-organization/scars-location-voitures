@@ -280,7 +280,8 @@
     "tierDiscount": "كرا طويل: ‎-{percent}%",
     "youngDriverFee": "سائق جديد",
     "returnFee": "الرجوع ف{city} ({km} كلم)",
-    "franchiseLabel": "الفرانشيز"
+    "franchiseLabel": "الفرانشيز",
+    "protectionCap": "كتخلصها على {days} أيام على الأكثر، واخا يطول الكرا."
   },
   "Extras": {
     "child_seat": "كرسي ديال الدراري الصغار",
@@ -3224,7 +3225,8 @@
     "fromPrice": "من {price} فالنهار فالكرا الطويل",
     "franchise": "الفرانشيز",
     "offerCover": "فرانشيز {franchise} · ضمانة {deposit}",
-    "included": "داخلة"
+    "included": "داخلة",
+    "maxBilledDays": "أقصى عدد ديال الأيام المحسوبة (0 = بلا سقف)"
   },
   "Promotions": {
     "title": "البروموسيونات",

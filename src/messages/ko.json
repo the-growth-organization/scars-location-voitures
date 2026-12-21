@@ -280,7 +280,8 @@
     "tierDiscount": "장기 할인: -{percent}%",
     "youngDriverFee": "초보 운전자",
     "returnFee": "{city} 반납({km} km)",
-    "franchiseLabel": "자기부담금"
+    "franchiseLabel": "자기부담금",
+    "protectionCap": "대여 기간이 더 길어도 최대 {days}일분만 청구됩니다."
   },
   "Extras": {
     "child_seat": "어린이 카시트",
@@ -3224,7 +3225,8 @@
     "fromPrice": "장기 대여 시 하루 {price}부터",
     "franchise": "자기부담금",
     "offerCover": "자기부담 {franchise} · 보증금 {deposit}",
-    "included": "포함"
+    "included": "포함",
+    "maxBilledDays": "최대 청구 일수 (0 = 상한 없음)"
   },
   "Promotions": {
     "title": "프로모션",
