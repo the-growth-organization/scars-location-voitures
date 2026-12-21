@@ -122,7 +122,12 @@
     "searchReturnPlace": "Lugar de devolución",
     "searchAllCitiesShort": "Todas las ciudades de Marruecos (entrega)",
     "couponMinDays": "desde {days} días",
-    "couponAuto": "Se aplica automáticamente al reservar"
+    "couponAuto": "Se aplica automáticamente al reservar",
+    "couponsTitle": "Promociones actuales",
+    "couponUntil": "hasta el {date}",
+    "couponCopy": "Copiar el código {code}",
+    "couponCopied": "Código {code} copiado",
+    "couponCopyFailed": "No se pudo copiar. Anote el código: {code}"
   },
   "Cars": {
     "title": "Nuestros coches",
@@ -281,7 +286,10 @@
     "youngDriverFee": "Conductor joven",
     "returnFee": "Devolución en {city} ({km} km)",
     "franchiseLabel": "Franquicia",
-    "protectionCap": "Se cobra como máximo {days} días, aunque el alquiler dure más."
+    "protectionCap": "Se cobra como máximo {days} días, aunque el alquiler dure más.",
+    "promoAuto": "Promoción aplicada automáticamente: {name}",
+    "promoBetter": "Su código {code} es válido, pero la promoción de arriba es más ventajosa: es la que se aplica.",
+    "promoAssigned": "Sus códigos promocionales"
   },
   "Extras": {
     "child_seat": "Silla infantil",
@@ -1219,7 +1227,8 @@
     "no_saved_signature": "No hay firma guardada.",
     "invalid_format": "Formato no válido.",
     "blog_slug_taken": "Esta dirección ya la usa otro artículo.",
-    "phone_campaign_recipients": "Elija entre 1 y 300 destinatarios."
+    "phone_campaign_recipients": "Elija entre 1 y 300 destinatarios.",
+    "group_has_promotions": "No se puede eliminar: una promoción aún se dirige a este grupo. Elimínela o cambie su destinatario en Promociones y vuelva a intentarlo."
   },
   "About": {
     "title": "Una agencia marroquí con coches bien cuidados",
@@ -1384,7 +1393,8 @@
     "contractSignedTitle": "Contrato firmado por ambas partes",
     "contractSignedBody": "Su contrato de alquiler {ref} ({car}) está firmado por usted y por la agencia. Puede descargarlo en PDF en cualquier momento.",
     "contractSignedStaffBody": "El contrato {ref} ({car}) de {client} ya está firmado por el cliente y la agencia.",
-    "contractSignedCta": "Descargar el contrato (PDF)"
+    "contractSignedCta": "Descargar el contrato (PDF)",
+    "labelDiscount": "Descuento"
   },
   "Activity": {
     "session_login": "Inicio de sesión",
@@ -1462,7 +1472,18 @@
     "car_promo": "Promoción modificada: {car}",
     "car_bulk_promo": "Acción en grupo: promoción en {name} coche(s)",
     "marketing_send": "Campaña de email enviada: {name}",
-    "site_update": "Sitio público modificado"
+    "site_update": "Sitio público modificado",
+    "promotion_create": "Promoción creada: {name}",
+    "promotion_update": "Promoción modificada: {name}",
+    "promotion_activate": "Promoción activada: {name}",
+    "promotion_deactivate": "Promoción desactivada: {name}",
+    "promotion_delete": "Promoción eliminada: {name}",
+    "client_group_create": "Grupo de clientes creado: {name}",
+    "client_group_update": "Grupo de clientes modificado: {name}",
+    "client_group_delete": "Grupo de clientes eliminado: {name}",
+    "client_group_add_member": "Clientes añadidos al grupo {name}",
+    "client_group_remove_member": "Clientes retirados del grupo {name}",
+    "client_groups": "Grupos del cliente modificados: {name}"
   },
   "Deals": {
     "title": "Deals / prospectos",
@@ -1887,7 +1908,8 @@
     "tabDocuments": "Documentos de viaje",
     "tabHistory": "Historial",
     "chat": "Chatear",
-    "tabChat": "Chat"
+    "tabChat": "Chat",
+    "groups": "Grupos"
   },
   "Appointments": {
     "title": "Citas planificadas",
@@ -2687,14 +2709,16 @@
       "manager": "{count, plural, one {Eliminar este gestor} other {Eliminar # gestores}}",
       "client": "{count, plural, one {Eliminar este cliente} other {Eliminar # clientes}}",
       "car": "{count, plural, one {Eliminar este coche} other {Eliminar # coches}}",
-      "reservation": "{count, plural, one {Eliminar esta reserva} other {Eliminar # reservas}}"
+      "reservation": "{count, plural, one {Eliminar esta reserva} other {Eliminar # reservas}}",
+      "promotion": "{count, plural, one {Eliminar esta promoción} other {Eliminar # promociones}}"
     },
     "body": {
       "agency": "Eliminación definitiva: {count, plural, one {la agencia desaparece} other {las agencias desaparecen}} de las listas y del sitio. Las reservas pasadas quedan en el historial. Una agencia que aún tiene coches no se puede eliminar.",
       "manager": "Eliminación definitiva: {count, plural, one {el gestor ya no podrá iniciar sesión y desaparece} other {los gestores ya no podrán iniciar sesión y desaparecen}} de las listas. Sus acciones pasadas quedan en el historial.",
       "client": "Eliminación definitiva: se borran el email y el teléfono y ya no es posible iniciar sesión. El nombre permanece en las reservas pasadas. Imposible si hay un alquiler en curso o próximo.",
       "car": "Eliminación definitiva: {count, plural, one {el coche desaparece} other {los coches desaparecen}} del parque, del sitio y de las listas. Las reservas pasadas, contratos y documentos quedan en el historial. Imposible mientras haya una reserva pendiente, confirmada o en curso.",
-      "reservation": "{count, plural, one {La reserva desaparece} other {Las reservas desaparecen}} de las listas. Una reserva pendiente o confirmada se cancela antes (el coche queda libre). El contrato y el historial se conservan. Un alquiler en curso debe devolverse antes."
+      "reservation": "{count, plural, one {La reserva desaparece} other {Las reservas desaparecen}} de las listas. Una reserva pendiente o confirmada se cancela antes (el coche queda libre). El contrato y el historial se conservan. Un alquiler en curso debe devolverse antes.",
+      "promotion": "{count, plural, one {La promoción desaparece} other {Las promociones desaparecen}} de la lista y del sitio, sin efecto en las nuevas reservas. Las reservas que ya la usaron conservan su descuento."
     }
   },
   "EmailSettings": {
@@ -3233,16 +3257,12 @@
     "subtitle": "Códigos promocionales introducidos por el cliente y promociones automáticas para todos, un coche, un grupo o un cliente.",
     "new": "Nueva promoción",
     "editTitle": "Editar promoción",
-    "empty": "Ninguna promoción",
-    "selectAll": "Seleccionar todo",
     "labelCol": "Nombre",
     "targetCol": "Destino",
     "valueCol": "Descuento",
     "minDays": "Duración mínima (días)",
-    "periodCol": "Periodo",
     "usesCol": "Usos",
     "code": "Código",
-    "codeTaken": "Este código ya existe.",
     "kind": "Tipo de descuento",
     "percent": "Porcentaje",
     "amount": "Importe (MAD)",
@@ -3251,14 +3271,10 @@
     "startsOn": "Inicio",
     "endsOn": "Fin",
     "restricted": "Reservada",
-    "restrictedHint": "Reservada: solo para los clientes a quienes una campaña la asignó",
+    "restrictedHint": "Reservada a los clientes asignados: utilizable una vez, solo por los clientes que la recibieron en una campaña",
     "onHome": "En la portada",
     "onHomeHint": "Mostrar como cupón en la portada",
     "noGroups": "Cree primero un grupo en Clientes → Grupos de clientes.",
-    "deleteSelected": "Eliminar ({count})",
-    "deleteTitle": "{count, plural, one {Eliminar la promoción} other {Eliminar # promociones}}",
-    "deleteBody": "Las reservas que la usaron la conservan. Escriba «{phrase}» para confirmar.",
-    "deleted": "{count, plural, one {Promoción eliminada} other {# promociones eliminadas}}",
     "target": {
       "code": "Código promocional",
       "all": "Todos los clientes",
@@ -3272,6 +3288,25 @@
       "car": "Se aplica sola a las reservas de este coche.",
       "group": "Se aplica sola a los clientes del grupo.",
       "client": "Se aplica sola a las reservas de este cliente."
+    },
+    "generate": "Generar",
+    "codeHint": "De 3 a 32 caracteres: letras, cifras, guion.",
+    "yes": "Sí",
+    "no": "No",
+    "state": {
+      "active": "Activa",
+      "scheduled": "Programada",
+      "expired": "Caducada",
+      "inactive": "Inactiva"
+    },
+    "err": {
+      "codeTaken": "Este código ya está en uso (quizá por una promoción eliminada).",
+      "codeFormat": "De 3 a 32 caracteres: letras sin acento, cifras, - o _.",
+      "labelLength": "160 caracteres como máximo.",
+      "valueRange": "El descuento debe ser superior a 0, y como máximo del 100 % si es un porcentaje.",
+      "minDaysRange": "Entre 1 y 365 días.",
+      "dates": "La fecha de fin debe ser igual o posterior a la de inicio.",
+      "target": "Elija el destinatario de la promoción."
     }
   },
   "ClientGroups": {
@@ -3284,9 +3319,23 @@
     "name": "Nombre",
     "description": "Descripción",
     "membersCount": "{count, plural, =0 {Ningún cliente} one {# cliente} other {# clientes}}",
-    "added": "{name} añadido al grupo",
     "removeMember": "Quitar del grupo",
-    "deleteConfirm": "¿Eliminar el grupo «{name}»?"
+    "deleteConfirm": "¿Eliminar el grupo «{name}»?",
+    "group": "Grupo",
+    "color": "Color",
+    "manage": "Gestionar los grupos",
+    "membersOf": "Miembros del grupo «{name}»",
+    "others": "Otros clientes",
+    "addMembers": "Añadir al grupo",
+    "addedN": "{count, plural, =0 {Ningún cliente añadido: ya estaban en «{name}»} one {# cliente añadido a «{name}»} other {# clientes añadidos a «{name}»}}",
+    "removedN": "{count, plural, =0 {Ningún cliente retirado: no estaban en «{name}»} one {# cliente retirado de «{name}»} other {# clientes retirados de «{name}»}}",
+    "deleted": "Grupo «{name}» eliminado",
+    "deleteBody": "Sus miembros siguen siendo clientes. No se puede eliminar un grupo con una promoción.",
+    "err": {
+      "nameTaken": "Ya existe un grupo con este nombre.",
+      "nameLength": "120 caracteres como máximo.",
+      "descriptionLength": "500 caracteres como máximo."
+    }
   },
   "CityPage": {
     "metaTitle": "Alquiler de coches en {city}",

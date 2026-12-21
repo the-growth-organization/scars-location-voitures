@@ -82,12 +82,14 @@ type Props = {
   /** Client connecté : ses informations, à compléter (carte d'identité, permis) */
   profile: Profile | null;
   suggestedPromo?: string;
+  /** Codes attribués au client connecté et pas encore utilisés */
+  assignedPromos?: { code: string; name: string; label: string }[];
   socialEnabled: Record<string, boolean>;
   terms: ReactNode;
   locale: string;
 };
 
-export function BookingForm({ idsRequired = false, car, agencies, extras, pricing, driverPricePerDay, booked, initial, profile, suggestedPromo, socialEnabled, terms, locale }: Props) {
+export function BookingForm({ idsRequired = false, car, agencies, extras, pricing, driverPricePerDay, booked, initial, profile, suggestedPromo, assignedPromos = [], socialEnabled, terms, locale }: Props) {
   const formatMoney = useMoney();
   const t = useTranslations("Booking");
   const te = useTranslations("Errors");
@@ -132,8 +134,12 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
   const geo = (c: string) => pricing.cityGeo[c] ?? geoOf(c);
   const ret = pickupCity && returnCity && pickupCity.toLowerCase() !== returnCity.toLowerCase() ? computeReturnFee(geo(pickupCity), geo(returnCity), pricing.returnFee) : null;
   const [promoInput, setPromoInput] = useState("");
-  const [promo, setPromo] = useState<{ code: string | null; label: string; discount: number; auto: boolean } | null>(null);
+  const [promo, setPromo] = useState<{ code: string; name: string; label: string; discount: number; auto: boolean } | null>(null);
   const [promoError, setPromoError] = useState(false);
+  /** Le code saisi est valable (même si une promotion automatique plus avantageuse est appliquée) */
+  const [codeValid, setCodeValid] = useState(false);
+  /** Connexion faite depuis la fenêtre d'identification : pas besoin de la rouvrir */
+  const loggedIn = useRef(false);
   const [checkingPromo, startPromo] = useTransition();
   const [typedCode, setTypedCode] = useState("");
   const discount = promo?.discount ?? 0;
@@ -147,7 +153,9 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
       startPromo(async () => {
         const r = await previewQuote({ code: typedCode || undefined, carId: car.id, startDate: v.startDate, endDate: v.endDate, extras: v.extras, withDriver: v.withDriver, protectionCode: protection, youngDriver, pickupCity, returnCity });
         if (!alive || !r.ok) return;
-        setPromoError(Boolean(typedCode) && r.promoInvalid);
+        // Sans code saisi, l'erreur éventuelle (code refusé à la réservation) reste affichée.
+        if (typedCode) setPromoError(r.promoInvalid);
+        setCodeValid(r.typedValid);
         setPromo(r.promo ? { ...r.promo, discount: r.discount } : null);
       });
     }, 250);
@@ -193,7 +201,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
           ? { driverFirstName: p.firstName, driverLastName: p.lastName, driverPhone: p.phone }
           : {};
       const res = await createReservation(
-        { ...v, ...driver, carId: car.id, promoCode: promo?.code ?? undefined, protectionCode: protection || null, youngDriver },
+        { ...v, ...driver, carId: car.id, promoCode: typedCode && !promoError ? typedCode : undefined, protectionCode: protection || null, youngDriver },
         await getRecaptchaToken("booking"),
         guest,
         !guest && p ? p : undefined,
@@ -201,6 +209,14 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
       if (!res.ok) {
         setErrors(res.fieldErrors ?? {});
         toast.error(res.error === "account_exists" ? t("accountExists") : te(res.error as "unknown"));
+        if (res.error === "promo_invalid") {
+          // Code refusé pour ce client : on revient au champ, la réservation peut repartir sans lui.
+          setIdentify(false);
+          setTypedCode("");
+          setCodeValid(false);
+          setPromoError(true);
+          document.getElementById("promo-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
         if (Object.keys(res.fieldErrors ?? {}).some((k) => k.startsWith("profile."))) document.getElementById("profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
@@ -220,7 +236,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
       document.getElementById("terms-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (p) send();
+    if (p || loggedIn.current) send();
     else setIdentify(true);
   };
 
@@ -443,7 +459,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
             {chosen.map((x) => (
               <div key={x.id} className="flex justify-between"><dt className="text-ink-2">{x.name}</dt><dd className="font-semibold text-ink">{formatMoney(extraCost(x, days), locale)}</dd></div>
             ))}
-            {promo && discount > 0 && <div className="flex justify-between text-palm"><dt>{t("discount")} {promo.code ? <span dir="ltr">({promo.code})</span> : <span>({promo.label})</span>}</dt><dd className="font-semibold">−{formatMoney(discount, locale)}</dd></div>}
+            {promo && discount > 0 && <div className="flex justify-between text-palm"><dt>{t("discount")} <span dir="ltr">({promo.code})</span></dt><dd className="font-semibold">−{formatMoney(discount, locale)}</dd></div>}
             <div className="flex items-baseline justify-between border-t border-mist pt-3">
               <dt className="font-bold text-ink">{t("totalSum")}</dt>
               <dd className="text-2xl font-extrabold text-ink" style={{ fontStretch: "112%" }}>{formatMoney(total, locale)}</dd>
@@ -460,21 +476,43 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
           </dl>
           <p className="mt-2 text-xs text-ink-3">{t("depositHint")}</p>
 
-          <div className="mt-4">
-            {promo?.code ? (
-              <p className="flex items-center gap-2 rounded-xl bg-palm-soft px-3 py-2 text-sm font-medium text-palm">
-                <TicketPercent className="size-4 shrink-0" />
-                <span className="flex-1" dir="ltr">{promo.label}</span>
-                <button type="button" onClick={() => { setTypedCode(""); setPromoInput(""); }} aria-label={t("promoRemove")} className="rounded p-0.5 hover:bg-palm/10"><X className="size-4" /></button>
+          <div id="promo-box" className="mt-4 space-y-3">
+            {/* Promotion appliquée d'elle-même (tous les clients, cette voiture, ce client ou son groupe) */}
+            {promo?.auto && discount > 0 && (
+              <p className="flex items-start gap-2 rounded-xl bg-palm-soft px-3 py-2 text-sm font-medium text-palm" role="status">
+                <TicketPercent className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <span className="flex-1">{t("promoAuto", { name: promo.name })} <span dir="ltr">{promo.label}</span></span>
               </p>
-            ) : (
+            )}
+            {typedCode && codeValid && !promoError ? (
               <div>
+                <p className="flex items-center gap-2 rounded-xl bg-palm-soft px-3 py-2 text-sm font-medium text-palm">
+                  <TicketPercent className="size-4 shrink-0" aria-hidden />
+                  <span className="flex-1" dir="ltr">{typedCode}{promo && !promo.auto && ` (${promo.label})`}</span>
+                  <button type="button" onClick={() => { setTypedCode(""); setPromoInput(""); setCodeValid(false); }} aria-label={t("promoRemove")} className="rounded p-0.5 hover:bg-palm/10"><X className="size-4" /></button>
+                </p>
+                {promo?.auto && <p className="mt-1.5 text-xs text-ink-3">{t("promoBetter", { code: typedCode })}</p>}
+              </div>
+            ) : (
+              <form onSubmit={(e) => { e.preventDefault(); if (promoInput.trim()) applyPromo(promoInput); }}>
                 <label className="mb-1.5 block text-xs font-semibold text-ink-3" htmlFor="promo">{t("promoCode")}</label>
                 <div className="flex gap-2">
-                  <Input id="promo" dir="ltr" className="h-10 uppercase" value={promoInput} onChange={(e) => { setPromoInput(e.target.value); setPromoError(false); }} />
-                  <Button type="button" variant="outline" className="h-10" loading={checkingPromo} disabled={!promoInput.trim()} onClick={() => applyPromo(promoInput)}>{t("promoApply")}</Button>
+                  <Input id="promo" dir="ltr" maxLength={32} className="h-10 uppercase" aria-invalid={promoError || undefined} aria-describedby={promoError ? "promo-err" : undefined} value={promoInput} onChange={(e) => { setPromoInput(e.target.value); setPromoError(false); setTypedCode(""); }} />
+                  <Button type="submit" variant="outline" className="h-10" loading={checkingPromo && Boolean(typedCode)} disabled={!promoInput.trim()}>{t("promoApply")}</Button>
                 </div>
-                {promoError && <p className="mt-1.5 text-xs text-danger" role="alert">{t("promoInvalid")}</p>}
+                {promoError && <p id="promo-err" className="mt-1.5 text-xs text-danger" role="alert">{t("promoInvalid")}</p>}
+              </form>
+            )}
+            {assignedPromos.some((x) => x.code !== typedCode) && (
+              <div>
+                <p className="mb-1.5 text-xs font-semibold text-ink-3">{t("promoAssigned")}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {assignedPromos.filter((x) => x.code !== typedCode).map((x) => (
+                    <button key={x.code} type="button" title={x.name} onClick={() => { setPromoInput(x.code); applyPromo(x.code); }} className="rounded-full border border-dashed border-palm px-2.5 py-1 text-xs font-semibold text-palm hover:bg-palm-soft" dir="ltr">
+                      {x.code} ({x.label})
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -514,7 +552,7 @@ export function BookingForm({ idsRequired = false, car, agencies, extras, pricin
         errors={errors}
         socialEnabled={socialEnabled}
         callbackUrl={callbackUrl()}
-        onLoggedIn={() => send()}
+        onLoggedIn={() => { loggedIn.current = true; send(); }}
         onGuest={(g) => send(g)}
         idsRequired={idsRequired}
         ta={ta}

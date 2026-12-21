@@ -230,14 +230,13 @@ export type QuoteInput = {
   protection: { perDay: number; maxBilledDays: number } | null;
   youngFee: number;
   returnFee: number;
-  discount?: number;
 };
 
+/** `subtotal` : montant sur lequel porte une promotion. Protection, jeune conducteur et retour s'ajoutent après la remise. */
 export function quote(q: QuoteInput) {
   const dailyPrice = tieredDailyPrice(q.pricePerDay, q.tierPct);
   const rental = dailyPrice * q.days;
   const protectionTotal = q.protection ? protectionCost(q.protection.perDay, q.days, q.protection.maxBilledDays) : 0;
-  const subtotal = rental + q.extrasTotal + q.driverTotal + protectionTotal + q.youngFee + q.returnFee;
-  const discount = Math.min(subtotal, q.discount ?? 0);
-  return { dailyPrice, rental, protectionTotal, subtotal, discount, total: subtotal - discount };
+  const subtotal = rental + q.extrasTotal + q.driverTotal;
+  return { dailyPrice, rental, protectionTotal, subtotal, total: subtotal + protectionTotal + q.youngFee + q.returnFee };
 }

@@ -97,7 +97,8 @@ export async function renderContract(reservationId: string, locale: string) {
     daily_price: money(r.dailyPrice),
     extras: [...(r.withDriver ? [tb("driverService")] : []), ...r.extras.map((x) => extraName(x.extra, tx, locale))].join(", ") || "—",
     extras_total: money(r.extrasTotal + (r.driverTotal ?? 0)),
-    discount: money(r.discountAmount),
+    // Avec une promotion : « (CODE) : -150,00 MAD » (le modèle écrit déjà « Remise » devant).
+    discount: r.discountAmount > 0 ? `${r.promotion ? `(${r.promotion.code}) : ` : ""}-${money(r.discountAmount)}` : money(0),
     total_price: money(r.totalPrice),
     deposit: r.deposit != null ? money(r.deposit) : "",
     start_day: formatDate(r.startDate, locale),

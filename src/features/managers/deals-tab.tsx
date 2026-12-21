@@ -11,7 +11,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { Badge, EmptyState, Panel, type Tone } from "@/components/ui/misc";
 import { useRouter } from "@/i18n/navigation";
 import { dealSourceEnum, dealTypeEnum, type DealSource, type DealType } from "@/db/schema";
-import { promotionLabel } from "@/lib/promotion-label";
+import { promotionCodeLabel } from "@/lib/promotion-label";
 import { cn, formatDate, formatDateTime, formatMoney, todayISO } from "@/lib/utils";
 import { addDealNote, createDeal, sendDealToClient, updateDeal } from "@/server/actions/deals";
 import { casablancaNow } from "@/lib/casablanca-time";
@@ -158,7 +158,7 @@ export function DealsTab({
       { id: "nextAction", addedLater: true, header: t("nextAction"), text: (d) => d.nextAction ?? "", filter: { type: "text" } },
       { id: "car", header: t("car"), text: (d) => d.car ?? "", filter: { type: "text" }, defaultHidden: true },
       { id: "amount", header: t("amount"), text: (d) => (d.amount != null ? formatMoney(d.amount, locale) : ""), sortValue: (d) => d.amount, align: "end" },
-      { id: "promotion", header: t("promotion"), text: (d) => (d.promotion ? promotionLabel(d.promotion) : ""), defaultHidden: true },
+      { id: "promotion", header: t("promotion"), text: (d) => (d.promotion ? promotionCodeLabel(d.promotion) : ""), defaultHidden: true },
       {
         id: "source",
         header: t("prospectionType"),
@@ -376,7 +376,7 @@ function DealDialog({ scope, prefill, deal, options, onClose }: { scope: DealSco
                 {(p) => (
                   <Select {...p} value={v.promotionId} onChange={(x) => set("promotionId", x.target.value)} dir="ltr">
                     <option value="">—</option>
-                    {options.promotions.map((pr) => <option key={pr.id} value={pr.id}>{promotionLabel(pr)}</option>)}
+                    {options.promotions.map((pr) => <option key={pr.id} value={pr.id}>{promotionCodeLabel(pr)}</option>)}
                   </Select>
                 )}
               </Field>

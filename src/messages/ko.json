@@ -122,7 +122,12 @@
     "searchReturnPlace": "반납 장소",
     "searchAllCitiesShort": "모로코 전 도시 (배송)",
     "couponMinDays": "{days}일 이상",
-    "couponAuto": "예약 시 자동 적용"
+    "couponAuto": "예약 시 자동 적용",
+    "couponsTitle": "진행 중인 프로모션",
+    "couponUntil": "{date}까지",
+    "couponCopy": "코드 {code} 복사",
+    "couponCopied": "코드 {code} 복사됨",
+    "couponCopyFailed": "복사하지 못했습니다. 코드: {code}"
   },
   "Cars": {
     "title": "차량 목록",
@@ -281,7 +286,10 @@
     "youngDriverFee": "초보 운전자",
     "returnFee": "{city} 반납({km} km)",
     "franchiseLabel": "자기부담금",
-    "protectionCap": "대여 기간이 더 길어도 최대 {days}일분만 청구됩니다."
+    "protectionCap": "대여 기간이 더 길어도 최대 {days}일분만 청구됩니다.",
+    "promoAuto": "자동 적용된 프로모션: {name}",
+    "promoBetter": "코드 {code}은(는) 유효하지만 위 프로모션이 더 유리하여 그 프로모션이 적용됩니다.",
+    "promoAssigned": "보유한 프로모션 코드"
   },
   "Extras": {
     "child_seat": "어린이 카시트",
@@ -1219,7 +1227,8 @@
     "no_saved_signature": "저장된 서명이 없습니다.",
     "invalid_format": "형식이 올바르지 않습니다.",
     "blog_slug_taken": "이 주소는 다른 글에서 이미 사용 중입니다.",
-    "phone_campaign_recipients": "수신자를 1~300명 선택하세요."
+    "phone_campaign_recipients": "수신자를 1~300명 선택하세요.",
+    "group_has_promotions": "삭제할 수 없습니다: 이 그룹을 대상으로 하는 프로모션이 있습니다. 프로모션을 삭제하거나 대상을 변경한 후 다시 시도하세요."
   },
   "About": {
     "title": "잘 관리된 차량을 갖춘 모로코 렌터카",
@@ -1384,7 +1393,8 @@
     "contractSignedTitle": "양측이 계약서에 서명했습니다",
     "contractSignedBody": "렌트 계약서 {ref}({car})에 고객님과 지점이 서명했습니다. 언제든 PDF로 다운로드할 수 있습니다.",
     "contractSignedStaffBody": "{client}님의 계약서 {ref}({car})에 고객과 지점이 모두 서명했습니다.",
-    "contractSignedCta": "계약서 다운로드 (PDF)"
+    "contractSignedCta": "계약서 다운로드 (PDF)",
+    "labelDiscount": "할인"
   },
   "Activity": {
     "session_login": "로그인",
@@ -1462,7 +1472,18 @@
     "car_promo": "프로모션 변경: {car}",
     "car_bulk_promo": "일괄 작업: 차량 {name}대 프로모션",
     "marketing_send": "이메일 캠페인 발송: {name}",
-    "site_update": "공개 사이트 수정"
+    "site_update": "공개 사이트 수정",
+    "promotion_create": "프로모션 생성: {name}",
+    "promotion_update": "프로모션 수정: {name}",
+    "promotion_activate": "프로모션 활성화: {name}",
+    "promotion_deactivate": "프로모션 비활성화: {name}",
+    "promotion_delete": "프로모션 삭제: {name}",
+    "client_group_create": "고객 그룹 생성: {name}",
+    "client_group_update": "고객 그룹 수정: {name}",
+    "client_group_delete": "고객 그룹 삭제: {name}",
+    "client_group_add_member": "{name} 그룹에 고객 추가",
+    "client_group_remove_member": "{name} 그룹에서 고객 제거",
+    "client_groups": "고객의 그룹 변경: {name}"
   },
   "Deals": {
     "title": "딜 / 잠재 고객",
@@ -1887,7 +1908,8 @@
     "tabDocuments": "여행 서류",
     "tabHistory": "기록",
     "chat": "채팅",
-    "tabChat": "채팅"
+    "tabChat": "채팅",
+    "groups": "그룹"
   },
   "Appointments": {
     "title": "예정된 약속",
@@ -2687,14 +2709,16 @@
       "manager": "{count, plural, other {매니저 #명 삭제}}",
       "client": "{count, plural, other {고객 #명 삭제}}",
       "car": "{count, plural, other {차량 #대 삭제}}",
-      "reservation": "{count, plural, other {예약 #건 삭제}}"
+      "reservation": "{count, plural, other {예약 #건 삭제}}",
+      "promotion": "{count, plural, other {프로모션 #개 삭제}}"
     },
     "body": {
       "agency": "영구 삭제: {count, plural, other {지점}}이 목록과 사이트에서 사라집니다. 지난 예약은 기록에 남습니다. 차량이 남아 있는 지점은 삭제할 수 없습니다.",
       "manager": "영구 삭제: {count, plural, other {매니저}}는 더 이상 로그인할 수 없으며 목록에서 사라집니다. 지난 작업은 기록에 남습니다.",
       "client": "영구 삭제: 이메일과 전화번호가 지워지고 로그인할 수 없게 됩니다. 이름은 지난 예약에 남습니다. 진행 중이거나 예정된 대여가 있으면 삭제할 수 없습니다.",
       "car": "영구 삭제: 차량이 차량 목록, 사이트, 모든 목록에서 사라집니다. 지난 예약, 계약서, 문서는 기록에 남습니다. 대기·확정·진행 중인 예약이 있으면 삭제할 수 없습니다.",
-      "reservation": "예약이 목록에서 사라집니다. 대기·확정 예약은 먼저 취소되어 차량이 다시 비게 됩니다. 계약서와 기록은 보존됩니다. 진행 중인 렌트는 먼저 반납해야 합니다."
+      "reservation": "예약이 목록에서 사라집니다. 대기·확정 예약은 먼저 취소되어 차량이 다시 비게 됩니다. 계약서와 기록은 보존됩니다. 진행 중인 렌트는 먼저 반납해야 합니다.",
+      "promotion": "목록과 사이트에서 사라지며 새 예약에는 적용되지 않습니다. 이미 사용한 예약의 할인은 유지됩니다."
     }
   },
   "EmailSettings": {
@@ -3233,16 +3257,12 @@
     "subtitle": "고객이 입력하는 프로모션 코드와 전체·차량·그룹·고객 대상 자동 프로모션.",
     "new": "새 프로모션",
     "editTitle": "프로모션 수정",
-    "empty": "프로모션이 없습니다",
-    "selectAll": "모두 선택",
     "labelCol": "이름",
     "targetCol": "대상",
     "valueCol": "할인",
     "minDays": "최소 기간(일)",
-    "periodCol": "기간",
     "usesCol": "사용 횟수",
     "code": "코드",
-    "codeTaken": "이미 있는 코드입니다.",
     "kind": "할인 유형",
     "percent": "퍼센트",
     "amount": "금액(MAD)",
@@ -3251,14 +3271,10 @@
     "startsOn": "시작",
     "endsOn": "종료",
     "restricted": "제한",
-    "restrictedHint": "제한: 캠페인으로 받은 고객만 사용 가능",
+    "restrictedHint": "지정 고객 전용: 캠페인으로 받은 고객만 한 번 사용할 수 있습니다",
     "onHome": "홈 표시",
     "onHomeHint": "홈에 쿠폰으로 표시",
     "noGroups": "먼저 고객 → 고객 그룹에서 그룹을 만드세요.",
-    "deleteSelected": "삭제({count})",
-    "deleteTitle": "프로모션 {count}개 삭제",
-    "deleteBody": "이미 사용한 예약에는 유지됩니다. 확인하려면 \"{phrase}\"를 입력하세요.",
-    "deleted": "{count}개 삭제됨",
     "target": {
       "code": "프로모션 코드",
       "all": "전체 고객",
@@ -3272,6 +3288,25 @@
       "car": "이 차량 예약에 자동 적용됩니다.",
       "group": "그룹 고객에게 자동 적용됩니다.",
       "client": "이 고객의 예약에 자동 적용됩니다."
+    },
+    "generate": "생성",
+    "codeHint": "3~32자: 영문, 숫자, 하이픈.",
+    "yes": "예",
+    "no": "아니요",
+    "state": {
+      "active": "진행 중",
+      "scheduled": "예정",
+      "expired": "만료",
+      "inactive": "비활성"
+    },
+    "err": {
+      "codeTaken": "이미 사용된 코드입니다(삭제된 프로모션일 수 있음).",
+      "codeFormat": "3~32자: 악센트 없는 영문, 숫자, - 또는 _.",
+      "labelLength": "최대 160자.",
+      "valueRange": "할인은 0보다 커야 하며, 비율일 경우 100% 이하여야 합니다.",
+      "minDaysRange": "1일에서 365일 사이.",
+      "dates": "종료일은 시작일과 같거나 이후여야 합니다.",
+      "target": "프로모션 대상을 선택하세요."
     }
   },
   "ClientGroups": {
@@ -3284,9 +3319,23 @@
     "name": "이름",
     "description": "설명",
     "membersCount": "고객 {count}명",
-    "added": "{name}님을 그룹에 추가했습니다",
     "removeMember": "그룹에서 제거",
-    "deleteConfirm": "\"{name}\" 그룹을 삭제할까요?"
+    "deleteConfirm": "\"{name}\" 그룹을 삭제할까요?",
+    "group": "그룹",
+    "color": "색상",
+    "manage": "그룹 관리",
+    "membersOf": "“{name}” 그룹 구성원",
+    "others": "다른 고객",
+    "addMembers": "그룹에 추가",
+    "addedN": "{count, plural, =0 {추가된 고객 없음: 이미 “{name}”에 있습니다} other {고객 #명을 “{name}”에 추가했습니다}}",
+    "removedN": "{count, plural, =0 {제거된 고객 없음: “{name}”에 없습니다} other {고객 #명을 “{name}”에서 제거했습니다}}",
+    "deleted": "“{name}” 그룹을 삭제했습니다",
+    "deleteBody": "구성원은 고객으로 유지됩니다. 프로모션 대상 그룹은 삭제할 수 없습니다.",
+    "err": {
+      "nameTaken": "같은 이름의 그룹이 있습니다.",
+      "nameLength": "최대 120자.",
+      "descriptionLength": "최대 500자."
+    }
   },
   "CityPage": {
     "metaTitle": "{city} 렌터카",

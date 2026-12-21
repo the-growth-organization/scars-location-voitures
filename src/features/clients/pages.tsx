@@ -20,6 +20,8 @@ import { identityDocsFrom } from "@/lib/identity-docs";
 import { ClientInviteButton, ClientStatusButton } from "./client-status";
 import { BlacklistActions } from "./blacklist";
 import { ClientsTable, segmentTone } from "./clients-table";
+import { ClientGroupsPanel } from "./client-groups";
+import { listClientGroups } from "@/server/queries/client-groups";
 
 type Base = "/admin" | "/manager";
 const TABS = ["infos", "rentals", "deals", "documents", "history", "chat"] as const;
@@ -27,7 +29,8 @@ type Tab = (typeof TABS)[number];
 export const parseClientTab = (v: unknown): Tab => (TABS.includes(v as Tab) ? (v as Tab) : "infos");
 
 export async function ClientsListPage({ base }: { base: Base }) {
-  const [rows, t] = await Promise.all([listClients(), getTranslations("Clients")]);
+  const admin = base === "/admin";
+  const [rows, t, groups] = await Promise.all([listClients(), getTranslations("Clients"), admin ? listClientGroups() : []]);
   return (
     <>
       <PageHeader
@@ -35,7 +38,8 @@ export async function ClientsListPage({ base }: { base: Base }) {
         subtitle={t("subtitle")}
         actions={<Button asChild><Link href={`${base}/clients/new`}><Plus />{t("new")}</Link></Button>}
       />
-      <ClientsTable rows={rows} base={base} />
+      {/* Les groupes sont réservés à l'administrateur. */}
+      <ClientsTable rows={admin ? rows : rows.map((r) => ({ ...r, groups: [] }))} base={base} groups={groups} />
     </>
   );
 }
@@ -59,7 +63,8 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
   const who = (p: { name: string; role: string } | null) =>
     p ? `${p.name} (${p.role === "admin" ? tb("roleAdmin") : p.role === "manager" ? tb("roleManager") : tb("roleClient")})` : null;
   const name = `${client.firstName} ${client.lastName}`.trim() || client.email || "—";
-  const segment = all.find((r) => r.id === id)?.segment ?? "never";
+  const row = all.find((r) => r.id === id);
+  const segment = row?.segment ?? "never";
   const path = `${base}/clients/${id}`;
 
   let body: React.ReactNode;
@@ -83,7 +88,10 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
       />
     );
   } else {
+    const groups = base === "/admin" ? await listClientGroups() : null;
     body = (
+      <>
+      {groups && <ClientGroupsPanel clientId={id} groups={groups} initial={row?.groups.map((g) => g.id) ?? []} />}
       <ClientForm
         base={base}
         clientId={id}
@@ -111,6 +119,7 @@ export async function ClientProfilePage({ base, id, tab, locale }: { base: Base;
           ...identityDocsFrom(client),
         }}
       />
+      </>
     );
   }
 

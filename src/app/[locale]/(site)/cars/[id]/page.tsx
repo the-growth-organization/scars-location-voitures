@@ -6,13 +6,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_URL, shareImage } from "@/server/seo";
 import { JsonLd } from "@/components/json-ld";
-import { CalendarCheck2, CalendarX2, DoorOpen, Fuel, Gauge, Luggage, MapPin, Snowflake, Users } from "lucide-react";
+import { CalendarCheck2, CalendarX2, DoorOpen, Fuel, Gauge, Luggage, MapPin, Snowflake, TicketPercent, Users } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CarArt } from "@/components/car-art";
 import { getBookedRanges, getPublicCar } from "@/server/queries/cars";
-import { formatDate, formatMoney, todayISO } from "@/lib/utils";
+import { formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
+import { auth } from "@/auth";
+import { automaticPromotions, promotionLabel } from "@/server/promotions";
 import { carCover, maxTierPercent, offerCover, offerName, offerPerDay, pricingGroupOf, tieredDailyPrice } from "@/lib/rental-pricing";
 import { getPricingConfig } from "@/server/app-settings";
 
@@ -59,12 +61,21 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
   const end = typeof sp.end === "string" ? sp.end : undefined;
   const hasDates = Boolean(start && end && end > start);
   const conflict = hasDates && booked.some((b) => b.start < end! && b.end > start!);
+  // Promotions qui s'appliqueront d'elles-mêmes à la réservation (tous, cette voiture, ce client ou son groupe).
+  const session = await auth();
+  const isDay = (d?: string) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") && !Number.isNaN(Date.parse(d!));
+  const autoPromos = await automaticPromotions({
+    carId: car.id,
+    clientId: session?.user?.role === "client" ? session.user.id : null,
+    ...(hasDates && isDay(start) && isDay(end) ? { startDate: start, days: rentalDays(start!, end!) } : {}),
+  });
   const promo = activePromoPercent(car, hasDates ? start! : todayISO());
   // Les choix de la recherche (agence, dates, heures) suivent jusqu'à la réservation.
   const carry = new URLSearchParams(
     Object.entries({ agency: sp.agency, start: sp.start, end: sp.end, startTime: sp.startTime, endTime: sp.endTime }).filter(([, v]) => typeof v === "string" && v) as [string, string][],
   ).toString();
   const bookHref = `/book/${car.id}${carry ? `?${carry}` : ""}`;
+  const th = await getTranslations("Home");
   const [wa, tw] = await Promise.all([siteWhatsApp().catch(() => ""), getTranslations("WhatsApp")]);
 
   const specs = [
@@ -150,6 +161,19 @@ export default async function CarPage({ params, searchParams }: PageProps<"/[loc
             <p className="mt-2 inline-flex rounded-full bg-saffron px-3 py-1 text-xs font-extrabold text-[#141a2e]">
               -{promo} %{car.promoEndsOn ? ` · ${t("promoUntil", { date: formatDate(car.promoEndsOn, locale) })}` : ""}
             </p>
+          )}
+          {autoPromos.length > 0 && (
+            <ul className="mt-3 space-y-1.5">
+              {autoPromos.slice(0, 3).map((x) => (
+                <li key={x.id} className="flex items-start gap-2 text-sm font-medium text-palm">
+                  <TicketPercent className="mt-0.5 size-4 shrink-0" aria-hidden />
+                  <span>
+                    {x.label} <span dir="ltr">{promotionLabel(x)}</span>
+                    {x.minDays > 1 && <span className="font-normal text-ink-3"> ({th("couponMinDays", { days: x.minDays })})</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
           {bestTier > 0 && (
             <p className="mt-2 text-sm text-ink-2">

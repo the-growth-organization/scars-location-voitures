@@ -122,7 +122,12 @@
     "searchReturnPlace": "Rückgabeort",
     "searchAllCitiesShort": "Alle Städte Marokkos (Lieferung)",
     "couponMinDays": "ab {days} Tagen",
-    "couponAuto": "Wird bei der Buchung automatisch angewendet"
+    "couponAuto": "Wird bei der Buchung automatisch angewendet",
+    "couponsTitle": "Aktuelle Aktionen",
+    "couponUntil": "bis {date}",
+    "couponCopy": "Code {code} kopieren",
+    "couponCopied": "Code {code} kopiert",
+    "couponCopyFailed": "Kopieren fehlgeschlagen. Notieren Sie den Code: {code}"
   },
   "Cars": {
     "title": "Unsere Autos",
@@ -281,7 +286,10 @@
     "youngDriverFee": "Junger Fahrer",
     "returnFee": "Rückgabe in {city} ({km} km)",
     "franchiseLabel": "Selbstbeteiligung",
-    "protectionCap": "Wird höchstens für {days} Tage berechnet, auch bei längerer Miete."
+    "protectionCap": "Wird höchstens für {days} Tage berechnet, auch bei längerer Miete.",
+    "promoAuto": "Automatisch angewendete Aktion: {name}",
+    "promoBetter": "Ihr Code {code} ist gültig, aber die obige Aktion ist günstiger und wird daher angewendet.",
+    "promoAssigned": "Ihre Aktionscodes"
   },
   "Extras": {
     "child_seat": "Kindersitz",
@@ -1219,7 +1227,8 @@
     "no_saved_signature": "Keine gespeicherte Unterschrift.",
     "invalid_format": "Ungültiges Format.",
     "blog_slug_taken": "Diese Adresse wird bereits von einem anderen Artikel verwendet.",
-    "phone_campaign_recipients": "Wählen Sie 1 bis 300 Empfänger."
+    "phone_campaign_recipients": "Wählen Sie 1 bis 300 Empfänger.",
+    "group_has_promotions": "Löschen nicht möglich: Eine Aktion gilt noch für diese Gruppe. Löschen Sie sie oder ändern Sie ihr Ziel unter Aktionen und versuchen Sie es erneut."
   },
   "About": {
     "title": "Eine marokkanische Agentur mit gepflegten Autos",
@@ -1384,7 +1393,8 @@
     "contractSignedTitle": "Vertrag von beiden Seiten unterschrieben",
     "contractSignedBody": "Ihr Mietvertrag {ref} ({car}) wurde von Ihnen und der Agentur unterschrieben. Sie können ihn jederzeit als PDF herunterladen.",
     "contractSignedStaffBody": "Der Vertrag {ref} ({car}) von {client} ist jetzt vom Kunden und der Agentur unterschrieben.",
-    "contractSignedCta": "Vertrag herunterladen (PDF)"
+    "contractSignedCta": "Vertrag herunterladen (PDF)",
+    "labelDiscount": "Rabatt"
   },
   "Activity": {
     "session_login": "Anmeldung",
@@ -1462,7 +1472,18 @@
     "car_promo": "Aktion geändert: {car}",
     "car_bulk_promo": "Sammelaktion: Aktion für {name} Fahrzeug(e)",
     "marketing_send": "E-Mail-Kampagne versendet: {name}",
-    "site_update": "Öffentliche Website geändert"
+    "site_update": "Öffentliche Website geändert",
+    "promotion_create": "Aktion erstellt: {name}",
+    "promotion_update": "Aktion geändert: {name}",
+    "promotion_activate": "Aktion aktiviert: {name}",
+    "promotion_deactivate": "Aktion deaktiviert: {name}",
+    "promotion_delete": "Aktion gelöscht: {name}",
+    "client_group_create": "Kundengruppe erstellt: {name}",
+    "client_group_update": "Kundengruppe geändert: {name}",
+    "client_group_delete": "Kundengruppe gelöscht: {name}",
+    "client_group_add_member": "Kunden zur Gruppe {name} hinzugefügt",
+    "client_group_remove_member": "Kunden aus Gruppe {name} entfernt",
+    "client_groups": "Gruppen des Kunden geändert: {name}"
   },
   "Deals": {
     "title": "Deals / Interessenten",
@@ -1887,7 +1908,8 @@
     "tabDocuments": "Reisedokumente",
     "tabHistory": "Verlauf",
     "chat": "Chatten",
-    "tabChat": "Chat"
+    "tabChat": "Chat",
+    "groups": "Gruppen"
   },
   "Appointments": {
     "title": "Geplante Termine",
@@ -2687,14 +2709,16 @@
       "manager": "{count, plural, one {Diesen Manager löschen} other {# Manager löschen}}",
       "client": "{count, plural, one {Diesen Kunden löschen} other {# Kunden löschen}}",
       "car": "{count, plural, one {Dieses Auto löschen} other {# Autos löschen}}",
-      "reservation": "{count, plural, one {Diese Buchung löschen} other {# Buchungen löschen}}"
+      "reservation": "{count, plural, one {Diese Buchung löschen} other {# Buchungen löschen}}",
+      "promotion": "{count, plural, one {Diese Aktion löschen} other {# Aktionen löschen}}"
     },
     "body": {
       "agency": "Endgültige Löschung: {count, plural, one {Die Filiale verschwindet} other {Die Filialen verschwinden}} aus den Listen und von der Website. Frühere Buchungen bleiben im Verlauf. Eine Filiale mit Autos kann nicht gelöscht werden.",
       "manager": "Endgültige Löschung: {count, plural, one {Der Manager kann sich nicht mehr anmelden und verschwindet} other {Die Manager können sich nicht mehr anmelden und verschwinden}} aus den Listen. Ihre früheren Aktionen bleiben im Verlauf.",
       "client": "Endgültige Löschung: E-Mail und Telefon werden gelöscht, eine Anmeldung ist nicht mehr möglich. Der Name bleibt auf früheren Buchungen. Nicht möglich bei laufender oder bevorstehender Miete.",
       "car": "Endgültige Löschung: {count, plural, one {Das Auto verschwindet} other {Die Autos verschwinden}} aus Fuhrpark, Website und Listen. Frühere Buchungen, Verträge und Dokumente bleiben im Verlauf. Nicht möglich, solange eine Buchung ausstehend, bestätigt oder laufend ist.",
-      "reservation": "{count, plural, one {Die Buchung verschwindet} other {Die Buchungen verschwinden}} aus den Listen. Eine ausstehende oder bestätigte Buchung wird zuerst storniert (das Auto wird wieder frei). Vertrag und Verlauf bleiben gespeichert. Eine laufende Miete muss zuerst zurückgegeben werden."
+      "reservation": "{count, plural, one {Die Buchung verschwindet} other {Die Buchungen verschwinden}} aus den Listen. Eine ausstehende oder bestätigte Buchung wird zuerst storniert (das Auto wird wieder frei). Vertrag und Verlauf bleiben gespeichert. Eine laufende Miete muss zuerst zurückgegeben werden.",
+      "promotion": "{count, plural, one {Die Aktion verschwindet} other {Die Aktionen verschwinden}} aus der Liste und von der Website, ohne Wirkung auf neue Buchungen. Bestehende Buchungen behalten ihren Rabatt."
     }
   },
   "EmailSettings": {
@@ -3233,16 +3257,12 @@
     "subtitle": "Aktionscodes der Kunden sowie automatische Aktionen für alle, ein Fahrzeug, eine Gruppe oder einen Kunden.",
     "new": "Neue Aktion",
     "editTitle": "Aktion bearbeiten",
-    "empty": "Keine Aktionen",
-    "selectAll": "Alle auswählen",
     "labelCol": "Bezeichnung",
     "targetCol": "Ziel",
     "valueCol": "Rabatt",
     "minDays": "Mindestdauer (Tage)",
-    "periodCol": "Zeitraum",
     "usesCol": "Nutzungen",
     "code": "Code",
-    "codeTaken": "Dieser Code existiert bereits.",
     "kind": "Rabattart",
     "percent": "Prozent",
     "amount": "Betrag (MAD)",
@@ -3251,14 +3271,10 @@
     "startsOn": "Beginn",
     "endsOn": "Ende",
     "restricted": "Reserviert",
-    "restrictedHint": "Reserviert: nur für Kunden, denen eine Kampagne den Code gegeben hat",
+    "restrictedHint": "Nur für zugewiesene Kunden: einmal nutzbar, nur von Kunden, die sie über eine Kampagne erhalten haben",
     "onHome": "Auf der Startseite",
     "onHomeHint": "Als Gutschein auf der Startseite zeigen",
     "noGroups": "Legen Sie zuerst eine Gruppe unter Kunden → Kundengruppen an.",
-    "deleteSelected": "Löschen ({count})",
-    "deleteTitle": "{count, plural, one {Aktion löschen} other {# Aktionen löschen}}",
-    "deleteBody": "Buchungen, die sie genutzt haben, behalten sie. Geben Sie „{phrase}“ zur Bestätigung ein.",
-    "deleted": "{count, plural, one {Aktion gelöscht} other {# Aktionen gelöscht}}",
     "target": {
       "code": "Aktionscode",
       "all": "Alle Kunden",
@@ -3272,6 +3288,25 @@
       "car": "Gilt automatisch für Buchungen dieses Fahrzeugs.",
       "group": "Gilt automatisch für Kunden der Gruppe.",
       "client": "Gilt automatisch für Buchungen dieses Kunden."
+    },
+    "generate": "Erzeugen",
+    "codeHint": "3 bis 32 Zeichen: Buchstaben, Ziffern, Bindestrich.",
+    "yes": "Ja",
+    "no": "Nein",
+    "state": {
+      "active": "Aktiv",
+      "scheduled": "Geplant",
+      "expired": "Abgelaufen",
+      "inactive": "Inaktiv"
+    },
+    "err": {
+      "codeTaken": "Dieser Code ist bereits vergeben (evtl. durch eine gelöschte Aktion).",
+      "codeFormat": "3 bis 32 Zeichen: Buchstaben ohne Akzent, Ziffern, - oder _.",
+      "labelLength": "Höchstens 160 Zeichen.",
+      "valueRange": "Der Rabatt muss über 0 liegen, bei Prozentwerten höchstens 100 %.",
+      "minDaysRange": "Zwischen 1 und 365 Tagen.",
+      "dates": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+      "target": "Wählen Sie das Ziel der Aktion."
     }
   },
   "ClientGroups": {
@@ -3284,9 +3319,23 @@
     "name": "Name",
     "description": "Beschreibung",
     "membersCount": "{count, plural, =0 {Keine Kunden} one {# Kunde} other {# Kunden}}",
-    "added": "{name} zur Gruppe hinzugefügt",
     "removeMember": "Aus Gruppe entfernen",
-    "deleteConfirm": "Gruppe „{name}“ löschen?"
+    "deleteConfirm": "Gruppe „{name}“ löschen?",
+    "group": "Gruppe",
+    "color": "Farbe",
+    "manage": "Gruppen verwalten",
+    "membersOf": "Mitglieder der Gruppe „{name}“",
+    "others": "Weitere Kunden",
+    "addMembers": "Zur Gruppe hinzufügen",
+    "addedN": "{count, plural, =0 {Kein Kunde hinzugefügt: bereits in „{name}“} one {# Kunde zu „{name}“ hinzugefügt} other {# Kunden zu „{name}“ hinzugefügt}}",
+    "removedN": "{count, plural, =0 {Kein Kunde entfernt: nicht in „{name}“} one {# Kunde aus „{name}“ entfernt} other {# Kunden aus „{name}“ entfernt}}",
+    "deleted": "Gruppe „{name}“ gelöscht",
+    "deleteBody": "Die Mitglieder bleiben Kunden. Eine Gruppe, für die eine Aktion gilt, kann nicht gelöscht werden.",
+    "err": {
+      "nameTaken": "Eine Gruppe trägt bereits diesen Namen.",
+      "nameLength": "Höchstens 120 Zeichen.",
+      "descriptionLength": "Höchstens 500 Zeichen."
+    }
   },
   "CityPage": {
     "metaTitle": "Autovermietung in {city}",

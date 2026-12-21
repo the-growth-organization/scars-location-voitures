@@ -317,6 +317,9 @@ Une même voiture ne peut pas être réservée deux fois sur la même période, 
     body: `### Clients
 La liste des clients, répartis en segments (en location, **réservation à confirmer**, en négociation, a déjà loué, jamais loué), et leur fiche : informations, réservations, **documents de voyage** (carte d'identité et permis, recto et verso), deals, rendez-vous et **historique** (inscription, connexions et déconnexions, réservations, documents déposés). Chaque ligne s'exporte seule, ou la sélection en entier. Un client ajouté avec un email reçoit une invitation. Cochez des clients pour les **activer**, les **désactiver** (motif obligatoire) ou les **supprimer** (taper « Delete Client » ou « Delete Clients »), et exportez la liste (PDF, CSV, Word…). Un client supprimé perd son email et son téléphone et ne peut plus se connecter ; son nom reste sur ses anciennes réservations. Impossible s'il a une location en cours ou à venir.
 
+### Groupes de clients (administrateur)
+Le menu **Clients → Groupes de clients** sert à regrouper des clients (VIP, entreprises…). Un client peut être dans aucun, un ou plusieurs groupes. Choisissez un groupe à gauche, puis cochez des clients à droite pour les ajouter ou les retirer. On peut aussi le faire depuis la liste des clients (action groupée) ou depuis la fiche d'un client. Un groupe visé par une promotion ne peut pas être supprimé ; ses membres restent toujours des clients.
+
 ### Liste noire
 Cochez un ou plusieurs clients puis **Mettre sur liste noire**, avec un motif. Un client sur liste noire ne peut plus réserver, ses réservations ne peuvent plus être confirmées et les clés ne peuvent pas lui être remises. Sa fiche affiche un bandeau rouge avec le motif.
 
@@ -335,6 +338,25 @@ Les rendez-vous se planifient avec les clients ; les réalisations récapitulent
 - **Clients connectés** : uniquement les clients en ligne (actifs depuis moins de 5 minutes), avec un lien vers leur fiche.
 
 Un gestionnaire limité à des agences ne voit que les alertes et notifications des voitures de son périmètre.`,
+  },
+  {
+    id: "promotions",
+    title: "Promotions",
+    adminOnly: true,
+    body: `Une promotion est un pourcentage ou un montant en MAD, avec une durée minimale de location et des dates facultatives (c'est la date de départ qui compte).
+
+### Les cibles
+- **Code promo** : le client saisit le code à la réservation.
+- **Tous les clients**, **Une voiture**, **Un groupe de clients**, **Un client** : la remise s'applique d'elle-même, sans rien saisir. Pour un groupe ou un client, il faut que le client soit identifié.
+
+### Le calcul
+Une seule promotion par réservation : la plus avantageuse pour le client. Elle porte sur la location, les suppléments et le chauffeur ; la protection, les frais jeune conducteur et les frais de retour s'ajoutent après. Elle se cumule avec le prix barré d'une voiture et le prix dégressif.
+
+### Les options
+- **Réservée aux clients attribués** : le code n'est utilisable qu'une fois, par les clients à qui une campagne l'a attribué.
+- **Afficher sur l'accueil** : coupon visible sur la page d'accueil (cible « Tous les clients », 3 coupons au maximum, les plus fortes valeurs d'abord).
+
+L'interrupteur active ou arrête une promotion. Pour supprimer, tapez « Delete Promotion » ou, pour plusieurs, « Delete 3 Promotions » (le nombre exact) ; les réservations déjà faites gardent leur remise.`,
   },
   {
     id: "marketing",

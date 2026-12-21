@@ -36,9 +36,12 @@ export async function listClients() {
     updated_at: string | null;
     blacklisted_at: string | null;
     blacklist_reason: string | null;
+    groups: { id: number; name: string; color: string }[];
   }>(sql`
     SELECT u.id, u.name, p.first_name, p.last_name, p.civility, u.email, u.phone, p.whatsapp, p.city, u.status,
            u.created_at, u.last_login_at, u.preferred_locale, p.updated_at, p.blacklisted_at, p.blacklist_reason,
+           (SELECT coalesce(json_agg(json_build_object('id', g.id, 'name', g.name, 'color', g.color) ORDER BY g.name), '[]'::json)
+              FROM client_group_members gm JOIN client_groups g ON g.id = gm.group_id WHERE gm.client_id = u.id) AS groups,
            (SELECT COALESCE(NULLIF(trim(sm.first_name || ' ' || sm.last_name), ''), su.name, su.email)
               FROM users su LEFT JOIN managers sm ON sm.user_id = su.id WHERE su.id = p.created_by) AS added_by,
            (u.password_hash IS NOT NULL OR EXISTS (SELECT 1 FROM accounts a WHERE a.user_id = u.id)) AS has_account,
@@ -79,6 +82,7 @@ export async function listClients() {
       updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : null,
       blacklisted: Boolean(r.blacklisted_at),
       blacklistReason: r.blacklist_reason,
+      groups: r.groups,
       segment,
     };
   });

@@ -122,7 +122,12 @@
     "searchReturnPlace": "还车地点",
     "searchAllCitiesShort": "摩洛哥所有城市（送车）",
     "couponMinDays": "满{days}天",
-    "couponAuto": "预订时自动生效"
+    "couponAuto": "预订时自动生效",
+    "couponsTitle": "当前促销",
+    "couponUntil": "截至 {date}",
+    "couponCopy": "复制代码 {code}",
+    "couponCopied": "已复制代码 {code}",
+    "couponCopyFailed": "复制失败，请记下代码：{code}"
   },
   "Cars": {
     "title": "我们的车辆",
@@ -281,7 +286,10 @@
     "youngDriverFee": "新手驾驶员",
     "returnFee": "在{city}还车（{km} 公里）",
     "franchiseLabel": "免赔额",
-    "protectionCap": "最多按 {days} 天收费，租期更长也不加收。"
+    "protectionCap": "最多按 {days} 天收费，租期更长也不加收。",
+    "promoAuto": "已自动应用促销：{name}",
+    "promoBetter": "您的代码 {code} 有效，但上方促销更优惠，因此已应用该促销。",
+    "promoAssigned": "您的优惠码"
   },
   "Extras": {
     "child_seat": "儿童座椅",
@@ -1219,7 +1227,8 @@
     "no_saved_signature": "没有已保存的签名。",
     "invalid_format": "格式无效。",
     "blog_slug_taken": "此网址已被其他文章使用。",
-    "phone_campaign_recipients": "请选择 1 至 300 位收件人。"
+    "phone_campaign_recipients": "请选择 1 至 300 位收件人。",
+    "group_has_promotions": "无法删除：仍有促销指定该群组。请先在促销中删除或更改其对象，然后重试。"
   },
   "About": {
     "title": "一家车况可靠的摩洛哥租车公司",
@@ -1384,7 +1393,8 @@
     "contractSignedTitle": "合同已由双方签署",
     "contractSignedBody": "您的租赁合同 {ref}（{car}）已由您和门店签署，可随时下载 PDF。",
     "contractSignedStaffBody": "{client} 的合同 {ref}（{car}）现已由客户和门店签署。",
-    "contractSignedCta": "下载合同（PDF）"
+    "contractSignedCta": "下载合同（PDF）",
+    "labelDiscount": "折扣"
   },
   "Activity": {
     "session_login": "登录",
@@ -1462,7 +1472,18 @@
     "car_promo": "促销已修改：{car}",
     "car_bulk_promo": "批量操作：{name} 辆车促销",
     "marketing_send": "已发送邮件活动：{name}",
-    "site_update": "公开网站已修改"
+    "site_update": "公开网站已修改",
+    "promotion_create": "已创建促销：{name}",
+    "promotion_update": "已修改促销：{name}",
+    "promotion_activate": "已启用促销：{name}",
+    "promotion_deactivate": "已停用促销：{name}",
+    "promotion_delete": "已删除促销：{name}",
+    "client_group_create": "已创建客户群组：{name}",
+    "client_group_update": "已修改客户群组：{name}",
+    "client_group_delete": "已删除客户群组：{name}",
+    "client_group_add_member": "已将客户加入群组 {name}",
+    "client_group_remove_member": "已将客户移出群组 {name}",
+    "client_groups": "已更改客户的群组：{name}"
   },
   "Deals": {
     "title": "商机 / 潜在客户",
@@ -1887,7 +1908,8 @@
     "tabDocuments": "旅行证件",
     "tabHistory": "历史记录",
     "chat": "聊天",
-    "tabChat": "聊天"
+    "tabChat": "聊天",
+    "groups": "群组"
   },
   "Appointments": {
     "title": "已安排的预约",
@@ -2687,14 +2709,16 @@
       "manager": "{count, plural, other {删除 # 位管理员}}",
       "client": "{count, plural, other {删除 # 位客户}}",
       "car": "{count, plural, other {删除 # 辆车}}",
-      "reservation": "{count, plural, other {删除 # 个预订}}"
+      "reservation": "{count, plural, other {删除 # 个预订}}",
+      "promotion": "{count, plural, other {删除 # 个促销}}"
     },
     "body": {
       "agency": "永久删除：{count, plural, other {门店}}将从列表和网站中消失。过往预订保留在历史中。仍有车辆的门店无法删除。",
       "manager": "永久删除：{count, plural, other {管理员}}将无法登录并从列表中消失。其过往操作保留在历史中。",
       "client": "永久删除：邮箱和电话将被清除，无法再登录。姓名保留在过往预订中。若有进行中或即将开始的租赁则无法删除。",
       "car": "永久删除：车辆将从车队、网站和所有列表中移除。过往预订、合同和文件保留在历史记录中。存在待确认、已确认或进行中的预订时无法删除。",
-      "reservation": "预订将从列表中移除。待确认或已确认的预订会先被取消（车辆恢复可用）。合同和历史记录仍保存在数据库中。进行中的租赁须先还车。"
+      "reservation": "预订将从列表中移除。待确认或已确认的预订会先被取消（车辆恢复可用）。合同和历史记录仍保存在数据库中。进行中的租赁须先还车。",
+      "promotion": "将从列表和网站中移除，不再适用于新预订。已使用的预订保留其折扣。"
     }
   },
   "EmailSettings": {
@@ -3233,16 +3257,12 @@
     "subtitle": "客户输入的优惠码，以及面向所有人、某辆车、某分组或某客户的自动促销。",
     "new": "新建促销",
     "editTitle": "编辑促销",
-    "empty": "暂无促销",
-    "selectAll": "全选",
     "labelCol": "名称",
     "targetCol": "对象",
     "valueCol": "折扣",
     "minDays": "最短天数",
-    "periodCol": "期间",
     "usesCol": "使用次数",
     "code": "代码",
-    "codeTaken": "该代码已存在。",
     "kind": "折扣类型",
     "percent": "百分比",
     "amount": "金额（MAD）",
@@ -3251,14 +3271,10 @@
     "startsOn": "开始",
     "endsOn": "结束",
     "restricted": "专属",
-    "restrictedHint": "专属：仅限活动发放对象使用",
+    "restrictedHint": "仅限指定客户：只有通过营销活动获得的客户可使用一次",
     "onHome": "首页展示",
     "onHomeHint": "在首页以优惠券形式展示",
     "noGroups": "请先在 客户 → 客户分组 中创建分组。",
-    "deleteSelected": "删除（{count}）",
-    "deleteTitle": "删除 {count} 个促销",
-    "deleteBody": "已使用该促销的预订仍保留。请输入“{phrase}”以确认。",
-    "deleted": "已删除 {count} 个促销",
     "target": {
       "code": "优惠码",
       "all": "所有客户",
@@ -3272,6 +3288,25 @@
       "car": "自动适用于该车的预订。",
       "group": "自动适用于该分组的客户。",
       "client": "自动适用于该客户的预订。"
+    },
+    "generate": "生成",
+    "codeHint": "3 至 32 个字符：字母、数字、连字符。",
+    "yes": "是",
+    "no": "否",
+    "state": {
+      "active": "进行中",
+      "scheduled": "已排期",
+      "expired": "已过期",
+      "inactive": "未启用"
+    },
+    "err": {
+      "codeTaken": "该代码已被使用（可能属于已删除的促销）。",
+      "codeFormat": "3 至 32 个字符：不带重音的字母、数字、- 或 _。",
+      "labelLength": "最多 160 个字符。",
+      "valueRange": "折扣必须大于 0；按百分比时不得超过 100%。",
+      "minDaysRange": "1 至 365 天之间。",
+      "dates": "结束日期不得早于开始日期。",
+      "target": "请选择促销对象。"
     }
   },
   "ClientGroups": {
@@ -3284,9 +3319,23 @@
     "name": "名称",
     "description": "说明",
     "membersCount": "{count} 位客户",
-    "added": "已将 {name} 加入分组",
     "removeMember": "移出分组",
-    "deleteConfirm": "删除分组“{name}”？"
+    "deleteConfirm": "删除分组“{name}”？",
+    "group": "群组",
+    "color": "颜色",
+    "manage": "管理群组",
+    "membersOf": "“{name}”群组成员",
+    "others": "其他客户",
+    "addMembers": "加入群组",
+    "addedN": "{count, plural, =0 {未添加：客户已在“{name}”中} other {已将 # 位客户加入“{name}”}}",
+    "removedN": "{count, plural, =0 {未移除：客户不在“{name}”中} other {已将 # 位客户移出“{name}”}}",
+    "deleted": "已删除群组“{name}”",
+    "deleteBody": "其成员仍为客户。被促销指定的群组无法删除。",
+    "err": {
+      "nameTaken": "已有同名群组。",
+      "nameLength": "最多 120 个字符。",
+      "descriptionLength": "最多 500 个字符。"
+    }
   },
   "CityPage": {
     "metaTitle": "{city}租车",

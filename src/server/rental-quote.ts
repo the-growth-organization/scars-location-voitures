@@ -1,7 +1,7 @@
 import "server-only";
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { extras, type Promotion } from "@/db/schema";
+import { extras } from "@/db/schema";
 import { activePromoPercent, promoPrice } from "@/lib/car-promo";
 import { extrasCost } from "@/lib/pricing";
 import { geoOf } from "@/lib/morocco-geo";
@@ -9,7 +9,7 @@ import { carCover, offerCover, offerName, offerPerDay, pricingGroupOf, quote, re
 import { rentalDays } from "@/lib/utils";
 import { getBookingSettings, getPricingConfig } from "@/server/app-settings";
 import { cityGeo } from "@/server/cities";
-import { bestAutoPromotion, computeDiscount, findApplicablePromotion } from "@/server/promotions";
+import { automaticPromotions, bestPromotion, computeDiscount, findApplicablePromotion } from "@/server/promotions";
 
 export type QuoteCar = {
   id: string;
@@ -44,7 +44,8 @@ export type QuoteRequest = {
 /**
  * Prix d'une location, toujours recalculé côté serveur à partir des tarifs et réglages en base :
  * prix par jour (promotion de la voiture puis palier dégressif), suppléments, chauffeur, protection,
- * jeune conducteur, retour dans une autre ville, promotion (code saisi ou promotion automatique).
+ * jeune conducteur, retour dans une autre ville, promotion (la meilleure entre le code saisi et les promotions automatiques).
+ * La promotion porte sur location + suppléments + chauffeur ; protection, jeune conducteur et frais de retour s'ajoutent après.
  */
 export async function serverQuote(car: QuoteCar, r: QuoteRequest) {
   const days = rentalDays(r.startDate, r.endDate);
@@ -82,14 +83,14 @@ export async function serverQuote(car: QuoteCar, r: QuoteRequest) {
     returnFee: fee?.fee ?? 0,
   });
 
-  // Promotion : le code saisi, sinon la meilleure promotion automatique (tous, voiture, groupe, client).
-  let promo: Promotion | null = null;
-  let promoInvalid = false;
-  if (r.promoCode?.trim()) {
-    promo = await findApplicablePromotion(r.promoCode, r.startDate, days, r.clientId ?? null, { trustRestricted: r.trustRestricted });
-    promoInvalid = !promo;
-  }
-  if (!promo) promo = await bestAutoPromotion({ carId: car.id, clientId: r.clientId ?? null, startDate: r.startDate, days, subtotal: base.subtotal });
+  // Une seule promotion : la plus avantageuse entre le code saisi et les promotions automatiques (tous, voiture, groupe, client).
+  const clientId = r.clientId ?? null;
+  const [typed, automatic] = await Promise.all([
+    r.promoCode?.trim() ? findApplicablePromotion(r.promoCode, r.startDate, days, clientId, { carId: car.id, trustRestricted: r.trustRestricted }) : null,
+    automaticPromotions({ carId: car.id, clientId, startDate: r.startDate, days }),
+  ]);
+  const promoInvalid = Boolean(r.promoCode?.trim()) && !typed;
+  const promo = bestPromotion([typed, ...automatic], base.subtotal);
   const discount = promo ? computeDiscount(promo, base.subtotal) : 0;
 
   return {
@@ -109,9 +110,10 @@ export async function serverQuote(car: QuoteCar, r: QuoteRequest) {
     returnFee: fee,
     subtotal: base.subtotal,
     promo,
+    typed,
     promoInvalid,
     discount,
-    total: base.subtotal - discount,
+    total: base.total - discount,
     bookingCfg,
   };
 }

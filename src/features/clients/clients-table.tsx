@@ -12,6 +12,7 @@ import type { ClientRow, ClientSegment } from "@/server/queries/clients";
 import { ClientStatusButton } from "./client-status";
 import { BlacklistActions } from "./blacklist";
 import { BulkStatusActions } from "./bulk-status";
+import { BulkGroupActions, GroupChip, type GroupOption } from "./client-groups";
 import { DeleteButton } from "@/components/delete-confirm";
 import { deleteClients } from "@/server/actions/deletions";
 
@@ -25,7 +26,9 @@ const SEGMENTS: { id: ClientSegment; Icon: typeof CarFront; tone: Tone }[] = [
 export const segmentTone = Object.fromEntries(SEGMENTS.map((s) => [s.id, s.tone])) as Record<ClientSegment, Tone>;
 
 /** Liste des clients : compteurs par segment (cliquables pour filtrer) puis tableau. */
-export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; base: string }) {
+const NO_GROUPS: GroupOption[] = [];
+
+export function ClientsTable({ rows: serverRows, base, groups = NO_GROUPS }: { rows: ClientRow[]; base: string; /** Groupes de clients (administrateur) */ groups?: GroupOption[] }) {
   const isAdmin = base === "/admin";
   // Nouvel état affiché tout de suite après activer / désactiver.
   const [rows, patch] = useRowPatches(serverRows);
@@ -78,6 +81,18 @@ export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; ba
         addedLater: true,
         cell: (r) => (r.blacklisted ? <Badge tone="danger" dot><span title={r.blacklistReason ?? undefined}>{t("blacklisted")}</span></Badge> : null),
       },
+      ...(isAdmin
+        ? [
+            {
+              id: "groups",
+              header: t("groups"),
+              text: (r: ClientRow) => r.groups.map((g) => g.name).join(", "),
+              filter: { type: "select" as const, options: groups.map((g) => ({ value: String(g.id), label: g.name })), match: (r: ClientRow, name: string) => r.groups.some((g) => g.name === name) },
+              addedLater: true,
+              cell: (r: ClientRow) => (r.groups.length ? <span className="flex flex-wrap gap-1">{r.groups.map((g) => <GroupChip key={g.id} group={g} />)}</span> : "—"),
+            },
+          ]
+        : []),
       {
         id: "status",
         header: c("status"),
@@ -93,7 +108,7 @@ export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; ba
         cell: (r) => <ClientStatusButton id={r.id} name={`${r.firstName} ${r.lastName}`} status={r.status} compact onDone={(status) => patch(r.id, { status })} />,
       },
     ],
-    [t, c, locale, base, patch],
+    [t, c, locale, base, patch, isAdmin, groups],
   );
 
   return (
@@ -138,6 +153,7 @@ export function ClientsTable({ rows: serverRows, base }: { rows: ClientRow[]; ba
               clear();
             }}
           />
+          {isAdmin && <BulkGroupActions ids={selected.map((r) => r.id)} groups={groups} onDone={clear} />}
           {isAdmin && <DeleteButton entity="client" names={selected.map((c) => `${c.firstName} ${c.lastName}`)} run={(typed) => deleteClients(selected.map((c) => c.id), typed)} onDone={clear} />}
           <BlacklistActions
             selected={selected}

@@ -215,7 +215,7 @@ export async function activityLog(scope: { userId: string; managerId: string | n
              r.reference,
              COALESCE(NULLIF(trim(coalesce(cp.first_name, '') || ' ' || coalesce(cp.last_name, '')), ''), cu.name, cu.email,
                       NULLIF(trim(coalesce(ap_cp.first_name, '') || ' ' || coalesce(ap_cp.last_name, '')), ''), au.name,
-                      NULLIF(trim(lm.first_name || ' ' || lm.last_name), ''), ag.name, l.changes->>'title') AS deal_name,
+                      NULLIF(trim(lm.first_name || ' ' || lm.last_name), ''), ag.name, l.changes->>'title', l.changes->>'label') AS deal_name,
              NULL AS from_type, NULL AS to_type,
              COALESCE(l.changes->>'reason', l.changes->>'note',
                       CASE WHEN l.entity = 'export' THEN upper(l.changes->>'format') || ' · ' || (l.changes->>'rows') END) AS detail,
@@ -265,7 +265,7 @@ export async function activityLog(scope: { userId: string; managerId: string | n
             ? "session"
             : r.entity === "car"
               ? "fleet"
-              : r.entity === "client" || r.entity === "appointment" || r.entity === "marketing"
+              : r.entity === "client" || r.entity === "appointment" || r.entity === "marketing" || r.entity === "client_group" || r.entity === "promotion"
                 ? "clients"
                 : "reservations";
     const kind = r.source === "audit" ? `${r.entity}_${r.action}` : r.source === "deal" ? `deal_${r.action}` : `profile_${r.action}`;

@@ -13,7 +13,6 @@ import { CarPhoto } from "@/components/car-photo";
 import { Badge, DefinitionList, PageHeader, Panel, reservationTone } from "@/components/ui/misc";
 import { canValidateReservation, getReservationForStaff, listReservationsForStaff } from "@/server/queries/reservations";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
-import { promotionLabel } from "@/lib/promotion-label";
 import { ReservationsTable } from "./reservations-table";
 import { StaffSupplements } from "./staff-supplements";
 import { ReservationActions } from "./reservation-actions";
@@ -265,7 +264,7 @@ export async function ReservationDetailPage({ base, id, locale, openPickup = fal
                 </div>
               ))}
               {r.discountAmount > 0 && (
-                <div className="flex justify-between text-palm"><dt>{tb("discount")}{r.promotion ? <span dir="ltr"> ({promotionLabel(r.promotion)})</span> : null}</dt><dd className="font-semibold">−{formatMoney(r.discountAmount, locale)}</dd></div>
+                <div className="flex justify-between text-palm"><dt>{tb("discount")}{r.promotion ? <span dir="ltr"> ({r.promotion.code})</span> : null}</dt><dd className="font-semibold">−{formatMoney(r.discountAmount, locale)}</dd></div>
               )}
               <div className="flex items-baseline justify-between border-t border-mist pt-3">
                 <dt className="font-bold text-ink">{tb("total")}</dt>

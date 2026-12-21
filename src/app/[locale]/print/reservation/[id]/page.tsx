@@ -9,7 +9,6 @@ import { getReservationForStaff } from "@/server/queries/reservations";
 import { PrintBar } from "@/features/reservations/print-bar";
 import { InspectionsAnnex } from "@/features/reservations/inspections-annex";
 import { extraCost, extraName } from "@/lib/pricing";
-import { promotionLabel } from "@/lib/promotion-label";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/utils";
 
 /**
@@ -105,7 +104,7 @@ export default async function PrintReservationPage({ params, searchParams }: Pag
         <table style={{ width: "100%" }}><tbody>
           {row(tb("rental"), formatMoney(r.dailyPrice * r.days, locale))}
           {r.extras.map((x) => row(extraName(x.extra, tx, locale), formatMoney(extraCost({ price: x.unitPricePerDay, pricing: x.pricing, qty: x.quantity }, r.days), locale)))}
-          {r.discountAmount > 0 ? row(`${tb("discount")}${r.promotion ? ` (${promotionLabel(r.promotion)})` : ""}`, `−${formatMoney(r.discountAmount, locale)}`) : null}
+          {r.discountAmount > 0 ? row(`${tb("discount")}${r.promotion ? ` (${r.promotion.code})` : ""}`, `−${formatMoney(r.discountAmount, locale)}`) : null}
           {row(tb("total"), <span style={{ fontSize: 16, fontWeight: 800 }}>{formatMoney(r.totalPrice, locale)}</span>)}
           {r.deposit ? row(t("deposit"), formatMoney(r.deposit, locale)) : null}
         </tbody></table>

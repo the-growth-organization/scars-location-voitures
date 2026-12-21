@@ -8,7 +8,7 @@ import { clientProfiles, extras, users } from "@/db/schema";
 import { CarArt } from "@/components/car-art";
 import { RichText } from "@/components/rich-text";
 import { getBookedRanges, getPublicCar, listAgencies } from "@/server/queries/cars";
-import { assignedPromotions } from "@/server/promotions";
+import { assignedPromotions, promotionLabel } from "@/server/promotions";
 import { getBookingSettings, getPricingConfig } from "@/server/app-settings";
 import { cityRows } from "@/server/cities";
 import { carCover, offerCover, offerName, offerPerDay, pricingGroupOf, TIER_DAYS } from "@/lib/rental-pricing";
@@ -172,6 +172,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/[lo
             : null
         }
         suggestedPromo={suggestedPromo}
+        assignedPromos={promos.map((x) => ({ code: x.code, name: x.label, label: promotionLabel(x) }))}
         socialEnabled={socialProviders}
         terms={<RichText text={terms} />}
         locale={locale}

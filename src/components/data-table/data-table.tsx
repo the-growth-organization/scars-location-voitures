@@ -21,7 +21,7 @@ export type Column<T> = {
   text: (row: T) => string;
   cell?: (row: T) => ReactNode;
   /** combobox : saisie libre avec suggestions (valeurs distinctes de la colonne si options est omis) */
-  filter?: { type: "text" } | { type: "select"; options: { value: string; label: string }[] } | { type: "combobox"; options?: string[] };
+  filter?: { type: "text" } | { type: "select"; options: { value: string; label: string }[]; /** Colonne à plusieurs valeurs : la ligne correspond-elle à l'option (libellé) ? */ match?: (row: T, label: string) => boolean } | { type: "combobox"; options?: string[] };
   align?: "start" | "end" | "center";
   /** Colonne d'action : jamais exportée, jamais masquable */
   isAction?: boolean;
@@ -118,7 +118,9 @@ export function DataTable<T extends { id: string }>({
         const col = columns.find((c) => c.id === id);
         if (!col) continue;
         const cellText = col.text(row);
-        if (col.filter?.type === "select") {
+        if (col.filter?.type === "select" && col.filter.match) {
+          if (!col.filter.match(row, v)) return false;
+        } else if (col.filter?.type === "select") {
           // La valeur d'option peut être un code (ex. "active") ou le libellé affiché.
           const label = col.filter.options.find((o) => o.value === v)?.label;
           if (cellText !== v && cellText !== label) return false;

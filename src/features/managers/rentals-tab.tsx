@@ -10,7 +10,7 @@ import { Badge, Panel, reservationTone } from "@/components/ui/misc";
 import { useViewMode, ViewToggle } from "@/components/view-toggle";
 import { Link } from "@/i18n/navigation";
 import { intlLocale } from "@/i18n/config";
-import { promotionLabel } from "@/lib/promotion-label";
+import { promotionCodeLabel } from "@/lib/promotion-label";
 import { formatDate, formatMoney } from "@/lib/utils";
 import type { CarCategory } from "@/db/schema";
 import type { RentalRow } from "@/server/queries/manager-profile";
@@ -78,12 +78,12 @@ export function RentalsTab({ rows, reservationsBase, showHandler = false }: { ro
       {
         id: "promotion",
         header: t("promotion"),
-        text: (r) => (r.promotion ? promotionLabel(r.promotion) : ""),
+        text: (r) => (r.promotion ? promotionCodeLabel(r.promotion) : ""),
         filter: { type: "text" },
         cell: (r) =>
           r.promotion ? (
             <Badge tone="success">
-              <span dir="ltr">{promotionLabel(r.promotion)}</span>
+              <span dir="ltr">{promotionCodeLabel(r.promotion)}</span>
             </Badge>
           ) : (
             <span className="text-ink-3">—</span>
@@ -151,7 +151,7 @@ export function RentalsTab({ rows, reservationsBase, showHandler = false }: { ro
                 </>
               ),
               detail: r.promotion ? (
-                <Badge tone="success"><TicketPercent className="size-3" /><span dir="ltr">{promotionLabel(r.promotion)}</span> −{formatMoney(r.discount, locale)}</Badge>
+                <Badge tone="success"><TicketPercent className="size-3" /><span dir="ltr">{promotionCodeLabel(r.promotion)}</span> −{formatMoney(r.discount, locale)}</Badge>
               ) : null,
               aside: (
                 <>

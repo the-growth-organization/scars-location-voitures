@@ -1,4 +1,3 @@
-import { getMoney } from "@/server/currency";
 import { JsonLd } from "@/components/json-ld";
 import { SITE_URL } from "@/server/seo";
 import { CheckCircle2, MessageCircle } from "lucide-react";
@@ -13,14 +12,13 @@ import { listAgencies, listPublicCars } from "@/server/queries/cars";
 import { publicSite, waLink } from "@/server/public-site";
 import { carCategoryEnum } from "@/db/schema";
 import { ourCities as getOurCities } from "@/server/cities";
-import { homeCoupon } from "@/server/promotions";
-import { TicketPercent } from "lucide-react";
+import { homeCoupons } from "@/server/promotions";
+import { HomeCoupons } from "@/components/home-coupons";
 
 const GROUPS = ["category", "city", "agency"] as const;
 type Group = (typeof GROUPS)[number];
 
 export default async function HomePage({ params, searchParams }: PageProps<"/[locale]">) {
-  const money = await getMoney();
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -32,7 +30,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
   const t = await getTranslations("Home");
   const e = await getTranslations("Enums");
   const tc = await getTranslations("Common");
-  const [agencies, all, site, hero, ourCities, coupon] = await Promise.all([listAgencies(), listPublicCars({ sort: "newest", limit: 300, availableNow: true }), publicSite(), getHeroPhoto(), getOurCities(), homeCoupon()]);
+  const [agencies, all, site, hero, ourCities, coupons] = await Promise.all([listAgencies(), listPublicCars({ sort: "newest", limit: 300, availableNow: true }), publicSite(), getHeroPhoto(), getOurCities(), homeCoupons()]);
   const cities = Array.from(new Map(agencies.map((a) => [a.city, a])).values());
   const multiAgency = agencies.length > 1;
   // Une seule agence : seul le classement par carrosserie a du sens.
@@ -114,14 +112,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
         </div>
         <div className="relative mx-auto -mt-10 max-w-7xl px-4 sm:px-6 md:-mt-12">
           <HeroSearch agencies={agencies.map((a) => ({ id: a.id, city: a.city, name: a.name, address: a.address, isAirport: a.isAirport }))} ourCities={ourCities} locale={locale} />
-          {coupon && (
-            <p className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-dashed border-saffron bg-saffron/15 px-4 py-2.5 text-sm font-semibold text-ink">
-              <TicketPercent className="size-5 text-saffron-ink" aria-hidden />
-              {coupon.label} · {coupon.kind === "percent" ? `-${coupon.value} %` : `-${money(coupon.value, locale)}`}
-              {coupon.minDays > 1 && <span className="font-normal text-ink-3">({t("couponMinDays", { days: coupon.minDays })})</span>}
-              <span className="font-normal text-ink-3">{t("couponAuto")}</span>
-            </p>
-          )}
+          <HomeCoupons coupons={coupons} />
           <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-ink-2">
             {[t("trust1"), t("trust2"), t("trust3")].map((x) => (
               <li key={x} className="flex items-center gap-2">

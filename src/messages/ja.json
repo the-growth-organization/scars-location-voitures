@@ -122,7 +122,12 @@
     "searchReturnPlace": "返却場所",
     "searchAllCitiesShort": "モロッコ全都市（配車）",
     "couponMinDays": "{days}日以上",
-    "couponAuto": "予約時に自動適用"
+    "couponAuto": "予約時に自動適用",
+    "couponsTitle": "実施中のプロモーション",
+    "couponUntil": "{date}まで",
+    "couponCopy": "コード{code}をコピー",
+    "couponCopied": "コード{code}をコピーしました",
+    "couponCopyFailed": "コピーできませんでした。コード：{code}"
   },
   "Cars": {
     "title": "車両一覧",
@@ -281,7 +286,10 @@
     "youngDriverFee": "若年ドライバー",
     "returnFee": "{city}で返却（{km} km）",
     "franchiseLabel": "免責額",
-    "protectionCap": "レンタル期間が長くても、料金は最大{days}日分です。"
+    "protectionCap": "レンタル期間が長くても、料金は最大{days}日分です。",
+    "promoAuto": "自動適用のプロモーション：{name}",
+    "promoBetter": "コード{code}は有効ですが、上記のプロモーションの方がお得なため、そちらを適用しています。",
+    "promoAssigned": "お持ちのプロモーションコード"
   },
   "Extras": {
     "child_seat": "チャイルドシート",
@@ -1219,7 +1227,8 @@
     "no_saved_signature": "保存済みの署名がありません。",
     "invalid_format": "形式が正しくありません。",
     "blog_slug_taken": "このURLは別の記事で使用されています。",
-    "phone_campaign_recipients": "宛先は1〜300件で選んでください。"
+    "phone_campaign_recipients": "宛先は1〜300件で選んでください。",
+    "group_has_promotions": "削除できません：このグループを対象とするプロモーションがあります。プロモーションを削除するか対象を変更してから、もう一度お試しください。"
   },
   "About": {
     "title": "整備の行き届いた車を、モロッコから",
@@ -1384,7 +1393,8 @@
     "contractSignedTitle": "双方が契約書に署名しました",
     "contractSignedBody": "賃貸契約書 {ref}（{car}）はお客様と店舗の双方が署名しました。いつでもPDFでダウンロードできます。",
     "contractSignedStaffBody": "{client}様の契約書 {ref}（{car}）が顧客と店舗の双方により署名されました。",
-    "contractSignedCta": "契約書をダウンロード（PDF）"
+    "contractSignedCta": "契約書をダウンロード（PDF）",
+    "labelDiscount": "割引"
   },
   "Activity": {
     "session_login": "ログイン",
@@ -1462,7 +1472,18 @@
     "car_promo": "キャンペーンを変更：{car}",
     "car_bulk_promo": "一括操作：{name}台にキャンペーン",
     "marketing_send": "メールキャンペーンを送信：{name}",
-    "site_update": "公開サイトを変更"
+    "site_update": "公開サイトを変更",
+    "promotion_create": "プロモーション作成：{name}",
+    "promotion_update": "プロモーション変更：{name}",
+    "promotion_activate": "プロモーション有効化：{name}",
+    "promotion_deactivate": "プロモーション無効化：{name}",
+    "promotion_delete": "プロモーション削除：{name}",
+    "client_group_create": "顧客グループ作成：{name}",
+    "client_group_update": "顧客グループ変更：{name}",
+    "client_group_delete": "顧客グループ削除：{name}",
+    "client_group_add_member": "グループ{name}に顧客を追加",
+    "client_group_remove_member": "グループ{name}から顧客を除外",
+    "client_groups": "顧客のグループを変更：{name}"
   },
   "Deals": {
     "title": "商談 / 見込み客",
@@ -1887,7 +1908,8 @@
     "tabDocuments": "旅行書類",
     "tabHistory": "履歴",
     "chat": "チャット",
-    "tabChat": "チャット"
+    "tabChat": "チャット",
+    "groups": "グループ"
   },
   "Appointments": {
     "title": "予定",
@@ -2687,14 +2709,16 @@
       "manager": "{count, plural, other {マネージャーを削除（#名）}}",
       "client": "{count, plural, other {顧客を削除（#名）}}",
       "car": "{count, plural, other {#台の車両を削除}}",
-      "reservation": "{count, plural, other {#件の予約を削除}}"
+      "reservation": "{count, plural, other {#件の予約を削除}}",
+      "promotion": "{count, plural, other {プロモーションを削除（#件）}}"
     },
     "body": {
       "agency": "完全に削除されます：{count, plural, other {店舗}}は一覧とサイトから消えます。過去の予約は履歴に残ります。車が残っている店舗は削除できません。",
       "manager": "完全に削除されます：{count, plural, other {マネージャー}}はログインできなくなり、一覧から消えます。過去の操作は履歴に残ります。",
       "client": "完全に削除されます：メールと電話番号が消去され、ログインできなくなります。氏名は過去の予約に残ります。貸出中または予定の予約がある場合は削除できません。",
       "car": "完全削除：車両はフリート、サイト、一覧から消えます。過去の予約・契約・書類は履歴に残ります。保留・確定・進行中の予約がある間は削除できません。",
-      "reservation": "予約は一覧から消えます。保留中・確定済みの予約は先にキャンセルされます（車両は空きに戻ります）。契約書と履歴は保存されます。進行中のレンタルは先に返却が必要です。"
+      "reservation": "予約は一覧から消えます。保留中・確定済みの予約は先にキャンセルされます（車両は空きに戻ります）。契約書と履歴は保存されます。進行中のレンタルは先に返却が必要です。",
+      "promotion": "一覧とサイトから消え、新しい予約には適用されません。既に利用した予約の割引はそのまま残ります。"
     }
   },
   "EmailSettings": {
@@ -3233,16 +3257,12 @@
     "subtitle": "顧客が入力するプロモコードと、全員・車両・グループ・顧客向けの自動プロモーション。",
     "new": "新規プロモーション",
     "editTitle": "プロモーションを編集",
-    "empty": "プロモーションはありません",
-    "selectAll": "すべて選択",
     "labelCol": "名称",
     "targetCol": "対象",
     "valueCol": "割引",
     "minDays": "最短日数",
-    "periodCol": "期間",
     "usesCol": "利用回数",
     "code": "コード",
-    "codeTaken": "このコードは既に存在します。",
     "kind": "割引の種類",
     "percent": "パーセント",
     "amount": "金額（MAD）",
@@ -3251,14 +3271,10 @@
     "startsOn": "開始",
     "endsOn": "終了",
     "restricted": "限定",
-    "restrictedHint": "限定：キャンペーンで付与された顧客のみ利用可",
+    "restrictedHint": "割り当てられた顧客限定：キャンペーンで受け取った顧客のみ、1回だけ利用できます",
     "onHome": "トップページに表示",
     "onHomeHint": "トップページにクーポンとして表示",
     "noGroups": "先に「顧客 → 顧客グループ」でグループを作成してください。",
-    "deleteSelected": "削除（{count}）",
-    "deleteTitle": "{count}件のプロモーションを削除",
-    "deleteBody": "利用済みの予約には残ります。確認のため「{phrase}」と入力してください。",
-    "deleted": "{count}件削除しました",
     "target": {
       "code": "プロモコード",
       "all": "全顧客",
@@ -3272,6 +3288,25 @@
       "car": "この車両の予約に自動適用されます。",
       "group": "グループの顧客に自動適用されます。",
       "client": "この顧客の予約に自動適用されます。"
+    },
+    "generate": "生成",
+    "codeHint": "3～32文字：英字、数字、ハイフン。",
+    "yes": "はい",
+    "no": "いいえ",
+    "state": {
+      "active": "有効",
+      "scheduled": "予定",
+      "expired": "期限切れ",
+      "inactive": "無効"
+    },
+    "err": {
+      "codeTaken": "このコードは既に使われています（削除済みのプロモーションの可能性があります）。",
+      "codeFormat": "3～32文字：アクセントなしの英字、数字、- または _。",
+      "labelLength": "160文字以内。",
+      "valueRange": "割引は0より大きく、割合の場合は100％以下にしてください。",
+      "minDaysRange": "1～365日の間。",
+      "dates": "終了日は開始日以降にしてください。",
+      "target": "プロモーションの対象を選択してください。"
     }
   },
   "ClientGroups": {
@@ -3284,9 +3319,23 @@
     "name": "名称",
     "description": "説明",
     "membersCount": "{count}名",
-    "added": "{name}をグループに追加しました",
     "removeMember": "グループから外す",
-    "deleteConfirm": "グループ「{name}」を削除しますか？"
+    "deleteConfirm": "グループ「{name}」を削除しますか？",
+    "group": "グループ",
+    "color": "色",
+    "manage": "グループを管理",
+    "membersOf": "「{name}」のメンバー",
+    "others": "その他の顧客",
+    "addMembers": "グループに追加",
+    "addedN": "{count, plural, =0 {追加なし：既に「{name}」に含まれています} other {#人を「{name}」に追加しました}}",
+    "removedN": "{count, plural, =0 {削除なし：「{name}」に含まれていません} other {#人を「{name}」から外しました}}",
+    "deleted": "グループ「{name}」を削除しました",
+    "deleteBody": "メンバーは顧客のまま残ります。プロモーションの対象になっているグループは削除できません。",
+    "err": {
+      "nameTaken": "同じ名前のグループがあります。",
+      "nameLength": "120文字以内。",
+      "descriptionLength": "500文字以内。"
+    }
   },
   "CityPage": {
     "metaTitle": "{city}のレンタカー",

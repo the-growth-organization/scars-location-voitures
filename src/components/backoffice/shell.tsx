@@ -57,10 +57,9 @@ export async function BackofficeShell({ user, base, children }: { user: SessionU
           href: `${base}/clients`,
           label: t("clients"),
           icon: "clients",
-          also: [`${base}/client-groups`],
           children: [
             { href: `${base}/clients`, label: t("allClients") },
-            { href: `${base}/client-groups`, label: t("clientGroups") },
+            { href: `${base}/clients/groups`, label: t("clientGroups") },
           ],
         }
       : { href: `${base}/clients`, label: t("clients"), icon: "clients" },

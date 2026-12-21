@@ -18,7 +18,7 @@ import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client
 import { issuePasswordToken } from "@/server/tokens";
 import { canValidateReservation } from "@/server/queries/reservations";
 import { formatDate, formatMoney, rentalDays, todayISO } from "@/lib/utils";
-import { assertRole, toActionError, type ActionResult } from "@/server/guards";
+import { ActionError, assertRole, toActionError, type ActionResult } from "@/server/guards";
 import { assertCarsInScope, assertReservationInScope } from "@/server/agency-scope";
 import { APP_BASE_URL, sendReservationEmail } from "@/server/email";
 import { phoneNotifySafe } from "@/server/phone-notify";
@@ -44,7 +44,7 @@ function fieldErrors(issues: z.core.$ZodIssue[]) {
 async function notify(reservationId: string, kind: "received" | "confirmed" | "rejected" | "cancelled", reason?: string | null) {
   const r = await db.query.reservations.findFirst({
     where: eq(reservations.id, reservationId),
-    with: { car: true, client: true, pickupAgency: true, returnAgency: true, extras: { with: { extra: true } } },
+    with: { car: true, client: true, pickupAgency: true, returnAgency: true, promotion: true, extras: { with: { extra: true } } },
   });
   if (!r) return;
   const l = r.locale;
@@ -74,6 +74,7 @@ async function notify(reservationId: string, kind: "received" | "confirmed" | "r
     returnAddress: r.returnPlace ? tb("placeHint") : r.returnAgency.address,
     driver: r.withDriver ? tb("yesDriver") : null,
     extras: r.extras.map((x) => extraName(x.extra, tx, l)).join(", ") || null,
+    discount: r.discountAmount > 0 ? { code: r.promotion?.code ?? null, amount: formatMoney(r.discountAmount, l) } : null,
     total: formatMoney(r.totalPrice, l),
     deposit: formatMoney(r.deposit, l),
     reason,
@@ -233,12 +234,15 @@ async function persistReservation(
           });
         await tx.update(users).set({ phone: prof.phone, name: `${prof.firstName} ${prof.lastName}` }).where(eq(users.id, clientId));
       }
-      // Code attribué par une campagne : il est consommé par cette réservation.
-      if (promo?.restricted)
-        await tx
+      // Code attribué au client : il est consommé par cette réservation. S'il est réservé et déjà utilisé entre-temps, on refuse.
+      if (promo) {
+        const used = await tx
           .update(clientPromotions)
           .set({ usedAt: new Date(), reservationId: row.id })
-          .where(and(eq(clientPromotions.clientId, clientId), eq(clientPromotions.promotionId, promo.id), isNull(clientPromotions.usedAt)));
+          .where(and(eq(clientPromotions.clientId, clientId), eq(clientPromotions.promotionId, promo.id), isNull(clientPromotions.usedAt)))
+          .returning({ id: clientPromotions.promotionId });
+        if (promo.restricted && !used.length) throw new ActionError("promo_invalid");
+      }
       return row;
     });
 
@@ -516,20 +520,15 @@ export async function previewQuote(input: {
   return {
     ok: true as const,
     promoInvalid: q.promoInvalid,
-    promo: q.promo ? { code: q.promo.target === "code" ? q.promo.code : null, label: promotionLabel({ ...q.promo, code: q.promo.target === "code" ? q.promo.code : q.promo.label }), auto: q.promo.target !== "code" } : null,
+    // auto : promotion appliquée d'elle-même (aucun code saisi, ou plus avantageuse que le code saisi).
+    promo: q.promo ? { code: q.promo.code, name: q.promo.label, label: promotionLabel(q.promo), auto: q.promo.id !== q.typed?.id } : null,
+    typedValid: Boolean(q.typed),
     discount: q.discount,
     total: q.total,
     returnFee: q.returnFee,
     deposit: q.deposit,
     franchise: q.franchise,
   };
-}
-
-/** Vérifie un code promo pour l'aperçu du prix (compatibilité : voir previewQuote). */
-export async function checkPromoCode(input: { code: string; carId: string; startDate: string; endDate: string; extras: number[]; withDriver?: boolean }) {
-  const r = await previewQuote(input);
-  if (!r.ok || r.promoInvalid || !r.promo?.code) return { ok: false as const };
-  return { ok: true as const, code: r.promo.code, label: r.promo.label, discount: r.discount };
 }
 
 /**

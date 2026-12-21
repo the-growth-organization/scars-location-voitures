@@ -18,6 +18,7 @@ import {
   uniqueIndex,
   uuid,
   varchar,
+  type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 import type { AdapterAccountType } from "next-auth/adapters";
 
@@ -449,9 +450,9 @@ export const promotions = pgTable(
     restricted: boolean("restricted").notNull().default(false),
     /** Hors « code », la promotion s'applique d'elle-même à sa cible */
     target: promotionTargetEnum("target").notNull().default("code"),
-    carId: uuid("car_id"),
-    groupId: integer("group_id"),
-    clientId: uuid("client_id"),
+    carId: uuid("car_id").references((): AnyPgColumn => cars.id),
+    groupId: integer("group_id").references((): AnyPgColumn => clientGroups.id),
+    clientId: uuid("client_id").references(() => users.id),
     /** Cible « all » : affichée en coupon sur l'accueil */
     showOnHome: boolean("show_on_home").notNull().default(false),
     deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
@@ -462,6 +463,15 @@ export const promotions = pgTable(
     index("promotions_target_idx").on(t.target),
     check("promotions_value_chk", sql`${t.value} > 0 AND (${t.kind} = 'amount' OR ${t.value} <= 100)`),
     check("promotions_dates_chk", sql`${t.startsOn} IS NULL OR ${t.endsOn} IS NULL OR ${t.endsOn} >= ${t.startsOn}`),
+    check(
+      "promotions_target_chk",
+      sql`CASE ${t.target}
+        WHEN 'car' THEN ${t.carId} IS NOT NULL AND ${t.groupId} IS NULL AND ${t.clientId} IS NULL
+        WHEN 'group' THEN ${t.groupId} IS NOT NULL AND ${t.carId} IS NULL AND ${t.clientId} IS NULL
+        WHEN 'client' THEN ${t.clientId} IS NOT NULL AND ${t.carId} IS NULL AND ${t.groupId} IS NULL
+        ELSE ${t.carId} IS NULL AND ${t.groupId} IS NULL AND ${t.clientId} IS NULL
+      END`,
+    ),
   ],
 );
 
@@ -1402,13 +1412,16 @@ export const userSignatures = pgTable("user_signatures", {
 
 /* ─────────────────────────── Groupes de clients ─────────────────────────── */
 
-/** Groupe de clients (VIP, entreprises…), cible possible d'une promotion. */
+/** Groupe de clients (VIP, entreprises…), cible possible d'une promotion. Un client peut être dans aucun, un ou plusieurs groupes. */
 export const clientGroups = pgTable("client_groups", {
   id: serial("id").primaryKey(),
-  name: varchar("name", { length: 120 }).notNull(),
-  description: text("description"),
+  name: varchar("name", { length: 120 }).notNull().unique(),
+  description: varchar("description", { length: 500 }),
+  /** Couleur de la pastille (#rrggbb) */
+  color: varchar("color", { length: 7 }).notNull().default("#ff5b00"),
   createdBy: uuid("created_by").references(() => users.id),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  /** Plus utilisé depuis la migration 0035 (un groupe se supprime vraiment) ; colonne gardée le temps du déploiement */
   deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
 });
 
@@ -1421,6 +1434,7 @@ export const clientGroupMembers = pgTable(
     clientId: uuid("client_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
+    addedBy: uuid("added_by").references(() => users.id),
     addedAt: timestamp("added_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.groupId, t.clientId] }), index("client_group_members_client_idx").on(t.clientId)],

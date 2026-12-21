@@ -178,6 +178,8 @@ export type ReservationMail = {
   returnAddress?: string;
   driver?: string | null;
   extras?: string | null;
+  /** Remise de la promotion utilisée : code et montant déjà mis en forme */
+  discount?: { code: string | null; amount: string } | null;
   total: string;
   deposit?: string;
   reason?: string | null;
@@ -203,6 +205,7 @@ export async function sendReservationEmail(kind: "received" | "confirmed" | "rej
     ...(r.returnAgency ? [row(t("labelReturn"), place(r.returnAgency, r.returnAddress))] : []),
     ...(r.driver ? [row(t("labelDriver"), r.driver)] : []),
     ...(r.extras ? [row(t("labelExtras"), r.extras)] : []),
+    ...(r.discount ? [row(`${t("labelDiscount")}${r.discount.code ? ` (${r.discount.code})` : ""}`, `-${r.discount.amount}`)] : []),
     row(t("labelTotal"), r.total),
     ...(r.deposit ? [row(t("labelDeposit"), r.deposit)] : []),
   ].join("");
