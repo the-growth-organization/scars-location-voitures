@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { Plus } from "lucide-react";
+import { BarChart3, Plus } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db } from "@/db";
 import { tablePreferences } from "@/db/schema";
@@ -19,7 +19,7 @@ export default async function ManagersPage({ params }: PageProps<"/[locale]/admi
   const { locale } = await params;
   setRequestLocale(locale);
   const admin = await requireRole(["admin"], "/admin/managers");
-  const t = await getTranslations("Managers");
+  const [t, tb] = await Promise.all([getTranslations("Managers"), getTranslations("Back")]);
   const [rows, [prefs]] = await Promise.all([
     listManagersWithStats(),
     db
@@ -34,12 +34,12 @@ export default async function ManagersPage({ params }: PageProps<"/[locale]/admi
         title={t("title")}
         subtitle={t("subtitle")}
         actions={
-          <Button asChild>
-            <Link href="/admin/managers/new"><Plus />{t("new")}</Link>
-          </Button>
+          <>
+            <Button asChild variant="outline"><Link href="/admin/managers/stats"><BarChart3 />{tb("statistics")}</Link></Button>
+            <Button asChild><Link href="/admin/managers/new"><Plus />{t("new")}</Link></Button>
+          </>
         }
       />
-      {/* Les statistiques des gestionnaires sont sur le tableau de bord. */}
       <ManagersTable rows={rows} meUserId={admin.id} prefs={prefs ? { visibleColumns: prefs.visibleColumns, pageSize: prefs.pageSize } : null} />
     </>
   );

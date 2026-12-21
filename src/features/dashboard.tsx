@@ -1,6 +1,4 @@
-import { DashboardStats, ManagersStats } from "@/features/stats/sections";
-import { ManagersCharts } from "@/app/[locale]/admin/managers/managers-charts";
-import { listManagersWithStats, managersDailyTrend } from "@/server/queries/managers";
+import { DashboardStats } from "@/features/stats/sections";
 import { agencyScope } from "@/server/agency-scope";
 import { ArrowDownToLine, ArrowUpFromLine, ShieldAlert } from "lucide-react";
 import { eq } from "drizzle-orm";
@@ -10,7 +8,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge, PageHeader, Panel, reservationTone } from "@/components/ui/misc";
 import { dashboardStats, todayMovements } from "@/server/queries/reservations";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { cn, formatDate, formatMoney } from "@/lib/utils";
 import type { SessionUser } from "@/server/guards";
 
 export async function Dashboard({ base, user, locale }: { base: "/admin" | "/manager"; user: SessionUser; locale: string }) {
@@ -22,7 +20,7 @@ export async function Dashboard({ base, user, locale }: { base: "/admin" | "/man
     base === "/admin"
       ? { label: t("kpiActiveManagers"), value: stats.active_managers, href: "/admin/managers" }
       : null,
-    { label: t("kpiRevenue"), value: formatMoney(stats.revenue, locale), href: `${base}/reservations` },
+    // Le chiffre d'affaires du mois est donné une seule fois, dans les indicateurs des 12 derniers mois.
   ].filter(Boolean) as { label: string; value: string | number; href: string; accent?: boolean }[];
 
   const movement = (title: string, Icon: typeof ArrowUpFromLine, rows: typeof moves.departures) => (
@@ -66,7 +64,7 @@ export async function Dashboard({ base, user, locale }: { base: "/admin" | "/man
           <span className="text-sm font-semibold text-majorelle">{tsec("enable")} →</span>
         </Link>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className={cn("grid gap-4 sm:grid-cols-2", kpis.length === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3")}>
         {kpis.map((k) => (
           <Link key={k.label} href={k.href} className={`rounded-2xl border p-5 transition-colors hover:border-mist-2 ${k.accent ? "border-saffron/60 bg-saffron/10" : "border-mist bg-paper"}`}>
             <p className="text-xs font-medium text-ink-3">{k.label}</p>
@@ -106,20 +104,6 @@ export async function Dashboard({ base, user, locale }: { base: "/admin" | "/man
       <div className="mt-8">
         <DashboardStats filter={{ scope: await agencyScope(user) }} locale={locale} />
       </div>
-      {/* Administrateur : statistiques des gestionnaires (anciennement sur la page Gestionnaires). */}
-      {base === "/admin" && <ManagersSection locale={locale} />}
     </>
-  );
-}
-
-/** Statistiques des gestionnaires : activité, tendance sur 30 jours, chiffre d'affaires et locations traitées (12 mois). */
-async function ManagersSection({ locale }: { locale: string }) {
-  const [t, rows, trend] = await Promise.all([getTranslations("Back"), listManagersWithStats(), managersDailyTrend(30)]);
-  return (
-    <section className="mt-8 space-y-4">
-      <h2 className="text-lg font-bold text-ink">{t("managers")}</h2>
-      <ManagersCharts managers={rows} trend={trend} />
-      <ManagersStats locale={locale} />
-    </section>
   );
 }

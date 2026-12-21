@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { ManagersCharts } from "@/app/[locale]/admin/managers/managers-charts";
 import { ChartCard, ColumnChart, Donut, MonthlyPercentChart, MonthlyRevenueChart, RankBars } from "@/components/charts/kit";
 import { cn, formatMoney } from "@/lib/utils";
+import { listManagersWithStats, managersDailyTrend } from "@/server/queries/managers";
 import { byAgency, fleetSplit, kpis, managersRevenue, monthlyStats, pickupsByWeekday, statusSplit, topCars, type MonthStat, type StatsFilter } from "@/server/queries/stats";
 
 /**
@@ -76,16 +78,15 @@ export async function AgenciesStats({ filter, locale }: { filter: StatsFilter; l
   );
 }
 
-/** Liste des gestionnaires : chiffre d'affaires traité par gestionnaire. */
-export async function ManagersStats({ locale }: { locale: string }) {
-  const [{ t }, rows, months] = await Promise.all([labels(), managersRevenue(), monthlyStats({})]);
+/** Gestionnaires : locations par période, cumul sur 30 jours et chiffre d'affaires traité par chacun. */
+export async function ManagersStats() {
+  const [{ t }, managers, trend, rows] = await Promise.all([labels(), listManagersWithStats(), managersDailyTrend(30), managersRevenue()]);
+  // Seuls les champs utiles aux graphiques partent vers le navigateur.
+  const series = managers.map(({ id, firstName, lastName, status, rentalsDay, rentalsWeek, rentalsMonth, rentalsYear }) => ({ id, firstName, lastName, status, rentalsDay, rentalsWeek, rentalsMonth, rentalsYear }));
   return (
     <div className="space-y-4">
-      <KpiTiles months={months} locale={locale} show={["revenue", "rentals", "avgBasket", "lostRate"]} />
-      <div className="grid gap-4 xl:grid-cols-2">
-        <ChartCard title={t("revenueByManager")} hint={t("revenueByManagerHint")}><RankBars data={rows.map((r) => ({ name: r.name, value: r.revenue }))} money name={t("revenue")} /></ChartCard>
-        <ChartCard title={t("rentalsByManager")} hint={t("revenueByManagerHint")}><RankBars data={rows.map((r) => ({ name: r.name, value: r.rentals }))} name={t("rentals")} /></ChartCard>
-      </div>
+      <ManagersCharts managers={series} trend={trend} />
+      <ChartCard title={t("revenueByManager")} hint={t("revenueByManagerHint")}><RankBars data={rows.map((r) => ({ name: r.name, value: r.revenue }))} money name={t("revenue")} /></ChartCard>
     </div>
   );
 }
