@@ -11,7 +11,7 @@ Site de location de voitures au Maroc : pages publiques, espace réservation cli
 | Espace | Contenu |
 | --- | --- |
 | Public | Accueil, catalogue filtrable (ville, dates, catégorie, boîte, carburant, places, prix), fiche voiture avec disponibilité, agences, à propos |
-| Client | Connexion Google, Facebook, X, TikTok, Instagram ou email · réservation avec options et calcul du prix · suivi et annulation |
+| Client | Connexion Google, Facebook, X ou email · réservation avec options et calcul du prix · suivi et annulation |
 | Gestionnaire | Tableau de bord du jour · parc automobile · réservations (confirmer, refuser, remise des clés, retour) |
 | Administrateur | Tout l'espace gestionnaire + **gestion des gestionnaires** : fiche complète, pièces CINE/permis privées, désactivation avec motif (jamais de suppression), statistiques jour/semaine/mois/année avec graphiques, tableau recherche globale + par colonne, tri, pagination 25/50/100, colonnes affichables mémorisées par utilisateur, export du tableau et de chaque fiche en PDF, CSV, DOC, PPT, JSON, XML, TXT |
 
@@ -75,15 +75,12 @@ Pour chaque fournisseur, l'URL de rappel est `https://VOTRE-DOMAINE/api/auth/cal
 | Fournisseur | `<id>` | Variables | Console |
 | --- | --- | --- | --- |
 | Google (Gmail) | `google` | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | console.cloud.google.com → Identifiants OAuth |
-| Apple | `apple` | `AUTH_APPLE_ID` (Services ID), `AUTH_APPLE_SECRET` (JWT signé avec la clé .p8, à renouveler tous les 6 mois) | developer.apple.com → Certificates, IDs & Profiles → Services IDs → Sign in with Apple |
 | Facebook | `facebook` | `AUTH_FACEBOOK_ID`, `AUTH_FACEBOOK_SECRET` | developers.facebook.com → Facebook Login |
 | X (Twitter) | `twitter` | `AUTH_TWITTER_ID`, `AUTH_TWITTER_SECRET` | developer.x.com → OAuth 2.0 |
-| TikTok | `tiktok` | `AUTH_TIKTOK_ID` (client key), `AUTH_TIKTOK_SECRET` | developers.tiktok.com → Login Kit |
-| Instagram | `instagram` | `AUTH_INSTAGRAM_ID`, `AUTH_INSTAGRAM_SECRET` | developers.facebook.com → Instagram API with Instagram Login |
 
 Un bouton reste grisé tant que ses variables ne sont pas renseignées.
-⚠️ Meta a fermé l'ancienne API Instagram Basic Display fin 2024 : la connexion Instagram ne fonctionne qu'avec des comptes **professionnels ou créateurs**. X, TikTok et Instagram ne transmettent pas l'email : le client le saisit au moment de réserver si besoin.
-Les comptes de l'équipe (administrateur, gestionnaires) se connectent uniquement par email et mot de passe.
+Seuls Google, Facebook et X sont proposés. X transmet l'email confirmé du compte quand il existe ; sinon le client le saisit au moment de réserver.
+Les comptes de l'équipe (administrateur, gestionnaires) se connectent par email et mot de passe, ou avec Google si la double authentification n'est pas activée. Facebook et X leur sont refusés.
 
 ### 5. Netlify
 1. « Add new site » → « Import from Git » → choisissez ce dépôt privé.

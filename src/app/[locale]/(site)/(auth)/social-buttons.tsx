@@ -7,7 +7,7 @@ import { FacebookIcon, GoogleIcon, XIcon } from "@/components/brand-icons";
 import { socialLoginAction } from "@/server/actions/auth";
 import { cn } from "@/lib/utils";
 
-// Pas d'Apple, TikTok ni Instagram. L'équipe se connecte avec Google seulement.
+// Seuls Google, Facebook et X sont proposés. L'équipe se connecte avec Google seulement.
 const PROVIDERS: { id: "google" | "facebook" | "twitter"; name: string; Icon: ComponentType<{ className?: string }> }[] = [
   { id: "google", name: "Google", Icon: GoogleIcon },
   { id: "facebook", name: "Facebook", Icon: FacebookIcon },

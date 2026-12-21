@@ -56,6 +56,8 @@ export async function loginAction(_: AuthFormState, form: FormData): Promise<Aut
 }
 
 export async function socialLoginAction(provider: string, callbackUrl?: string) {
+  // Seuls Google, Facebook et X sont acceptés.
+  if (provider !== "google" && provider !== "facebook" && provider !== "twitter") return;
   const locale = await getLocale();
   await signIn(provider, { redirectTo: callbackUrl?.startsWith(`/${locale}/`) ? callbackUrl : `/${locale}/after-login` });
 }
