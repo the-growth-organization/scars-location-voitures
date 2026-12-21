@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "industrie-au-maroc-secteurs-et-poles",
-  coverUrl: "https://res.cloudinary.com/ioovihyc/image/upload/v1797887931/dizycars/blog/port-tanger-med.jpg",
+  coverUrl: "cloudinary:dizycars/blog/port-tanger-med.jpg",
   photo: { author: "Bertrand SOUBEYRAND", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Porte-conteneurs_Maersk_Congo_Tanger_med.jpg" },
   translations: {
     fr: {

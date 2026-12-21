@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "nature-au-maroc-paysages-a-decouvrir",
-  coverUrl: "https://res.cloudinary.com/ioovihyc/image/upload/v1797887925/dizycars/blog/cascades-ouzoud.jpg",
+  coverUrl: "cloudinary:dizycars/blog/cascades-ouzoud.jpg",
   photo: { author: "Nabil KHIBIT", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Waterfall_Ouzoud_Azilal_2.jpg" },
   translations: {
     fr: {

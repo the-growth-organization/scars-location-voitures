@@ -52,6 +52,14 @@ const photoCredit = (photo: Article["photo"], l: BlogLocale) => {
   return `\n<p><em>${label} : ${link(photo.source, `${photo.author} / Wikimedia Commons`)}, ${license}, ${cropped}</em></p>`;
 };
 
+/** « cloudinary:dossier/image.jpg » → adresse complète. Le nom du compte vient de l'environnement : Netlify refuse le déploiement s'il est écrit dans le dépôt. */
+const coverUrl = (url: string) => {
+  if (!url.startsWith("cloudinary:")) return url;
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME;
+  if (!cloud) throw new Error("CLOUDINARY_CLOUD_NAME manquant");
+  return `https://res.cloudinary.com/${cloud}/image/upload/${url.slice(11)}`;
+};
+
 async function main() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL manquant");
@@ -87,8 +95,8 @@ async function main() {
       const publishedAt = publish ? new Date(base - i * 60_000) : null;
       await db.transaction(async (tx) => {
         let id = existing?.id;
-        if (id) await tx.update(blogPosts).set({ coverUrl: a.coverUrl, updatedAt: new Date(), ...(publish ? { status: "published" as const, publishedAt } : {}) }).where(eq(blogPosts.id, id));
-        else [{ id }] = await tx.insert(blogPosts).values({ slug: a.slug, status: publish ? "published" : "draft", coverUrl: a.coverUrl, publishedAt }).returning({ id: blogPosts.id });
+        if (id) await tx.update(blogPosts).set({ coverUrl: coverUrl(a.coverUrl), updatedAt: new Date(), ...(publish ? { status: "published" as const, publishedAt } : {}) }).where(eq(blogPosts.id, id));
+        else [{ id }] = await tx.insert(blogPosts).values({ slug: a.slug, status: publish ? "published" : "draft", coverUrl: coverUrl(a.coverUrl), publishedAt }).returning({ id: blogPosts.id });
         await tx.delete(blogPostTranslations).where(eq(blogPostTranslations.postId, id!));
         await tx.insert(blogPostTranslations).values(
           LOCALES.map((l) => {

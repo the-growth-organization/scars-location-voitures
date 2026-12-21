@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "10-villes-a-visiter-au-maroc",
-  coverUrl: "https://res.cloudinary.com/ioovihyc/image/upload/v1797887919/dizycars/blog/chefchaouen-ruelle-bleue.jpg",
+  coverUrl: "cloudinary:dizycars/blog/chefchaouen-ruelle-bleue.jpg",
   photo: { author: "Emilien Lebourgeois", license: "Domaine public", licenseUrl: "", source: "https://commons.wikimedia.org/wiki/File:20230914_09h5906Em_Chefchaouen_Kasbah_(53256466769).jpg" },
   translations: {
     fr: {

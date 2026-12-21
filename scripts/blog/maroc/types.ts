@@ -14,7 +14,7 @@ export type ArticleText = {
 
 export type Article = {
   slug: string;
-  /** https://... ou /uploads/... ; vide = pas d'image (à ajouter dans le back-office) */
+  /** https://..., cloudinary:dossier/image.jpg (compte lu dans CLOUDINARY_CLOUD_NAME) ou /uploads/... ; vide = pas d'image (à ajouter dans le back-office) */
   coverUrl: string;
   /** Photo de couverture : auteur et licence, affichés en fin d'article (licenseUrl vide = domaine public) */
   photo?: { author: string; license: string; licenseUrl: string; source: string };
