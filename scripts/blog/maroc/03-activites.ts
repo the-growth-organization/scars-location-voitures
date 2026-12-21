@@ -2,7 +2,8 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "10-activites-a-faire-au-maroc",
-  coverUrl: "",
+  coverUrl: "https://res.cloudinary.com/ioovihyc/image/upload/v1797887920/dizycars/blog/merzouga-caravane-dromadaires.jpg",
+  photo: { author: "Johannes K Becker", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Camel_Tour_on_Erg_Chebbi_riding_across_the_dunes.jpg" },
   translations: {
     fr: {
       title: "Les 10 activités à faire au Maroc au moins une fois",

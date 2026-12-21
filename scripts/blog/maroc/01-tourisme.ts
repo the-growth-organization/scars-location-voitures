@@ -2,7 +2,8 @@ import type { Article } from "./types";
 
 const article: Article = {
   slug: "tourisme-au-maroc-guide-pour-voyager-en-voiture",
-  coverUrl: "",
+  coverUrl: "https://res.cloudinary.com/ioovihyc/image/upload/v1797887915/dizycars/blog/route-atlas-tizi-n-tichka.jpg",
+  photo: { author: "Matthew Harrigan", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:Tizi_Tichka-matthew-h-01.jpg" },
   translations: {
     fr: {
       title: "Tourisme au Maroc : le guide pour bien préparer un voyage en voiture",

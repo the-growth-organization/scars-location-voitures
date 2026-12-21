@@ -16,6 +16,7 @@ import sanitizeHtml from "sanitize-html";
 import * as schema from "../src/db/schema";
 import { blogPosts, blogPostTranslations, LOCALES } from "../src/db/schema";
 import { articles } from "./blog/maroc";
+import type { Article, BlogLocale } from "./blog/maroc/types";
 
 const args = new Set(process.argv.slice(2));
 const write = args.has("--write");
@@ -30,6 +31,26 @@ const clean = (html: string) =>
     allowedSchemes: ["http", "https", "mailto", "tel"],
     allowedStyles: { "*": { "text-align": [/^(left|right|center|justify)$/] } },
   });
+
+/** Crédit de la photo de couverture : [« Photo », « recadrée », « domaine public »]. */
+const CREDIT: Record<BlogLocale, [string, string, string]> = {
+  fr: ["Photo", "recadrée", "domaine public"],
+  en: ["Photo", "cropped", "public domain"],
+  es: ["Foto", "recortada", "dominio público"],
+  de: ["Foto", "zugeschnitten", "gemeinfrei"],
+  ar: ["الصورة", "تم اقتصاصها", "ملك عام"],
+  ary: ["التصويرة", "مقصوصة", "ملك عام"],
+  ja: ["写真", "トリミング済み", "パブリックドメイン"],
+  zh: ["图片", "已裁剪", "公有领域"],
+  ko: ["사진", "일부 자름", "퍼블릭 도메인"],
+};
+const photoCredit = (photo: Article["photo"], l: BlogLocale) => {
+  if (!photo) return "";
+  const [label, cropped, publicDomain] = CREDIT[l];
+  const link = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+  const license = photo.licenseUrl ? link(photo.licenseUrl, photo.license) : publicDomain;
+  return `\n<p><em>${label} : ${link(photo.source, `${photo.author} / Wikimedia Commons`)}, ${license}, ${cropped}</em></p>`;
+};
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -72,7 +93,7 @@ async function main() {
         await tx.insert(blogPostTranslations).values(
           LOCALES.map((l) => {
             const t = a.translations[l];
-            return { postId: id!, locale: l, title: t.title, excerpt: t.excerpt, html: clean(t.html.replaceAll("{L}", l).trim()), metaTitle: t.metaTitle, metaDescription: t.metaDescription, coverAlt: t.coverAlt };
+            return { postId: id!, locale: l, title: t.title, excerpt: t.excerpt, html: clean(t.html.replaceAll("{L}", l).trim() + photoCredit(a.photo, l)), metaTitle: t.metaTitle, metaDescription: t.metaDescription, coverAlt: t.coverAlt };
           }),
         );
       });
