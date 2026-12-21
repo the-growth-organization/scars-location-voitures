@@ -8,7 +8,7 @@ export async function AuthShell({ title, subtitle, children }: { title: string; 
   const tc = await getTranslations("Common");
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1fr] lg:py-20">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full max-w-md min-w-0">
         <h1 className="display-md text-4xl text-ink">{title}</h1>
         {subtitle && <p className="mt-3 leading-relaxed text-ink-3">{subtitle}</p>}
         <div className="mt-8">{children}</div>
