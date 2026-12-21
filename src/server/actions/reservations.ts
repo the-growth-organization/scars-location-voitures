@@ -10,7 +10,8 @@ import { agencies, auditLogs, cars, clientProfiles, clientPromotions, reservatio
 import { bookingProfileSchema, guestClientSchema, reservationSchema, secondDriverSchema } from "@/lib/validation";
 import { auth, signIn } from "@/auth";
 import { mintBookingToken } from "@/server/booking-token";
-import { getBookingSettings } from "@/server/app-settings";
+import { getBookingSettings, getProtectionSettings } from "@/server/app-settings";
+import { protectionExtension } from "@/lib/rental-pricing";
 import { extraName } from "@/lib/pricing";
 import { getSiteSettings } from "@/server/site-settings";
 import { CLIENT_DOC_KINDS, latestClientDocuments } from "@/server/queries/client-documents";
@@ -550,10 +551,14 @@ async function applyExtension(id: string, newEndDate: string, actorId: string) {
     const driverPerDay = r.withDriver && r.days > 0 ? r.driverTotal / r.days : 0;
     const extrasTotal = r.extrasTotal + extrasPerDay * added;
     const driverTotal = r.driverTotal + driverPerDay * added;
-    const total = r.totalPrice + (r.dailyPrice + extrasPerDay + driverPerDay) * added;
+    // Protection : facturée aussi sur les jours ajoutés, dans la limite du nombre de jours facturés au maximum.
+    const { maxBilledDays } = await getProtectionSettings();
+    const protectionAdded = protectionExtension(r.protectionTotal, r.days, days, maxBilledDays);
+    const protectionTotal = r.protectionTotal + protectionAdded;
+    const total = r.totalPrice + (r.dailyPrice + extrasPerDay + driverPerDay) * added + protectionAdded;
     await db
       .update(reservations)
-      .set({ endDate: newEndDate, days, extrasTotal, driverTotal, totalPrice: total, originalEndDate: r.originalEndDate ?? r.endDate, extendedAt: new Date() })
+      .set({ endDate: newEndDate, days, extrasTotal, driverTotal, protectionTotal, totalPrice: total, originalEndDate: r.originalEndDate ?? r.endDate, extendedAt: new Date() })
       .where(eq(reservations.id, id));
     await db.insert(auditLogs).values({ actorId, entity: "reservation", entityId: id, action: "extend", changes: { from: r.endDate, to: newEndDate, days, total } });
     return { ok: true as const, data: { days, total } };

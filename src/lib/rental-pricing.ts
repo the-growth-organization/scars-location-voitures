@@ -160,6 +160,17 @@ export function protectionCost(perDay: number, days: number, maxBilledDays: numb
   return perDay * (maxBilledDays > 0 ? Math.min(days, maxBilledDays) : days);
 }
 
+/**
+ * Supplément de protection d'une location prolongée : même prix par jour qu'à la réservation, sans dépasser
+ * `maxBilledDays` jours facturés sur toute la location (rien à ajouter si le plafond était déjà atteint).
+ */
+export function protectionExtension(protectionTotal: number, oldDays: number, newDays: number, maxBilledDays: number) {
+  if (protectionTotal <= 0 || oldDays <= 0 || newDays <= oldDays) return 0;
+  if (maxBilledDays > 0 && oldDays >= maxBilledDays) return 0;
+  const perDay = protectionTotal / oldDays;
+  return Math.round((protectionCost(perDay, newDays, maxBilledDays) - protectionTotal) * 100) / 100;
+}
+
 /** Montants laissés au client avec une offre (franchise et caution). */
 export function offerCover(o: ProtectionOffer, cover: { franchise: number; deposit: number }) {
   return { franchise: Math.round((cover.franchise * o.franchisePercent) / 100), deposit: Math.round((cover.deposit * o.depositPercent) / 100) };
